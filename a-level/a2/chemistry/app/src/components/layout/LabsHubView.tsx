@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ArrowUpRight } from 'lucide-react';
@@ -6,7 +6,7 @@ import { LAB_REGISTRY } from '../../data/labRegistry';
 import type { LabId } from '../../types/chemistry';
 import { useI18n } from '../../context/I18nContext';
 import { RichText } from '../common/RichText';
-import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
+import { animateLiquidSelector, bindLiquidPress, observeLiquidContainer } from '../common/liquidSelector';
 import { LabHost } from '../labs/LabHost';
 
 gsap.registerPlugin(useGSAP);
@@ -26,7 +26,7 @@ const FILTER_OPTIONS = ['all', '13', '14', '15'] as const;
 type FilterCh = (typeof FILTER_OPTIONS)[number];
 
 export const LabsHubView: React.FC<LabsHubViewProps> = ({ initialLabId, navigate }) => {
-  const { t, pick } = useI18n();
+  const { t, pick, lang } = useI18n();
   const validInitial = LAB_REGISTRY.some((l) => l.id === initialLabId)
     ? (initialLabId as LabId)
     : LAB_REGISTRY[0].id;
@@ -40,6 +40,7 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({ initialLabId, navigate
   const gridRef = useRef<HTMLDivElement | null>(null);
   const thumbInitRef = useRef(false);
   const thumbPrevXRef = useRef<number | null>(null);
+  const thumbPrevLangRef = useRef(lang);
   const filterInitRef = useRef(false);
 
   useEffect(() => {
@@ -60,52 +61,64 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({ initialLabId, navigate
     }
   };
 
+  // Mount-only press swell & container-resize observer (never kills active glides)
+  useEffect(() => {
+    const segEl = segRef.current;
+    const thumbEl = thumbRef.current;
+    if (!segEl || !thumbEl) return;
+
+    const unbindPress = bindLiquidPress(segEl, thumbEl);
+    const unobserve = observeLiquidContainer(segEl, () => {
+      const activeBtn = segEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
+      if (!activeBtn) return;
+      const x = activeBtn.offsetLeft;
+      const y = activeBtn.offsetTop;
+      const width = activeBtn.offsetWidth;
+      const height = activeBtn.offsetHeight;
+      thumbPrevXRef.current = x;
+      animateLiquidSelector(
+        thumbEl,
+        { x, y, width, height },
+        { axis: 'x', distance: 0, direction: 1, immediate: true }
+      );
+    });
+
+    return () => {
+      unbindPress();
+      unobserve();
+      gsap.killTweensOf(thumbEl);
+    };
+  }, []);
+
   // Native iOS 26 fluid Liquid Glass loupe glide inside segmented chapter filter
-  useGSAP(
-    () => {
-      const segEl = segRef.current;
-      const thumbEl = thumbRef.current;
-      if (!segEl || !thumbEl) return;
+  useLayoutEffect(() => {
+    const thumbEl = thumbRef.current;
+    const btn = segBtnRefs.current[filterCh];
+    if (!thumbEl || !btn) return;
 
-      const moveThumb = (immediate: boolean) => {
-        const btn = segBtnRefs.current[filterCh];
-        if (!btn) return;
-        const targetX = btn.offsetLeft;
-        const targetW = btn.offsetWidth;
-        const prevX = thumbPrevXRef.current;
-        const delta = prevX !== null ? targetX - prevX : 0;
-        thumbPrevXRef.current = targetX;
+    const langChanged = thumbPrevLangRef.current !== lang;
+    thumbPrevLangRef.current = lang;
 
-        animateLiquidSelector(
-          thumbEl,
-          { x: targetX, width: targetW },
-          {
-            axis: 'x',
-            distance: Math.abs(delta),
-            direction: delta >= 0 ? 1 : -1,
-            immediate: immediate || !thumbInitRef.current || prevX === null,
-          }
-        );
-        thumbInitRef.current = true;
-      };
+    const x = btn.offsetLeft;
+    const y = btn.offsetTop;
+    const width = btn.offsetWidth;
+    const height = btn.offsetHeight;
+    const prevX = thumbPrevXRef.current;
+    const delta = prevX !== null ? x - prevX : 0;
+    thumbPrevXRef.current = x;
 
-      const unbindPress = bindLiquidPress(segEl, thumbEl);
-      moveThumb(!thumbInitRef.current);
-
-      const ro =
-        typeof ResizeObserver !== 'undefined'
-          ? new ResizeObserver(() => moveThumb(true))
-          : null;
-      ro?.observe(segEl);
-
-      return () => {
-        unbindPress();
-        ro?.disconnect();
-        gsap.killTweensOf(thumbEl);
-      };
-    },
-    { scope: segRef, dependencies: [filterCh, t] }
-  );
+    animateLiquidSelector(
+      thumbEl,
+      { x, y, width, height },
+      {
+        axis: 'x',
+        distance: Math.abs(delta),
+        direction: delta >= 0 ? 1 : -1,
+        immediate: !thumbInitRef.current || prevX === null || langChanged,
+      }
+    );
+    thumbInitRef.current = true;
+  }, [filterCh, lang]);
 
   // Subtle GSAP card stagger when filtering chapters
   useGSAP(
@@ -120,14 +133,14 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({ initialLabId, navigate
         if (cards && cards.length > 0) {
           gsap.fromTo(
             cards,
-            { y: 10, opacity: 0 },
+            { y: 10, opacity: 0, transition: 'none' },
             {
               y: 0,
               opacity: 1,
               duration: 0.3,
               stagger: 0.032,
               ease: 'power2.out',
-              clearProps: 'transform,opacity',
+              clearProps: 'transform,opacity,transition',
             }
           );
         }

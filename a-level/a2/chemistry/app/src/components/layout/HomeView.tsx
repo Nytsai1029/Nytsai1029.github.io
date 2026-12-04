@@ -35,13 +35,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        tl.from('.anim-hero', {
-          y: 14,
-          opacity: 0,
-          duration: 0.36,
-          stagger: 0.045,
-          clearProps: 'transform,opacity',
-        })
+        tl.set('.anim-card', { transition: 'none' }, 0)
+          .from('.anim-hero', {
+            y: 14,
+            opacity: 0,
+            duration: 0.36,
+            stagger: 0.045,
+            clearProps: 'transform,opacity',
+          })
           .from('.anim-rule', { scaleX: 0, duration: 0.34, clearProps: 'transform' }, '-=0.22')
           .from(
             '.anim-card',
@@ -51,7 +52,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
               opacity: 0,
               duration: 0.38,
               stagger: 0.055,
-              clearProps: 'transform,opacity',
+              clearProps: 'transform,opacity,transition',
             },
             '-=0.22'
           );

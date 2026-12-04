@@ -24,13 +24,24 @@ interface GeomCache {
 }
 
 const lastGeomMap = new WeakMap<HTMLElement, GeomCache>();
+const activeTimelineMap = new WeakMap<HTMLElement, gsap.core.Timeline>();
+
+function isGlideActive(el: HTMLElement): boolean {
+  const tl = activeTimelineMap.get(el);
+  if (tl && !tl.paused() && tl.progress() < 1) return true;
+  return gsap.isTweening(el);
+}
+
+function nearlyEqual(a: number, b: number): boolean {
+  return Math.abs(a - b) < 0.5;
+}
 
 /**
  * 120fps FLIP (First-Last-Invert-Play) iOS 26 Liquid Glass Loupe transition.
  * Sets final width/height ONCE on an isolated `contain: layout style` element,
- * inverts initial offset/scale from the previous geometry, and runs EVERY frame
- * purely on the GPU compositor (`x`, `y`, `scaleX`, `scaleY`, `opacity` on ::after).
- * Zero layout reflows and zero repaints per animation frame.
+ * inverts initial offset/scale from the previous geometry (or live in-flight
+ * transform on rapid clicks), and runs EVERY frame purely on the GPU compositor
+ * (`x`, `y`, `scaleX`, `scaleY`, `opacity` on ::after).
  */
 export function animateLiquidSelector(
   el: HTMLElement,
@@ -41,14 +52,46 @@ export function animateLiquidSelector(
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  gsap.killTweensOf(el);
-
   const prev = lastGeomMap.get(el);
   const nextX = target.x ?? prev?.x ?? 0;
   const nextY = target.y ?? prev?.y ?? 0;
   const nextW = target.width ?? prev?.width ?? (el.offsetWidth || 1);
   const nextH = target.height ?? prev?.height ?? (el.offsetHeight || 1);
 
+  // Never let a redundant layout sync (ResizeObserver / font check) kill an in-flight glide
+  // when the target geometry has not actually changed.
+  const gliding = isGlideActive(el);
+  if (
+    opts.immediate &&
+    prev &&
+    gliding &&
+    nearlyEqual(prev.x, nextX) &&
+    nearlyEqual(prev.y, nextY) &&
+    nearlyEqual(prev.width, nextW) &&
+    nearlyEqual(prev.height, nextH)
+  ) {
+    return null;
+  }
+
+  // Capture live visual geometry mid-flight (0 DOM reads) for seamless rapid retargeting
+  let startCenterX = prev ? prev.x + prev.width / 2 : nextX + nextW / 2;
+  let startCenterY = prev ? prev.y + prev.height / 2 : nextY + nextH / 2;
+  let startVisualW = prev ? prev.width : nextW;
+  let startVisualH = prev ? prev.height : nextH;
+
+  if (prev && gliding) {
+    const liveX = Number(gsap.getProperty(el, 'x'));
+    const liveY = Number(gsap.getProperty(el, 'y'));
+    const liveSX = Number(gsap.getProperty(el, 'scaleX')) || 1;
+    const liveSY = Number(gsap.getProperty(el, 'scaleY')) || 1;
+    if (Number.isFinite(liveX)) startCenterX = liveX + prev.width / 2;
+    if (Number.isFinite(liveY)) startCenterY = liveY + prev.height / 2;
+    startVisualW = Math.max(1, prev.width * liveSX);
+    startVisualH = Math.max(1, prev.height * liveSY);
+  }
+
+  activeTimelineMap.delete(el);
+  gsap.killTweensOf(el);
   lastGeomMap.set(el, { x: nextX, y: nextY, width: nextW, height: nextH });
 
   const staticProps: gsap.TweenVars = {
@@ -62,14 +105,34 @@ export function animateLiquidSelector(
   if (target.width !== undefined) staticProps.width = target.width;
   if (target.height !== undefined) staticProps.height = target.height;
 
-  if (opts.immediate || reduce || !prev || opts.distance < 2) {
+  const actualDx = nextX + nextW / 2 - startCenterX;
+  const actualDy = nextY + nextH / 2 - startCenterY;
+  const travelDistance = Math.max(opts.distance, Math.hypot(actualDx, actualDy));
+
+  if (opts.immediate || reduce || !prev || travelDistance < 2) {
     el.classList.remove('is-gliding');
     gsap.set(el, staticProps);
     return null;
   }
 
-  const distFactor = Math.min(1, Math.max(0.28, opts.distance / 220));
-  const dir = opts.direction >= 0 ? 1 : -1;
+  const distFactor = Math.min(1, Math.max(0.28, travelDistance / 220));
+  const dir =
+    opts.axis === 'x'
+      ? actualDx !== 0
+        ? actualDx >= 0
+          ? 1
+          : -1
+        : opts.direction >= 0
+          ? 1
+          : -1
+      : actualDy !== 0
+        ? actualDy >= 0
+          ? 1
+          : -1
+        : opts.direction >= 0
+          ? 1
+          : -1;
+
   el.style.setProperty('--glide-dir', String(dir));
   el.classList.add('is-gliding');
 
@@ -79,32 +142,37 @@ export function animateLiquidSelector(
   if (target.height !== undefined) startProps.height = nextH;
 
   if (opts.axis === 'x') {
-    const prevCenterX = prev.x + prev.width / 2;
-    startProps.x = prevCenterX - nextW / 2;
-    if (target.y !== undefined) startProps.y = nextY;
-    startProps.scaleX = Math.max(0.45, Math.min(2.2, prev.width / Math.max(1, nextW)));
-    startProps.scaleY = 1;
+    startProps.x = startCenterX - nextW / 2;
+    if (target.y !== undefined) {
+      startProps.y = startCenterY - nextH / 2;
+    }
+    startProps.scaleX = Math.max(0.45, Math.min(2.2, startVisualW / Math.max(1, nextW)));
+    startProps.scaleY = Math.max(0.65, Math.min(1.6, startVisualH / Math.max(1, nextH)));
   } else {
-    const prevCenterY = prev.y + prev.height / 2;
-    startProps.y = prevCenterY - nextH / 2;
-    if (target.x !== undefined) startProps.x = nextX;
+    startProps.y = startCenterY - nextH / 2;
+    if (target.x !== undefined) {
+      startProps.x = startCenterX - nextW / 2;
+    }
     startProps.scaleX = 1;
-    startProps.scaleY = Math.max(0.45, Math.min(2.2, prev.height / Math.max(1, nextH)));
+    startProps.scaleY = Math.max(0.45, Math.min(2.2, startVisualH / Math.max(1, nextH)));
   }
 
   gsap.set(el, startProps);
 
-  const moveDur = 0.38 + 0.08 * distFactor;
-  const overshoot = opts.axis === 'x' ? 1.24 + 0.32 * distFactor : 1.14 + 0.22 * distFactor;
+  const moveDur = 0.4 + 0.09 * distFactor;
+  const overshoot = opts.axis === 'x' ? 1.28 + 0.34 * distFactor : 1.16 + 0.24 * distFactor;
 
   const tl = gsap.timeline({
     onComplete: () => {
+      if (activeTimelineMap.get(el) === tl) activeTimelineMap.delete(el);
       el.classList.remove('is-gliding');
     },
     onInterrupt: () => {
+      if (activeTimelineMap.get(el) === tl) activeTimelineMap.delete(el);
       el.classList.remove('is-gliding');
     },
   });
+  activeTimelineMap.set(el, tl);
 
   // 1. Primary spring translation (GPU-only translate3d)
   const moveVars: gsap.TweenVars = {
@@ -118,29 +186,29 @@ export function animateLiquidSelector(
 
   // 2. Fluid optical loupe swell & surface-tension settle (GPU-only scale)
   if (opts.axis === 'x') {
-    const peakSX = 1.07 + 0.13 * distFactor;
-    const peakSY = opts.contained ? 1.12 + 0.06 * distFactor : 1.16 + 0.09 * distFactor;
-    tl.to(el, { scaleX: peakSX, scaleY: peakSY, duration: 0.12, ease: 'power2.out', force3D: true }, 0)
-      .to(el, { scaleX: 0.965, scaleY: 1.03, duration: 0.11, ease: 'power2.inOut', force3D: true }, 0.13)
-      .to(el, { scaleX: 1, scaleY: 1, duration: 0.34, ease: 'elastic.out(1.05, 0.56)', force3D: true }, 0.23)
+    const peakSX = 1.09 + 0.13 * distFactor;
+    const peakSY = opts.contained ? 1.13 + 0.07 * distFactor : 1.18 + 0.09 * distFactor;
+    tl.to(el, { scaleX: peakSX, scaleY: peakSY, duration: 0.13, ease: 'power2.out', force3D: true }, 0)
+      .to(el, { scaleX: 0.955, scaleY: 1.035, duration: 0.11, ease: 'power2.inOut', force3D: true }, 0.14)
+      .to(el, { scaleX: 1, scaleY: 1, duration: 0.36, ease: 'elastic.out(1.08, 0.54)', force3D: true }, 0.24)
       .call(
         () => {
           el.classList.remove('is-gliding');
         },
         undefined,
-        moveDur * 0.84
+        moveDur * 0.86
       );
   } else {
-    const peakSY = 1.06 + 0.08 * distFactor;
-    tl.to(el, { scaleX: 1.03, scaleY: peakSY, duration: 0.12, ease: 'power2.out', force3D: true }, 0)
-      .to(el, { scaleX: 0.985, scaleY: 0.975, duration: 0.1, ease: 'power2.inOut', force3D: true }, 0.13)
-      .to(el, { scaleX: 1, scaleY: 1, duration: 0.3, ease: 'elastic.out(1.04, 0.58)', force3D: true }, 0.22)
+    const peakSY = 1.07 + 0.09 * distFactor;
+    tl.to(el, { scaleX: 1.035, scaleY: peakSY, duration: 0.13, ease: 'power2.out', force3D: true }, 0)
+      .to(el, { scaleX: 0.98, scaleY: 0.97, duration: 0.1, ease: 'power2.inOut', force3D: true }, 0.14)
+      .to(el, { scaleX: 1, scaleY: 1, duration: 0.32, ease: 'elastic.out(1.06, 0.56)', force3D: true }, 0.23)
       .call(
         () => {
           el.classList.remove('is-gliding');
         },
         undefined,
-        moveDur * 0.84
+        moveDur * 0.86
       );
   }
 
@@ -174,5 +242,66 @@ export function bindLiquidPress(container: HTMLElement, indicator: HTMLElement):
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('pointercancel', onUp);
     container.removeEventListener('pointerleave', onUp);
+  };
+}
+
+/**
+ * Mount-only layout observer for Liquid Glass selector containers.
+ * Ignores ResizeObserver's mandatory initial observation callback and only fires
+ * `onRelayout` when the container's box genuinely changes size, when the window
+ * resizes, or once when web fonts finish loading — never interrupting active glides.
+ */
+export function observeLiquidContainer(
+  container: HTMLElement,
+  onRelayout: () => void
+): () => void {
+  let cancelled = false;
+  let lastW = container.clientWidth;
+  let lastH = container.clientHeight;
+  let initialized = false;
+  let rafId = 0;
+
+  const scheduleRelayout = () => {
+    if (cancelled || rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      if (!cancelled) onRelayout();
+    });
+  };
+
+  const ro =
+    typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver((entries) => {
+          const rect = entries[0]?.contentRect;
+          const nextW = rect ? Math.round(rect.width) : container.clientWidth;
+          const nextH = rect ? Math.round(rect.height) : container.clientHeight;
+          if (!initialized) {
+            initialized = true;
+            lastW = nextW;
+            lastH = nextH;
+            return;
+          }
+          if (Math.abs(nextW - lastW) > 0.5 || Math.abs(nextH - lastH) > 0.5) {
+            lastW = nextW;
+            lastH = nextH;
+            scheduleRelayout();
+          }
+        })
+      : null;
+  ro?.observe(container);
+
+  if (typeof document !== 'undefined' && document.fonts && document.fonts.status !== 'loaded') {
+    document.fonts.ready.then(() => {
+      if (!cancelled) scheduleRelayout();
+    });
+  }
+
+  window.addEventListener('resize', scheduleRelayout, { passive: true });
+
+  return () => {
+    cancelled = true;
+    ro?.disconnect();
+    window.removeEventListener('resize', scheduleRelayout);
+    if (rafId) cancelAnimationFrame(rafId);
   };
 }

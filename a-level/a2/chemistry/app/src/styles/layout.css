@@ -20,9 +20,9 @@
   );
 }
 
-/* Disable per-element feTurbulence grain & per-frame cursor radial spotlight for locked 120fps */
+/* Disable per-element feTurbulence grain & idle hover spotlights while preserving pure-GPU press bloom on interactive glass */
 .liquid-glass::before,
-.liquid-glass::after {
+.liquid-glass:not(.lg-interactive)::after {
   display: none !important;
 }
 
@@ -140,23 +140,6 @@ html.dark .liquid-glass.lg-macro > .liquid-glass-shine {
   gap: 12px;
 }
 
-/* Pure GPU-composited scroll-island inward glide (0 layout reflows, 0 backdrop resize) */
-.topbar-brand-pill.liquid-glass,
-.topbar-actions-pill.liquid-glass {
-  transition:
-    transform 420ms var(--ease-apple-out),
-    scale 360ms var(--ease-apple-magnetic);
-  will-change: transform;
-}
-
-.topbar-shell.is-island .topbar-brand-pill.liquid-glass {
-  transform: translate3d(clamp(0px, calc((min(100vw - 56px, var(--max-w)) - 790px) * 0.5), 165px), 0, 0);
-}
-
-.topbar-shell.is-island .topbar-actions-pill.liquid-glass {
-  transform: translate3d(calc(-1 * clamp(0px, calc((min(100vw - 56px, var(--max-w)) - 790px) * 0.5), 165px)), 0, 0);
-}
-
 .topbar-pill.liquid-glass {
   pointer-events: auto;
   height: 46px;
@@ -170,6 +153,30 @@ html.dark .liquid-glass.lg-macro > .liquid-glass-shine {
   flex-shrink: 0;
   scale: 1;
   transition: scale 360ms var(--ease-apple-magnetic);
+}
+
+/* Pure GPU-composited scroll-island inward glide (declared AFTER .topbar-pill so transform transition is never overwritten) */
+.topbar-brand-pill.liquid-glass,
+.topbar-actions-pill.liquid-glass {
+  transition:
+    transform 440ms var(--ease-apple-out),
+    scale 360ms var(--ease-apple-magnetic);
+  will-change: transform;
+}
+
+.topbar-brand-pill.liquid-glass:active,
+.topbar-actions-pill.liquid-glass:active {
+  transition:
+    transform 440ms var(--ease-apple-out),
+    scale 110ms var(--ease-apple-out);
+}
+
+.topbar-shell.is-island .topbar-brand-pill.liquid-glass {
+  transform: translate3d(clamp(0px, calc((min(100vw - 56px, var(--max-w)) - 790px) * 0.5), 165px), 0, 0);
+}
+
+.topbar-shell.is-island .topbar-actions-pill.liquid-glass {
+  transform: translate3d(calc(-1 * clamp(0px, calc((min(100vw - 56px, var(--max-w)) - 790px) * 0.5), 165px)), 0, 0);
 }
 
 .topbar-nav-pill.liquid-glass:hover {
@@ -298,6 +305,8 @@ html.dark .topbar-pill.liquid-glass > .liquid-glass-tint {
   opacity: 0;
   z-index: 0;
   transform-origin: center center;
+  scale: 1;
+  transition: scale 260ms var(--ease-apple-magnetic);
   will-change: transform;
 }
 
@@ -1210,6 +1219,8 @@ html[data-theme="dark"] .hero-visual-tabs:not(.has-indicator) .hero-visual-tab.i
   opacity: 0;
   z-index: 0;
   transform-origin: center center;
+  scale: 1;
+  transition: scale 260ms var(--ease-apple-magnetic);
   will-change: transform;
 }
 
@@ -1512,6 +1523,8 @@ html.dark .segmented-control {
   opacity: 0;
   z-index: 0;
   transform-origin: center center;
+  scale: 1;
+  transition: scale 260ms var(--ease-apple-magnetic);
   will-change: transform;
 }
 
@@ -1946,6 +1959,11 @@ html[data-theme="dark"] .btn.btn-primary {
 
   .topbar-shell.is-island .topbar-cluster {
     max-width: 100%;
+  }
+
+  .topbar-shell.is-island .topbar-brand-pill.liquid-glass,
+  .topbar-shell.is-island .topbar-actions-pill.liquid-glass {
+    transform: none;
   }
 
   .settings-list {

@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Bookmark, Search, X } from 'lucide-react';
 import gsap from 'gsap';
 import { LiquidGlass } from '@sohumsuthar/liquid-glass';
@@ -8,7 +8,7 @@ import { useBookmarksStorage } from '../../context/StorageContext';
 import type { GlossaryTerm } from '../../types/chemistry';
 import { MathFormula } from '../common/MathFormula';
 import { RichText } from '../common/RichText';
-import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
+import { animateLiquidSelector, bindLiquidPress, observeLiquidContainer } from '../common/liquidSelector';
 
 interface GlossaryViewProps {
   navigate: (hash: string) => void;
@@ -29,8 +29,8 @@ const GlossaryCard: React.FC<{
       gsap.killTweensOf(btn);
       gsap.fromTo(
         btn,
-        { scale: 0.84 },
-        { scale: 1, duration: 0.4, ease: 'elastic.out(1.15, 0.5)', clearProps: 'transform' }
+        { scale: 0.84, transition: 'none' },
+        { scale: 1, duration: 0.4, ease: 'elastic.out(1.15, 0.5)', clearProps: 'transform,transition' }
       );
     }
   };
@@ -85,62 +85,70 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
   const segIndicatorRef = useRef<HTMLSpanElement | null>(null);
   const segReadyRef = useRef(false);
   const segPrevXRef = useRef<number | null>(null);
+  const segPrevLangRef = useRef(lang);
+
+  useEffect(() => {
+    const groupEl = segRef.current;
+    const indEl = segIndicatorRef.current;
+    if (!groupEl || !indEl) return;
+
+    const unbindPress = bindLiquidPress(groupEl, indEl);
+    const unobserve = observeLiquidContainer(groupEl, () => {
+      const activeBtn = groupEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
+      if (!activeBtn) return;
+      const x = activeBtn.offsetLeft;
+      const y = activeBtn.offsetTop;
+      const width = activeBtn.offsetWidth;
+      const height = activeBtn.offsetHeight;
+      segPrevXRef.current = x;
+      animateLiquidSelector(
+        indEl,
+        { x, y, width, height },
+        { axis: 'x', distance: 0, direction: 1, immediate: true }
+      );
+    });
+
+    return () => {
+      unbindPress();
+      unobserve();
+      gsap.killTweensOf(indEl);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const groupEl = segRef.current;
     const indEl = segIndicatorRef.current;
     if (!groupEl || !indEl) return;
 
-    let cancelled = false;
+    const langChanged = segPrevLangRef.current !== lang;
+    segPrevLangRef.current = lang;
 
-    const syncIndicator = (animate: boolean) => {
-      if (cancelled) return;
-      const activeBtn = groupEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
-      if (!activeBtn) {
-        gsap.set(indEl, { opacity: 0 });
-        segPrevXRef.current = null;
-        return;
+    const activeBtn = groupEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
+    if (!activeBtn) {
+      gsap.set(indEl, { opacity: 0 });
+      segPrevXRef.current = null;
+      return;
+    }
+
+    const x = activeBtn.offsetLeft;
+    const y = activeBtn.offsetTop;
+    const width = activeBtn.offsetWidth;
+    const height = activeBtn.offsetHeight;
+    const prevX = segPrevXRef.current;
+    const delta = prevX !== null ? x - prevX : 0;
+    segPrevXRef.current = x;
+
+    animateLiquidSelector(
+      indEl,
+      { x, y, width, height },
+      {
+        axis: 'x',
+        distance: Math.abs(delta),
+        direction: delta >= 0 ? 1 : -1,
+        immediate: !segReadyRef.current || prevX === null || langChanged,
       }
-      const x = activeBtn.offsetLeft;
-      const y = activeBtn.offsetTop;
-      const width = activeBtn.offsetWidth;
-      const height = activeBtn.offsetHeight;
-      const prevX = segPrevXRef.current;
-      const delta = prevX !== null ? x - prevX : 0;
-      segPrevXRef.current = x;
-
-      animateLiquidSelector(
-        indEl,
-        { x, y, width, height },
-        {
-          axis: 'x',
-          distance: Math.abs(delta),
-          direction: delta >= 0 ? 1 : -1,
-          immediate: !animate || !segReadyRef.current || prevX === null,
-        }
-      );
-      segReadyRef.current = true;
-    };
-
-    const unbindPress = bindLiquidPress(groupEl, indEl);
-    syncIndicator(segReadyRef.current);
-
-    const ro =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => syncIndicator(false))
-        : null;
-    ro?.observe(groupEl);
-
-    document.fonts?.ready?.then(() => {
-      if (!cancelled) syncIndicator(false);
-    });
-
-    return () => {
-      cancelled = true;
-      unbindPress();
-      ro?.disconnect();
-      gsap.killTweensOf(indEl);
-    };
+    );
+    segReadyRef.current = true;
   }, [filter, lang]);
 
   // Pre-build lowercase search haystacks once when glossary loads

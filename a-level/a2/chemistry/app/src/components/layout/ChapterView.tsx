@@ -8,7 +8,7 @@ import { useI18n } from '../../context/I18nContext';
 import { useProgressStorage } from '../../context/StorageContext';
 import { RichText } from '../common/RichText';
 import { MathFormula } from '../common/MathFormula';
-import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
+import { animateLiquidSelector, bindLiquidPress, observeLiquidContainer } from '../common/liquidSelector';
 import { DefinitionCard } from '../common/DefinitionCard';
 import { Callout, CausalFlow, CompareGrid, ConceptTable } from '../common/ConceptBlocks';
 import { ConceptDiagram } from '../common/ConceptDiagrams';
@@ -38,6 +38,8 @@ const ChapterRail: React.FC<{
   const railBarRef = useRef<HTMLSpanElement | null>(null);
   const railReadyRef = useRef(false);
   const prevYRef = useRef<number | null>(null);
+  const lastChapterIdRef = useRef(chapter.id);
+  const lastLangRef = useRef(lang);
   const scrollLockRef = useRef<{ until: number; targetTop: number } | null>(null);
   const lockTimerRef = useRef<number | null>(null);
   const sectionOffsetsRef = useRef<{ id: string; top: number }[]>([]);
@@ -228,88 +230,101 @@ const ChapterRail: React.FC<{
     [computeActiveId]
   );
 
-  // Explicit y + height with elastic jelly squish preserves crisp border-radius on
-  // multi-line wrapped labels and stays aligned across language switches and font loads.
-  useLayoutEffect(() => {
+  const measureRailOffsetTop = useCallback((btn: HTMLElement): number => {
+    const wrapEl = railWrapRef.current;
+    let top = 0;
+    let node: HTMLElement | null = btn;
+    while (node && node !== wrapEl) {
+      top += node.offsetTop;
+      node = node.offsetParent as HTMLElement | null;
+    }
+    return top;
+  }, []);
+
+  // Mount-only press swell & container-resize observer (never kills in-flight rail glides)
+  useEffect(() => {
     const listEl = railListRef.current;
     const barEl = railBarRef.current;
-    const wrapEl = railWrapRef.current;
-    if (!listEl || !barEl || !wrapEl) return;
+    if (!listEl || !barEl) return;
 
-    let cancelled = false;
-
-    const measureOffsetTop = (btn: HTMLElement): number => {
-      let top = 0;
-      let node: HTMLElement | null = btn;
-      while (node && node !== wrapEl) {
-        top += node.offsetTop;
-        node = node.offsetParent as HTMLElement | null;
-      }
-      return top;
-    };
-
-    const syncBar = (animate: boolean) => {
-      if (cancelled) return;
+    const unbindPress = bindLiquidPress(listEl, barEl);
+    const unobserve = observeLiquidContainer(listEl, () => {
+      if (window.innerWidth <= 960) return;
       const activeBtn = listEl.querySelector<HTMLButtonElement>('.rail-item-btn.is-active');
-      if (!activeBtn) {
-        gsap.set(barEl, { opacity: 0 });
-        return;
-      }
-
-      if (window.innerWidth <= 960) {
-        const btnLeft = activeBtn.offsetLeft;
-        const btnRight = btnLeft + activeBtn.offsetWidth;
-        const viewLeft = listEl.scrollLeft;
-        const viewRight = viewLeft + listEl.clientWidth;
-        if (btnLeft < viewLeft + 12 || btnRight > viewRight - 12) {
-          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          listEl.scrollTo({
-            left: Math.max(0, btnLeft - (listEl.clientWidth - activeBtn.offsetWidth) / 2),
-            behavior: reduce || !animate ? 'auto' : 'smooth',
-          });
-        }
-        return;
-      }
-
-      const y = measureOffsetTop(activeBtn);
+      if (!activeBtn) return;
+      const y = measureRailOffsetTop(activeBtn);
       const height = Math.max(30, activeBtn.offsetHeight);
-      const prevY = prevYRef.current;
-      const delta = prevY !== null ? y - prevY : 0;
       prevYRef.current = y;
-
       animateLiquidSelector(
         barEl,
         { y, height },
-        {
-          axis: 'y',
-          distance: Math.abs(delta),
-          direction: delta >= 0 ? 1 : -1,
-          immediate: !animate || !railReadyRef.current || prevY === null,
-        }
+        { axis: 'y', distance: 0, direction: 1, immediate: true }
       );
-      railReadyRef.current = true;
-    };
-
-    const unbindPress = bindLiquidPress(listEl, barEl);
-    syncBar(railReadyRef.current);
-
-    const ro =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => syncBar(false))
-        : null;
-    ro?.observe(listEl);
-
-    document.fonts?.ready?.then(() => {
-      if (!cancelled) syncBar(false);
     });
 
     return () => {
-      cancelled = true;
       unbindPress();
-      ro?.disconnect();
+      unobserve();
       gsap.killTweensOf(barEl);
     };
-  }, [activeId, chapter.id, lang]);
+  }, [measureRailOffsetTop]);
+
+  // Explicit y + height with elastic liquid swell preserves crisp border-radius on
+  // multi-line wrapped labels and glides smoothly as active section changes.
+  useLayoutEffect(() => {
+    const listEl = railListRef.current;
+    const barEl = railBarRef.current;
+    if (!listEl || !barEl) return;
+
+    const chapterChanged = lastChapterIdRef.current !== chapter.id;
+    const langChanged = lastLangRef.current !== lang;
+    lastChapterIdRef.current = chapter.id;
+    lastLangRef.current = lang;
+    if (chapterChanged) {
+      railReadyRef.current = false;
+      prevYRef.current = null;
+    }
+
+    const activeBtn = listEl.querySelector<HTMLButtonElement>('.rail-item-btn.is-active');
+    if (!activeBtn) {
+      gsap.set(barEl, { opacity: 0 });
+      return;
+    }
+
+    if (window.innerWidth <= 960) {
+      const btnLeft = activeBtn.offsetLeft;
+      const btnRight = btnLeft + activeBtn.offsetWidth;
+      const viewLeft = listEl.scrollLeft;
+      const viewRight = viewLeft + listEl.clientWidth;
+      if (btnLeft < viewLeft + 12 || btnRight > viewRight - 12) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        listEl.scrollTo({
+          left: Math.max(0, btnLeft - (listEl.clientWidth - activeBtn.offsetWidth) / 2),
+          behavior: reduce || !railReadyRef.current || chapterChanged ? 'auto' : 'smooth',
+        });
+      }
+      railReadyRef.current = true;
+      return;
+    }
+
+    const y = measureRailOffsetTop(activeBtn);
+    const height = Math.max(30, activeBtn.offsetHeight);
+    const prevY = prevYRef.current;
+    const delta = prevY !== null ? y - prevY : 0;
+    prevYRef.current = y;
+
+    animateLiquidSelector(
+      barEl,
+      { y, height },
+      {
+        axis: 'y',
+        distance: Math.abs(delta),
+        direction: delta >= 0 ? 1 : -1,
+        immediate: !railReadyRef.current || prevY === null || chapterChanged || langChanged,
+      }
+    );
+    railReadyRef.current = true;
+  }, [activeId, chapter.id, lang, measureRailOffsetTop]);
 
   return (
     <aside className="chapter-rail" aria-label={t('chapter.outline')}>
@@ -387,8 +402,8 @@ const StudySectionItem: React.FC<{
       gsap.killTweensOf(btn);
       gsap.fromTo(
         btn,
-        { scale: 0.9 },
-        { scale: 1, duration: 0.44, ease: 'elastic.out(1.12, 0.48)', clearProps: 'transform' }
+        { scale: 0.9, transition: 'none' },
+        { scale: 1, duration: 0.44, ease: 'elastic.out(1.12, 0.48)', clearProps: 'transform,transition' }
       );
     }
     if (icon) {

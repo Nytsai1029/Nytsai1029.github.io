@@ -545,6 +545,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
         },
         (context) => {
           const reduce = Boolean(context.conditions?.reduceMotion);
+          const fumeObservers: IntersectionObserver[] = [];
 
           HYDROLYSIS_COMPOUNDS.forEach((comp) => {
             const ppt = containerRef.current?.querySelector(`.hydro-ppt-${comp.id}`);
@@ -609,11 +610,15 @@ export const AcylAdditionEliminationLab: React.FC = () => {
                     { threshold: 0.01 }
                   );
                   io.observe(el);
-                  return () => io.disconnect();
+                  fumeObservers.push(io);
                 }
               }
             }
           });
+
+          return () => {
+            fumeObservers.forEach((io) => io.disconnect());
+          };
         }
       );
       return () => mm.revert();

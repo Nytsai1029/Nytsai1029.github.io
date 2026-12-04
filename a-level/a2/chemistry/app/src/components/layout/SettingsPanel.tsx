@@ -8,7 +8,7 @@ import {
 } from '../../context/StorageContext';
 import { useI18n } from '../../context/I18nContext';
 import type { Locale, ThemeMode } from '../../types/chemistry';
-import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
+import { animateLiquidSelector, bindLiquidPress, observeLiquidContainer } from '../common/liquidSelector';
 
 interface FluidSegmentedOption<T extends string> {
   value: T;
@@ -33,62 +33,70 @@ function FluidSegmentedControl<T extends string>({
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const readyRef = useRef(false);
   const prevXRef = useRef<number | null>(null);
+  const prevLayoutKeyRef = useRef(layoutKey);
+
+  useEffect(() => {
+    const groupEl = groupRef.current;
+    const indEl = indicatorRef.current;
+    if (!groupEl || !indEl) return;
+
+    const unbindPress = bindLiquidPress(groupEl, indEl);
+    const unobserve = observeLiquidContainer(groupEl, () => {
+      const activeBtn = groupEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
+      if (!activeBtn) return;
+      const x = activeBtn.offsetLeft;
+      const y = activeBtn.offsetTop;
+      const width = activeBtn.offsetWidth;
+      const height = activeBtn.offsetHeight;
+      prevXRef.current = x;
+      animateLiquidSelector(
+        indEl,
+        { x, y, width, height },
+        { axis: 'x', distance: 0, direction: 1, immediate: true }
+      );
+    });
+
+    return () => {
+      unbindPress();
+      unobserve();
+      gsap.killTweensOf(indEl);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const groupEl = groupRef.current;
     const indEl = indicatorRef.current;
     if (!groupEl || !indEl) return;
 
-    let cancelled = false;
+    const layoutChanged = prevLayoutKeyRef.current !== layoutKey;
+    prevLayoutKeyRef.current = layoutKey;
 
-    const sync = (animate: boolean) => {
-      if (cancelled) return;
-      const activeBtn = groupEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
-      if (!activeBtn) {
-        gsap.set(indEl, { opacity: 0 });
-        prevXRef.current = null;
-        return;
+    const activeBtn = groupEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
+    if (!activeBtn) {
+      gsap.set(indEl, { opacity: 0 });
+      prevXRef.current = null;
+      return;
+    }
+
+    const x = activeBtn.offsetLeft;
+    const y = activeBtn.offsetTop;
+    const width = activeBtn.offsetWidth;
+    const height = activeBtn.offsetHeight;
+    const prevX = prevXRef.current;
+    const delta = prevX !== null ? x - prevX : 0;
+    prevXRef.current = x;
+
+    animateLiquidSelector(
+      indEl,
+      { x, y, width, height },
+      {
+        axis: 'x',
+        distance: Math.abs(delta),
+        direction: delta >= 0 ? 1 : -1,
+        immediate: !readyRef.current || prevX === null || layoutChanged,
       }
-      const x = activeBtn.offsetLeft;
-      const y = activeBtn.offsetTop;
-      const width = activeBtn.offsetWidth;
-      const height = activeBtn.offsetHeight;
-      const prevX = prevXRef.current;
-      const delta = prevX !== null ? x - prevX : 0;
-      prevXRef.current = x;
-
-      animateLiquidSelector(
-        indEl,
-        { x, y, width, height },
-        {
-          axis: 'x',
-          distance: Math.abs(delta),
-          direction: delta >= 0 ? 1 : -1,
-          immediate: !animate || !readyRef.current || prevX === null,
-        }
-      );
-      readyRef.current = true;
-    };
-
-    const unbindPress = bindLiquidPress(groupEl, indEl);
-    sync(readyRef.current);
-
-    const ro =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => sync(false))
-        : null;
-    ro?.observe(groupEl);
-
-    document.fonts?.ready?.then(() => {
-      if (!cancelled) sync(false);
-    });
-
-    return () => {
-      cancelled = true;
-      unbindPress();
-      ro?.disconnect();
-      gsap.killTweensOf(indEl);
-    };
+    );
+    readyRef.current = true;
   }, [value, layoutKey]);
 
   return (

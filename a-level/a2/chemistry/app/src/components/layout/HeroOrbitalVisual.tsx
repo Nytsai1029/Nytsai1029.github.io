@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import { useI18n } from '../../context/I18nContext';
-import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
+import { animateLiquidSelector, bindLiquidPress, observeLiquidContainer } from '../common/liquidSelector';
 
 gsap.registerPlugin(useGSAP);
 
@@ -29,66 +29,75 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
   const tabIndicatorRef = useRef<HTMLSpanElement | null>(null);
   const tabReadyRef = useRef(false);
   const tabPrevXRef = useRef<number | null>(null);
+  const tabPrevLangRef = useRef(lang);
   const quickXRef = useRef<((v: number) => void) | null>(null);
   const quickYRef = useRef<((v: number) => void) | null>(null);
   const rectCacheRef = useRef<DOMRect | null>(null);
   const loopTweensRef = useRef<gsap.core.Tween[]>([]);
+
+  // Mount-only press swell & container-resize observer (never kills active glides)
+  useEffect(() => {
+    const tabsEl = tabsRef.current;
+    const indEl = tabIndicatorRef.current;
+    if (!tabsEl || !indEl) return;
+
+    const unbindPress = bindLiquidPress(tabsEl, indEl);
+    const unobserve = observeLiquidContainer(tabsEl, () => {
+      const activeTab = tabsEl.querySelector<HTMLButtonElement>('.hero-visual-tab.is-active');
+      if (!activeTab) return;
+      const x = activeTab.offsetLeft;
+      const y = activeTab.offsetTop;
+      const width = activeTab.offsetWidth;
+      const height = activeTab.offsetHeight;
+      tabPrevXRef.current = x;
+      animateLiquidSelector(
+        indEl,
+        { x, y, width, height },
+        { axis: 'x', distance: 0, direction: 1, immediate: true }
+      );
+    });
+
+    return () => {
+      unbindPress();
+      unobserve();
+      gsap.killTweensOf(indEl);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const tabsEl = tabsRef.current;
     const indEl = tabIndicatorRef.current;
     if (!tabsEl || !indEl) return;
 
-    let cancelled = false;
+    const langChanged = tabPrevLangRef.current !== lang;
+    tabPrevLangRef.current = lang;
 
-    const syncTab = (animate: boolean) => {
-      if (cancelled) return;
-      const activeTab = tabsEl.querySelector<HTMLButtonElement>('.hero-visual-tab.is-active');
-      if (!activeTab) {
-        gsap.set(indEl, { opacity: 0 });
-        tabPrevXRef.current = null;
-        return;
+    const activeTab = tabsEl.querySelector<HTMLButtonElement>('.hero-visual-tab.is-active');
+    if (!activeTab) {
+      gsap.set(indEl, { opacity: 0 });
+      tabPrevXRef.current = null;
+      return;
+    }
+
+    const x = activeTab.offsetLeft;
+    const y = activeTab.offsetTop;
+    const width = activeTab.offsetWidth;
+    const height = activeTab.offsetHeight;
+    const prevX = tabPrevXRef.current;
+    const delta = prevX !== null ? x - prevX : 0;
+    tabPrevXRef.current = x;
+
+    animateLiquidSelector(
+      indEl,
+      { x, y, width, height },
+      {
+        axis: 'x',
+        distance: Math.abs(delta),
+        direction: delta >= 0 ? 1 : -1,
+        immediate: !tabReadyRef.current || prevX === null || langChanged,
       }
-      const x = activeTab.offsetLeft;
-      const y = activeTab.offsetTop;
-      const width = activeTab.offsetWidth;
-      const height = activeTab.offsetHeight;
-      const prevX = tabPrevXRef.current;
-      const delta = prevX !== null ? x - prevX : 0;
-      tabPrevXRef.current = x;
-
-      animateLiquidSelector(
-        indEl,
-        { x, y, width, height },
-        {
-          axis: 'x',
-          distance: Math.abs(delta),
-          direction: delta >= 0 ? 1 : -1,
-          immediate: !animate || !tabReadyRef.current || prevX === null,
-        }
-      );
-      tabReadyRef.current = true;
-    };
-
-    const unbindPress = bindLiquidPress(tabsEl, indEl);
-    syncTab(tabReadyRef.current);
-
-    const ro =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => syncTab(false))
-        : null;
-    ro?.observe(tabsEl);
-
-    document.fonts?.ready?.then(() => {
-      if (!cancelled) syncTab(false);
-    });
-
-    return () => {
-      cancelled = true;
-      unbindPress();
-      ro?.disconnect();
-      gsap.killTweensOf(indEl);
-    };
+    );
+    tabReadyRef.current = true;
   }, [mode, lang]);
 
   useEffect(() => {
@@ -145,6 +154,7 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
               opacity: 0.55,
               svgOrigin: '180 132',
               duration: 2.8,
+              delay: 0.54,
               repeat: -1,
               yoyo: true,
               ease: 'sine.inOut',

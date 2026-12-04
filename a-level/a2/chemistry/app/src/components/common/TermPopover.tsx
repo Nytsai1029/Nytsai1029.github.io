@@ -127,8 +127,8 @@ export const TermPopover: React.FC = React.memo(() => {
       gsap.killTweensOf(btn);
       gsap.fromTo(
         btn,
-        { scale: 0.86 },
-        { scale: 1, duration: 0.42, ease: 'elastic.out(1.12, 0.48)', clearProps: 'transform' }
+        { scale: 0.86, transition: 'none' },
+        { scale: 1, duration: 0.42, ease: 'elastic.out(1.12, 0.48)', clearProps: 'transform,transition' }
       );
     }
     if (icon) {

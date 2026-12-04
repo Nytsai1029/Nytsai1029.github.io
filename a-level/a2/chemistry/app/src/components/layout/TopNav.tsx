@@ -5,7 +5,7 @@ import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import { useI18n } from '../../context/I18nContext';
 import { usePrefsStorage } from '../../context/StorageContext';
 import { isChapterId, preloadChapter } from '../../data/chapterRegistry';
-import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
+import { animateLiquidSelector, bindLiquidPress, observeLiquidContainer } from '../common/liquidSelector';
 
 export type RouteState =
   | { view: 'home' }
@@ -28,6 +28,7 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
   const pillRef = useRef<HTMLSpanElement | null>(null);
   const hasMeasuredRef = useRef(false);
   const prevXRef = useRef<number | null>(null);
+  const prevLangRef = useRef(lang);
   const themeGlyphRef = useRef<HTMLSpanElement | null>(null);
   const langGlyphRef = useRef<HTMLSpanElement | null>(null);
   const animateThemeRef = useRef(false);
@@ -140,75 +141,76 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
     { label: t('nav.glossary'), hash: '#/glossary', active: route.view === 'glossary' },
   ];
 
-  // Nav link dimensions stay invariant across docked/island states, so the inner glass
-  // droplet only needs to re-sync on route/language changes or viewport resize (0 scroll reflows).
+  const activeNavKey =
+    route.view === 'chapter'
+      ? `chapter-${route.chapterId}`
+      : route.view === 'settings'
+        ? 'none'
+        : route.view;
+
+  // Mount-only press feedback & genuine container-resize relayout (never kills active glides)
+  useEffect(() => {
+    const navEl = navRef.current;
+    const pillEl = pillRef.current;
+    if (!navEl || !pillEl) return;
+
+    const unbindPress = bindLiquidPress(navEl, pillEl);
+    const unobserve = observeLiquidContainer(navEl, () => {
+      const activeLink = navEl.querySelector<HTMLAnchorElement>('.nav-link.is-active');
+      if (!activeLink) return;
+      const x = activeLink.offsetLeft;
+      const width = activeLink.offsetWidth;
+      prevXRef.current = x;
+      animateLiquidSelector(
+        pillEl,
+        { x, width },
+        { axis: 'x', distance: 0, direction: 1, immediate: true, contained: true }
+      );
+    });
+
+    return () => {
+      unbindPress();
+      unobserve();
+      gsap.killTweensOf(pillEl);
+    };
+  }, []);
+
+  // Fluid FLIP liquid-glass droplet glide when active nav item changes
   useLayoutEffect(() => {
     const navEl = navRef.current;
     const pillEl = pillRef.current;
     if (!navEl || !pillEl) return;
 
-    let cancelled = false;
+    const langChanged = prevLangRef.current !== lang;
+    prevLangRef.current = lang;
 
-    const syncPill = (animate: boolean) => {
-      if (cancelled) return;
-      const activeLink = navEl.querySelector<HTMLAnchorElement>('.nav-link.is-active');
-      if (!activeLink) {
-        pillEl.classList.remove('is-gliding');
-        gsap.to(pillEl, { opacity: 0, duration: 0.16, overwrite: 'auto' });
-        prevXRef.current = null;
-        return;
+    const activeLink = navEl.querySelector<HTMLAnchorElement>('.nav-link.is-active');
+    if (!activeLink) {
+      pillEl.classList.remove('is-gliding');
+      gsap.to(pillEl, { opacity: 0, duration: 0.16, overwrite: 'auto' });
+      prevXRef.current = null;
+      return;
+    }
+
+    const x = activeLink.offsetLeft;
+    const width = activeLink.offsetWidth;
+    const prevX = prevXRef.current;
+    const delta = prevX !== null ? x - prevX : 0;
+    prevXRef.current = x;
+
+    animateLiquidSelector(
+      pillEl,
+      { x, width },
+      {
+        axis: 'x',
+        distance: Math.abs(delta),
+        direction: delta >= 0 ? 1 : -1,
+        immediate: !hasMeasuredRef.current || prevX === null || langChanged,
+        contained: true,
       }
-      const x = activeLink.offsetLeft;
-      const width = activeLink.offsetWidth;
-      const prevX = prevXRef.current;
-      const delta = prevX !== null ? x - prevX : 0;
-      prevXRef.current = x;
-
-      animateLiquidSelector(
-        pillEl,
-        { x, width },
-        {
-          axis: 'x',
-          distance: Math.abs(delta),
-          direction: delta >= 0 ? 1 : -1,
-          immediate: !animate || prevX === null,
-          contained: true,
-        }
-      );
-    };
-
-    const unbindPress = bindLiquidPress(navEl, pillEl);
-    syncPill(hasMeasuredRef.current);
+    );
     hasMeasuredRef.current = true;
-
-    const ro =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => syncPill(false))
-        : null;
-    ro?.observe(navEl);
-
-    document.fonts?.ready?.then(() => {
-      if (!cancelled) syncPill(false);
-    });
-
-    let resizeRaf = 0;
-    const onResize = () => {
-      if (resizeRaf) cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(() => {
-        resizeRaf = 0;
-        syncPill(false);
-      });
-    };
-    window.addEventListener('resize', onResize, { passive: true });
-    return () => {
-      cancelled = true;
-      unbindPress();
-      ro?.disconnect();
-      window.removeEventListener('resize', onResize);
-      if (resizeRaf) cancelAnimationFrame(resizeRaf);
-      gsap.killTweensOf(pillEl);
-    };
-  }, [route, lang]);
+  }, [activeNavKey, lang]);
 
   const themeActionLabel = resolvedTheme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark');
 

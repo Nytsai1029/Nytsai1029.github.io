@@ -46,12 +46,14 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data 
         const correctBtn = optionRefs.current[data.correctId];
         if (selected === data.correctId && pickedBtn) {
           const tl = gsap.timeline();
-          tl.to(pickedBtn, { scale: 1.03, duration: 0.12, ease: 'power2.out' }).to(pickedBtn, {
-            scale: 1,
-            duration: 0.38,
-            ease: 'elastic.out(1.05, 0.5)',
-            clearProps: 'transform',
-          });
+          tl.set(pickedBtn, { transition: 'none' })
+            .to(pickedBtn, { scale: 1.03, duration: 0.12, ease: 'power2.out' })
+            .to(pickedBtn, {
+              scale: 1,
+              duration: 0.38,
+              ease: 'elastic.out(1.05, 0.5)',
+              clearProps: 'transform,transition',
+            });
           const mark = pickedBtn.querySelector('.checkpoint-opt-mark');
           if (mark) {
             gsap.fromTo(
@@ -68,6 +70,7 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data 
           }
         } else {
           if (pickedBtn) {
+            gsap.set(pickedBtn, { transition: 'none' });
             gsap.to(pickedBtn, {
               keyframes: [
                 { x: -5, duration: 0.055 },
@@ -77,14 +80,14 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data 
                 { x: 0, duration: 0.06 },
               ],
               ease: 'power2.out',
-              clearProps: 'transform',
+              clearProps: 'transform,transition',
             });
           }
           if (correctBtn) {
             gsap.fromTo(
               correctBtn,
-              { scale: 0.98 },
-              { scale: 1, duration: 0.34, ease: 'elastic.out(1, 0.55)', clearProps: 'transform' }
+              { scale: 0.98, transition: 'none' },
+              { scale: 1, duration: 0.34, ease: 'elastic.out(1, 0.55)', clearProps: 'transform,transition' }
             );
           }
         }

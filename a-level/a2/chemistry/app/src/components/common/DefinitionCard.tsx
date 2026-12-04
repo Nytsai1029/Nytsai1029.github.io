@@ -31,13 +31,13 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
       const tl = gsap.timeline();
       tl.fromTo(
         el,
-        { scale: 0.94, opacity: 0.6 },
+        { scale: 0.94, opacity: 0.6, transition: 'none' },
         { scale: 1.03, opacity: 1, duration: 0.14, ease: 'power2.out' }
       ).to(el, {
         scale: 1,
         duration: 0.24,
         ease: 'elastic.out(1, 0.58)',
-        clearProps: 'transform,opacity,display',
+        clearProps: 'transform,opacity,display,transition',
       });
     } else {
       gsap.fromTo(
@@ -69,8 +69,8 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
       gsap.killTweensOf(toggleBtnRef.current);
       gsap.fromTo(
         toggleBtnRef.current,
-        { scale: 0.9 },
-        { scale: 1, duration: 0.38, ease: 'elastic.out(1.08, 0.52)', clearProps: 'transform' }
+        { scale: 0.9, transition: 'none' },
+        { scale: 1, duration: 0.38, ease: 'elastic.out(1.08, 0.52)', clearProps: 'transform,transition' }
       );
     }
     if (enRef.current) {
