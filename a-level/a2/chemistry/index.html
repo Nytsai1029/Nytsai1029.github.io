@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="CIE A-Level Chemistry (9701) A2 Paper 4 Interactive Self-Study Monograph — Chemical Energetics, Equilibrium, and Organic Chemistry."
+    />
+    <title>A2 Chemistry · CIE 9701 Paper 4</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('a2chem.prefs.v1');
+          var theme = 'system';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system')) {
+              theme = parsed.theme;
+            }
+            if (parsed && parsed.lang === 'en') {
+              document.documentElement.lang = 'en';
+            }
+          }
+          var resolved =
+            theme === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : theme;
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.classList.toggle('dark', resolved === 'dark');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-CuU8Brme.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-CAH2-Xdv.js">
+    <link rel="modulepreload" crossorigin href="./assets/math-DqQFxghE.js">
+    <link rel="modulepreload" crossorigin href="./assets/motion-L5goN62Q.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-Bl6r3tkr.js">
+    <link rel="modulepreload" crossorigin href="./assets/chapter-13-CQI7o4lP.js">
+    <link rel="modulepreload" crossorigin href="./assets/chapter-14-cw32tSss.js">
+    <link rel="modulepreload" crossorigin href="./assets/chapter-15-B5CzIZfh.js">
+    <link rel="stylesheet" crossorigin href="./assets/math-DLVrwanO.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Brx9hk7E.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

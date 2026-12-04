@@ -1,0 +1,905 @@
+/* =========================================================
+   Annotated English Chemistry Terms & Liquid Glass Popover
+   ========================================================= */
+
+.chem-term {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0 1px;
+  margin: 0;
+  font: inherit;
+  font-weight: 450;
+  color: inherit;
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink-muted) 44%, transparent);
+  border-radius: 3px 3px 0 0;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), border-bottom-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.chem-term:hover,
+.chem-term.is-open {
+  background-color: var(--accent-soft);
+  border-bottom-color: var(--accent);
+  border-bottom-style: solid;
+  color: var(--accent);
+}
+
+.chem-term-static {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.term-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: transparent;
+}
+
+.term-popover-wrap {
+  position: fixed;
+  z-index: 100;
+  width: min(376px, calc(100vw - 24px));
+  transform-origin: top center;
+}
+
+.term-popover.liquid-glass {
+  --lg-radius: var(--radius-md);
+  box-shadow: var(--shadow-popover);
+}
+
+.term-popover-inner {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.term-popover-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.term-popover-en {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.term-popover-zh {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.term-popover-sym {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--glass-stroke);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.term-popover-body {
+  font-size: 13.6px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.term-popover-cue {
+  font-size: 12.6px;
+  line-height: 1.58;
+  color: var(--ink);
+  background: var(--bg-subtle);
+  border-left: 2.5px solid var(--accent);
+  padding: 8px 11px;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+
+.term-popover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   Editorial Prose, Formula Bands, Booktabs Tables
+   ========================================================= */
+
+.prose-block {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  max-width: var(--prose-w);
+}
+
+.prose-block h3 {
+  font-family: var(--font-serif);
+  font-size: 20.5px;
+  font-weight: 500;
+  letter-spacing: -0.014em;
+  margin-top: 4px;
+}
+
+.prose-block p {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+/* Scannable Low-Density Bullet Points */
+.scannable-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scannable-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14.8px;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.scannable-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.prose-takeaway {
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  border-left: 2.5px solid var(--accent);
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+/* Side-by-Side Comparison Columns */
+.compare-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compare-heading {
+  font-family: var(--font-serif);
+  font-size: 19.5px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
+.compare-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.compare-col {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  border: 1px solid var(--glass-stroke);
+  border-top: 2.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  box-shadow: var(--glass-inset), var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compare-col.is-cool {
+  border-top-color: var(--accent-energetics-cool);
+}
+
+.compare-col.is-ok {
+  border-top-color: var(--accent-ok);
+}
+
+.compare-col.is-neutral {
+  border-top-color: var(--rule-strong);
+}
+
+.compare-col-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.compare-col-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Horizontal Causal / Mechanism Step Chain */
+.flow-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flow-heading {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.flow-track {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flow-node {
+  flex: 1 1 140px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  box-shadow: var(--glass-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flow-node-index {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.flow-node-label {
+  font-size: 13.6px;
+  font-weight: 550;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.flow-node-detail {
+  font-size: 12.4px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.flow-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.formula-band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.formula-tile {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--glass-inset), var(--shadow-sm);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formula-tile-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.formula-tile-math {
+  padding: 4px 0;
+  overflow-x: auto;
+}
+
+.formula-tile-units {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+}
+
+.formula-tile-note {
+  font-size: 12.6px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* Bilingual CIE Mark-Scheme Definition (Luminous Frosted Surface) */
+.definition-card {
+  position: relative;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-stroke);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.definition-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.definition-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.definition-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.definition-term {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.definition-en {
+  font-size: 15px;
+  line-height: 1.74;
+  color: var(--ink);
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kw-highlight {
+  background: var(--accent-soft);
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 550;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.kw-highlight.is-masked {
+  appearance: none;
+  font: inherit;
+  font-weight: 550;
+  color: transparent;
+  background: var(--bg-recessed);
+  border: 1px dashed var(--border-control);
+  border-radius: 5px;
+  padding: 0 5px;
+  user-select: none;
+  cursor: pointer;
+}
+
+.kw-highlight.is-masked:hover,
+.kw-highlight.is-masked:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.definition-zh {
+  font-size: 13.8px;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.definition-note {
+  font-size: 12.6px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.definition-note strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--ink-secondary);
+}
+
+/* Callout — Frosted Tinted Glass Accent Wash */
+.callout {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-stroke);
+  border-left: 3px solid var(--accent);
+  padding: 15px 19px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: var(--glass-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.callout.is-trap {
+  border-left-color: var(--accent-err);
+  background: var(--accent-err-soft);
+}
+
+.callout.is-exam-tip {
+  border-left-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.callout.is-mechanism {
+  border-left-color: var(--accent-organic);
+  background: var(--accent-organic-soft);
+}
+
+.callout.is-key-rule {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.callout-body {
+  font-size: 14.2px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* Academic Booktabs Concept Table */
+.concept-table-wrap {
+  overflow: hidden;
+}
+
+.concept-table-cap {
+  padding-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.concept-table-scroll {
+  overflow-x: auto;
+  border-top: 1.5px solid var(--rule-strong);
+  border-bottom: 1.5px solid var(--rule-strong);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.concept-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+}
+
+.concept-table th,
+.concept-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.concept-table tr:last-child td {
+  border-bottom: none;
+}
+
+.concept-table th {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+/* Worked Example — Frosted Liquid Glass Surface */
+.worked-card {
+  position: relative;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  overflow: hidden;
+}
+
+.worked-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.worked-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.worked-title {
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.worked-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.worked-prompt {
+  font-size: 14.6px;
+  line-height: 1.72;
+}
+
+.worked-steps {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.worked-step {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  animation: panelReveal 220ms var(--ease-out);
+}
+
+.worked-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.worked-step-label {
+  font-weight: 600;
+  font-size: 13.8px;
+  margin-bottom: 4px;
+}
+
+.worked-answer {
+  padding: 12px 15px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-ok-soft);
+  border-left: 3px solid var(--accent-ok);
+  font-size: 14px;
+  font-weight: 500;
+  animation: panelReveal 220ms var(--ease-out);
+}
+
+/* Mini Checkpoint */
+.checkpoint-card {
+  position: relative;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkpoint-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.checkpoint-q {
+  font-size: 15.2px;
+  font-weight: 500;
+  line-height: 1.66;
+}
+
+.checkpoint-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.checkpoint-opt {
+  appearance: none;
+  text-align: left;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--glass-inset);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 13.8px;
+  line-height: 1.52;
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-spring);
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.checkpoint-opt-mark {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.checkpoint-opt:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+}
+
+.checkpoint-opt:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.checkpoint-opt.is-correct {
+  border-color: var(--accent-ok);
+  background: var(--accent-ok-soft);
+}
+
+.checkpoint-opt.is-wrong {
+  border-color: var(--accent-err);
+  background: var(--accent-err-soft);
+}
+
+.checkpoint-opt-key {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.checkpoint-feedback {
+  font-size: 13.8px;
+  line-height: 1.66;
+  padding: 12px 15px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--accent-ok);
+  animation: panelReveal 220ms var(--ease-out);
+}
+
+.checkpoint-feedback.is-wrong {
+  border-left-color: var(--accent-err);
+}
+
+/* Glossary Page */
+.glossary-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 16px;
+  border: 1px solid var(--glass-stroke);
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: var(--glass-inset), var(--shadow-sm);
+  font-size: 14px;
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+.search-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 8px;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-clear-btn:hover {
+  color: var(--ink);
+  background: var(--hover-wash);
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.glossary-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+
+.glossary-card:hover {
+  border-color: var(--accent-primary-border);
+  transform: translateY(-2px);
+}
+
+/* Inline Vector Scientific Concept Diagrams */
+.diagram-figure {
+  margin: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  overflow: hidden;
+}
+
+.diagram-head {
+  padding: 13px 18px 11px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.diagram-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.diagram-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.diagram-canvas {
+  padding: 16px 18px;
+  background-color: var(--bg-solid);
+  background-image:
+    linear-gradient(to right, var(--glass-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glass-grid) 1px, transparent 1px),
+    var(--glass-stage-bg);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+.diagram-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram-caption {
+  padding: 11px 18px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 720px) {
+  .checkpoint-options,
+  .glossary-grid {
+    grid-template-columns: 1fr;
+  }
+}

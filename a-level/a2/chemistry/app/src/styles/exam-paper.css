@@ -1,0 +1,515 @@
+/* =========================================================
+   Authentic Cambridge International 9701 Paper 4 Simulation
+   ========================================================= */
+
+.exam-section {
+  scroll-margin-top: calc(var(--nav-h) + 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.exam-masthead {
+  background: var(--paper-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow);
+  padding: clamp(22px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exam-masthead-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--paper-ink);
+}
+
+.exam-masthead-top .exam-score-pill {
+  flex-shrink: 0;
+}
+
+.exam-board-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.exam-board-title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 500;
+  color: var(--paper-ink);
+  margin-top: 4px;
+}
+
+.exam-board-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.exam-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.exam-score-pill {
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--paper-rule);
+  background: var(--bg-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.exam-score-pill.is-warn {
+  border-color: var(--accent-warn);
+  background: var(--accent-warn-soft);
+  color: var(--accent-warn);
+}
+
+.exam-score-pill.is-danger {
+  border-color: var(--accent-err);
+  background: var(--accent-err-soft);
+  color: var(--accent-err);
+}
+
+.exam-sticky-bar {
+  position: sticky;
+  top: calc(var(--nav-h) + 6px);
+  z-index: 35;
+  background: var(--glass-island-bg);
+  backdrop-filter: blur(22px) saturate(195%);
+  -webkit-backdrop-filter: blur(22px) saturate(195%);
+  border: 1px solid var(--glass-stroke);
+  border-radius: 999px;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  animation: panelReveal 200ms var(--ease-out);
+}
+
+.exam-save-notice {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.exam-save-notice.is-warn {
+  color: var(--accent-warn);
+}
+
+/* Individual Cambridge Examination Sheet */
+.exam-sheet {
+  position: relative;
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-rule);
+  border-radius: var(--radius-sm);
+  padding: clamp(26px, 4vw, 42px) clamp(20px, 5vw, 56px);
+}
+
+/* Authentic Cambridge corner registration L-brackets */
+.exam-sheet::before,
+.exam-sheet::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.exam-sheet::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1.5px solid var(--paper-ink);
+  border-left: 1.5px solid var(--paper-ink);
+  opacity: 0.48;
+}
+
+.exam-sheet::after {
+  top: 10px;
+  right: 10px;
+  border-top: 1.5px solid var(--paper-ink);
+  border-right: 1.5px solid var(--paper-ink);
+  opacity: 0.48;
+}
+
+.exam-margin-rail {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: var(--paper-margin);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.exam-sheet-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--paper-rule);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.exam-paper-code {
+  font-weight: 600;
+  color: var(--paper-ink);
+  letter-spacing: 0.04em;
+}
+
+.exam-stem {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 15px;
+  line-height: 1.68;
+}
+
+.exam-q-num {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.exam-zh-box {
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-left: 2px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  animation: panelReveal 200ms var(--ease-out);
+}
+
+.exam-table-box {
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.exam-table-title {
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.exam-table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 13.2px;
+  min-width: 64%;
+}
+
+.exam-table th,
+.exam-table td {
+  border: 1px solid var(--paper-rule);
+  padding: 7px 12px;
+  text-align: center;
+}
+
+.exam-table th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.exam-figure-box {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--paper-rule);
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
+  text-align: center;
+}
+
+.exam-figure-box svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.exam-figure-label {
+  font-weight: 600;
+  font-size: 12.5px;
+  margin-top: 10px;
+}
+
+.exam-figure-caption {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.exam-figure-caption.is-zh {
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+/* Subparts */
+.exam-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.exam-part {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px dotted var(--paper-rule);
+}
+
+.exam-part-label {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.exam-part-prompt {
+  font-size: 14.8px;
+  line-height: 1.66;
+}
+
+.exam-answer-area {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exam-answer-inline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.exam-dotted-input {
+  width: 100%;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 29px,
+    var(--paper-rule) 29px,
+    var(--paper-rule) 30px
+  );
+  background-attachment: local;
+  border: none;
+  padding: 0 4px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 30px;
+  resize: vertical;
+  color: var(--ink);
+}
+
+.exam-dotted-input:focus {
+  background-color: var(--hover-wash);
+}
+
+.exam-dotted-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.exam-part-footer {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exam-part-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.exam-mini-btn {
+  appearance: none;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--glass-inset);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-spring);
+}
+
+.exam-mini-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+
+.exam-mini-btn:active {
+  transform: scale(0.95);
+}
+
+.exam-mini-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.exam-marks-tag {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--paper-ink);
+  margin-left: auto;
+}
+
+/* Official Mark Scheme Panel */
+.ms-panel {
+  margin-top: 12px;
+  padding: 15px 17px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-left: 2.5px solid var(--accent);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: panelReveal 220ms var(--ease-out);
+}
+
+.ms-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.ms-point {
+  display: grid;
+  grid-template-columns: 20px 34px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  font-size: 13.6px;
+  line-height: 1.56;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.ms-point:has(input:checked) {
+  background: var(--accent-ok-soft);
+  border-color: var(--accent-ok);
+}
+
+.ms-point input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--accent-ok);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.ms-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.ms-point-zh {
+  font-size: 12.6px;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+}
+
+.ms-examiner-note {
+  font-size: 12.6px;
+  color: var(--ink-secondary);
+  padding-top: 8px;
+  border-top: 1px dashed var(--paper-rule);
+}
+
+.exam-sheet-footer {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.exam-total-right {
+  font-weight: 700;
+  color: var(--paper-ink);
+  font-size: 12.5px;
+}
+
+@media (max-width: 720px) {
+  .exam-masthead-top {
+    flex-wrap: wrap;
+  }
+
+  .exam-margin-rail {
+    display: none;
+  }
+
+  .exam-part {
+    grid-template-columns: 1fr;
+  }
+}
