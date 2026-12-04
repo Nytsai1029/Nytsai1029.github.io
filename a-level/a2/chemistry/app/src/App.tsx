@@ -124,30 +124,31 @@ const AppInner: React.FC = () => {
     mainRef.current?.focus({ preventScroll: true });
   }, [routeKey]);
 
-  // Subtle GPU-only route transition lift (never delays interaction)
+  // Opacity-only route crossfade: avoids putting `transform` on an ancestor of
+  // `position: sticky` sidebars/toolbars so sticky positioning never detaches.
   useGSAP(
     () => {
       if (isFirstAnim.current) {
         isFirstAnim.current = false;
         return;
       }
-      if (!stageRef.current) return;
+      const stageEl = stageRef.current;
+      if (!stageEl) return;
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
-          stageRef.current,
-          { opacity: 0, y: 8 },
+          stageEl,
+          { opacity: 0 },
           {
             opacity: 1,
-            y: 0,
-            duration: 0.22,
+            duration: 0.2,
             ease: 'power2.out',
-            clearProps: 'transform,opacity',
+            clearProps: 'opacity',
           }
         );
       });
     },
-    { dependencies: [routeKey] }
+    { dependencies: [routeKey], revertOnUpdate: true }
   );
 
   useEffect(() => {
@@ -192,7 +193,6 @@ const AppInner: React.FC = () => {
   return (
     <>
       <LiquidGlassRuntime />
-      <div className="ambient-backdrop" aria-hidden="true" />
       <a className="skip-link" href="#main-content">
         {t('nav.skipMain')}
       </a>

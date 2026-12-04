@@ -538,43 +538,68 @@ export const GibbsEntropyLab: React.FC = () => {
 
                 {/* Y-intercept dot at (0, ΔH) */}
                 <circle cx={gPlotL} cy={yForG(dH)} r={4} fill="var(--ink)" />
-                <text x={gPlotL + 7} y={yForG(dH) + (dH > 220 ? 14 : -7)} fontSize={10} fontFamily="var(--font-mono)" fill="var(--ink-secondary)">
+                <text
+                  x={gPlotL + 7}
+                  y={yForG(dH) + (dH > 220 ? 14 : -7)}
+                  fontSize={10}
+                  fontFamily="var(--font-mono)"
+                  fill="var(--ink-secondary)"
+                  stroke="var(--bg-solid)"
+                  strokeWidth={3.2}
+                  paintOrder="stroke"
+                  strokeLinejoin="round"
+                >
                   c = ΔH⊖ ({dH > 0 ? `+${dH}` : dH})
                 </text>
 
-                {/* Crossover T = ΔH/ΔS marker */}
+                {/* Crossover T = ΔH/ΔS dashed guide line (below active point) */}
+                {crossoverK !== null && crossoverK > 0 && crossoverK < 1500 && (
+                  <line
+                    x1={xForT(crossoverK)}
+                    y1={gPlotT + 6}
+                    x2={xForT(crossoverK)}
+                    y2={gPlotB}
+                    stroke="var(--accent-exam)"
+                    strokeWidth={1.2}
+                    strokeDasharray="4 3"
+                  />
+                )}
+
+                {/* Active T cursor vertical guide */}
+                <line
+                  x1={xForT(tempK)}
+                  y1={gPlotT}
+                  x2={xForT(tempK)}
+                  y2={gPlotB}
+                  stroke={isFeasible ? 'var(--accent-ok)' : 'var(--accent)'}
+                  strokeWidth={1.3}
+                  strokeDasharray="3 3"
+                />
+
+                {/* Topmost Layer: Crossover marker & opaque Tc badge */}
                 {crossoverK !== null && crossoverK > 0 && crossoverK < 1500 && (
                   <g>
-                    <line
-                      x1={xForT(crossoverK)}
-                      y1={gPlotT + 6}
-                      x2={xForT(crossoverK)}
-                      y2={gPlotB}
-                      stroke="var(--accent-exam)"
-                      strokeWidth={1.2}
-                      strokeDasharray="4 3"
-                    />
                     <circle
                       cx={xForT(crossoverK)}
                       cy={gZeroY}
                       r={5.5}
-                      fill="var(--bg-elevated)"
+                      fill="var(--bg-solid)"
                       stroke="var(--accent-exam)"
                       strokeWidth={2.2}
                     />
                     <rect
-                      x={Math.min(gPlotR - 92, Math.max(gPlotL + 4, xForT(crossoverK) - 44))}
-                      y={gZeroY - 30}
-                      width={88}
-                      height={20}
-                      rx={4}
-                      fill="var(--bg-elevated)"
+                      x={Math.min(gPlotR - 98, Math.max(gPlotL + 4, xForT(crossoverK) - 47))}
+                      y={gZeroY - 31}
+                      width={94}
+                      height={21}
+                      rx={10.5}
+                      fill="var(--bg-solid)"
                       stroke="var(--accent-exam)"
-                      strokeWidth={1}
+                      strokeWidth={1.2}
                     />
                     <text
-                      x={Math.min(gPlotR - 48, Math.max(gPlotL + 48, xForT(crossoverK)))}
-                      y={gZeroY - 16.5}
+                      x={Math.min(gPlotR - 51, Math.max(gPlotL + 51, xForT(crossoverK)))}
+                      y={gZeroY - 17}
                       textAnchor="middle"
                       fontSize={10.2}
                       fontWeight={700}
@@ -586,23 +611,14 @@ export const GibbsEntropyLab: React.FC = () => {
                   </g>
                 )}
 
-                {/* Active T cursor line & point */}
-                <line
-                  x1={xForT(tempK)}
-                  y1={gPlotT}
-                  x2={xForT(tempK)}
-                  y2={gPlotB}
-                  stroke={isFeasible ? 'var(--accent-ok)' : 'var(--accent)'}
-                  strokeWidth={1.3}
-                  strokeDasharray="3 3"
-                />
+                {/* Topmost Layer: Active cursor point & readable readout */}
                 <circle
                   cx={xForT(tempK)}
                   cy={yForG(clampedCursorG)}
                   r={6.2}
                   fill={isFeasible ? 'var(--accent-ok)' : 'var(--accent)'}
-                  stroke="var(--bg)"
-                  strokeWidth={2}
+                  stroke="var(--bg-solid)"
+                  strokeWidth={2.2}
                 />
                 <text
                   x={xForT(tempK) + (tempK > 1180 ? -10 : 10)}
@@ -612,6 +628,10 @@ export const GibbsEntropyLab: React.FC = () => {
                   fontWeight={700}
                   fontFamily="var(--font-mono)"
                   fill={isFeasible ? 'var(--accent-ok)' : 'var(--accent)'}
+                  stroke="var(--bg-solid)"
+                  strokeWidth={4}
+                  paintOrder="stroke"
+                  strokeLinejoin="round"
                 >
                   {dG > 0 ? `+${dG.toFixed(1)}` : dG.toFixed(1)} kJ mol⁻¹
                 </text>
@@ -777,7 +797,9 @@ export const GibbsEntropyLab: React.FC = () => {
                           padding: '7px 8px',
                           borderRadius: 'var(--radius-xs)',
                           border: `1px solid ${active ? 'var(--accent)' : 'var(--rule)'}`,
-                          background: active ? 'var(--accent-soft)' : 'var(--bg-elevated)',
+                          background: active
+                            ? 'color-mix(in srgb, var(--accent) 11%, var(--bg-solid))'
+                            : 'var(--bg-solid)',
                           display: 'flex',
                           flexDirection: 'column',
                           gap: 2,
@@ -917,8 +939,8 @@ export const GibbsEntropyLab: React.FC = () => {
                   cy={yForS(stSample.S)}
                   r={6}
                   fill="var(--accent)"
-                  stroke="var(--bg)"
-                  strokeWidth={2}
+                  stroke="var(--bg-solid)"
+                  strokeWidth={2.2}
                 />
               </svg>
             </div>
@@ -940,7 +962,7 @@ export const GibbsEntropyLab: React.FC = () => {
                   role="img"
                   aria-label={lang === 'zh' ? `${pick(phaseMeta[stSample.phase].title)} 粒子微态排布` : `Particle microstate arrangement for ${stSample.phase} phase`}
                   style={{
-                    background: 'var(--bg-subtle)',
+                    background: 'var(--bg-solid)',
                     borderRadius: 'var(--radius-xs)',
                     border: '1px solid var(--rule)',
                   }}
@@ -984,7 +1006,7 @@ export const GibbsEntropyLab: React.FC = () => {
                             ? 'var(--accent)'
                             : 'var(--accent-energetics-cool)'
                         }
-                        stroke="var(--bg-elevated)"
+                        stroke="var(--bg-solid)"
                         strokeWidth={1.4}
                       />
                     </g>

@@ -109,22 +109,21 @@ const PAIRS: TitrationPair[] = [
   {
     id: 'hcl-nh3',
     label: 'HCl + NH₃',
-    analyteZh: '25.0 cm³ 0.100 mol dm⁻³ NH₃ (Kb = 1.78×10⁻⁵, pKa(NH₄⁺) = 9.25) + HCl',
-    analyteEn: '25.0 cm³ 0.100 mol dm⁻³ NH₃ (Kb = 1.78×10⁻⁵, pKa(NH₄⁺) = 9.25) + HCl',
+    analyteZh: '25.0 cm³ 0.100 mol dm⁻³ NH₃ (CIE 直用 Ka(NH₄⁺) = 5.62×10⁻¹⁰, pKa = 9.25) + HCl',
+    analyteEn: '25.0 cm³ 0.100 mol dm⁻³ NH₃ (CIE direct Ka(NH₄⁺) = 5.62×10⁻¹⁰, pKa = 9.25) + HCl',
     titrantLabel: 'HCl(aq)',
     kind: 'strong-acid-weak-base',
-    kb: 1.78e-5,
-    ka: KW / 1.78e-5,
-    pka: -Math.log10(KW / 1.78e-5),
+    ka: 5.62e-10,
+    pka: -Math.log10(5.62e-10),
     acidForm: 'NH₄⁺',
     baseForm: 'NH₃',
     addAcidEq: {
-      zh: 'NH₃ + H⁺ → NH₄⁺（碱性缓冲液吸收 H⁺）',
-      en: 'NH₃ + H⁺ → NH₄⁺   (basic buffer absorbs H⁺)',
+      zh: 'NH₃ + H⁺ → NH₄⁺（碱性缓冲液吸收 H⁺，平衡 NH₄⁺ ⇌ NH₃ + H⁺ 左移）',
+      en: 'NH₃ + H⁺ → NH₄⁺   (basic buffer absorbs H⁺; NH₄⁺ ⇌ NH₃ + H⁺ shifts ←)',
     },
     addBaseEq: {
-      zh: 'NH₄⁺ + OH⁻ → NH₃ + H₂O（碱性缓冲液吸收 OH⁻）',
-      en: 'NH₄⁺ + OH⁻ → NH₃ + H₂O   (basic buffer absorbs OH⁻)',
+      zh: 'NH₄⁺ + OH⁻ → NH₃ + H₂O（碱性缓冲液吸收 OH⁻，平衡右移）',
+      en: 'NH₄⁺ + OH⁻ → NH₃ + H₂O   (basic buffer absorbs OH⁻; shifts →)',
     },
   },
 ];
@@ -511,6 +510,10 @@ export const TitrationBufferLab: React.FC = () => {
                       y={yTop + (yBot - yTop) / 2 + 3.5}
                       textAnchor="end"
                       fill={ind.borderColor}
+                      stroke="var(--bg-solid)"
+                      strokeWidth={3}
+                      paintOrder="stroke"
+                      strokeLinejoin="round"
                       fontFamily="var(--font-mono)"
                       fontSize="9.5"
                       fontWeight="600"
@@ -520,6 +523,10 @@ export const TitrationBufferLab: React.FC = () => {
                   </g>
                 );
               })}
+
+              {/* Axes */}
+              <line x1={PAD.left} y1={PAD.top} x2={PAD.left} y2={H - PAD.bottom} stroke="var(--ink-secondary)" strokeWidth={1.3} />
+              <line x1={PAD.left} y1={H - PAD.bottom} x2={W - PAD.right} y2={H - PAD.bottom} stroke="var(--ink-secondary)" strokeWidth={1.3} />
 
               {/* Titration Curve */}
               <path
@@ -531,7 +538,7 @@ export const TitrationBufferLab: React.FC = () => {
                 strokeLinejoin="round"
               />
 
-              {/* Half-Equivalence Point Marker (weak systems) */}
+              {/* Half-Equivalence Point Marker (weak systems — rendered over curve & bands) */}
               {pair.kind !== 'strong-strong' && pair.pka !== undefined && (
                 <g>
                   <line
@@ -547,7 +554,7 @@ export const TitrationBufferLab: React.FC = () => {
                     cx={xOfV(12.5)}
                     cy={yOfPh(halfEqPh)}
                     r={4}
-                    fill="var(--bg-elevated)"
+                    fill="var(--bg-solid)"
                     stroke="var(--accent-equilibrium)"
                     strokeWidth={2}
                   />
@@ -555,6 +562,10 @@ export const TitrationBufferLab: React.FC = () => {
                     x={xOfV(12.5) + 6}
                     y={yOfPh(halfEqPh) + (pair.kind === 'strong-acid-weak-base' ? 14 : -7)}
                     fill="var(--accent-equilibrium)"
+                    stroke="var(--bg-solid)"
+                    strokeWidth={3.5}
+                    paintOrder="stroke"
+                    strokeLinejoin="round"
                     fontFamily="var(--font-mono)"
                     fontSize="9.5"
                     fontWeight="600"
@@ -565,13 +576,13 @@ export const TitrationBufferLab: React.FC = () => {
                 </g>
               )}
 
-              {/* Equivalence Point Marker */}
+              {/* Equivalence Point Marker (rendered over curve & bands) */}
               <g>
                 <circle
                   cx={xOfV(V_EQ)}
                   cy={yOfPh(eqPh)}
                   r={4.2}
-                  fill="var(--bg-elevated)"
+                  fill="var(--bg-solid)"
                   stroke="var(--ink)"
                   strokeWidth={1.8}
                 />
@@ -579,6 +590,10 @@ export const TitrationBufferLab: React.FC = () => {
                   x={xOfV(V_EQ) + 7}
                   y={yOfPh(eqPh) + 3.5}
                   fill="var(--ink)"
+                  stroke="var(--bg-solid)"
+                  strokeWidth={3.5}
+                  paintOrder="stroke"
+                  strokeLinejoin="round"
                   fontFamily="var(--font-mono)"
                   fontSize="9.5"
                   fontWeight="600"
@@ -586,10 +601,6 @@ export const TitrationBufferLab: React.FC = () => {
                   {zh ? '当量点' : 'Eq'} ({eqPh.toFixed(2)})
                 </text>
               </g>
-
-              {/* Axes */}
-              <line x1={PAD.left} y1={PAD.top} x2={PAD.left} y2={H - PAD.bottom} stroke="var(--ink-secondary)" strokeWidth={1.3} />
-              <line x1={PAD.left} y1={H - PAD.bottom} x2={W - PAD.right} y2={H - PAD.bottom} stroke="var(--ink-secondary)" strokeWidth={1.3} />
 
               {/* Axis Labels */}
               <text
@@ -614,13 +625,13 @@ export const TitrationBufferLab: React.FC = () => {
                 {zh ? `滴加 ${pair.titrantLabel} 体积 / cm³` : `Volume of ${pair.titrantLabel} added / cm³`}
               </text>
 
-              {/* Animated Live Cursor (position owned solely by GSAP) */}
+              {/* Animated Live Cursor (topmost layer; position owned solely by GSAP) */}
               <g ref={markerRef}>
                 <circle r={9} fill="var(--accent)" fillOpacity={0.2} />
                 <circle
                   r={4.8}
                   fill={stress === 'none' ? 'var(--accent)' : stress === 'acid' ? 'var(--accent-err)' : 'var(--accent-energetics-cool)'}
-                  stroke="var(--bg-elevated)"
+                  stroke="var(--bg-solid)"
                   strokeWidth={2}
                 />
               </g>
@@ -652,6 +663,7 @@ export const TitrationBufferLab: React.FC = () => {
                 style={{
                   position: 'absolute',
                   inset: 0,
+                  zIndex: 1,
                   background: 'var(--accent-equilibrium)',
                   transformOrigin: 'left center',
                 }}
@@ -782,13 +794,17 @@ export const TitrationBufferLab: React.FC = () => {
                     ? zh
                       ? '有效缓冲段'
                       : 'Buffer Zone'
-                    : volume < V_EQ
+                    : pair.kind !== 'strong-strong' && volume > V_EQ
                       ? zh
-                        ? '过量待测液'
-                        : 'Excess Analyte'
-                      : zh
-                        ? '过量滴定剂'
-                        : 'Excess Titrant'}
+                        ? '缓冲容量耗尽'
+                        : 'Buffer Exhausted'
+                      : volume < V_EQ
+                        ? zh
+                          ? '过量待测液'
+                          : 'Excess Analyte'
+                        : zh
+                          ? '过量滴定剂'
+                          : 'Excess Titrant'}
               </span>
             </div>
             <div className="lab-readout">

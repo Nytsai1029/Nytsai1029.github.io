@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Languages, Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import type { ChapterData } from '../../types/chemistry';
 import { useI18n } from '../../context/I18nContext';
-import { useStorage } from '../../context/StorageContext';
+import { useExamStorage } from '../../context/StorageContext';
 import { ExamQuestionCard } from './ExamQuestionCard';
 
 interface ExamPaperViewProps {
@@ -11,7 +12,7 @@ interface ExamPaperViewProps {
 
 export const ExamPaperView: React.FC<ExamPaperViewProps> = React.memo(({ chapter }) => {
   const { t } = useI18n();
-  const { examCheckedPoints, storageAllowed } = useStorage();
+  const { examCheckedPoints, storageAllowed } = useExamStorage();
   const { pastPaper } = chapter;
 
   const [showAllZh, setShowAllZh] = useState(false);
@@ -133,28 +134,34 @@ export const ExamPaperView: React.FC<ExamPaperViewProps> = React.memo(({ chapter
       </div>
 
       {stickyVisible && (
-        <div className="exam-sticky-bar" aria-label={t('exam.timerAria')}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <span className={`exam-score-pill${timerStateClass}`}>
-              <Timer size={13} aria-hidden="true" />
-              <span>{formattedTime}</span>
-            </span>
-            <span className="exam-score-pill">
-              <span>{t('exam.scoreLabel')}</span>
-              <strong>
-                {totalEarned}/{pastPaper.totalMarks}
-              </strong>
-            </span>
-          </div>
-          <button
-            type="button"
-            className={`exam-mini-btn${showAllZh ? ' is-active' : ''}`}
-            aria-pressed={showAllZh}
-            onClick={() => setShowAllZh((v) => !v)}
+        <div className="exam-sticky-wrap" aria-label={t('exam.timerAria')}>
+          <LiquidGlass
+            variant="clear"
+            className="exam-sticky-bar"
+            contentClassName="exam-sticky-inner"
           >
-            <Languages size={13} aria-hidden="true" />
-            <span>{showAllZh ? t('exam.hideAllZh') : t('exam.showAllZh')}</span>
-          </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span className={`exam-score-pill${timerStateClass}`}>
+                <Timer size={13} aria-hidden="true" />
+                <span>{formattedTime}</span>
+              </span>
+              <span className="exam-score-pill">
+                <span>{t('exam.scoreLabel')}</span>
+                <strong>
+                  {totalEarned}/{pastPaper.totalMarks}
+                </strong>
+              </span>
+            </div>
+            <button
+              type="button"
+              className={`exam-mini-btn${showAllZh ? ' is-active' : ''}`}
+              aria-pressed={showAllZh}
+              onClick={() => setShowAllZh((v) => !v)}
+            >
+              <Languages size={13} aria-hidden="true" />
+              <span>{showAllZh ? t('exam.hideAllZh') : t('exam.showAllZh')}</span>
+            </button>
+          </LiquidGlass>
         </div>
       )}
 

@@ -1,8 +1,12 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import type { LabId } from '../../types/chemistry';
 import { getLabMeta } from '../../data/labRegistry';
 import { useI18n } from '../../context/I18nContext';
 import { RichText } from '../common/RichText';
+
+gsap.registerPlugin(useGSAP);
 
 interface LabHostProps {
   labId: LabId;
@@ -56,6 +60,8 @@ export const LabHost: React.FC<LabHostProps> = React.memo(({ labId, caption, eag
   const meta = getLabMeta(labId);
   const Component = LAB_COMPONENTS[labId];
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const bodyInnerRef = useRef<HTMLDivElement | null>(null);
+  const prevLabIdRef = useRef<LabId>(labId);
   const [activated, setActivated] = useState(eager);
 
   // Viewport-gated lazy mounting: off-screen labs do not fetch chunks or mount heavy SVGs/GSAP until approached.
@@ -83,15 +89,45 @@ export const LabHost: React.FC<LabHostProps> = React.memo(({ labId, caption, eag
     return () => io.disconnect();
   }, [eager, activated, labId]);
 
+  // Smooth GPU fade + lift when switching active labs (e.g. in LabsHubView), respecting prefers-reduced-motion.
+  useGSAP(
+    () => {
+      const switched = prevLabIdRef.current !== labId;
+      prevLabIdRef.current = labId;
+      if (!switched || !bodyInnerRef.current) return;
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          bodyInnerRef.current,
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.34,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: hostRef, dependencies: [labId] }
+  );
+
   if (!meta || !Component) return null;
+
+  const extraTags = meta.tags.slice(1, 3);
 
   return (
     <div ref={hostRef} className="lab-frame">
       <div className="lab-header">
         <div className="lab-header-left">
-          <span className="lab-kicker">
-            {t('labs.kicker')} · CH.{meta.chapter}
-          </span>
+          <div className="lab-header-meta">
+            <span className="lab-kicker">
+              {t('labs.kicker')} · CH.{meta.chapter}
+            </span>
+          </div>
           <h3 className="lab-title">
             <RichText text={pick(meta.title)} interactiveTerms={false} />
           </h3>
@@ -99,23 +135,34 @@ export const LabHost: React.FC<LabHostProps> = React.memo(({ labId, caption, eag
             <RichText text={pick(meta.subtitle)} interactiveTerms={false} />
           </p>
         </div>
-      </div>
-      <div className="lab-body">
-        {activated ? (
-          <Suspense
-            fallback={
-              <div className="lab-placeholder" aria-busy="true">
-                {t('labs.kicker')} · CH.{meta.chapter}…
-              </div>
-            }
-          >
-            <Component />
-          </Suspense>
-        ) : (
-          <div className="lab-placeholder" aria-hidden="true">
-            {t('labs.kicker')} · CH.{meta.chapter}
+        {extraTags.length > 0 && (
+          <div className="lab-header-tags" aria-hidden="true">
+            {extraTags.map((tag) => (
+              <span key={tag} className="lab-tag-chip">
+                {tag}
+              </span>
+            ))}
           </div>
         )}
+      </div>
+      <div className="lab-body">
+        <div ref={bodyInnerRef} className="lab-body-inner">
+          {activated ? (
+            <Suspense
+              fallback={
+                <div className="lab-placeholder" aria-busy="true">
+                  {t('labs.kicker')} · CH.{meta.chapter}…
+                </div>
+              }
+            >
+              <Component />
+            </Suspense>
+          ) : (
+            <div className="lab-placeholder" aria-hidden="true">
+              {t('labs.kicker')} · CH.{meta.chapter}
+            </div>
+          )}
+        </div>
         {caption && (
           <div className="lab-caption">
             <RichText text={caption} />

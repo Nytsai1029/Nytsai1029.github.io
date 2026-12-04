@@ -27,9 +27,10 @@ const TOTAL_DOTS = 36;
 const STAGE_OPTIONS = [1, 2, 3, 4] as const;
 
 const KPC_PRESETS = [
-  { id: 'nh3', labelZh: 'NH₃ (0.5)', labelEn: 'NH₃ (0.5)', kpc: 0.5 },
-  { id: 'ether', labelZh: '乙醚/辛-1-醇 (6.76)', labelEn: 'Ethoxyethane (6.76)', kpc: 6.76 },
+  { id: 'nh3', labelZh: 'NH₃ (0.128)', labelEn: 'NH₃ (0.128)', kpc: 0.128 },
   { id: 'acid', labelZh: '有机酸 (5.0)', labelEn: 'Organic acid (5.0)', kpc: 5.0 },
+  { id: 'ether', labelZh: '乙醚/辛-1-醇 (6.76)', labelEn: 'Ethoxyethane (6.76)', kpc: 6.76 },
+  { id: 'ethanamide', labelZh: '乙酰胺 水/辛-1-醇 (14.4)', labelEn: 'Ethanamide aq/org (14.4)', kpc: 14.4 },
   { id: 'i2', labelZh: 'I₂ 非极性 (18.0)', labelEn: 'I₂ non-polar (18.0)', kpc: 18.0 },
 ];
 
@@ -338,7 +339,7 @@ export const PartitionExtractionLab: React.FC = () => {
                     cy={0}
                     r={3.3}
                     fill={pt.inOrganic ? 'var(--accent-warn)' : 'var(--accent-equilibrium)'}
-                    stroke="var(--bg-elevated)"
+                    stroke="var(--bg-solid)"
                     strokeWidth={0.7}
                   />
                 ))}
@@ -346,7 +347,7 @@ export const PartitionExtractionLab: React.FC = () => {
                 {/* Glass Stopper */}
                 <path
                   d="M118 24 L142 24 L139 40 L121 40 Z"
-                  fill="var(--bg-subtle)"
+                  fill="var(--bg-solid)"
                   stroke="var(--ink)"
                   strokeWidth={1.6}
                 />
@@ -360,7 +361,7 @@ export const PartitionExtractionLab: React.FC = () => {
                 />
                 {/* Stopcock */}
                 <line x1={112} y1={214} x2={152} y2={214} stroke="var(--ink)" strokeWidth={2.4} strokeLinecap="round" />
-                <rect x={121} y={209} width={18} height={10} rx={2} fill="var(--bg-elevated)" stroke="var(--ink)" strokeWidth={1.4} />
+                <rect x={121} y={209} width={18} height={10} rx={2.5} fill="var(--bg-solid)" stroke="var(--ink)" strokeWidth={1.4} />
                 <circle cx={153} cy={214} r={3.5} fill="var(--accent-equilibrium)" />
               </g>
 
@@ -441,8 +442,12 @@ export const PartitionExtractionLab: React.FC = () => {
                       y={42}
                       width={34}
                       height={110}
-                      rx={3}
-                      fill={isSelected ? 'var(--accent-equilibrium)' : 'var(--accent-equilibrium-soft)'}
+                      rx={4}
+                      fill={
+                        isSelected
+                          ? 'var(--accent-equilibrium)'
+                          : 'color-mix(in srgb, var(--accent-equilibrium) 18%, var(--bg-solid))'
+                      }
                       stroke="var(--accent-equilibrium)"
                       strokeWidth={isSelected ? 1.8 : 1.1}
                     />
@@ -451,6 +456,10 @@ export const PartitionExtractionLab: React.FC = () => {
                       y={Math.max(36, barY - 6)}
                       textAnchor="middle"
                       fill={isSelected ? 'var(--accent-equilibrium)' : 'var(--ink-secondary)'}
+                      stroke="var(--bg-solid)"
+                      strokeWidth={3}
+                      paintOrder="stroke"
+                      strokeLinejoin="round"
                       fontFamily="var(--font-mono)"
                       fontSize="10"
                       fontWeight="600"

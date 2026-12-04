@@ -36,6 +36,7 @@ interface SynthEdge {
   from: NodeId;
   to: NodeId;
   curve?: number;
+  labelOffset?: [number, number];
   reagents: BilingualText;
   conditions: BilingualText;
   reactionType: BilingualText;
@@ -63,19 +64,19 @@ interface SynthesisChallenge {
 }
 
 const NODES: SynthNode[] = [
-  { id: 'cyclohexane', x: 86, y: 68, name: { zh: 'Cyclohexane', en: 'Cyclohexane' }, formula: 'C₆H₁₂', group: 'arene' },
-  { id: 'chlorobenzene', x: 86, y: 220, name: { zh: 'Chlorobenzene', en: 'Chlorobenzene' }, formula: 'C₆H₅Cl', group: 'arene' },
-  { id: 'phenylethanone', x: 86, y: 374, name: { zh: 'Phenylethanone', en: 'Phenylethanone' }, formula: 'C₆H₅COCH₃', group: 'carbonyl' },
-  { id: 'benzene', x: 252, y: 220, name: { zh: 'Benzene', en: 'Benzene' }, formula: 'C₆H₆', group: 'arene' },
-  { id: 'methylbenzene', x: 422, y: 68, name: { zh: 'Methylbenzene', en: 'Methylbenzene' }, formula: 'C₆H₅CH₃', group: 'arene' },
-  { id: 'benzoic-acid', x: 622, y: 68, name: { zh: 'Benzoic Acid', en: 'Benzoic Acid' }, formula: 'C₆H₅COOH', group: 'carbonyl' },
-  { id: 'amide', x: 468, y: 178, name: { zh: 'Amide (Benzamide)', en: 'Amide (Benzamide)' }, formula: 'C₆H₅CONH₂', group: 'nitrogen' },
-  { id: 'benzoyl-chloride', x: 696, y: 178, name: { zh: 'Benzoyl Chloride', en: 'Benzoyl Chloride' }, formula: 'C₆H₅COCl', group: 'carbonyl' },
-  { id: 'phenol', x: 518, y: 278, name: { zh: 'Phenol', en: 'Phenol' }, formula: 'C₆H₅OH', group: 'phenol' },
-  { id: 'azo-dye', x: 706, y: 278, name: { zh: 'Azo Dye', en: 'Azo Dye' }, formula: 'Ph–N=N–ArOH', group: 'nitrogen' },
-  { id: 'nitrobenzene', x: 344, y: 374, name: { zh: 'Nitrobenzene', en: 'Nitrobenzene' }, formula: 'C₆H₅NO₂', group: 'nitrogen' },
-  { id: 'phenylamine', x: 522, y: 374, name: { zh: 'Phenylamine', en: 'Phenylamine' }, formula: 'C₆H₅NH₂', group: 'nitrogen' },
-  { id: 'diazonium', x: 706, y: 374, name: { zh: 'Diazonium Ion', en: 'Diazonium Ion' }, formula: 'C₆H₅N₂⁺', group: 'nitrogen' },
+  { id: 'cyclohexane', x: 86, y: 146, name: { zh: 'Cyclohexane', en: 'Cyclohexane' }, formula: 'C₆H₁₂', group: 'arene' },
+  { id: 'chlorobenzene', x: 86, y: 322, name: { zh: 'Chlorobenzene', en: 'Chlorobenzene' }, formula: 'C₆H₅Cl', group: 'arene' },
+  { id: 'benzene', x: 252, y: 234, name: { zh: 'Benzene', en: 'Benzene' }, formula: 'C₆H₆', group: 'arene' },
+  { id: 'methylbenzene', x: 448, y: 102, name: { zh: 'Methylbenzene', en: 'Methylbenzene' }, formula: 'C₆H₅CH₃', group: 'arene' },
+  { id: 'phenylethanone', x: 448, y: 214, name: { zh: 'Phenylethanone', en: 'Phenylethanone' }, formula: 'C₆H₅COCH₃', group: 'carbonyl' },
+  { id: 'benzoic-acid', x: 668, y: 102, name: { zh: 'Benzoic Acid', en: 'Benzoic Acid' }, formula: 'C₆H₅COOH', group: 'carbonyl' },
+  { id: 'amide', x: 668, y: 226, name: { zh: 'Amide (Benzamide)', en: 'Amide (Benzamide)' }, formula: 'C₆H₅CONH₂', group: 'nitrogen' },
+  { id: 'benzoyl-chloride', x: 870, y: 164, name: { zh: 'Benzoyl Chloride', en: 'Benzoyl Chloride' }, formula: 'C₆H₅COCl', group: 'carbonyl' },
+  { id: 'nitrobenzene', x: 382, y: 464, name: { zh: 'Nitrobenzene', en: 'Nitrobenzene' }, formula: 'C₆H₅NO₂', group: 'nitrogen' },
+  { id: 'phenylamine', x: 612, y: 464, name: { zh: 'Phenylamine', en: 'Phenylamine' }, formula: 'C₆H₅NH₂', group: 'nitrogen' },
+  { id: 'diazonium', x: 856, y: 464, name: { zh: 'Diazonium Ion', en: 'Diazonium Ion' }, formula: 'C₆H₅N₂⁺', group: 'nitrogen' },
+  { id: 'phenol', x: 612, y: 342, name: { zh: 'Phenol', en: 'Phenol' }, formula: 'C₆H₅OH', group: 'phenol' },
+  { id: 'azo-dye', x: 856, y: 342, name: { zh: 'Azo Dye', en: 'Azo Dye' }, formula: 'Ph–N=N–ArOH', group: 'nitrogen' },
 ];
 
 const EDGES: SynthEdge[] = [
@@ -83,6 +84,8 @@ const EDGES: SynthEdge[] = [
     id: 'b-cyc',
     from: 'benzene',
     to: 'cyclohexane',
+    curve: -16,
+    labelOffset: [44, -42],
     reagents: { zh: 'H₂(g)，Ni 或 Pt 催化剂', en: 'H₂(g) with Ni or Pt catalyst' },
     conditions: { zh: '高温（~150 °C）、高压', en: 'Heat (~150 °C) and high pressure' },
     reactionType: { zh: '催化加氢 / 加成反应', en: 'Hydrogenation / Addition' },
@@ -93,6 +96,8 @@ const EDGES: SynthEdge[] = [
     id: 'b-clb',
     from: 'benzene',
     to: 'chlorobenzene',
+    curve: 16,
+    labelOffset: [48, 42],
     reagents: { zh: 'Cl₂(g) + 无水 AlCl₃（或 FeCl₃）', en: 'Cl₂(g) + anhydrous AlCl₃ (or FeCl₃)' },
     conditions: { zh: '室温、无水、避光', en: 'Room temperature, anhydrous, dark' },
     reactionType: { zh: '亲电取代 (Electrophilic substitution)', en: 'Electrophilic substitution' },
@@ -103,6 +108,8 @@ const EDGES: SynthEdge[] = [
     id: 'b-ac',
     from: 'benzene',
     to: 'phenylethanone',
+    curve: 12,
+    labelOffset: [46, 40],
     reagents: { zh: 'CH₃COCl + 无水 AlCl₃', en: 'CH₃COCl + anhydrous AlCl₃' },
     conditions: { zh: '无水条件加热回流', en: 'Heat under reflux (anhydrous)' },
     reactionType: { zh: 'Friedel–Crafts 酰基化 (ES)', en: 'Friedel–Crafts acylation (ES)' },
@@ -113,6 +120,8 @@ const EDGES: SynthEdge[] = [
     id: 'b-me',
     from: 'benzene',
     to: 'methylbenzene',
+    curve: -20,
+    labelOffset: [-28, -22],
     reagents: { zh: 'CH₃Cl + 无水 AlCl₃', en: 'CH₃Cl + anhydrous AlCl₃' },
     conditions: { zh: '无水条件加热回流', en: 'Heat under reflux (anhydrous)' },
     reactionType: { zh: 'Friedel–Crafts 烷基化 (ES)', en: 'Friedel–Crafts alkylation (ES)' },
@@ -123,6 +132,8 @@ const EDGES: SynthEdge[] = [
     id: 'me-ba',
     from: 'methylbenzene',
     to: 'benzoic-acid',
+    curve: 0,
+    labelOffset: [0, -42],
     reagents: { zh: '(i) 碱性 KMnO₄(aq)；(ii) 稀酸酸化', en: '(i) alkaline KMnO₄(aq); (ii) dilute acid' },
     conditions: { zh: '加热回流，冷却后加稀 H₂SO₄/HCl', en: 'Heat under reflux, then acidify' },
     reactionType: { zh: '侧链完全氧化 (Oxidation)', en: 'Side-chain oxidation' },
@@ -133,7 +144,8 @@ const EDGES: SynthEdge[] = [
     id: 'ac-ba',
     from: 'phenylethanone',
     to: 'benzoic-acid',
-    curve: -130,
+    curve: 8,
+    labelOffset: [6, -6],
     reagents: {
       zh: '(i) I₂ + NaOH(aq)（碘仿反应）；(ii) 稀酸 H⁺ 酸化（注：热碱性 KMnO₄ 亦可经烯醇化断键）',
       en: '(i) I₂ / NaOH(aq) (tri-iodomethane reaction), then (ii) dil. H⁺ (hot KMnO₄ also cleaves methyl ketones via enolisation)',
@@ -153,7 +165,8 @@ const EDGES: SynthEdge[] = [
     id: 'ba-bcl',
     from: 'benzoic-acid',
     to: 'benzoyl-chloride',
-    curve: -24,
+    curve: -28,
+    labelOffset: [22, -24],
     reagents: { zh: 'SOCl₂（或 PCl₅ / PCl₃）', en: 'SOCl₂ (or PCl₅ / PCl₃)' },
     conditions: { zh: '无水加热（PCl₅ 室温即可）', en: 'Anhydrous, warm (r.t. with PCl₅)' },
     reactionType: { zh: '酰氯化取代反应', en: 'Chlorination (acyl chloride synthesis)' },
@@ -165,6 +178,7 @@ const EDGES: SynthEdge[] = [
     from: 'benzoyl-chloride',
     to: 'benzoic-acid',
     curve: -24,
+    labelOffset: [-16, 18],
     reagents: { zh: 'H₂O(l)', en: 'Cold H₂O(l)' },
     conditions: { zh: '室温剧烈水解', en: 'Room temperature (vigorous)' },
     reactionType: { zh: '亲核加成-消除 (水解)', en: 'Nucleophilic addition–elimination (hydrolysis)' },
@@ -175,6 +189,8 @@ const EDGES: SynthEdge[] = [
     id: 'bcl-am',
     from: 'benzoyl-chloride',
     to: 'amide',
+    curve: 24,
+    labelOffset: [24, 34],
     reagents: { zh: '浓氨水 conc. NH₃(aq)', en: 'Concentrated NH₃(aq)' },
     conditions: { zh: '室温（过量 NH₃ 生成 NH₄Cl）', en: 'Room temperature (excess NH₃ forms NH₄Cl)' },
     reactionType: { zh: '亲核加成-消除', en: 'Nucleophilic addition–elimination' },
@@ -185,6 +201,8 @@ const EDGES: SynthEdge[] = [
     id: 'am-ba',
     from: 'amide',
     to: 'benzoic-acid',
+    curve: 0,
+    labelOffset: [22, 0],
     reagents: { zh: '稀 HCl(aq)（或稀 H₂SO₄）', en: 'Dilute HCl(aq) or H₂SO₄(aq)' },
     conditions: { zh: '加热回流（酸水解生成 NH₄⁺）', en: 'Heat under reflux (acid hydrolysis)' },
     reactionType: { zh: '酰胺酸性水解', en: 'Acid hydrolysis of amide' },
@@ -195,6 +213,8 @@ const EDGES: SynthEdge[] = [
     id: 'b-no2',
     from: 'benzene',
     to: 'nitrobenzene',
+    curve: 20,
+    labelOffset: [-48, 14],
     reagents: { zh: '浓 HNO₃ + 浓 H₂SO₄', en: 'Conc. HNO₃ + conc. H₂SO₄' },
     conditions: { zh: '控温 50–55 °C（防二硝化）', en: '50–55 °C (prevents dinitration)' },
     reactionType: { zh: '硝化 / 亲电取代 (ES)', en: 'Nitration / Electrophilic substitution' },
@@ -205,6 +225,8 @@ const EDGES: SynthEdge[] = [
     id: 'no2-nh2',
     from: 'nitrobenzene',
     to: 'phenylamine',
+    curve: 0,
+    labelOffset: [0, 42],
     reagents: { zh: '(i) Sn + 浓 HCl；(ii) 过量 NaOH(aq)', en: '(i) Sn + conc. HCl; (ii) excess NaOH(aq)' },
     conditions: { zh: '加热回流，再加碱游离出苯胺', en: 'Heat under reflux, then add NaOH(aq)' },
     reactionType: { zh: '硝基还原 (Reduction)', en: 'Reduction' },
@@ -215,6 +237,8 @@ const EDGES: SynthEdge[] = [
     id: 'nh2-n2',
     from: 'phenylamine',
     to: 'diazonium',
+    curve: 0,
+    labelOffset: [0, 42],
     reagents: { zh: 'NaNO₂(aq) + 稀 HCl(aq)（原位生成 HNO₂）', en: 'NaNO₂(aq) + dil. HCl(aq) (forms HNO₂)' },
     conditions: { zh: '冰浴严格控温 < 10 °C', en: 'Ice bath, strictly below 10 °C' },
     reactionType: { zh: '重氮化反应 (Diazotisation)', en: 'Diazotisation' },
@@ -225,6 +249,8 @@ const EDGES: SynthEdge[] = [
     id: 'n2-ph',
     from: 'diazonium',
     to: 'phenol',
+    curve: 0,
+    labelOffset: [0, 0],
     reagents: { zh: 'H₂O(l)', en: 'Water (aqueous diazonium solution)' },
     conditions: { zh: '温热至 > 10 °C（放出 N₂ 气泡）', en: 'Warm above 10 °C (evolves N₂ gas)' },
     reactionType: { zh: '重氮盐热解水解', en: 'Thermal hydrolysis' },
@@ -235,6 +261,8 @@ const EDGES: SynthEdge[] = [
     id: 'n2-azo',
     from: 'diazonium',
     to: 'azo-dye',
+    curve: 0,
+    labelOffset: [-4, 0],
     reagents: { zh: '溶于 NaOH(aq) 的 Phenol（phenoxide ion）', en: 'Phenol dissolved in NaOH(aq)' },
     conditions: { zh: '冰浴 < 10 °C，碱性介质', en: 'Below 10 °C, alkaline conditions' },
     reactionType: { zh: '重氮偶联 / 亲电取代', en: 'Electrophilic azo coupling' },
@@ -245,6 +273,8 @@ const EDGES: SynthEdge[] = [
     id: 'ph-azo',
     from: 'phenol',
     to: 'azo-dye',
+    curve: 0,
+    labelOffset: [0, -42],
     reagents: { zh: 'C₆H₅N₂⁺Cl⁻(aq) + NaOH(aq)', en: 'Benzenediazonium chloride + NaOH(aq)' },
     conditions: { zh: '冰浴 < 10 °C，4-位优先偶联', en: 'Below 10 °C, couples at 4-position' },
     reactionType: { zh: '偶氮偶联 (Azo coupling)', en: 'Azo coupling (ES)' },
@@ -528,10 +558,14 @@ const NODE_MAP: Record<NodeId, SynthNode> = NODES.reduce(
   {} as Record<NodeId, SynthNode>
 );
 
-const BOX_W = 120;
-const BOX_H = 44;
+const BOX_W = 134;
+const BOX_H = 48;
 
-function computeEdgePath(edge: SynthEdge): { d: string; midX: number; midY: number } {
+function computePillWidth(text: string): number {
+  return Math.max(66, Math.round(text.length * 6.2 + 22));
+}
+
+function computeEdgePath(edge: SynthEdge): { d: string; midX: number; midY: number; pillX: number; pillY: number } {
   const a = NODE_MAP[edge.from];
   const b = NODE_MAP[edge.to];
   const dx = b.x - a.x;
@@ -566,11 +600,14 @@ function computeEdgePath(edge: SynthEdge): { d: string; midX: number; midY: numb
   // Quadratic midpoint at t = 0.5
   const midX = 0.25 * sx + 0.5 * cx + 0.25 * ex;
   const midY = 0.25 * sy + 0.5 * cy + 0.25 * ey;
+  const [ox, oy] = edge.labelOffset ?? [0, 0];
 
   return {
     d: `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
     midX,
     midY,
+    pillX: midX + ox,
+    pillY: midY + oy,
   };
 }
 
@@ -720,9 +757,13 @@ export const OrganicSynthesisMap: React.FC = () => {
         </button>
       </div>
 
-      {/* Interactive SVG Map */}
+      {/* Interactive SVG Map — 5 Strict Z-Layers (Zones -> Dim Edges -> Active Edges -> Opaque Nodes -> Reagent Pills) */}
       <div className="lab-stage" style={{ padding: 10 }}>
-        <svg viewBox="0 0 800 436" role="img" aria-label={lang === 'zh' ? 'A2 有机合成全链路反应网络图' : 'A2 Organic Synthesis Route Map'}>
+        <svg
+          viewBox="0 0 960 540"
+          role="img"
+          aria-label={lang === 'zh' ? 'A2 有机合成全链路反应网络图' : 'A2 Organic Synthesis Route Map'}
+        >
           <defs>
             <marker id="sm-arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
               <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ink-faint)" />
@@ -738,145 +779,282 @@ export const OrganicSynthesisMap: React.FC = () => {
             </marker>
           </defs>
 
-          {/* Subtle zone captions */}
-          <text x="86" y="24" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-mono)" fontSize="10">
-            {lang === 'zh' ? '苯环直接取代 / 加成' : 'DIRECT ARENE PRODUCTS'}
-          </text>
-          <text x="560" y="24" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-mono)" fontSize="10">
-            {lang === 'zh' ? '羧酸 · 酰氯 · 酰胺分支' : 'CARBONYL · ACYL · AMIDE BRANCH'}
-          </text>
-          <text x="530" y="424" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-mono)" fontSize="10">
-            {lang === 'zh' ? '硝基 · 苯胺 · 重氮盐 · 偶氮染料分支' : 'NITRO · PHENYLAMINE · DIAZONIUM · AZO BRANCH'}
-          </text>
+          {/* LAYER 1: Subtle Zone Frames & Zone Caption Badges */}
+          <g aria-hidden="true">
+            {/* Zone 1: Direct Arene Products */}
+            <rect
+              x="10"
+              y="76"
+              width="152"
+              height="282"
+              rx="14"
+              fill="var(--bg-subtle)"
+              fillOpacity="0.55"
+              stroke="var(--rule)"
+              strokeWidth="1"
+              strokeDasharray="4 4"
+            />
+            <rect x="20" y="86" width="132" height="20" rx="10" fill="var(--bg-solid)" stroke="var(--rule)" strokeWidth="0.9" />
+            <text x="86" y="99.5" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-mono)" fontSize="9.2" fontWeight="600">
+              {lang === 'zh' ? '苯环直接取代 / 加成' : 'DIRECT ARENE'}
+            </text>
 
-          {/* Edges */}
-          {edgeGeometry.map(({ edge, d, midX, midY }) => {
-            const state = isEdgeHighlighted(edge);
-            const stroke =
-              state === 'active'
+            {/* Zone 2: Carbonyl · Acyl · Amide Branch */}
+            <rect
+              x="368"
+              y="14"
+              width="582"
+              height="254"
+              rx="14"
+              fill="var(--bg-subtle)"
+              fillOpacity="0.45"
+              stroke="var(--rule)"
+              strokeWidth="1"
+              strokeDasharray="4 4"
+            />
+            <rect x="380" y="23" width="212" height="20" rx="10" fill="var(--bg-solid)" stroke="var(--rule)" strokeWidth="0.9" />
+            <text x="486" y="36.5" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-mono)" fontSize="9.2" fontWeight="600">
+              {lang === 'zh' ? '羧酸 · 酰氯 · 酰胺分支' : 'CARBONYL · ACYL · AMIDE'}
+            </text>
+
+            {/* Zone 3: Nitro · Phenylamine · Diazonium · Azo Branch */}
+            <rect
+              x="302"
+              y="280"
+              width="648"
+              height="248"
+              rx="14"
+              fill="var(--bg-subtle)"
+              fillOpacity="0.45"
+              stroke="var(--rule)"
+              strokeWidth="1"
+              strokeDasharray="4 4"
+            />
+            <rect x="314" y="290" width="248" height="20" rx="10" fill="var(--bg-solid)" stroke="var(--rule)" strokeWidth="0.9" />
+            <text x="438" y="303.5" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-mono)" fontSize="9.2" fontWeight="600">
+              {lang === 'zh' ? '硝基 · 苯胺 · 重氮盐 · 偶氮染料分支' : 'NITRO · AMINE · DIAZONIUM · AZO'}
+            </text>
+          </g>
+
+          {/* LAYER 2: Dim & Related Edge Paths (Back Layer) */}
+          <g>
+            {edgeGeometry.map(({ edge, d }) => {
+              const state = isEdgeHighlighted(edge);
+              if (state === 'active' || state === 'solved') return null;
+              const stroke = state === 'related' ? 'var(--ink-secondary)' : 'var(--ink-faint)';
+              const marker = state === 'related' ? 'url(#sm-arr-rel)' : 'url(#sm-arr-dim)';
+              const strokeW = state === 'related' ? 1.85 : 1.3;
+              return (
+                <g
+                  key={edge.id}
+                  style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
+                  onClick={() => {
+                    if (mode === 'explore') {
+                      setSelectedEdgeId(edge.id);
+                      setSelectedNode(null);
+                    }
+                  }}
+                >
+                  <path d={d} fill="none" stroke="transparent" strokeWidth="16" />
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={stroke}
+                    strokeWidth={strokeW}
+                    strokeDasharray={state === 'dim' ? '3.5 3.5' : undefined}
+                    opacity={state === 'dim' ? 0.52 : 0.9}
+                    markerEnd={marker}
+                  />
+                </g>
+              );
+            })}
+          </g>
+
+          {/* LAYER 3: Active & Solved Highlighted Edge Paths */}
+          <g>
+            {edgeGeometry.map(({ edge, d }) => {
+              const state = isEdgeHighlighted(edge);
+              if (state !== 'active' && state !== 'solved') return null;
+              const stroke = state === 'active' ? 'var(--accent)' : 'var(--accent-ok)';
+              const marker = state === 'active' ? 'url(#sm-arr-act)' : 'url(#sm-arr-ok)';
+              return (
+                <g
+                  key={edge.id}
+                  style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
+                  onClick={() => {
+                    if (mode === 'explore') {
+                      setSelectedEdgeId(edge.id);
+                      setSelectedNode(null);
+                    }
+                  }}
+                >
+                  <path d={d} fill="none" stroke="transparent" strokeWidth="16" />
+                  <path
+                    className={state === 'active' ? 'gsap-active-edge' : undefined}
+                    d={d}
+                    fill="none"
+                    stroke={stroke}
+                    strokeWidth={2.7}
+                    strokeLinecap="round"
+                    markerEnd={marker}
+                  />
+                </g>
+              );
+            })}
+          </g>
+
+          {/* LAYER 4: All 13 Compound Node Cards (100% Opaque Solid Fills) */}
+          <g>
+            {NODES.map((node) => {
+              const state = isNodeHighlighted(node.id);
+              const isAct = state === 'active';
+              const isDim = state === 'dim';
+              const isHub = node.id === 'benzene';
+              const cardFill = isAct
+                ? 'color-mix(in srgb, var(--accent) 13%, var(--bg-solid))'
+                : 'var(--bg-solid)';
+              const cardStroke = isAct
                 ? 'var(--accent)'
-                : state === 'solved'
-                  ? 'var(--accent-ok)'
-                  : state === 'related'
-                    ? 'var(--ink-secondary)'
-                    : 'var(--ink-faint)';
-            const marker =
-              state === 'active'
-                ? 'url(#sm-arr-act)'
-                : state === 'solved'
-                  ? 'url(#sm-arr-ok)'
-                  : state === 'related'
-                    ? 'url(#sm-arr-rel)'
-                    : 'url(#sm-arr-dim)';
-            const strokeW = state === 'active' || state === 'solved' ? 2.6 : state === 'related' ? 1.8 : 1.25;
-
-            return (
-              <g
-                key={edge.id}
-                style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
-                onClick={() => {
-                  if (mode === 'explore') {
-                    setSelectedEdgeId(edge.id);
-                    setSelectedNode(null);
-                  }
-                }}
-              >
-                {/* Wide invisible hit target */}
-                <path d={d} fill="none" stroke="transparent" strokeWidth="14" />
-                {/* Visible arrow */}
-                <path
-                  className={state === 'active' ? 'gsap-active-edge' : undefined}
-                  d={d}
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={strokeW}
-                  strokeDasharray={state === 'dim' ? '3 3' : undefined}
-                  opacity={state === 'dim' ? 0.55 : 1}
-                  markerEnd={marker}
-                />
-                {/* Short reagent pill on active/solved edges */}
-                {(state === 'active' || state === 'solved') && (
-                  <g>
+                : isDim
+                  ? 'var(--rule)'
+                  : 'var(--rule-strong)';
+              return (
+                <g
+                  key={node.id}
+                  transform={`translate(${node.x - BOX_W / 2}, ${node.y - BOX_H / 2})`}
+                  style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
+                  onClick={() => {
+                    if (mode === 'explore') {
+                      setSelectedNode(node.id);
+                      const firstOut = EDGES.find((e) => e.from === node.id) ?? EDGES.find((e) => e.to === node.id);
+                      setSelectedEdgeId(firstOut?.id ?? null);
+                    }
+                  }}
+                >
+                  {!isDim && (
                     <rect
-                      x={midX - 50}
-                      y={midY - 10}
-                      width="100"
-                      height="18"
-                      rx="4"
-                      fill="var(--bg-elevated)"
-                      stroke={stroke}
-                      strokeWidth="1.1"
+                      x="0"
+                      y="2.5"
+                      width={BOX_W}
+                      height={BOX_H}
+                      rx="11"
+                      fill="#000000"
+                      opacity="0.065"
                     />
-                    <text
-                      x={midX}
-                      y={midY + 2.5}
-                      textAnchor="middle"
-                      fill={stroke}
-                      fontFamily="var(--font-mono)"
-                      fontSize="9.5"
-                      fontWeight="600"
-                    >
-                      {mode === 'challenge' && state === 'active' ? '???' : edge.shortLabel}
-                    </text>
-                  </g>
-                )}
-              </g>
-            );
-          })}
+                  )}
+                  <rect
+                    width={BOX_W}
+                    height={BOX_H}
+                    rx="11"
+                    fill={cardFill}
+                    stroke={cardStroke}
+                    strokeWidth={isAct ? 2.1 : isHub ? 1.7 : 1.3}
+                  />
+                  {/* Subtle top accent bar on active node */}
+                  {isAct && (
+                    <rect x="24" y="1" width={BOX_W - 48} height="2.4" rx="1.2" fill="var(--accent)" />
+                  )}
+                  <text
+                    x={BOX_W / 2}
+                    y="20"
+                    textAnchor="middle"
+                    fill={isAct ? 'var(--accent)' : 'var(--ink)'}
+                    fontFamily="var(--font-sans)"
+                    fontSize="11.5"
+                    fontWeight={isAct || isHub ? '700' : '600'}
+                    opacity={isDim ? 0.5 : 1}
+                  >
+                    {pick(node.name)}
+                  </text>
+                  <text
+                    x={BOX_W / 2}
+                    y="37"
+                    textAnchor="middle"
+                    fill={isAct ? 'var(--ink)' : 'var(--ink-secondary)'}
+                    fontFamily="var(--font-mono)"
+                    fontSize="10.4"
+                    fontWeight={isAct ? '600' : '500'}
+                    opacity={isDim ? 0.48 : 1}
+                  >
+                    {node.formula}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
 
-          {/* 13 Compound Nodes */}
-          {NODES.map((node) => {
-            const state = isNodeHighlighted(node.id);
-            const isAct = state === 'active';
-            const isDim = state === 'dim';
-            return (
-              <g
-                key={node.id}
-                transform={`translate(${node.x - BOX_W / 2}, ${node.y - BOX_H / 2})`}
-                style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
-                onClick={() => {
-                  if (mode === 'explore') {
-                    setSelectedNode(node.id);
-                    const firstOut = EDGES.find((e) => e.from === node.id) ?? EDGES.find((e) => e.to === node.id);
-                    setSelectedEdgeId(firstOut?.id ?? null);
-                  }
-                }}
-              >
-                <rect
-                  width={BOX_W}
-                  height={BOX_H}
-                  rx="7"
-                  fill={isAct ? 'var(--accent-soft)' : 'var(--bg-elevated)'}
-                  stroke={isAct ? 'var(--accent)' : isDim ? 'var(--rule)' : 'var(--rule-strong)'}
-                  strokeWidth={isAct ? 2.1 : 1.3}
-                  opacity={isDim ? 0.55 : 1}
-                />
-                <text
-                  x={BOX_W / 2}
-                  y="18"
-                  textAnchor="middle"
-                  fill={isAct ? 'var(--accent)' : 'var(--ink)'}
-                  fontFamily="var(--font-sans)"
-                  fontSize="11.2"
-                  fontWeight={isAct ? '700' : '600'}
-                  opacity={isDim ? 0.65 : 1}
+          {/* LAYER 5 (TOPMOST): Active & Solved Edge Reagent Pills (100% Opaque Capsules) */}
+          <g>
+            {edgeGeometry.map(({ edge, midX, midY, pillX, pillY }) => {
+              const state = isEdgeHighlighted(edge);
+              if (state !== 'active' && state !== 'solved') return null;
+              const labelText = mode === 'challenge' && state === 'active' ? '???' : edge.shortLabel;
+              const pillW = computePillWidth(labelText);
+              const pillH = 22;
+              const stroke = state === 'active' ? 'var(--accent)' : 'var(--accent-ok)';
+              const pillFill =
+                state === 'active'
+                  ? 'color-mix(in srgb, var(--accent) 9%, var(--bg-solid))'
+                  : 'color-mix(in srgb, var(--accent-ok) 10%, var(--bg-solid))';
+              const offsetDist = Math.hypot(pillX - midX, pillY - midY);
+
+              return (
+                <g
+                  key={`pill-${edge.id}`}
+                  style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
+                  onClick={() => {
+                    if (mode === 'explore') {
+                      setSelectedEdgeId(edge.id);
+                      setSelectedNode(null);
+                    }
+                  }}
                 >
-                  {pick(node.name)}
-                </text>
-                <text
-                  x={BOX_W / 2}
-                  y="34"
-                  textAnchor="middle"
-                  fill="var(--ink-secondary)"
-                  fontFamily="var(--font-mono)"
-                  fontSize="10.2"
-                  opacity={isDim ? 0.65 : 1}
-                >
-                  {node.formula}
-                </text>
-              </g>
-            );
-          })}
+                  {offsetDist > 20 && (
+                    <line
+                      x1={midX}
+                      y1={midY}
+                      x2={pillX}
+                      y2={pillY}
+                      stroke={stroke}
+                      strokeOpacity="0.45"
+                      strokeWidth="1.1"
+                      strokeDasharray="2.5 2.5"
+                    />
+                  )}
+                  <rect
+                    x={pillX - pillW / 2}
+                    y={pillY - pillH / 2 + 2}
+                    width={pillW}
+                    height={pillH}
+                    rx="11"
+                    fill="#000000"
+                    opacity="0.09"
+                  />
+                  <rect
+                    x={pillX - pillW / 2}
+                    y={pillY - pillH / 2}
+                    width={pillW}
+                    height={pillH}
+                    rx="11"
+                    fill={pillFill}
+                    stroke={stroke}
+                    strokeWidth="1.35"
+                  />
+                  <text
+                    x={pillX}
+                    y={pillY + 3.5}
+                    textAnchor="middle"
+                    fill={stroke}
+                    fontFamily="var(--font-mono)"
+                    fontSize="9.8"
+                    fontWeight="700"
+                  >
+                    {labelText}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
         </svg>
       </div>
 
@@ -910,18 +1088,7 @@ export const OrganicSynthesisMap: React.FC = () => {
                   <strong style={{ color: 'var(--ink)' }}>{lang === 'zh' ? '反应类型：' : 'Reaction Type: '}</strong>
                   <span style={{ color: 'var(--accent)' }}>{pick(selectedEdge.reactionType)}</span>
                 </div>
-                <div
-                  style={{
-                    marginTop: 4,
-                    padding: '7px 10px',
-                    borderRadius: 'var(--radius-xs)',
-                    background: 'var(--bg-elevated)',
-                    border: '1px solid var(--rule)',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '12.5px',
-                    color: 'var(--ink)',
-                  }}
-                >
+                <div className="lab-equation-box">
                   {selectedEdge.equation}
                 </div>
               </div>
@@ -1056,59 +1223,34 @@ export const OrganicSynthesisMap: React.FC = () => {
           </div>
 
           {/* Current Step Question */}
-          <div
-            style={{
-              padding: '12px 14px',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--bg-elevated)',
-              border: '1px solid var(--rule)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 10,
-            }}
-          >
+          <div className="lab-quiz-card">
             <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--ink)' }}>
               {lang === 'zh'
                 ? `第 ${challengeStep + 1}/${activeChallenge.steps.length} 步：选择将 ${NODE_MAP[activeStepObj.from].name.en} 转化为 ${NODE_MAP[activeStepObj.to].name.en} 的精确 CIE 试剂与条件：`
                 : `Step ${challengeStep + 1}/${activeChallenge.steps.length}: Select exact CIE reagents & conditions for ${NODE_MAP[activeStepObj.from].name.en} → ${NODE_MAP[activeStepObj.to].name.en}:`}
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
+            <div className="lab-option-grid">
               {activeStepObj.options.map((opt) => {
                 const isPicked = pickedOption === opt.id;
                 const isCorrect = opt.id === activeStepObj.correctOptionId;
                 const showResult = pickedOption !== null;
-                let borderCol = 'var(--rule)';
-                let bgCol = 'var(--bg-subtle)';
-                if (showResult && isPicked && isCorrect) {
-                  borderCol = 'var(--accent-ok)';
-                  bgCol = 'var(--accent-ok-soft)';
-                } else if (showResult && isPicked && !isCorrect) {
-                  borderCol = 'var(--accent-err)';
-                  bgCol = 'var(--accent-err-soft)';
-                }
+                const stateClass =
+                  showResult && isPicked && isCorrect
+                    ? ' is-correct'
+                    : showResult && isPicked && !isCorrect
+                      ? ' is-wrong'
+                      : '';
 
                 return (
                   <button
                     key={opt.id}
                     type="button"
+                    className={`lab-option-btn${stateClass}`}
                     onClick={() => handleChooseOption(opt.id)}
-                    style={{
-                      textAlign: 'left',
-                      padding: '9px 11px',
-                      borderRadius: 'var(--radius-xs)',
-                      border: `1.5px solid ${borderCol}`,
-                      background: bgCol,
-                      color: 'var(--ink)',
-                      fontSize: '12.5px',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 7,
-                    }}
                   >
-                    {showResult && isPicked && isCorrect && <CheckCircle2 size={15} color="var(--accent-ok)" />}
-                    {showResult && isPicked && !isCorrect && <XCircle size={15} color="var(--accent-err)" />}
+                    {showResult && isPicked && isCorrect && <CheckCircle2 size={15} color="var(--accent-ok)" style={{ flexShrink: 0 }} />}
+                    {showResult && isPicked && !isCorrect && <XCircle size={15} color="var(--accent-err)" style={{ flexShrink: 0 }} />}
                     <span>{pick(opt.label)}</span>
                   </button>
                 );
@@ -1117,21 +1259,7 @@ export const OrganicSynthesisMap: React.FC = () => {
 
             {pickedOption && (
               <div
-                style={{
-                  fontSize: '12.8px',
-                  padding: '8px 10px',
-                  borderRadius: 'var(--radius-xs)',
-                  background:
-                    pickedOption === activeStepObj.correctOptionId
-                      ? 'var(--accent-ok-soft)'
-                      : 'var(--accent-err-soft)',
-                  color: 'var(--ink)',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: 8,
-                }}
+                className={`lab-feedback-banner${pickedOption === activeStepObj.correctOptionId ? ' is-ok' : ' is-err'}`}
               >
                 <span>
                   <strong>
@@ -1162,7 +1290,7 @@ export const OrganicSynthesisMap: React.FC = () => {
             )}
 
             {allSolved && (
-              <div className="lab-caption" style={{ borderLeftColor: 'var(--accent-ok)' }}>
+              <div className="lab-caption is-ok">
                 <strong>{lang === 'zh' ? '路线通关！' : 'Route Completed! '}</strong>
                 {lang === 'zh'
                   ? '上方合成网络已全程高亮所有步骤，可切换下一条 Paper 4 挑战路线继续演练。'

@@ -1,5 +1,5 @@
 /* =========================================================
-   Precision Scientific Lab Instruments (Clean Content Layer)
+   Precision Scientific Lab Instruments (iOS 26 Glass Style)
    ========================================================= */
 
 .lab-frame {
@@ -7,10 +7,39 @@
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-lg);
-  box-shadow: var(--glass-inset), var(--glass-shadow);
+  box-shadow:
+    var(--glass-inset),
+    0 12px 32px -12px rgba(0, 0, 0, 0.09),
+    0 2px 8px -2px rgba(0, 0, 0, 0.045);
   overflow: hidden;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
+  contain: content;
+  transition: border-color var(--t-base) var(--ease-out);
+}
+
+html[data-theme="dark"] .lab-frame {
+  box-shadow:
+    var(--glass-inset),
+    0 16px 40px -12px rgba(0, 0, 0, 0.62),
+    0 2px 10px -2px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtle specular accent top hairline inside instrument frame */
+.lab-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto 24px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 42%, transparent) 24%,
+    color-mix(in srgb, var(--accent) 56%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 42%, transparent) 76%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
 }
 
 .lab-placeholder {
@@ -26,43 +55,57 @@
   font-size: 12.5px;
 }
 
+/* Tinted Translucent Crystal Instrument Header */
 .lab-header {
   position: relative;
-  padding: 20px 24px 18px;
+  padding: 20px 26px 18px;
+  border-bottom: 1px solid var(--rule);
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0) 100%
+    color-mix(in srgb, var(--accent) 4.8%, var(--bg-solid)) 0%,
+    color-mix(in srgb, var(--bg-solid) 94%, transparent) 100%
   );
-  border-bottom: 1px solid var(--rule);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 12px 18px;
 }
 
 html[data-theme="dark"] .lab-header {
   background: linear-gradient(
     180deg,
-    rgba(130, 185, 255, 0.06) 0%,
-    rgba(130, 185, 255, 0) 100%
+    color-mix(in srgb, var(--accent) 8%, var(--bg-solid)) 0%,
+    rgba(24, 24, 27, 0.92) 100%
   );
 }
 
 .lab-header-left {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lab-header-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .lab-kicker {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-solid));
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
   font-family: var(--font-mono);
   font-size: 10.5px;
-  letter-spacing: 0.09em;
+  font-weight: 650;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -73,40 +116,65 @@ html[data-theme="dark"] .lab-header {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.lab-header-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.lab-tag-chip {
+  font-family: var(--font-mono);
+  font-size: 10.6px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--glass-stroke);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .lab-title {
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-size: 20.5px;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.26;
   color: var(--ink);
 }
 
 .lab-subtitle {
-  font-size: 13.3px;
+  font-size: 13.4px;
   line-height: 1.58;
   color: var(--ink-secondary);
-  max-width: 68ch;
+  max-width: 72ch;
 }
 
 .lab-body {
-  padding: 22px 24px 24px;
+  padding: 22px 26px 26px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+.lab-body-inner {
+  will-change: transform, opacity;
+}
+
 .lab-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(248px, 0.92fr);
+  grid-template-columns: minmax(0, 1.48fr) minmax(252px, 0.92fr);
   gap: 20px;
   align-items: start;
 }
 
 .lab-split--balanced {
-  grid-template-columns: minmax(0, 1.35fr) minmax(248px, 0.95fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(252px, 0.95fr);
 }
 
 .lab-split--even {
@@ -122,28 +190,35 @@ svg g[role="button"]:focus-visible {
   outline-offset: 2px;
 }
 
-/* Precision Optical Bench Canvas with Subtle Coordinate Grid */
+/* Precision Neutral Architectural Drafting Stage */
 .lab-stage {
   position: relative;
   background-color: var(--bg-solid);
   background-image:
+    radial-gradient(ellipse 90% 80% at 50% 0%, color-mix(in srgb, var(--accent) 2.5%, transparent) 0%, transparent 72%),
     linear-gradient(to right, var(--glass-grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--glass-grid) 1px, transparent 1px),
     var(--glass-stage-bg);
-  background-size: 24px 24px, 24px 24px, 100% 100%;
-  border: 1px solid var(--glass-stroke);
+  background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100%;
+  border: 1px solid color-mix(in srgb, var(--rule-strong) 55%, var(--glass-stroke));
   border-radius: var(--radius-md);
   padding: 18px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    inset 0 2px 10px rgba(15, 38, 74, 0.04);
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 28px -18px rgba(0, 0, 0, 0.065),
+    0 1px 3px rgba(0, 0, 0, 0.03);
   overflow: hidden;
 }
 
 html[data-theme="dark"] .lab-stage {
+  background-image:
+    radial-gradient(ellipse 90% 80% at 50% 0%, color-mix(in srgb, var(--accent) 4.5%, transparent) 0%, transparent 72%),
+    linear-gradient(to right, var(--glass-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glass-grid) 1px, transparent 1px),
+    var(--glass-stage-bg);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 2px 16px rgba(0, 0, 0, 0.36);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 34px -14px rgba(0, 0, 0, 0.56);
 }
 
 .lab-stage svg {
@@ -158,16 +233,25 @@ html[data-theme="dark"] .lab-stage {
   gap: 14px;
 }
 
-/* Clean Control Pod */
+/* Native iOS 26 Grouped Control Pod */
 .lab-control-group {
-  background: var(--surface-subtle);
+  background: color-mix(in srgb, var(--bg-subtle) 65%, var(--bg-solid));
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-sm);
-  box-shadow: var(--glass-inset);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 3px rgba(0, 0, 0, 0.035);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+html[data-theme="dark"] .lab-control-group {
+  background: color-mix(in srgb, var(--bg-subtle) 58%, var(--bg-solid));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.24);
 }
 
 .lab-control-row {
@@ -180,13 +264,14 @@ html[data-theme="dark"] .lab-stage {
 
 .lab-control-label {
   color: var(--ink-secondary);
-  font-weight: 500;
+  font-weight: 550;
 }
 
 .lab-control-val {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12.6px;
-  font-weight: 600;
+  font-weight: 650;
   color: var(--ink);
 }
 
@@ -196,30 +281,39 @@ html[data-theme="dark"] .lab-stage {
   gap: 7px;
 }
 
-/* Tactile Pill Button */
+/* Tactile iOS 26 Liquid Glass Pill Button */
 .lab-pill {
   appearance: none;
   border: 1px solid var(--glass-stroke);
-  background: var(--surface-card-strong);
+  background: var(--glass-pill-bg);
   box-shadow: var(--glass-inset), var(--shadow-sm);
   color: var(--ink-secondary);
   font-size: 12.2px;
   font-family: var(--font-mono);
+  font-weight: 500;
   padding: 6px 13px;
   border-radius: 999px;
   white-space: nowrap;
-  transition: color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-spring), box-shadow var(--t-fast) var(--ease-out);
+  transition:
+    color var(--t-fast) var(--ease-out),
+    background var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-spring),
+    box-shadow var(--t-fast) var(--ease-out);
 }
 
 .lab-pill:hover:not(:disabled) {
-  border-color: var(--accent-border);
+  border-color: var(--rule-strong);
   color: var(--ink);
-  transform: translateY(-1px);
-  box-shadow: var(--glass-inset), var(--shadow-md);
+  transform: translateY(-1.5px);
+  box-shadow:
+    var(--glass-inset),
+    0 6px 16px -6px rgba(0, 0, 0, 0.12),
+    0 1.5px 4px rgba(0, 0, 0, 0.05);
 }
 
 .lab-pill:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: scale(0.955);
 }
 
 .lab-pill:disabled {
@@ -228,64 +322,378 @@ html[data-theme="dark"] .lab-stage {
 }
 
 .lab-pill.is-active {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 18%, var(--bg-solid) 82%), var(--accent-soft));
-  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, var(--bg-solid));
+  border-color: var(--accent-border);
   color: var(--accent);
-  font-weight: 600;
-  box-shadow: var(--glass-inset), 0 4px 14px var(--accent-soft);
+  font-weight: 650;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 3px 10px -4px color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
-/* Individual Frosted Glass Telemetry Readouts */
+html[data-theme="dark"] .lab-pill.is-active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg-solid));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 4px 12px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* Precision Telemetry Readout Tiles */
 .lab-readout-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 10px;
 }
 
 .lab-readout {
-  background: var(--glass-bg-strong);
+  background: var(--bg-solid);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-sm);
-  box-shadow: var(--glass-inset), var(--shadow-sm);
-  padding: 11px 13px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 8px -3px rgba(0, 0, 0, 0.06);
+  padding: 11px 14px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+html[data-theme="dark"] .lab-readout {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 12px -4px rgba(0, 0, 0, 0.42);
+}
+
+.lab-readout:hover {
+  border-color: var(--rule-strong);
 }
 
 .lab-readout-label {
   font-family: var(--font-mono);
   font-size: 10px;
+  font-weight: 600;
   color: var(--ink-muted);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.065em;
 }
 
 .lab-readout-val {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 650;
   color: var(--ink);
   letter-spacing: -0.02em;
 }
 
+/* Clean iOS Inset Note Caption with Floating Accent Indicator */
 .lab-caption {
-  font-size: 13.3px;
+  position: relative;
+  font-size: 13.2px;
   line-height: 1.64;
   color: var(--ink-secondary);
-  padding: 12px 15px;
+  padding: 12px 16px 12px 20px;
   border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  border: 1px solid var(--glass-stroke);
-  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 4.5%, var(--bg-solid));
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--glass-stroke));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
-/* Labs Hub Gallery */
+html[data-theme="dark"] .lab-caption {
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-solid));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.lab-caption::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.lab-caption.is-ok {
+  background: color-mix(in srgb, var(--accent-ok) 6%, var(--bg-solid));
+  border-color: color-mix(in srgb, var(--accent-ok) 24%, var(--glass-stroke));
+}
+
+.lab-caption.is-ok::before {
+  background: var(--accent-ok);
+}
+
+/* Reusable iOS 26 Equation & Interactive Challenge Sub-Cards inside Labs */
+.lab-equation-box {
+  margin-top: 4px;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-solid);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 3px rgba(0, 0, 0, 0.03);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+html[data-theme="dark"] .lab-equation-box {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.lab-quiz-card {
+  padding: 15px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-solid);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--glass-inset), var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.lab-option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 9px;
+}
+
+.lab-option-btn {
+  appearance: none;
+  text-align: left;
+  padding: 10px 13px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--glass-stroke);
+  background: var(--glass-pill-bg);
+  box-shadow: var(--glass-inset), var(--shadow-sm);
+  color: var(--ink);
+  font-size: 12.6px;
+  line-height: 1.45;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    border-color var(--t-fast) var(--ease-out),
+    background var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-spring),
+    box-shadow var(--t-fast) var(--ease-out);
+}
+
+.lab-option-btn:hover {
+  border-color: var(--rule-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--glass-inset), var(--shadow-md);
+}
+
+.lab-option-btn:active {
+  transform: scale(0.98);
+}
+
+.lab-option-btn.is-correct {
+  border-color: var(--accent-ok);
+  background: color-mix(in srgb, var(--accent-ok) 11%, var(--bg-solid));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-ok) 14%, transparent);
+}
+
+.lab-option-btn.is-wrong {
+  border-color: var(--accent-err);
+  background: color-mix(in srgb, var(--accent-err) 10%, var(--bg-solid));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-err) 14%, transparent);
+}
+
+.lab-feedback-banner {
+  font-size: 12.8px;
+  line-height: 1.56;
+  padding: 10px 13px;
+  border-radius: var(--radius-xs);
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lab-feedback-banner.is-ok {
+  background: color-mix(in srgb, var(--accent-ok) 11%, var(--bg-solid));
+  border: 1px solid color-mix(in srgb, var(--accent-ok) 32%, transparent);
+}
+
+.lab-feedback-banner.is-err {
+  background: color-mix(in srgb, var(--accent-err) 10%, var(--bg-solid));
+  border: 1px solid color-mix(in srgb, var(--accent-err) 32%, transparent);
+}
+
+/* =========================================================
+   Labs Hub Gallery & GSAP Sliding Liquid Glass Filter
+   ========================================================= */
+
+.lab-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: visible;
+  background: linear-gradient(
+    180deg,
+    rgba(120, 120, 134, 0.12) 0%,
+    rgba(120, 120, 134, 0.065) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(195%);
+  backdrop-filter: blur(14px) saturate(195%);
+  border: 0.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.68),
+    0 1px 5px rgba(0, 0, 0, 0.04);
+}
+
+html.dark .lab-segmented {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 2px 6px rgba(0, 0, 0, 0.36);
+}
+
+.lab-segmented-thumb {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  overflow: hidden;
+  contain: layout style;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.5) 52%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  border: 0.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.74),
+    0 3px 10px -2px rgba(0, 0, 0, 0.1),
+    0 0 0 0.5px rgba(0, 0, 0, 0.055);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.lab-segmented-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 1px 3px 50%;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+.lab-segmented-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    76% 145% at calc(50% + var(--glide-dir, 1) * 26%) 28%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.2) 48%,
+    transparent 76%
+  );
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.92),
+    inset 0 0 10px rgba(255, 255, 255, 0.35);
+  transition: opacity 150ms var(--ease-apple-out);
+  will-change: opacity;
+}
+
+html.dark .lab-segmented-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.23) 0%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
+    0 4px 14px -2px rgba(0, 0, 0, 0.52);
+}
+
+html.dark .lab-segmented-thumb::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+}
+
+html.dark .lab-segmented-thumb::after {
+  background: radial-gradient(
+    76% 145% at calc(50% + var(--glide-dir, 1) * 26%) 28%,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.1) 48%,
+    transparent 76%
+  );
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.36),
+    inset 0 0 12px rgba(255, 255, 255, 0.16);
+}
+
+.lab-segmented-thumb.is-gliding::after,
+.lab-segmented-thumb.is-pressed::after {
+  opacity: 1;
+}
+
+.lab-segmented-thumb.is-pressed:not(.is-gliding) {
+  scale: 1.04 1.1;
+  transition: scale 150ms var(--ease-apple-magnetic);
+}
+
+.lab-segmented .segmented-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.lab-segmented .segmented-btn.is-active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .labs-hub-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 34px;
 }
 
 .lab-hub-card {
@@ -294,24 +702,146 @@ html[data-theme="dark"] .lab-stage {
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
-  padding: 20px 22px;
+  box-shadow: var(--glass-inset), var(--glass-shadow);
+  padding: 19px 22px 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: transform var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), background var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+  gap: 9px;
+  contain: content;
+  transition:
+    transform var(--t-base) var(--ease-spring),
+    border-color var(--t-base) var(--ease-out),
+    background var(--t-base) var(--ease-out);
 }
 
 .lab-hub-card:hover {
-  border-color: var(--accent-border);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--rule-strong));
   transform: translateY(-3px);
-  box-shadow: var(--glass-shadow-float), var(--glass-inset);
+  box-shadow:
+    var(--glass-inset),
+    0 14px 32px -10px rgba(0, 0, 0, 0.12),
+    0 2px 8px -2px rgba(0, 0, 0, 0.05);
+}
+
+.lab-hub-card:active {
+  transform: scale(0.985);
 }
 
 .lab-hub-card.is-active {
-  border-color: var(--accent);
-  background: linear-gradient(145deg, var(--accent-soft), var(--glass-bg-strong));
-  box-shadow: var(--glass-shadow-float), var(--glass-inset);
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--accent) 5.5%, var(--bg-solid));
+  box-shadow:
+    var(--glass-inset),
+    0 0 0 2px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 12px 28px -10px color-mix(in srgb, var(--accent) 26%, rgba(0, 0, 0, 0.14));
+}
+
+html[data-theme="dark"] .lab-hub-card.is-active {
+  background: color-mix(in srgb, var(--accent) 9.5%, var(--bg-solid));
+}
+
+.lab-hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.lab-hub-ch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2.5px 9px 2.5px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--bg-solid));
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.lab-hub-ch-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.lab-hub-card.is-active .lab-hub-ch-dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.lab-hub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.lab-hub-tag {
+  font-family: var(--font-mono);
+  font-size: 10.4px;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 0.5px solid var(--glass-stroke);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.lab-hub-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.lab-hub-card-desc {
+  font-size: 13.1px;
+  color: var(--ink-secondary);
+  line-height: 1.56;
+}
+
+/* Floating Liquid Glass Quick-Jump Bar Above Active Lab Stage */
+.lab-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  padding: 9px 12px 9px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-stroke);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
+}
+
+.lab-stage-bar-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lab-stage-bar-title {
+  font-family: var(--font-display);
+  font-size: 13.8px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-stage-bar-btn {
+  padding: 6px 14px;
+  font-size: 12.6px;
 }
 
 @media (max-width: 860px) {
@@ -326,5 +856,10 @@ html[data-theme="dark"] .lab-stage {
   .lab-header,
   .lab-body {
     padding-inline: 16px;
+  }
+
+  .lab-stage-bar {
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
   }
 }

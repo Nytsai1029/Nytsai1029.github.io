@@ -1246,15 +1246,19 @@ export const BornHaberLab: React.FC = () => {
                   {isQuizTarget && !isSolved ? (
                     <g>
                       <rect
-                        x={midX - 72}
-                        y={lv.labelPos === 'below' ? lv.y + 4 : lv.y - 24}
-                        width={144}
-                        height={20}
-                        rx={4}
-                        fill={isSelectedQuiz ? 'var(--accent-soft)' : 'var(--bg-elevated)'}
+                        x={midX - 74}
+                        y={lv.labelPos === 'below' ? lv.y + 4 : lv.y - 25}
+                        width={148}
+                        height={21}
+                        rx={7}
+                        fill={
+                          isSelectedQuiz
+                            ? 'color-mix(in srgb, var(--accent) 14%, var(--bg-solid))'
+                            : 'var(--bg-solid)'
+                        }
                         stroke={isSelectedQuiz ? 'var(--accent)' : 'var(--rule-strong)'}
                         strokeDasharray={isSelectedQuiz ? undefined : '4 3'}
-                        strokeWidth={1.3}
+                        strokeWidth={1.35}
                       />
                       <text
                         x={midX}

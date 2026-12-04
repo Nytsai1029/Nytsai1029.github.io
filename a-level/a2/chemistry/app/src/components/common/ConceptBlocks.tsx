@@ -29,9 +29,20 @@ export const Callout: React.FC<{ data: CalloutBlockData }> = React.memo(({ data 
           <RichText text={pick(data.title)} />
         </span>
       </div>
-      <div className="callout-body">
-        <RichText text={pick(data.body)} />
-      </div>
+      {pick(data.body) && (
+        <div className="callout-body">
+          <RichText text={pick(data.body)} />
+        </div>
+      )}
+      {data.points && data.points.length > 0 && (
+        <ul className="scannable-list callout-points">
+          {data.points.map((pt, idx) => (
+            <li key={idx}>
+              <RichText text={pick(pt)} />
+            </li>
+          ))}
+        </ul>
+      )}
       {data.equationTex && <MathFormula tex={data.equationTex} display />}
     </div>
   );

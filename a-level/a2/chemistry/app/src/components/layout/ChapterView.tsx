@@ -1,12 +1,14 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, FileSpreadsheet } from 'lucide-react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Check, ChevronDown, FileSpreadsheet } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import type { ChapterData, SectionBlock } from '../../types/chemistry';
 import { useI18n } from '../../context/I18nContext';
-import { useStorage } from '../../context/StorageContext';
+import { useProgressStorage } from '../../context/StorageContext';
 import { RichText } from '../common/RichText';
 import { MathFormula } from '../common/MathFormula';
+import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
 import { DefinitionCard } from '../common/DefinitionCard';
 import { Callout, CausalFlow, CompareGrid, ConceptTable } from '../common/ConceptBlocks';
 import { ConceptDiagram } from '../common/ConceptDiagrams';
@@ -22,123 +24,343 @@ interface ChapterViewProps {
   navigate: (hash: string) => void;
 }
 
-const RAIL_BAR_BASE_HEIGHT = 28;
-
-// Isolated ScrollSpy + sticky TOC rail so scrolling across section boundaries
-// NEVER triggers a React re-render of the heavy article body or past-paper exam.
+// Isolated deterministic ScrollSpy + sticky TOC rail so scrolling across section
+// boundaries NEVER triggers a React re-render of the heavy article body or exam.
 const ChapterRail: React.FC<{
   chapter: ChapterData;
   completedSections: Record<string, boolean>;
   doneCount: number;
-  onScrollTo: (id: string) => void;
-}> = React.memo(({ chapter, completedSections, doneCount, onScrollTo }) => {
-  const { t, pick } = useI18n();
+}> = React.memo(({ chapter, completedSections, doneCount }) => {
+  const { t, pick, lang } = useI18n();
   const [activeId, setActiveId] = useState<string>(chapter.sections[0]?.id ?? 'past-paper');
+  const railWrapRef = useRef<HTMLDivElement | null>(null);
   const railListRef = useRef<HTMLUListElement | null>(null);
   const railBarRef = useRef<HTMLSpanElement | null>(null);
   const railReadyRef = useRef(false);
+  const prevYRef = useRef<number | null>(null);
+  const scrollLockRef = useRef<{ until: number; targetTop: number } | null>(null);
+  const lockTimerRef = useRef<number | null>(null);
+  const sectionOffsetsRef = useRef<{ id: string; top: number }[]>([]);
+  const docHeightRef = useRef<number>(0);
+
+  const sectionIds = useMemo(
+    () => [...chapter.sections.map((s) => s.id), 'past-paper'],
+    [chapter.sections]
+  );
+
+  // Measure section document offsets ONLY when layout/chapter/language changes (0 DOM reads on scroll)
+  const refreshOffsets = useCallback(() => {
+    const sy = window.scrollY;
+    const next: { id: string; top: number }[] = [];
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) next.push({ id, top: Math.round(el.getBoundingClientRect().top + sy) });
+    }
+    sectionOffsetsRef.current = next;
+    docHeightRef.current = document.documentElement.scrollHeight;
+  }, [sectionIds]);
+
+  const computeActiveId = useCallback(() => {
+    const offsets = sectionOffsetsRef.current;
+    if (!offsets.length) return sectionIds[0] ?? 'past-paper';
+    const sy = window.scrollY;
+    const atBottom = window.innerHeight + sy >= docHeightRef.current - 48;
+    if (atBottom && offsets[offsets.length - 1]?.id === 'past-paper') {
+      return 'past-paper';
+    }
+    const activationY = sy + (window.innerWidth <= 960 ? 156 : 128);
+    let current = offsets[0].id;
+    for (let i = 0; i < offsets.length; i += 1) {
+      if (offsets[i].top <= activationY) {
+        current = offsets[i].id;
+      } else {
+        break;
+      }
+    }
+    return current;
+  }, [sectionIds]);
 
   useEffect(() => {
     setActiveId(chapter.sections[0]?.id ?? 'past-paper');
     railReadyRef.current = false;
+    prevYRef.current = null;
+    scrollLockRef.current = null;
+    if (lockTimerRef.current !== null) {
+      window.clearTimeout(lockTimerRef.current);
+      lockTimerRef.current = null;
+    }
   }, [chapter.id, chapter.sections]);
 
   useEffect(() => {
-    const ids = [...chapter.sections.map((s) => s.id), 'past-paper'];
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (!els.length) return;
+    let rafId = 0;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+    const clearLock = () => {
+      scrollLockRef.current = null;
+      if (lockTimerRef.current !== null) {
+        window.clearTimeout(lockTimerRef.current);
+        lockTimerRef.current = null;
+      }
+    };
+
+    const syncActive = () => {
+      rafId = 0;
+      const lock = scrollLockRef.current;
+      if (lock) {
+        if (
+          performance.now() < lock.until &&
+          Math.abs(window.scrollY - lock.targetTop) > 8
+        ) {
+          return;
         }
-      },
-      { rootMargin: '-18% 0px -65% 0px', threshold: 0.02 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [chapter.id, chapter.sections]);
+        clearLock();
+      }
+      const next = computeActiveId();
+      setActiveId((prev) => (prev === next ? prev : next));
+    };
 
-  // GPU-composited y + scaleY glide (zero layout-triggering height animation)
+    const scheduleSync = () => {
+      if (!rafId) rafId = requestAnimationFrame(syncActive);
+    };
+
+    const onManualInput = () => {
+      if (scrollLockRef.current) {
+        clearLock();
+        scheduleSync();
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === 'PageDown' ||
+        e.key === 'PageUp' ||
+        e.key === 'ArrowDown' ||
+        e.key === 'ArrowUp' ||
+        e.key === 'Home' ||
+        e.key === 'End' ||
+        e.key === ' '
+      ) {
+        onManualInput();
+      }
+    };
+
+    const onScrollEnd = () => {
+      if (scrollLockRef.current) {
+        clearLock();
+        scheduleSync();
+      }
+    };
+
+    let measureRaf = 0;
+    const scheduleRefresh = () => {
+      if (measureRaf) return;
+      measureRaf = requestAnimationFrame(() => {
+        measureRaf = 0;
+        refreshOffsets();
+        scheduleSync();
+      });
+    };
+
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleRefresh) : null;
+    ro?.observe(document.documentElement);
+
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleRefresh, { passive: true });
+    window.addEventListener('wheel', onManualInput, { passive: true });
+    window.addEventListener('touchstart', onManualInput, { passive: true });
+    window.addEventListener('keydown', onKeyDown, { passive: true });
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
+    refreshOffsets();
+    scheduleSync();
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleRefresh);
+      window.removeEventListener('wheel', onManualInput);
+      window.removeEventListener('touchstart', onManualInput);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('scrollend', onScrollEnd);
+      if (rafId) cancelAnimationFrame(rafId);
+      if (measureRaf) cancelAnimationFrame(measureRaf);
+      clearLock();
+    };
+  }, [computeActiveId, refreshOffsets, lang]);
+
+  const handleSelectSection = useCallback(
+    (id: string) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      setActiveId(id);
+      const targetOffset = window.innerWidth <= 960 ? 144 : 92;
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const targetTop = Math.min(
+        maxScroll,
+        Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - targetOffset))
+      );
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (lockTimerRef.current !== null) {
+        window.clearTimeout(lockTimerRef.current);
+        lockTimerRef.current = null;
+      }
+      if (!reduceMotion) {
+        scrollLockRef.current = {
+          until: performance.now() + 950,
+          targetTop,
+        };
+        lockTimerRef.current = window.setTimeout(() => {
+          scrollLockRef.current = null;
+          lockTimerRef.current = null;
+          const settled = computeActiveId();
+          setActiveId((prev) => (prev === settled ? prev : settled));
+        }, 960);
+      } else {
+        scrollLockRef.current = null;
+      }
+      window.scrollTo({
+        top: targetTop,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+    },
+    [computeActiveId]
+  );
+
+  // Explicit y + height with elastic jelly squish preserves crisp border-radius on
+  // multi-line wrapped labels and stays aligned across language switches and font loads.
   useLayoutEffect(() => {
     const listEl = railListRef.current;
     const barEl = railBarRef.current;
-    if (!listEl || !barEl) return;
+    const wrapEl = railWrapRef.current;
+    if (!listEl || !barEl || !wrapEl) return;
 
-    const activeBtn = listEl.querySelector<HTMLButtonElement>('.rail-item-btn.is-active');
-    if (!activeBtn) {
-      gsap.set(barEl, { opacity: 0 });
-      return;
-    }
+    let cancelled = false;
 
-    const y = activeBtn.offsetTop + 4;
-    const scaleY = Math.max(18, activeBtn.offsetHeight - 8) / RAIL_BAR_BASE_HEIGHT;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!railReadyRef.current || reduce) {
-      gsap.set(barEl, { y, scaleY, opacity: 1 });
+    const measureOffsetTop = (btn: HTMLElement): number => {
+      let top = 0;
+      let node: HTMLElement | null = btn;
+      while (node && node !== wrapEl) {
+        top += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+      return top;
+    };
+
+    const syncBar = (animate: boolean) => {
+      if (cancelled) return;
+      const activeBtn = listEl.querySelector<HTMLButtonElement>('.rail-item-btn.is-active');
+      if (!activeBtn) {
+        gsap.set(barEl, { opacity: 0 });
+        return;
+      }
+
+      if (window.innerWidth <= 960) {
+        const btnLeft = activeBtn.offsetLeft;
+        const btnRight = btnLeft + activeBtn.offsetWidth;
+        const viewLeft = listEl.scrollLeft;
+        const viewRight = viewLeft + listEl.clientWidth;
+        if (btnLeft < viewLeft + 12 || btnRight > viewRight - 12) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          listEl.scrollTo({
+            left: Math.max(0, btnLeft - (listEl.clientWidth - activeBtn.offsetWidth) / 2),
+            behavior: reduce || !animate ? 'auto' : 'smooth',
+          });
+        }
+        return;
+      }
+
+      const y = measureOffsetTop(activeBtn);
+      const height = Math.max(30, activeBtn.offsetHeight);
+      const prevY = prevYRef.current;
+      const delta = prevY !== null ? y - prevY : 0;
+      prevYRef.current = y;
+
+      animateLiquidSelector(
+        barEl,
+        { y, height },
+        {
+          axis: 'y',
+          distance: Math.abs(delta),
+          direction: delta >= 0 ? 1 : -1,
+          immediate: !animate || !railReadyRef.current || prevY === null,
+        }
+      );
       railReadyRef.current = true;
-    } else {
-      gsap.to(barEl, {
-        y,
-        scaleY,
-        opacity: 1,
-        duration: 0.28,
-        ease: 'power3.out',
-        overwrite: 'auto',
-      });
-    }
-  }, [activeId, chapter.id]);
+    };
+
+    const unbindPress = bindLiquidPress(listEl, barEl);
+    syncBar(railReadyRef.current);
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => syncBar(false))
+        : null;
+    ro?.observe(listEl);
+
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) syncBar(false);
+    });
+
+    return () => {
+      cancelled = true;
+      unbindPress();
+      ro?.disconnect();
+      gsap.killTweensOf(barEl);
+    };
+  }, [activeId, chapter.id, lang]);
 
   return (
     <aside className="chapter-rail" aria-label={t('chapter.outline')}>
-      <div className="rail-label">
-        <span>{t('chapter.outline')}</span>
-        <span>
-          {doneCount}/{chapter.sections.length}
-        </span>
-      </div>
-      <div className="rail-list-wrap">
-        <span ref={railBarRef} className="rail-active-bar" aria-hidden="true" />
-        <ul ref={railListRef} className="rail-list">
-          {chapter.sections.map((sec) => {
-            const isDone = !!completedSections[`${chapter.id}:${sec.id}`];
-            return (
-              <li key={sec.id}>
-                <button
-                  type="button"
-                  className={`rail-item-btn${activeId === sec.id ? ' is-active' : ''}`}
-                  aria-current={activeId === sec.id ? 'location' : undefined}
-                  onClick={() => onScrollTo(sec.id)}
-                >
-                  <span className="rail-code">{sec.code}</span>
-                  <span>{pick(sec.title)}</span>
-                  <span className="rail-check">{isDone ? <Check size={13} aria-hidden="true" /> : null}</span>
-                </button>
-              </li>
-            );
-          })}
-          <li>
-            <button
-              type="button"
-              className={`rail-item-btn${activeId === 'past-paper' ? ' is-active' : ''}`}
-              aria-current={activeId === 'past-paper' ? 'location' : undefined}
-              onClick={() => onScrollTo('past-paper')}
-            >
-              <span className="rail-code">P4</span>
-              <span>{t('chapter.pastPaperNav')}</span>
-              <span className="rail-check" style={{ color: 'var(--accent)' }}>
-                <FileSpreadsheet size={13} aria-hidden="true" />
-              </span>
-            </button>
-          </li>
-        </ul>
-      </div>
+      <LiquidGlass
+        variant="clear"
+        className="chapter-rail-glass"
+        contentClassName="chapter-rail-inner"
+      >
+        <div className="rail-label">
+          <span>{t('chapter.outline')}</span>
+          <span className="rail-progress-pill">
+            {doneCount}/{chapter.sections.length}
+          </span>
+        </div>
+        <div ref={railWrapRef} className="rail-list-wrap">
+          <span ref={railBarRef} className="rail-active-bar" aria-hidden="true" />
+          <ul ref={railListRef} className="rail-list">
+            {chapter.sections.map((sec) => {
+              const isDone = !!completedSections[`${chapter.id}:${sec.id}`];
+              return (
+                <li key={sec.id}>
+                  <button
+                    type="button"
+                    className={`rail-item-btn${activeId === sec.id ? ' is-active' : ''}`}
+                    aria-current={activeId === sec.id ? 'location' : undefined}
+                    onClick={() => handleSelectSection(sec.id)}
+                  >
+                    <span className="rail-code">{sec.code}</span>
+                    <span>{pick(sec.title)}</span>
+                    <span className="rail-check">{isDone ? <Check size={13} aria-hidden="true" /> : null}</span>
+                  </button>
+                </li>
+              );
+            })}
+            <li>
+              <button
+                type="button"
+                className={`rail-item-btn${activeId === 'past-paper' ? ' is-active' : ''}`}
+                aria-current={activeId === 'past-paper' ? 'location' : undefined}
+                onClick={() => handleSelectSection('past-paper')}
+              >
+                <span className="rail-code">P4</span>
+                <span>{t('chapter.pastPaperNav')}</span>
+                <span className="rail-check" style={{ color: 'var(--accent)' }}>
+                  <FileSpreadsheet size={13} aria-hidden="true" />
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </LiquidGlass>
     </aside>
   );
 });
@@ -150,6 +372,38 @@ const StudySectionItem: React.FC<{
   onToggleDone: (sectionKey: string) => void;
 }> = React.memo(({ section, sectionKey, isDone, onToggleDone }) => {
   const { t, pick } = useI18n();
+  const checkBtnRef = useRef<HTMLButtonElement | null>(null);
+  const checkIconRef = useRef<HTMLSpanElement | null>(null);
+  const prevDoneRef = useRef(isDone);
+
+  useEffect(() => {
+    const wasDone = prevDoneRef.current;
+    prevDoneRef.current = isDone;
+    if (!isDone || wasDone) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const btn = checkBtnRef.current;
+    const icon = checkIconRef.current;
+    if (btn) {
+      gsap.killTweensOf(btn);
+      gsap.fromTo(
+        btn,
+        { scale: 0.9 },
+        { scale: 1, duration: 0.44, ease: 'elastic.out(1.12, 0.48)', clearProps: 'transform' }
+      );
+    }
+    if (icon) {
+      gsap.killTweensOf(icon);
+      gsap.fromTo(
+        icon,
+        { scale: 0.35, rotation: -24 },
+        { scale: 1, rotation: 0, duration: 0.44, ease: 'back.out(2.4)', clearProps: 'transform' }
+      );
+    }
+    return () => {
+      if (btn) gsap.killTweensOf(btn);
+      if (icon) gsap.killTweensOf(icon);
+    };
+  }, [isDone]);
 
   const renderBlock = (block: SectionBlock, idx: number) => {
     switch (block.type) {
@@ -261,12 +515,15 @@ const StudySectionItem: React.FC<{
           </p>
         </div>
         <button
+          ref={checkBtnRef}
           type="button"
           className={`complete-toggle-btn${isDone ? ' is-done' : ''}`}
           aria-pressed={isDone}
           onClick={() => onToggleDone(sectionKey)}
         >
-          <Check size={13} aria-hidden="true" />
+          <span ref={checkIconRef} className="complete-toggle-icon" aria-hidden="true">
+            <Check size={13} />
+          </span>
           <span>{isDone ? t('chapter.done') : t('chapter.markDone')}</span>
         </button>
       </div>
@@ -280,7 +537,7 @@ const StudySectionItem: React.FC<{
 
 export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) => {
   const { t, pick } = useI18n();
-  const { completedSections, toggleSectionComplete } = useStorage();
+  const { completedSections, toggleSectionComplete } = useProgressStorage();
   const [objectivesOpen, setObjectivesOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
@@ -344,11 +601,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
     { scope: containerRef, dependencies: [chapter.id], revertOnUpdate: true }
   );
 
-  const scrollToId = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   const doneCount = chapter.sections.filter((s) => completedSections[`${chapter.id}:${s.id}`]).length;
 
   return (
@@ -391,17 +643,24 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
               onClick={() => setObjectivesOpen((o) => !o)}
             >
               <span>{t('chapter.objectives', { n: chapter.syllabusObjectives.length })}</span>
-              {objectivesOpen ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+              <span className="objectives-chevron" aria-hidden="true">
+                <ChevronDown size={14} />
+              </span>
             </button>
-            {objectivesOpen && (
-              <ul className="objectives-list">
-                {chapter.syllabusObjectives.map((obj, idx) => (
-                  <li key={idx}>
-                    <RichText text={pick(obj)} />
-                  </li>
-                ))}
-              </ul>
-            )}
+            <div
+              className={`objectives-collapse${objectivesOpen ? ' is-open' : ''}`}
+              aria-hidden={!objectivesOpen}
+            >
+              <div className="objectives-collapse-inner">
+                <ul className="objectives-list">
+                  {chapter.syllabusObjectives.map((obj, idx) => (
+                    <li key={idx}>
+                      <RichText text={pick(obj)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </header>
 
@@ -410,7 +669,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
             chapter={chapter}
             completedSections={completedSections}
             doneCount={doneCount}
-            onScrollTo={scrollToId}
           />
 
           <div className="chapter-article">

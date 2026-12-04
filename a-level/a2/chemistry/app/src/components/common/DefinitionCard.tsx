@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import gsap from 'gsap';
 import type { DefinitionBlockData } from '../../types/chemistry';
 import { useI18n } from '../../context/I18nContext';
 import { MathFormula } from './MathFormula';
@@ -13,6 +14,74 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
   const { t, pick } = useI18n();
   const [masked, setMasked] = useState(false);
   const [revealedKeys, setRevealedKeys] = useState<Record<number, boolean>>({});
+  const [lastUnmaskedIdx, setLastUnmaskedIdx] = useState<number | null>(null);
+  const kwRefs = useRef<Record<number, HTMLSpanElement | null>>({});
+  const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
+  const enRef = useRef<HTMLParagraphElement | null>(null);
+
+  useLayoutEffect(() => {
+    if (lastUnmaskedIdx === null) return;
+    const el = kwRefs.current[lastUnmaskedIdx];
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    gsap.killTweensOf(el);
+    const isSingleLine = el.getClientRects().length <= 1;
+    if (isSingleLine) {
+      el.style.display = 'inline-block';
+      const tl = gsap.timeline();
+      tl.fromTo(
+        el,
+        { scale: 0.94, opacity: 0.6 },
+        { scale: 1.03, opacity: 1, duration: 0.14, ease: 'power2.out' }
+      ).to(el, {
+        scale: 1,
+        duration: 0.24,
+        ease: 'elastic.out(1, 0.58)',
+        clearProps: 'transform,opacity,display',
+      });
+    } else {
+      gsap.fromTo(
+        el,
+        { opacity: 0.55 },
+        { opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'opacity' }
+      );
+    }
+
+    return () => {
+      gsap.killTweensOf(el);
+      el.style.display = '';
+    };
+  }, [lastUnmaskedIdx]);
+
+  useEffect(() => {
+    return () => {
+      if (toggleBtnRef.current) gsap.killTweensOf(toggleBtnRef.current);
+      if (enRef.current) gsap.killTweensOf(enRef.current);
+    };
+  }, []);
+
+  const handleToggleMask = () => {
+    setMasked((m) => !m);
+    setRevealedKeys({});
+    setLastUnmaskedIdx(null);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (toggleBtnRef.current) {
+      gsap.killTweensOf(toggleBtnRef.current);
+      gsap.fromTo(
+        toggleBtnRef.current,
+        { scale: 0.9 },
+        { scale: 1, duration: 0.38, ease: 'elastic.out(1.08, 0.52)', clearProps: 'transform' }
+      );
+    }
+    if (enRef.current) {
+      gsap.killTweensOf(enRef.current);
+      gsap.fromTo(
+        enRef.current,
+        { opacity: 0.72 },
+        { opacity: 1, duration: 0.22, ease: 'power2.out', clearProps: 'opacity' }
+      );
+    }
+  };
 
   const renderHighlightedEnglish = () => {
     if (!data.keywords.length) return <RichText text={data.en} />;
@@ -36,7 +105,10 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
             key={idx}
             type="button"
             className="kw-highlight is-masked"
-            onClick={() => setRevealedKeys((prev) => ({ ...prev, [idx]: true }))}
+            onClick={() => {
+              setRevealedKeys((prev) => ({ ...prev, [idx]: true }));
+              setLastUnmaskedIdx(idx);
+            }}
             aria-label={t('def.clickReveal')}
             title={t('def.clickReveal')}
           >
@@ -45,7 +117,13 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
         );
       }
       return (
-        <span key={idx} className="kw-highlight">
+        <span
+          key={idx}
+          ref={(node) => {
+            kwRefs.current[idx] = node;
+          }}
+          className="kw-highlight"
+        >
           <RichText text={part} />
         </span>
       );
@@ -68,13 +146,11 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
         </div>
         {data.keywords.length > 0 && (
           <button
+            ref={toggleBtnRef}
             type="button"
             className={`exam-mini-btn${masked ? ' is-active' : ''}`}
             aria-pressed={masked}
-            onClick={() => {
-              setMasked((m) => !m);
-              setRevealedKeys({});
-            }}
+            onClick={handleToggleMask}
           >
             {masked ? <Eye size={13} /> : <EyeOff size={13} />}
             <span>{masked ? t('def.unmaskBtn') : t('def.maskBtn')}</span>
@@ -82,7 +158,7 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
         )}
       </div>
 
-      <p className="definition-en">{renderHighlightedEnglish()}</p>
+      <p ref={enRef} className="definition-en">{renderHighlightedEnglish()}</p>
       <p className="definition-zh">
         <RichText text={data.zh} />
       </p>

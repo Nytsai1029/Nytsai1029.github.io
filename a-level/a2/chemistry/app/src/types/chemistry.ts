@@ -91,6 +91,7 @@ export interface CalloutBlockData {
   variant: 'exam-tip' | 'trap' | 'mechanism' | 'key-rule';
   title: BilingualText;
   body: BilingualText;
+  points?: BilingualText[];
   equationTex?: string;
 }
 
@@ -147,11 +148,14 @@ export interface FormulaBandData {
 export type DiagramId =
   | 'lattice-charge-density'
   | 'hydration-shell'
+  | 'entropy-phase-steps'
   | 'gibbs-quadrants'
   | 'conjugate-proton-transfer'
   | 'buffer-reservoir'
+  | 'basic-buffer-and-exhaustion'
   | 'partition-funnel'
   | 'benzene-pi-orbitals'
+  | 'directing-resonance-pairing'
   | 'phenol-vs-benzene-activation'
   | 'zwitterion-optical-3d';
 

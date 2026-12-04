@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import { useI18n } from '../../context/I18nContext';
+import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
 
 gsap.registerPlugin(useGSAP);
 
@@ -20,14 +21,75 @@ const TITRATION_PATH =
   'M 56,204 C 86,192 126,184 164,177 C 188,172 199,164 205,132 C 211,96 220,76 248,68 C 276,61 304,58 326,56';
 
 export const HeroOrbitalVisual: React.FC = React.memo(() => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [mode, setMode] = useState<VisualMode>('orbital');
   const frameRef = useRef<HTMLDivElement | null>(null);
   const parallaxRef = useRef<SVGGElement | null>(null);
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+  const tabIndicatorRef = useRef<HTMLSpanElement | null>(null);
+  const tabReadyRef = useRef(false);
+  const tabPrevXRef = useRef<number | null>(null);
   const quickXRef = useRef<((v: number) => void) | null>(null);
   const quickYRef = useRef<((v: number) => void) | null>(null);
   const rectCacheRef = useRef<DOMRect | null>(null);
   const loopTweensRef = useRef<gsap.core.Tween[]>([]);
+
+  useLayoutEffect(() => {
+    const tabsEl = tabsRef.current;
+    const indEl = tabIndicatorRef.current;
+    if (!tabsEl || !indEl) return;
+
+    let cancelled = false;
+
+    const syncTab = (animate: boolean) => {
+      if (cancelled) return;
+      const activeTab = tabsEl.querySelector<HTMLButtonElement>('.hero-visual-tab.is-active');
+      if (!activeTab) {
+        gsap.set(indEl, { opacity: 0 });
+        tabPrevXRef.current = null;
+        return;
+      }
+      const x = activeTab.offsetLeft;
+      const y = activeTab.offsetTop;
+      const width = activeTab.offsetWidth;
+      const height = activeTab.offsetHeight;
+      const prevX = tabPrevXRef.current;
+      const delta = prevX !== null ? x - prevX : 0;
+      tabPrevXRef.current = x;
+
+      animateLiquidSelector(
+        indEl,
+        { x, y, width, height },
+        {
+          axis: 'x',
+          distance: Math.abs(delta),
+          direction: delta >= 0 ? 1 : -1,
+          immediate: !animate || !tabReadyRef.current || prevX === null,
+        }
+      );
+      tabReadyRef.current = true;
+    };
+
+    const unbindPress = bindLiquidPress(tabsEl, indEl);
+    syncTab(tabReadyRef.current);
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => syncTab(false))
+        : null;
+    ro?.observe(tabsEl);
+
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) syncTab(false);
+    });
+
+    return () => {
+      cancelled = true;
+      unbindPress();
+      ro?.disconnect();
+      gsap.killTweensOf(indEl);
+    };
+  }, [mode, lang]);
 
   useEffect(() => {
     const el = parallaxRef.current;
@@ -182,15 +244,18 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
           aria-label="Interactive A2 Chemistry schematic preview"
         >
           <defs>
-            <radialGradient id="coolFieldGlow" cx="50%" cy="48%" r="48%">
-              <stop offset="0%" stopColor="var(--accent-primary)" stopOpacity="0.16" />
-              <stop offset="70%" stopColor="var(--accent-primary)" stopOpacity="0.03" />
-              <stop offset="100%" stopColor="var(--accent-primary)" stopOpacity="0" />
-            </radialGradient>
+            <pattern id="heroMicroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path
+                d="M 24 0 L 0 0 0 24"
+                fill="none"
+                stroke="var(--glass-grid)"
+                strokeWidth="0.75"
+              />
+            </pattern>
           </defs>
 
-          {/* Subtle instrument coordinate frame */}
-          <rect x="0" y="0" width="360" height="270" fill="url(#coolFieldGlow)" />
+          {/* Clean architectural instrument coordinate frame */}
+          <rect x="0" y="0" width="360" height="270" rx="14" fill="url(#heroMicroGrid)" />
           <g stroke="var(--rule)" strokeWidth="0.75">
             <line x1="24" y1="24" x2="34" y2="24" />
             <line x1="24" y1="24" x2="24" y2="34" />
@@ -427,7 +492,13 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
       </LiquidGlass>
 
       <div className="hero-visual-bar">
-        <div className="hero-visual-tabs" role="tablist" aria-label="Chemistry schematic preview">
+        <div
+          ref={tabsRef}
+          className="hero-visual-tabs has-indicator"
+          role="tablist"
+          aria-label="Chemistry schematic preview"
+        >
+          <span ref={tabIndicatorRef} className="segmented-indicator" aria-hidden="true" />
           {modes.map((m) => (
             <button
               key={m.id}

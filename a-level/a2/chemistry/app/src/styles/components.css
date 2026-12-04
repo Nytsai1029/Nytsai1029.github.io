@@ -9,9 +9,9 @@
   padding: 0 1px;
   margin: 0;
   font: inherit;
-  font-weight: 450;
+  font-weight: 480;
   color: inherit;
-  border-bottom: 1px dotted color-mix(in srgb, var(--ink-muted) 44%, transparent);
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink-muted) 46%, transparent);
   border-radius: 3px 3px 0 0;
   cursor: pointer;
   transition: background-color var(--t-fast) var(--ease-out), border-bottom-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
@@ -26,7 +26,7 @@
 }
 
 .chem-term-static {
-  font-weight: 500;
+  font-weight: 550;
   color: var(--ink);
 }
 
@@ -46,25 +46,45 @@
 
 .term-popover.liquid-glass {
   --lg-radius: var(--radius-md);
-  --lg-blur: 6px;
-  --lg-saturate: 195%;
+  --lg-blur: 10px;
+  --lg-saturate: 215%;
   box-shadow: var(--shadow-popover);
 }
 
 html:not(.dark) .term-popover.liquid-glass > .liquid-glass-tint {
   background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(244, 249, 255, 0.66) 100%
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(252, 252, 254, 0.46) 100%
   );
 }
 
 html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   background: linear-gradient(
-    165deg,
-    rgba(22, 34, 54, 0.78) 0%,
-    rgba(13, 21, 35, 0.7) 100%
+    180deg,
+    rgba(36, 36, 40, 0.46) 0%,
+    rgba(22, 22, 26, 0.36) 100%
   );
+}
+
+html:not(.dark) .term-popover.liquid-glass > .liquid-glass-shine {
+  --lg-rim-lit: 1;
+  --lg-rim-dark: 0.2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 18px 24px -14px rgba(255, 255, 255, 0.92),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.65);
+}
+
+html.dark .term-popover.liquid-glass > .liquid-glass-shine {
+  --lg-rim-lit: 0.64;
+  --lg-rim-dark: 0.46;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 18px 24px -14px rgba(255, 255, 255, 0.28),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
 }
 
 .term-popover-inner {
@@ -82,9 +102,10 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 }
 
 .term-popover-en {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
   line-height: 1.24;
   color: var(--ink);
 }
@@ -101,7 +122,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   font-size: 11.5px;
   color: var(--ink-secondary);
   background: var(--bg-subtle);
-  border: 1px solid var(--glass-stroke);
+  border: 0.5px solid var(--glass-stroke);
   padding: 2px 8px;
   border-radius: 999px;
   margin-left: 8px;
@@ -119,8 +140,8 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   line-height: 1.58;
   color: var(--ink);
   background: var(--bg-subtle);
-  border-left: 2.5px solid var(--accent);
-  padding: 8px 11px;
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
   border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
 }
 
@@ -135,7 +156,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 }
 
 /* =========================================================
-   Editorial Prose, Formula Bands, Booktabs Tables
+   Prose, Formula Tiles, Tables & iOS 26 Glass Content Cards
    ========================================================= */
 
 .prose-block {
@@ -146,16 +167,16 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 }
 
 .prose-block h3 {
-  font-family: var(--font-serif);
-  font-size: 20.5px;
-  font-weight: 500;
-  letter-spacing: -0.014em;
+  font-family: var(--font-display);
+  font-size: 19.5px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
   margin-top: 4px;
 }
 
 .prose-block p {
-  font-size: 15.5px;
-  line-height: 1.8;
+  font-size: 15.3px;
+  line-height: 1.78;
   color: var(--ink);
 }
 
@@ -172,8 +193,8 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .scannable-list li {
   position: relative;
   padding-left: 18px;
-  font-size: 14.8px;
-  line-height: 1.72;
+  font-size: 14.6px;
+  line-height: 1.7;
   color: var(--ink);
 }
 
@@ -190,10 +211,11 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 
 .prose-takeaway {
   margin-top: 4px;
-  padding: 10px 14px;
+  padding: 11px 15px;
   border-radius: var(--radius-xs);
   background: var(--accent-soft);
-  border-left: 2.5px solid var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-left: 3px solid var(--accent);
   font-size: 13.8px;
   line-height: 1.62;
   color: var(--ink);
@@ -207,10 +229,10 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 }
 
 .compare-heading {
-  font-family: var(--font-serif);
-  font-size: 19.5px;
-  font-weight: 500;
-  letter-spacing: -0.012em;
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
 }
 
 .compare-grid {
@@ -222,12 +244,21 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-top: 2.5px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 16px 18px;
-  box-shadow: var(--glass-inset), var(--shadow-sm);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition:
+    transform 340ms var(--ease-apple-magnetic),
+    box-shadow 280ms var(--ease-apple-out),
+    border-color var(--t-fast) var(--ease-apple-out);
+}
+
+.compare-col:hover {
+  transform: translateY(-2.5px);
+  box-shadow: var(--glass-inset), var(--shadow-md);
 }
 
 .compare-col.is-cool {
@@ -243,9 +274,10 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 }
 
 .compare-col-title {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.014em;
   color: var(--ink);
 }
 
@@ -266,6 +298,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .flow-heading {
   font-family: var(--font-mono);
   font-size: 11.5px;
+  font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -280,14 +313,24 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 
 .flow-node {
   flex: 1 1 140px;
-  background: var(--glass-bg);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  box-shadow: var(--glass-inset);
+  padding: 13px 15px;
+  box-shadow: var(--glass-inset), var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 4px;
+  transition:
+    transform 320ms var(--ease-apple-magnetic),
+    box-shadow 260ms var(--ease-apple-out),
+    border-color var(--t-fast) var(--ease-apple-out);
+}
+
+.flow-node:hover {
+  transform: translateY(-2.5px) scale(1.012);
+  border-color: var(--rule-strong);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
 }
 
 .flow-node-index {
@@ -299,7 +342,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 
 .flow-node-label {
   font-size: 13.6px;
-  font-weight: 550;
+  font-weight: 600;
   line-height: 1.45;
   color: var(--ink);
 }
@@ -314,8 +357,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
-  opacity: 0.7;
+  color: var(--ink-muted);
   flex-shrink: 0;
 }
 
@@ -329,17 +371,28 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   position: relative;
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--glass-inset), var(--shadow-sm);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  transition:
+    transform 340ms var(--ease-apple-magnetic),
+    box-shadow 280ms var(--ease-apple-out),
+    border-color var(--t-fast) var(--ease-apple-out);
+}
+
+.formula-tile:hover {
+  transform: translateY(-2.5px);
+  border-color: var(--rule-strong);
+  box-shadow: var(--glass-inset), var(--shadow-md);
 }
 
 .formula-tile-label {
   font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -353,6 +406,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .formula-tile-units {
   font-family: var(--font-mono);
   font-size: 11.5px;
+  font-weight: 500;
   color: var(--accent);
 }
 
@@ -367,13 +421,13 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   position: relative;
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
-  border-left: 3px solid var(--accent);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  contain: content;
 }
 
 .definition-head {
@@ -394,21 +448,26 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .definition-badge {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 .definition-term {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
 .definition-en {
   font-size: 15px;
-  line-height: 1.74;
+  line-height: 1.72;
   color: var(--ink);
 }
 
@@ -426,21 +485,24 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .kw-highlight {
   background: var(--accent-soft);
   color: var(--ink);
-  padding: 1px 5px;
-  border-radius: 5px;
-  font-weight: 550;
-  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition:
+    background-color var(--t-fast) var(--ease-apple-out),
+    color var(--t-fast) var(--ease-apple-out),
+    transform 280ms var(--ease-apple-magnetic);
 }
 
 .kw-highlight.is-masked {
   appearance: none;
   font: inherit;
-  font-weight: 550;
+  font-weight: 600;
   color: transparent;
   background: var(--bg-recessed);
   border: 1px dashed var(--border-control);
-  border-radius: 5px;
-  padding: 0 5px;
+  border-radius: 6px;
+  padding: 0 6px;
   user-select: none;
   cursor: pointer;
 }
@@ -449,6 +511,11 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .kw-highlight.is-masked:focus-visible {
   background: var(--accent-soft);
   border-color: var(--accent);
+  transform: scale(1.03);
+}
+
+.kw-highlight.is-masked:active {
+  transform: scale(0.94);
 }
 
 .definition-zh {
@@ -474,14 +541,14 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   color: var(--ink-secondary);
 }
 
-/* Callout — Clean Tinted Content Accent Wash */
+/* Callout — Clean Apple Inset Surface with Semantic Accent */
 .callout {
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   border: 1px solid var(--glass-stroke);
   border-left: 3px solid var(--accent);
-  padding: 15px 19px;
-  background: var(--surface-card);
-  box-shadow: var(--glass-inset);
+  padding: 16px 20px;
+  background: var(--surface-card-strong);
+  box-shadow: var(--glass-inset), var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -489,22 +556,22 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 
 .callout.is-trap {
   border-left-color: var(--accent-err);
-  background: var(--accent-err-soft);
+  background: color-mix(in srgb, var(--accent-err) 5%, var(--bg-solid));
 }
 
 .callout.is-exam-tip {
   border-left-color: var(--accent-primary);
-  background: var(--accent-primary-soft);
+  background: color-mix(in srgb, var(--accent-primary) 5%, var(--bg-solid));
 }
 
 .callout.is-mechanism {
   border-left-color: var(--accent-organic);
-  background: var(--accent-organic-soft);
+  background: color-mix(in srgb, var(--accent-organic) 5%, var(--bg-solid));
 }
 
 .callout.is-key-rule {
   border-left-color: var(--accent);
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg-solid));
 }
 
 .callout-title {
@@ -525,7 +592,38 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   color: var(--ink);
 }
 
-/* Academic Booktabs Concept Table */
+.callout-points {
+  margin-top: 2px;
+  gap: 7px;
+}
+
+.callout-points li {
+  font-size: 13.9px;
+  line-height: 1.66;
+  padding-left: 16px;
+}
+
+.callout-points li::before {
+  top: 0.68em;
+}
+
+.callout.is-trap .callout-points li::before {
+  background: var(--accent-err);
+}
+
+.callout.is-exam-tip .callout-points li::before {
+  background: var(--accent-primary);
+}
+
+.callout.is-mechanism .callout-points li::before {
+  background: var(--accent-organic);
+}
+
+.callout.is-key-rule .callout-points li::before {
+  background: var(--accent);
+}
+
+/* Clean Rounded Concept Table */
 .concept-table-wrap {
   overflow: hidden;
 }
@@ -534,15 +632,17 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   padding-bottom: 10px;
   font-family: var(--font-mono);
   font-size: 11.5px;
+  font-weight: 500;
   letter-spacing: 0.03em;
   color: var(--ink-muted);
 }
 
 .concept-table-scroll {
   overflow-x: auto;
-  border-top: 1.5px solid var(--rule-strong);
-  border-bottom: 1.5px solid var(--rule-strong);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-md);
   background: var(--surface-card-strong);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
 }
 
 .concept-table {
@@ -553,7 +653,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 
 .concept-table th,
 .concept-table td {
-  padding: 11px 14px;
+  padding: 12px 15px;
   text-align: left;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
@@ -568,7 +668,8 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   font-size: 11.5px;
   color: var(--ink-secondary);
   font-weight: 600;
-  border-bottom: 1px solid var(--rule-strong);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--rule);
 }
 
 /* Worked Example */
@@ -577,8 +678,9 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   overflow: hidden;
+  contain: content;
 }
 
 .worked-head {
@@ -593,15 +695,17 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .worked-label {
   font-family: var(--font-mono);
   font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .worked-title {
-  font-family: var(--font-serif);
-  font-size: 18.5px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   margin-top: 2px;
 }
 
@@ -629,7 +733,6 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   gap: 14px;
   padding: 14px 0;
   border-bottom: 1px solid var(--rule);
-  animation: panelReveal 220ms var(--ease-out);
 }
 
 .worked-step-num {
@@ -659,7 +762,6 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   border-left: 3px solid var(--accent-ok);
   font-size: 14px;
   font-weight: 500;
-  animation: panelReveal 220ms var(--ease-out);
 }
 
 /* Mini Checkpoint */
@@ -668,16 +770,18 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  contain: content;
 }
 
 .checkpoint-eyebrow {
   font-family: var(--font-mono);
   font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -685,8 +789,8 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 
 .checkpoint-q {
   font-size: 15.2px;
-  font-weight: 500;
-  line-height: 1.66;
+  font-weight: 550;
+  line-height: 1.64;
 }
 
 .checkpoint-options {
@@ -698,14 +802,18 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .checkpoint-opt {
   appearance: none;
   text-align: left;
-  background: var(--glass-bg);
+  background: var(--glass-pill-bg);
   border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-inset);
+  box-shadow: var(--glass-inset), var(--shadow-sm);
   border-radius: var(--radius-sm);
-  padding: 11px 14px;
+  padding: 12px 15px;
   font-size: 13.8px;
   line-height: 1.52;
-  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-spring);
+  transition:
+    background var(--t-fast) var(--ease-apple-out),
+    border-color var(--t-fast) var(--ease-apple-out),
+    box-shadow var(--t-fast) var(--ease-apple-out),
+    transform 320ms var(--ease-apple-magnetic);
   display: flex;
   align-items: baseline;
   gap: 9px;
@@ -719,12 +827,15 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 }
 
 .checkpoint-opt:hover:not(:disabled) {
-  border-color: var(--accent-border);
-  background: var(--bg-elevated);
+  border-color: var(--rule-strong);
+  background: var(--bg-solid);
+  transform: translateY(-1.5px) scale(1.01);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
 }
 
 .checkpoint-opt:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.975);
+  transition-duration: 100ms;
 }
 
 .checkpoint-opt.is-correct {
@@ -740,6 +851,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .checkpoint-opt-key {
   font-family: var(--font-mono);
   font-size: 11.5px;
+  font-weight: 600;
   color: var(--ink-muted);
   flex-shrink: 0;
 }
@@ -751,14 +863,13 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   border-radius: var(--radius-xs);
   background: var(--bg-subtle);
   border-left: 3px solid var(--accent-ok);
-  animation: panelReveal 220ms var(--ease-out);
 }
 
 .checkpoint-feedback.is-wrong {
   border-left-color: var(--accent-err);
 }
 
-/* Glossary Page */
+/* Glossary Page — iOS 26 Liquid Glass Search & Segmented Filter */
 .glossary-controls {
   display: flex;
   flex-wrap: wrap;
@@ -767,29 +878,61 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   align-items: center;
 }
 
+.search-glass.liquid-glass {
+  flex: 1;
+  min-width: 250px;
+  --lg-radius: 999px;
+  --lg-blur: 10px;
+  --lg-saturate: 210%;
+  border-radius: 999px;
+  box-shadow: var(--glass-shadow);
+  cursor: default;
+}
+
+@supports (corner-shape: round) {
+  .search-glass.liquid-glass,
+  .search-glass.liquid-glass > .liquid-glass-shine,
+  .search-glass.liquid-glass > .liquid-glass-shine::before {
+    corner-shape: round;
+  }
+}
+
 .search-wrap {
   position: relative;
-  flex: 1;
-  min-width: 240px;
+  width: 100%;
   display: flex;
   align-items: center;
 }
 
+.search-icon {
+  position: absolute;
+  left: 15px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
 .search-input {
   width: 100%;
-  height: 40px;
-  padding: 0 36px 0 16px;
-  border: 1px solid var(--glass-stroke);
+  height: 42px;
+  padding: 0 38px 0 40px;
+  border: none;
   border-radius: 999px;
-  background: var(--surface-card-strong);
-  box-shadow: var(--glass-inset), var(--shadow-sm);
+  background: transparent;
   font-size: 14px;
-  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+  color: var(--ink);
+  cursor: text;
+}
+
+.search-input::placeholder {
+  color: var(--ink-muted);
 }
 
 .search-input:focus {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+  outline: none;
+}
+
+.search-glass.liquid-glass:focus-within {
+  box-shadow: 0 0 0 2px var(--accent-primary-border), var(--glass-shadow);
 }
 
 .search-clear-btn {
@@ -823,19 +966,22 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 9px;
+  contain: content;
   content-visibility: auto;
   contain-intrinsic-size: auto 190px;
-  transition: border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  transition:
+    border-color var(--t-fast) var(--ease-apple-out),
+    transform 320ms var(--ease-apple-magnetic);
 }
 
 .glossary-card:hover {
-  border-color: var(--accent-primary-border);
-  transform: translateY(-2px);
+  border-color: var(--rule-strong);
+  transform: translateY(-3px) scale(1.008);
 }
 
 /* Inline Vector Scientific Concept Diagrams */
@@ -844,14 +990,13 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
   background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   overflow: hidden;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 340px;
+  contain: content;
 }
 
 .diagram-head {
-  padding: 13px 18px 11px;
+  padding: 14px 18px 12px;
   border-bottom: 1px solid var(--rule);
   display: flex;
   align-items: baseline;
@@ -863,15 +1008,17 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 .diagram-kicker {
   font-family: var(--font-mono);
   font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .diagram-title {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
@@ -892,7 +1039,7 @@ html.dark .term-popover.liquid-glass > .liquid-glass-tint {
 }
 
 .diagram-caption {
-  padding: 11px 18px;
+  padding: 12px 18px;
   border-top: 1px solid var(--rule);
   font-size: 13px;
   line-height: 1.6;

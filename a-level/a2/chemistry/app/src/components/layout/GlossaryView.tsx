@@ -1,11 +1,14 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
-import { Bookmark, X } from 'lucide-react';
+import React, { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Bookmark, Search, X } from 'lucide-react';
+import gsap from 'gsap';
+import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import { useGlossaryActions } from '../../context/GlossaryContext';
 import { useI18n } from '../../context/I18nContext';
-import { useStorage } from '../../context/StorageContext';
+import { useBookmarksStorage } from '../../context/StorageContext';
 import type { GlossaryTerm } from '../../types/chemistry';
 import { MathFormula } from '../common/MathFormula';
 import { RichText } from '../common/RichText';
+import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
 
 interface GlossaryViewProps {
   navigate: (hash: string) => void;
@@ -17,6 +20,21 @@ const GlossaryCard: React.FC<{
   onToggleBookmark: (id: string) => void;
 }> = React.memo(({ term, saved, onToggleBookmark }) => {
   const { t, pick } = useI18n();
+  const bookmarkBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleBookmarkClick = () => {
+    onToggleBookmark(term.id);
+    const btn = bookmarkBtnRef.current;
+    if (btn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.killTweensOf(btn);
+      gsap.fromTo(
+        btn,
+        { scale: 0.84 },
+        { scale: 1, duration: 0.4, ease: 'elastic.out(1.15, 0.5)', clearProps: 'transform' }
+      );
+    }
+  };
+
   return (
     <article className="glossary-card">
       <div className="term-popover-head">
@@ -32,10 +50,11 @@ const GlossaryCard: React.FC<{
           <div className="term-popover-zh">{term.zh}</div>
         </div>
         <button
+          ref={bookmarkBtnRef}
           type="button"
           className={`exam-mini-btn${saved ? ' is-active' : ''}`}
           aria-pressed={saved}
-          onClick={() => onToggleBookmark(term.id)}
+          onClick={handleBookmarkClick}
           title={saved ? t('term.bookmarked') : t('term.bookmark')}
           aria-label={saved ? `${t('term.bookmarked')}: ${term.en}` : `${t('term.bookmark')}: ${term.en}`}
         >
@@ -57,11 +76,72 @@ const GlossaryCard: React.FC<{
 
 export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
   const { allTerms } = useGlossaryActions();
-  const { t } = useI18n();
-  const { isBookmarked, toggleBookmark } = useStorage();
+  const { t, lang } = useI18n();
+  const { isBookmarked, toggleBookmark } = useBookmarksStorage();
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [filter, setFilter] = useState<'all' | '13' | '14' | '15' | 'bookmarked'>('all');
+  const segRef = useRef<HTMLDivElement | null>(null);
+  const segIndicatorRef = useRef<HTMLSpanElement | null>(null);
+  const segReadyRef = useRef(false);
+  const segPrevXRef = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const groupEl = segRef.current;
+    const indEl = segIndicatorRef.current;
+    if (!groupEl || !indEl) return;
+
+    let cancelled = false;
+
+    const syncIndicator = (animate: boolean) => {
+      if (cancelled) return;
+      const activeBtn = groupEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
+      if (!activeBtn) {
+        gsap.set(indEl, { opacity: 0 });
+        segPrevXRef.current = null;
+        return;
+      }
+      const x = activeBtn.offsetLeft;
+      const y = activeBtn.offsetTop;
+      const width = activeBtn.offsetWidth;
+      const height = activeBtn.offsetHeight;
+      const prevX = segPrevXRef.current;
+      const delta = prevX !== null ? x - prevX : 0;
+      segPrevXRef.current = x;
+
+      animateLiquidSelector(
+        indEl,
+        { x, y, width, height },
+        {
+          axis: 'x',
+          distance: Math.abs(delta),
+          direction: delta >= 0 ? 1 : -1,
+          immediate: !animate || !segReadyRef.current || prevX === null,
+        }
+      );
+      segReadyRef.current = true;
+    };
+
+    const unbindPress = bindLiquidPress(groupEl, indEl);
+    syncIndicator(segReadyRef.current);
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => syncIndicator(false))
+        : null;
+    ro?.observe(groupEl);
+
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) syncIndicator(false);
+    });
+
+    return () => {
+      cancelled = true;
+      unbindPress();
+      ro?.disconnect();
+      gsap.killTweensOf(indEl);
+    };
+  }, [filter, lang]);
 
   // Pre-build lowercase search haystacks once when glossary loads
   const indexedTerms = useMemo(
@@ -103,7 +183,13 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
       </header>
 
       <div className="glossary-controls">
-        <div className="search-wrap">
+        <LiquidGlass
+          interactive
+          variant="clear"
+          className="search-glass"
+          contentClassName="search-wrap"
+        >
+          <Search size={15} className="search-icon" aria-hidden="true" />
           <input
             type="search"
             className="search-input"
@@ -123,8 +209,14 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
               <X size={14} aria-hidden="true" />
             </button>
           )}
-        </div>
-        <div className="lab-preset-row">
+        </LiquidGlass>
+        <div
+          ref={segRef}
+          className="segmented-control has-indicator"
+          role="group"
+          aria-label={t('glossary.title')}
+        >
+          <span ref={segIndicatorRef} className="segmented-indicator" aria-hidden="true" />
           {(
             [
               ['all', t('glossary.all')],
@@ -138,7 +230,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
               key={val}
               type="button"
               aria-pressed={filter === val}
-              className={`lab-pill${filter === val ? ' is-active' : ''}`}
+              className={`segmented-btn${filter === val ? ' is-active' : ''}`}
               onClick={() => setFilter(val)}
             >
               {label}

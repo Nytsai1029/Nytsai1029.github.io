@@ -44,9 +44,9 @@
 }
 
 .exam-board-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-exam-serif);
   font-size: clamp(22px, 3vw, 28px);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--paper-ink);
   margin-top: 4px;
 }
@@ -91,29 +91,92 @@
   color: var(--accent-err);
 }
 
-.exam-sticky-bar {
+.exam-sticky-wrap {
   position: sticky;
   top: calc(var(--nav-h) + 4px);
   z-index: 35;
-  background: var(--glass-island-bg);
-  backdrop-filter: blur(4px) saturate(195%) brightness(1.04);
-  -webkit-backdrop-filter: blur(4px) saturate(195%) brightness(1.04);
-  border: 1px solid var(--glass-border);
+  animation: panelReveal 200ms var(--ease-out);
+}
+
+.exam-sticky-bar.liquid-glass {
+  --lg-radius: 999px;
+  --lg-blur: 10px;
+  --lg-saturate: 210%;
   border-radius: 999px;
-  padding: 6px 14px;
+  box-shadow: var(--glass-shadow-float);
+  scale: 1;
+  transition: scale 360ms var(--ease-apple-magnetic);
+}
+
+.exam-sticky-bar.liquid-glass:hover {
+  scale: 1.012;
+}
+
+.exam-sticky-bar.liquid-glass:active {
+  scale: 1.022;
+  transition: scale 110ms var(--ease-apple-out);
+}
+
+.exam-sticky-bar.liquid-glass > .liquid-glass-shine::before {
+  background: conic-gradient(
+    from calc(var(--lg-light-angle, 315deg) + 90deg),
+    rgba(255, 255, 255, 0.06) 0deg,
+    rgba(255, 255, 255, 0.34) 90deg,
+    rgba(255, 255, 255, 0.06) 180deg,
+    rgba(255, 255, 255, 0.64) 270deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  opacity: 0.92;
+}
+
+html:not(.dark) .exam-sticky-bar.liquid-glass > .liquid-glass-shine::before {
+  background: conic-gradient(
+    from calc(var(--lg-light-angle, 315deg) + 90deg),
+    rgba(255, 255, 255, 0.25) 0deg,
+    rgba(255, 255, 255, 0.68) 90deg,
+    rgba(255, 255, 255, 0.25) 180deg,
+    rgba(255, 255, 255, 0.98) 270deg,
+    rgba(255, 255, 255, 0.25) 360deg
+  );
+}
+
+html:not(.dark) .exam-sticky-bar.liquid-glass > .liquid-glass-tint {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.12) 52%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+}
+
+html.dark .exam-sticky-bar.liquid-glass > .liquid-glass-tint {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 54%,
+    rgba(255, 255, 255, 0.075) 100%
+  );
+}
+
+.exam-sticky-bar.liquid-glass:active::after {
+  opacity: 1;
+}
+
+@supports (corner-shape: round) {
+  .exam-sticky-bar.liquid-glass,
+  .exam-sticky-bar.liquid-glass > .liquid-glass-shine,
+  .exam-sticky-bar.liquid-glass > .liquid-glass-shine::before {
+    corner-shape: round;
+  }
+}
+
+.exam-sticky-inner {
+  padding: 7px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  box-shadow: var(--glass-shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  animation: panelReveal 200ms var(--ease-out);
-}
-
-html.dark .exam-sticky-bar {
-  backdrop-filter: blur(5px) saturate(190%) brightness(0.95);
-  -webkit-backdrop-filter: blur(5px) saturate(190%) brightness(0.95);
-  box-shadow: var(--glass-shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .exam-save-notice {
@@ -134,8 +197,7 @@ html.dark .exam-sticky-bar {
   border: 1px solid var(--paper-rule);
   border-radius: var(--radius-sm);
   padding: clamp(26px, 4vw, 42px) clamp(20px, 5vw, 56px);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 920px;
+  contain: content;
 }
 
 /* Authentic Cambridge corner registration L-brackets */
@@ -162,21 +224,6 @@ html.dark .exam-sticky-bar {
   border-top: 1.5px solid var(--paper-ink);
   border-right: 1.5px solid var(--paper-ink);
   opacity: 0.48;
-}
-
-.exam-margin-rail {
-  position: absolute;
-  top: 50%;
-  right: 11px;
-  transform: translateY(-50%) rotate(-90deg);
-  transform-origin: center;
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.18em;
-  color: var(--paper-margin);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
 }
 
 .exam-sheet-meta {
@@ -377,27 +424,35 @@ html.dark .exam-sticky-bar {
 
 .exam-mini-btn {
   appearance: none;
-  background: var(--surface-card-strong);
+  background: var(--glass-pill-bg);
   border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-inset);
+  box-shadow: var(--glass-inset), var(--shadow-sm);
   border-radius: 999px;
-  padding: 4px 11px;
+  padding: 5px 12px;
   font-size: 12px;
+  font-weight: 500;
   color: var(--ink-secondary);
   display: inline-flex;
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  transition: color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-spring);
+  transition:
+    color var(--t-fast) var(--ease-apple-out),
+    background var(--t-fast) var(--ease-apple-out),
+    border-color var(--t-fast) var(--ease-apple-out),
+    box-shadow var(--t-fast) var(--ease-apple-out),
+    transform 320ms var(--ease-apple-magnetic);
 }
 
 .exam-mini-btn:hover {
   border-color: var(--accent-border);
   color: var(--ink);
+  transform: translateY(-1px) scale(1.02);
 }
 
 .exam-mini-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.93);
+  transition-duration: 100ms;
 }
 
 .exam-mini-btn.is-active {
@@ -507,10 +562,6 @@ html.dark .exam-sticky-bar {
 @media (max-width: 720px) {
   .exam-masthead-top {
     flex-wrap: wrap;
-  }
-
-  .exam-margin-rail {
-    display: none;
   }
 
   .exam-part {

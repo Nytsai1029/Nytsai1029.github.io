@@ -9,7 +9,10 @@ gsap.registerPlugin(useGSAP);
 
 type LabMode = 'salts' | 'sandbox';
 type SaltId =
+  | 'NaF'
   | 'NaCl'
+  | 'NaBr'
+  | 'NaI'
   | 'CaF2'
   | 'MgCl2'
   | 'MgSO4'
@@ -41,6 +44,29 @@ interface SaltSpec {
 }
 
 const SALTS: Record<SaltId, SaltSpec> = {
+  NaF: {
+    id: 'NaF',
+    group: 'halide',
+    formula: 'NaF',
+    gaseousIons: 'Na⁺(g) + F⁻(g)',
+    aqueousIons: 'Na⁺(aq) + F⁻(aq)',
+    cation: 'Na⁺',
+    anion: 'F⁻',
+    zPlus: 1,
+    zMinus: 1,
+    nAnion: 1,
+    rPlusPm: 102,
+    rMinusPm: 133,
+    dHlatt: -923,
+    dHhydCat: -406,
+    dHhydAn: -506,
+    solubilityTag: 'moderate',
+    solubilityLabel: { zh: '微溶（小 F⁻ 极强水合与强晶格）', en: 'Moderately soluble (compact F⁻)' },
+    explanation: {
+      zh: '最小卤离子 F⁻ (133 pm) 电荷密度最高，ΔH⊖hyd(F⁻) = −506 kJ mol⁻¹ 在卤离子中最放热；但高晶格能 (−923) 令 ΔH⊖sol = +11 kJ mol⁻¹。',
+      en: 'Smallest halide F⁻ (133 pm) has the highest charge density and most exothermic ΔH⊖hyd (−506 kJ mol⁻¹), paired with a strong lattice (−923) → ΔH⊖sol = +11 kJ mol⁻¹.',
+    },
+  },
   NaCl: {
     id: 'NaCl',
     group: 'halide',
@@ -62,6 +88,52 @@ const SALTS: Record<SaltId, SaltSpec> = {
     explanation: {
       zh: '−ΔH⊖latt (+774) 与 ΣΔH⊖hyd (−770) 几乎抵消，ΔH⊖sol = +4 kJ mol⁻¹ 极小，溶解时离子自由度剧增（ΔS > 0）使其极易溶于水。',
       en: '−ΔH⊖latt (+774) and ΣΔH⊖hyd (−770) nearly cancel (ΔH⊖sol = +4 kJ mol⁻¹); favourable ΔS > 0 readily drives dissolution.',
+    },
+  },
+  NaBr: {
+    id: 'NaBr',
+    group: 'halide',
+    formula: 'NaBr',
+    gaseousIons: 'Na⁺(g) + Br⁻(g)',
+    aqueousIons: 'Na⁺(aq) + Br⁻(aq)',
+    cation: 'Na⁺',
+    anion: 'Br⁻',
+    zPlus: 1,
+    zMinus: 1,
+    nAnion: 1,
+    rPlusPm: 102,
+    rMinusPm: 196,
+    dHlatt: -747,
+    dHhydCat: -406,
+    dHhydAn: -336,
+    solubilityTag: 'high',
+    solubilityLabel: { zh: '易溶（Br⁻ 水合焓弱于 Cl⁻）', en: 'Soluble (ΔHhyd(Br⁻) less exo than Cl⁻)' },
+    explanation: {
+      zh: 'Br⁻ (196 pm) 比同电荷的 Cl⁻ 更大，电荷密度下降使 ΔH⊖hyd(Br⁻) 减弱至 −336 kJ mol⁻¹，同时晶格能降至 −747，ΔH⊖sol = +5 kJ mol⁻¹。',
+      en: 'Larger Br⁻ (196 pm, same charge) lowers charge density so ΔH⊖hyd weakens to −336 kJ mol⁻¹ while lattice energy drops to −747 (ΔH⊖sol = +5 kJ mol⁻¹).',
+    },
+  },
+  NaI: {
+    id: 'NaI',
+    group: 'halide',
+    formula: 'NaI',
+    gaseousIons: 'Na⁺(g) + I⁻(g)',
+    aqueousIons: 'Na⁺(aq) + I⁻(aq)',
+    cation: 'Na⁺',
+    anion: 'I⁻',
+    zPlus: 1,
+    zMinus: 1,
+    nAnion: 1,
+    rPlusPm: 102,
+    rMinusPm: 220,
+    dHlatt: -704,
+    dHhydCat: -406,
+    dHhydAn: -295,
+    solubilityTag: 'high',
+    solubilityLabel: { zh: '易溶（大 I⁻ 水合焓最弱）', en: 'Soluble (largest halide I⁻, weakest ΔHhyd)' },
+    explanation: {
+      zh: '沿 F⁻ → Cl⁻ → Br⁻ → I⁻ 离子半径递增（133 → 220 pm），与水分子离子–偶极吸引渐弱，ΔH⊖hyd 由 −506 降至 −295 kJ mol⁻¹，形成吸引放热更少。',
+      en: 'Down F⁻ → Cl⁻ → Br⁻ → I⁻ (133 → 220 pm), weaker ion–dipole attractions make ΔH⊖hyd fall from −506 to −295 kJ mol⁻¹ (less energy released on hydration).',
     },
   },
   CaF2: {
@@ -251,7 +323,7 @@ const SALTS: Record<SaltId, SaltSpec> = {
 };
 
 const SALT_GROUPS: { key: 'halide' | 'sulfate' | 'hydroxide'; label: BilingualText; ids: SaltId[] }[] = [
-  { key: 'halide', label: { zh: '卤化物', en: 'Halides' }, ids: ['NaCl', 'CaF2', 'MgCl2'] },
+  { key: 'halide', label: { zh: '卤化物 (F⁻ → I⁻)', en: 'Halides (F⁻ → I⁻)' }, ids: ['NaF', 'NaCl', 'NaBr', 'NaI', 'CaF2', 'MgCl2'] },
   { key: 'sulfate', label: { zh: '第 2 族硫酸盐 (↓)', en: 'Group 2 Sulfates (↓)' }, ids: ['MgSO4', 'CaSO4', 'SrSO4', 'BaSO4'] },
   { key: 'hydroxide', label: { zh: '第 2 族氢氧化物 (↑)', en: 'Group 2 Hydroxides (↑)' }, ids: ['Mg(OH)2', 'Ba(OH)2'] },
 ];
@@ -451,60 +523,7 @@ export const HydrationSolutionLab: React.FC = () => {
                 <line x1={34} y1={solidY} x2={566} y2={solidY} stroke="var(--rule)" strokeDasharray="3 4" />
 
                 <g data-cycle-dynamic="">
-                  {/* Top vertex: Gaseous ions */}
-                  <rect
-                    x={185}
-                    y={24}
-                    width={230}
-                    height={40}
-                    rx={6}
-                    fill="var(--bg-elevated)"
-                    stroke="var(--rule-strong)"
-                    strokeWidth={1.4}
-                  />
-                  <text x={300} y={40} textAnchor="middle" fontSize={10} fontFamily="var(--font-mono)" fill="var(--ink-muted)">
-                    {lang === 'zh' ? '气态离子态 · GASEOUS IONS' : 'GASEOUS IONS'}
-                  </text>
-                  <text x={300} y={56} textAnchor="middle" fontSize={13.5} fontWeight={700} fill="var(--ink)">
-                    {salt.gaseousIons}
-                  </text>
-
-                  {/* Bottom-left vertex: Ionic solid */}
-                  <rect
-                    x={36}
-                    y={solidY - 22}
-                    width={176}
-                    height={44}
-                    rx={6}
-                    fill="var(--bg-elevated)"
-                    stroke="var(--rule-strong)"
-                    strokeWidth={1.4}
-                  />
-                  <text x={124} y={solidY - 6} textAnchor="middle" fontSize={10} fontFamily="var(--font-mono)" fill="var(--ink-muted)">
-                    {lang === 'zh' ? '离子晶体 · SOLID' : 'IONIC SOLID'}
-                  </text>
-                  <text x={124} y={solidY + 11} textAnchor="middle" fontSize={13.5} fontWeight={700} fill="var(--ink)">
-                    {salt.formula}(s) + aq
-                  </text>
-
-                  {/* Right vertex: Aqueous ions (height shifts with ΔHsol!) */}
-                  <rect
-                    x={368}
-                    y={aqY - 22}
-                    width={200}
-                    height={44}
-                    rx={6}
-                    fill="var(--bg-elevated)"
-                    stroke={solColor}
-                    strokeWidth={1.7}
-                  />
-                  <text x={468} y={aqY - 6} textAnchor="middle" fontSize={10} fontFamily="var(--font-mono)" fill={solColor}>
-                    {lang === 'zh' ? '无限稀释水溶液 · AQUEOUS' : 'AQUEOUS SOLUTION'}
-                  </text>
-                  <text x={468} y={aqY + 11} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--ink)">
-                    {salt.aqueousIons}
-                  </text>
-
+                  {/* Layer 1: Enthalpy transition arrows & side labels */}
                   {/* Left arrow UP: -ΔHlatt (breaking lattice) */}
                   <line
                     x1={142}
@@ -561,15 +580,72 @@ export const HydrationSolutionLab: React.FC = () => {
                           : 'url(#hs-endo)'
                     }
                   />
+
+                  {/* Layer 2: Opaque Energy-State Vertex Cards */}
+                  {/* Top vertex: Gaseous ions */}
                   <rect
-                    x={244}
-                    y={(solidY + aqY) / 2 + 12}
-                    width={106}
-                    height={36}
-                    rx={5}
-                    fill="var(--bg-subtle)"
+                    x={185}
+                    y={24}
+                    width={230}
+                    height={40}
+                    rx={9}
+                    fill="var(--bg-solid)"
+                    stroke="var(--rule-strong)"
+                    strokeWidth={1.4}
+                  />
+                  <text x={300} y={40} textAnchor="middle" fontSize={10} fontFamily="var(--font-mono)" fill="var(--ink-muted)">
+                    {lang === 'zh' ? '气态离子态 · GASEOUS IONS' : 'GASEOUS IONS'}
+                  </text>
+                  <text x={300} y={56} textAnchor="middle" fontSize={13.5} fontWeight={700} fill="var(--ink)">
+                    {salt.gaseousIons}
+                  </text>
+
+                  {/* Bottom-left vertex: Ionic solid */}
+                  <rect
+                    x={36}
+                    y={solidY - 22}
+                    width={176}
+                    height={44}
+                    rx={9}
+                    fill="var(--bg-solid)"
+                    stroke="var(--rule-strong)"
+                    strokeWidth={1.4}
+                  />
+                  <text x={124} y={solidY - 6} textAnchor="middle" fontSize={10} fontFamily="var(--font-mono)" fill="var(--ink-muted)">
+                    {lang === 'zh' ? '离子晶体 · SOLID' : 'IONIC SOLID'}
+                  </text>
+                  <text x={124} y={solidY + 11} textAnchor="middle" fontSize={13.5} fontWeight={700} fill="var(--ink)">
+                    {salt.formula}(s) + aq
+                  </text>
+
+                  {/* Right vertex: Aqueous ions (height shifts with ΔHsol!) */}
+                  <rect
+                    x={368}
+                    y={aqY - 22}
+                    width={200}
+                    height={44}
+                    rx={9}
+                    fill="var(--bg-solid)"
                     stroke={solColor}
-                    strokeWidth={1.1}
+                    strokeWidth={1.7}
+                  />
+                  <text x={468} y={aqY - 6} textAnchor="middle" fontSize={10} fontFamily="var(--font-mono)" fill={solColor}>
+                    {lang === 'zh' ? '无限稀释水溶液 · AQUEOUS' : 'AQUEOUS SOLUTION'}
+                  </text>
+                  <text x={468} y={aqY + 11} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--ink)">
+                    {salt.aqueousIons}
+                  </text>
+
+                  {/* Layer 3 (Topmost): Opaque ΔHsol Readout Badge */}
+                  <rect
+                    x={240}
+                    y={(solidY + aqY) / 2 + 12}
+                    width={114}
+                    height={36}
+                    rx={8}
+                    fill="var(--bg-solid)"
+                    stroke={solColor}
+                    strokeWidth={1.3}
                   />
                   <text
                     x={297}
@@ -777,17 +853,18 @@ export const HydrationSolutionLab: React.FC = () => {
                 strokeWidth={1.2}
                 strokeDasharray="4 3"
               />
-              <circle cx={xForR(rPlus)} cy={yForE(sandboxData.cur.latticeMag)} r={5.5} fill="var(--accent)" stroke="var(--bg)" strokeWidth={1.8} />
-              <circle cx={xForR(rPlus)} cy={yForE(sandboxData.cur.hydMag)} r={5.5} fill="var(--accent-energetics-cool)" stroke="var(--bg)" strokeWidth={1.8} />
+              <circle cx={xForR(rPlus)} cy={yForE(sandboxData.cur.latticeMag)} r={5.5} fill="var(--accent)" stroke="var(--bg-solid)" strokeWidth={1.8} />
+              <circle cx={xForR(rPlus)} cy={yForE(sandboxData.cur.hydMag)} r={5.5} fill="var(--accent-energetics-cool)" stroke="var(--bg-solid)" strokeWidth={1.8} />
 
-              {/* Legend */}
-              <g transform="translate(338, 12)">
-                <line x1={0} y1={7} x2={18} y2={7} stroke="var(--accent)" strokeWidth={2.5} />
-                <text x={24} y={11} fontSize={10.8} fill="var(--ink)">
+              {/* Opaque Floating Legend Card (Topmost) */}
+              <g transform="translate(342, 10)">
+                <rect x={-10} y={-4} width={232} height={42} rx={9} fill="var(--bg-solid)" stroke="var(--rule)" strokeWidth={1} />
+                <line x1={0} y1={9} x2={18} y2={9} stroke="var(--accent)" strokeWidth={2.5} />
+                <text x={24} y={13} fontSize={10.8} fill="var(--ink)">
                   |ΔH⊖latt| ∝ q₊q₋/(r₊+r₋)
                 </text>
-                <line x1={0} y1={24} x2={18} y2={24} stroke="var(--accent-energetics-cool)" strokeWidth={2.5} />
-                <text x={24} y={28} fontSize={10.8} fill="var(--ink)">
+                <line x1={0} y1={26} x2={18} y2={26} stroke="var(--accent-energetics-cool)" strokeWidth={2.5} />
+                <text x={24} y={30} fontSize={10.8} fill="var(--ink)">
                   |ΣΔH⊖hyd| ∝ Σ q²/r
                 </text>
               </g>

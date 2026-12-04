@@ -551,11 +551,11 @@ export const KspCommonIonLab: React.FC = () => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              {/* Volume Graduation Marks */}
+              {/* Volume Graduation Marks (outside left wall so interior ions stay uncluttered) */}
               {[110, 145, 180].map((yTick, idx) => (
                 <g key={yTick}>
-                  <line x1={72} y1={yTick} x2={84} y2={yTick} stroke="var(--ink-muted)" strokeWidth={1.1} />
-                  <text x={88} y={yTick + 3} fill="var(--ink-muted)" fontFamily="var(--font-mono)" fontSize="9">
+                  <line x1={68} y1={yTick} x2={78} y2={yTick} stroke="var(--ink-muted)" strokeWidth={1.1} />
+                  <text x={63} y={yTick + 3} textAnchor="end" fill="var(--ink-muted)" fontFamily="var(--font-mono)" fontSize="9">
                     {(3 - idx) * 100} cm³
                   </text>
                 </g>
@@ -611,6 +611,7 @@ export const KspCommonIonLab: React.FC = () => {
                     top: -2,
                     bottom: -2,
                     width: 2,
+                    zIndex: 1,
                     background: 'var(--ink)',
                   }}
                 />
@@ -620,6 +621,7 @@ export const KspCommonIonLab: React.FC = () => {
                   style={{
                     position: 'absolute',
                     inset: 0,
+                    zIndex: 2,
                     pointerEvents: 'none',
                   }}
                 >
@@ -631,9 +633,9 @@ export const KspCommonIonLab: React.FC = () => {
                       width: 10,
                       height: 20,
                       transform: 'translateX(-50%)',
-                      borderRadius: 3,
+                      borderRadius: 4,
                       background: precipitates ? 'var(--accent-err)' : 'var(--accent-ok)',
-                      border: '2px solid var(--bg-elevated)',
+                      border: '2px solid var(--bg-solid)',
                       boxShadow: 'var(--shadow-sm)',
                     }}
                   />

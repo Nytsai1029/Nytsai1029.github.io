@@ -29,7 +29,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
   const { t, pick } = useI18n();
   const { storageAllowed, completedSections, examCheckedPoints, bookmarks } = useStorage();
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const cardRectsRef = useRef<WeakMap<HTMLAnchorElement, DOMRect>>(new WeakMap());
 
   useGSAP(
     () => {
@@ -47,10 +46,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
           .from(
             '.anim-card',
             {
-              y: 14,
+              y: 16,
+              scale: 0.985,
               opacity: 0,
-              duration: 0.34,
-              stagger: 0.05,
+              duration: 0.38,
+              stagger: 0.055,
               clearProps: 'transform,opacity',
             },
             '-=0.22'
@@ -115,19 +115,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
     []
   );
 
-  const handleCardPointerEnter = (e: React.PointerEvent<HTMLAnchorElement>, id: string) => {
-    cardRectsRef.current.set(e.currentTarget, e.currentTarget.getBoundingClientRect());
+  const handleCardPointerEnter = (id: string) => {
     if (isChapterId(id)) preloadChapter(id);
-  };
-
-  const handleCardPointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    const rect = cardRectsRef.current.get(e.currentTarget) ?? e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
-  const handleCardPointerLeave = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    cardRectsRef.current.delete(e.currentTarget);
   };
 
   return (
@@ -139,7 +128,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
             <span>{t('hero.eyebrow')}</span>
           </div>
           <h1 className="anim-hero">{t('hero.title')}</h1>
-          <p className="home-hero-lead anim-hero">{t('hero.lead')}</p>
 
           <div className="hero-cta-row anim-hero">
             <button
@@ -214,9 +202,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
                 href={`#/chapter/${entry.id}`}
                 className="chapter-card anim-card"
                 data-accent={entry.accent}
-                onPointerEnter={(e) => handleCardPointerEnter(e, entry.id)}
-                onPointerMove={handleCardPointerMove}
-                onPointerLeave={handleCardPointerLeave}
+                onPointerEnter={() => handleCardPointerEnter(entry.id)}
                 onFocus={() => {
                   if (isChapterId(entry.id)) preloadChapter(entry.id);
                 }}

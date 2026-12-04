@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckSquare, Languages } from 'lucide-react';
 import type { ExamFigureSpec, ExamQuestion, ExamTableData } from '../../types/chemistry';
 import { useI18n } from '../../context/I18nContext';
-import { useStorage } from '../../context/StorageContext';
+import { useExamStorage } from '../../context/StorageContext';
 import { MathFormula } from '../common/MathFormula';
 import { RichText } from '../common/RichText';
 
@@ -65,7 +65,7 @@ export const ExamQuestionCard: React.FC<ExamQuestionCardProps> = React.memo(({
   globalShowZh,
 }) => {
   const { t, pick } = useI18n();
-  const { examCheckedPoints, toggleExamPoint, examDrafts, setExamDraft } = useStorage();
+  const { examCheckedPoints, toggleExamPoint, examDrafts, setExamDraft } = useExamStorage();
   const [localZhOverrides, setLocalZhOverrides] = useState<Record<string, boolean>>({});
   const [openMs, setOpenMs] = useState<Record<string, boolean>>({});
 
@@ -89,10 +89,6 @@ export const ExamQuestionCard: React.FC<ExamQuestionCardProps> = React.memo(({
 
   return (
     <article className="exam-sheet" aria-label={t('exam.questionAria', { n: question.number })}>
-      <div className="exam-margin-rail" aria-hidden="true">
-        {t('exam.marginText')}
-      </div>
-
       <div className="exam-sheet-meta">
         <div>
           <span className="exam-paper-code">{question.paperCode}</span>

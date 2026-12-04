@@ -227,15 +227,35 @@ const ACID_SPECIES: AcidBaseSpec[] = [
 
 const BASE_SPECIES: AcidBaseSpec[] = [
   {
+    id: 'et2nh',
+    formula: '(C₂H₅)₂NH',
+    name: { zh: 'Diethylamine（二乙胺 · 2° 胺）', en: 'Diethylamine (2° amine)' },
+    metricLabel: 'pKa (BH⁺)',
+    metricValue: '11.0',
+    strengthPct: 98,
+    effectTag: { zh: '双乙基 2×(+I) 强推电子，N 孤对电子最富集', en: 'Two +I ethyl groups maximise N lone-pair density' },
+    effectTone: 'ok',
+    conjugateSummary: { zh: '(C₂H₅)₂NH₂⁺ 共轭酸 pKa = 11.0（最强碱）', en: '(C₂H₅)₂NH₂⁺ conjugate-acid pKa = 11.0 (strongest)' },
+    explanation: {
+      zh: '二乙胺为仲胺（2°），两个乙基共同施加正诱导效应（+I），比单乙基乙胺更强烈地提高 N 孤对电子云密度与可得性（共轭酸 pKa = 11.0 > 乙胺 10.7）。',
+      en: 'As a secondary (2°) amine, two electron-donating (+I) ethyl groups push even more electron density onto N than in ethylamine, giving the highest conjugate-acid pKa (11.0).',
+    },
+    tests: [
+      { reagent: 'dil. HCl(aq)', reacts: true, detail: { zh: '瞬间中和生成 (C₂H₅)₂NH₂⁺Cl⁻', en: 'Forms (C₂H₅)₂NH₂⁺Cl⁻ immediately' } },
+      { reagent: 'H₂O (pH)', reacts: true, detail: { zh: '强弱碱中最强（pH ≈ 12）', en: 'Most alkaline (pH ≈ 12)' } },
+      { reagent: 'Conj. Acid pKa', reacts: true, detail: { zh: 'pKa = 11.0（数值最大 = 碱性最强）', en: 'pKa = 11.0 (highest = strongest base)' } },
+    ],
+  },
+  {
     id: 'ch3ch2nh2',
     formula: 'CH₃CH₂NH₂',
-    name: { zh: 'Ethylamine（乙胺）', en: 'Ethylamine' },
-    metricLabel: 'pKb',
-    metricValue: '3.3',
-    strengthPct: 95,
-    effectTag: { zh: '乙基 +I 推电子增强 N 孤对电子可得性', en: 'Ethyl +I increases N lone-pair availability' },
+    name: { zh: 'Ethylamine（乙胺 · 1° 胺）', en: 'Ethylamine (1° amine)' },
+    metricLabel: 'pKa (BH⁺)',
+    metricValue: '10.7',
+    strengthPct: 86,
+    effectTag: { zh: '单乙基 +I 推电子增强 N 孤对电子可得性', en: 'Single ethyl +I increases N lone-pair availability' },
     effectTone: 'ok',
-    conjugateSummary: { zh: 'CH₃CH₂NH₃⁺ 正电荷受 +I 稳定（最强碱）', en: 'CH₃CH₂NH₃⁺ stabilised by +I (strongest)' },
+    conjugateSummary: { zh: 'CH₃CH₂NH₃⁺ 共轭酸 pKa = 10.7（强于 NH₃）', en: 'CH₃CH₂NH₃⁺ conjugate-acid pKa = 10.7' },
     explanation: {
       zh: '乙基通过正诱导效应（+I）向 N 推送电子密度，提高氮原子孤对电子捕获 H⁺ 形成配位键的能力，并稳定生成的 CH₃CH₂NH₃⁺ 离子，碱性显著强于氨。',
       en: 'The +I ethyl group pushes electron density towards N, increasing lone-pair availability to form a dative bond with H⁺ and stabilising CH₃CH₂NH₃⁺.',
@@ -243,19 +263,19 @@ const BASE_SPECIES: AcidBaseSpec[] = [
     tests: [
       { reagent: 'dil. HCl(aq)', reacts: true, detail: { zh: '瞬间生成 CH₃CH₂NH₃⁺Cl⁻', en: 'Forms CH₃CH₂NH₃⁺Cl⁻' } },
       { reagent: 'H₂O (pH)', reacts: true, detail: { zh: '明显碱性（pH ≈ 11.5–12）', en: 'Alkaline (pH ≈ 11.5–12)' } },
-      { reagent: 'H⁺ Acceptance', reacts: true, detail: { zh: '最强（孤对电子最富集）', en: 'Strongest proton acceptor' } },
+      { reagent: 'Conj. Acid pKa', reacts: true, detail: { zh: 'pKa = 10.7（高于 NH₄⁺ 的 9.25）', en: 'pKa = 10.7 (above NH₄⁺ at 9.25)' } },
     ],
   },
   {
     id: 'nh3',
     formula: 'NH₃',
     name: { zh: 'Ammonia（氨 · 基准）', en: 'Ammonia (Reference)' },
-    metricLabel: 'pKb',
-    metricValue: '4.75',
-    strengthPct: 72,
+    metricLabel: 'pKa (BH⁺)',
+    metricValue: '9.25',
+    strengthPct: 68,
     effectTag: { zh: '局域 N 孤对电子（无 +I 或 π 离域）', en: 'Localised N lone pair (baseline)' },
     effectTone: 'accent',
-    conjugateSummary: { zh: 'NH₄⁺ 基准稳定性', en: 'NH₄⁺ baseline stability' },
+    conjugateSummary: { zh: 'NH₄⁺ 共轭酸 pKa = 9.25（基准参照）', en: 'NH₄⁺ conjugate-acid pKa = 9.25 (baseline)' },
     explanation: {
       zh: '氨分子氮上的孤对电子完全局域于氮原子（无烷基 +I 增强，亦无苯环/羰基离域分散），碱性介于乙胺与苯胺之间。',
       en: 'Ammonia has a localised nitrogen lone pair with neither +I alkyl donation nor π delocalisation, placing its basicity between ethylamine and phenylamine.',
@@ -263,47 +283,47 @@ const BASE_SPECIES: AcidBaseSpec[] = [
     tests: [
       { reagent: 'dil. HCl(aq)', reacts: true, detail: { zh: '中和生成 NH₄Cl(aq)', en: 'Forms NH₄Cl(aq)' } },
       { reagent: 'H₂O (pH)', reacts: true, detail: { zh: '弱碱性（pH ≈ 11）', en: 'Weakly alkaline (pH ≈ 11)' } },
-      { reagent: 'H⁺ Acceptance', reacts: true, detail: { zh: '中等基准碱强度', en: 'Baseline proton acceptor' } },
+      { reagent: 'Conj. Acid pKa', reacts: true, detail: { zh: 'pKa(NH₄⁺) = 9.25（基准值）', en: 'pKa(NH₄⁺) = 9.25 (reference)' } },
     ],
   },
   {
     id: 'c6h5nh2',
     formula: 'C₆H₅NH₂',
     name: { zh: 'Phenylamine（苯胺）', en: 'Phenylamine' },
-    metricLabel: 'pKb',
-    metricValue: '9.4',
+    metricLabel: 'pKa (BH⁺)',
+    metricValue: '4.6',
     strengthPct: 34,
     effectTag: { zh: 'N 孤对电子离域入苯环 π 电子云', en: 'N lone pair delocalises into benzene π ring' },
     effectTone: 'warn',
-    conjugateSummary: { zh: '质子化将破坏共轭，故碱性极弱', en: 'Protonation disrupts π overlap (weak base)' },
+    conjugateSummary: { zh: 'C₆H₅NH₃⁺ 共轭酸 pKa = 4.6（弱碱）', en: 'C₆H₅NH₃⁺ conjugate-acid pKa = 4.6 (weak base)' },
     explanation: {
       zh: '苯胺中 N 原子的孤对电子与苯环离域 π 体系发生 p–π 重叠而分散入环，显著降低 N 上电子云密度与孤对电子接受 H⁺ 的可得性，碱性远弱于氨。',
       en: 'The nitrogen lone pair overlaps and delocalises into the benzene π system, strongly lowering lone-pair availability to accept a proton compared with NH₃.',
     },
     tests: [
       { reagent: 'dil. HCl(aq)', reacts: true, detail: { zh: '与强酸成盐 C₆H₅NH₃⁺Cl⁻', en: 'Dissolves as C₆H₅NH₃⁺Cl⁻' } },
-      { reagent: 'H₂O (pH)', reacts: false, detail: { zh: '微溶，几乎呈中性（pH ≈ 8）', en: 'Sparingly soluble, near neutral' } },
-      { reagent: 'H⁺ Acceptance', reacts: false, detail: { zh: '弱（孤对电子离域入环）', en: 'Weak (lone pair in π ring)' } },
+      { reagent: 'Br₂(aq)', reacts: true, detail: { zh: '鉴别特征：室温褪色 + 白色沉淀', en: 'Diagnostic: r.t. white ppt + decolourises' } },
+      { reagent: 'Conj. Acid pKa', reacts: false, detail: { zh: 'pKa = 4.6（远低于 NH₄⁺）', en: 'pKa = 4.6 (much lower than NH₄⁺)' } },
     ],
   },
   {
     id: 'ch3conh2',
     formula: 'CH₃CONH₂',
     name: { zh: 'Ethanamide（乙酰胺）', en: 'Ethanamide' },
-    metricLabel: 'pKb',
-    metricValue: 'Neutral (>14)',
+    metricLabel: 'pKa (BH⁺)',
+    metricValue: '≈ −0.5 (中性)',
     strengthPct: 10,
     effectTag: { zh: 'N 孤对电子强离域入 C=O + O 的 −I', en: 'N lone pair delocalises into C=O + O (−I)' },
     effectTone: 'err',
-    conjugateSummary: { zh: '室温水溶液呈中性，无明显碱性', en: 'Neutral in water (virtually non-basic)' },
+    conjugateSummary: { zh: '室温水溶液呈中性，酰胺键呈平面构型', en: 'Neutral in water; planar C–N partial double bond' },
     explanation: {
-      zh: '酰胺中氮原子孤对电子强烈离域进入相邻的高电负性羰基 C=O π 体系，叠加氧原子的 −I 吸电子效应，使 N 孤对电子几乎失去结合 H⁺ 的能力，呈现中性。',
-      en: 'The nitrogen lone pair delocalises heavily into the electronegative C=O π bond alongside −I withdrawal by oxygen, making ethanamide neutral rather than basic in aqueous solution.',
+      zh: '酰胺中氮原子孤对电子强烈离域进入相邻的高电负性羰基 C=O π 体系，叠加氧原子的 −I 吸电子效应，使 N 孤对电子几乎失去结合 H⁺ 的能力，呈现中性且酰胺键呈平面构型。',
+      en: 'The nitrogen lone pair delocalises heavily into the electronegative C=O π bond alongside −I withdrawal by oxygen, making ethanamide neutral and its –CONH– linkage planar.',
     },
     tests: [
       { reagent: 'dil. HCl(aq)', reacts: false, detail: { zh: '室温不成盐（加热回流才水解）', en: 'No r.t. salt (hydrolyses on reflux)' } },
       { reagent: 'H₂O (pH)', reacts: false, detail: { zh: '中性（pH ≈ 7，石蕊不变色）', en: 'Neutral (pH ≈ 7)' } },
-      { reagent: 'H⁺ Acceptance', reacts: false, detail: { zh: '极弱（孤对电子锁入 C=O）', en: 'Negligible (delocalised into C=O)' } },
+      { reagent: 'Conj. Acid pKa', reacts: false, detail: { zh: 'pKa ≈ −0.5（几乎无碱性）', en: 'pKa ≈ −0.5 (virtually non-basic)' } },
     ],
   },
 ];
@@ -537,7 +557,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
             strokeWidth="0.9"
           />
           {/* Flask Rim */}
-          <rect x="74" y="72" width="36" height="6" rx="3" fill="var(--bg-elevated)" stroke="var(--rule-strong)" strokeWidth="1.3" />
+          <rect x="74" y="72" width="36" height="6" rx="3" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.3" />
 
           {/* Rising N2(g) Bubbles when T > 10 C */}
           {isDecomposing && (
@@ -618,10 +638,10 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
             y="18"
             width="274"
             height="226"
-            rx="10"
-            fill="var(--bg-subtle)"
+            rx="12"
+            fill="var(--bg-solid)"
             stroke={bathColor}
-            strokeWidth="1.3"
+            strokeWidth="1.35"
           />
           <text
             x="371"
@@ -698,7 +718,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
               </text>
 
               {/* Escaping N≡N gas */}
-              <rect x="406" y="78" width="88" height="36" rx="8" fill="var(--accent-err-soft)" stroke="var(--accent-err)" strokeWidth="1.2" />
+              <rect x="406" y="78" width="88" height="36" rx="9" fill="color-mix(in srgb, var(--accent-err) 12%, var(--bg-solid))" stroke="var(--accent-err)" strokeWidth="1.25" />
               <text x="450" y="101" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="700">
                 + N≡N(g) ↑
               </text>
@@ -773,7 +793,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
         </defs>
 
         {/* Top Condition Tag */}
-        <rect x="14" y="10" width="212" height="24" rx="12" fill="var(--bg-subtle)" stroke="var(--rule)" strokeWidth="1" />
+        <rect x="14" y="10" width="212" height="24" rx="12" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1" />
         <text x="120" y="26" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.2" fontWeight="700">
           {lang === 'zh' ? 'NaOH(aq) 碱性 · 冰浴 < 10 °C' : 'NaOH(aq) alkaline · Ice bath < 10 °C'}
         </text>
@@ -836,7 +856,11 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
           cx={c4x}
           cy={cy1}
           r="10.5"
-          fill={stepIdx === 2 ? 'var(--accent-warn-soft)' : 'var(--accent-ok-soft)'}
+          fill={
+            stepIdx === 2
+              ? 'color-mix(in srgb, var(--accent-warn) 15%, var(--bg-solid))'
+              : 'color-mix(in srgb, var(--accent-ok) 15%, var(--bg-solid))'
+          }
           stroke={stepIdx === 2 ? 'var(--accent-warn)' : 'var(--accent-ok)'}
           strokeWidth="1.6"
         />
@@ -1012,7 +1036,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
             />
 
             {/* H2O Product Cue */}
-            <rect x="334" y="196" width="158" height="30" rx="7" fill="var(--accent-ok-soft)" stroke="var(--accent-ok)" strokeWidth="1.1" />
+            <rect x="334" y="196" width="158" height="30" rx="9" fill="color-mix(in srgb, var(--accent-ok) 12%, var(--bg-solid))" stroke="var(--accent-ok)" strokeWidth="1.2" />
             <text x="413" y="215" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="11" fontWeight="700">
               {lang === 'zh' ? '碱性去质子 → + H₂O' : 'Alkaline step → + H₂O'}
             </text>
@@ -1038,7 +1062,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
             <circle cx={cx2} cy={cy2} r="22" fill="none" stroke="var(--accent-warn)" strokeWidth="2.1" />
 
             {/* Dye Chromophore Label */}
-            <rect x="66" y="206" width="378" height="44" rx="8" fill="var(--accent-warn-soft)" stroke="var(--accent-warn)" strokeWidth="1.3" />
+            <rect x="66" y="206" width="378" height="44" rx="10" fill="color-mix(in srgb, var(--accent-warn) 12%, var(--bg-solid))" stroke="var(--accent-warn)" strokeWidth="1.35" />
             <text x="255" y="224" textAnchor="middle" fill="var(--accent-warn)" fontFamily="var(--font-mono)" fontSize="12.5" fontWeight="700">
               4-hydroxyphenylazobenzene · HO–C₆H₄–N=N–C₆H₅
             </text>
@@ -1072,7 +1096,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
           </marker>
         </defs>
 
-        <rect x="6" y="6" width="488" height="144" rx="10" fill="var(--bg-subtle)" stroke="var(--rule)" strokeWidth="1.1" />
+        <rect x="6" y="6" width="488" height="144" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.15" />
         <text x="20" y="26" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.4" fontWeight="700">
           {lang === 'zh'
             ? `电子效应与轨道图解 · ${selectedSpecies.formula}`
@@ -1110,7 +1134,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
 
         {id === 'c6h5cooh' && (
           <g className="diazo-fade">
-            <polygon points={hexPts} fill="var(--accent-soft)" stroke="var(--ink)" strokeWidth="2" />
+            <polygon points={hexPts} fill="color-mix(in srgb, var(--accent) 11%, var(--bg-solid))" stroke="var(--ink)" strokeWidth="2" />
             <circle cx="124" cy="84" r="19" fill="none" stroke="var(--accent)" strokeWidth="1.8" />
             <line x1="158" y1="84" x2="196" y2="84" stroke="var(--ink)" strokeWidth="2.1" />
             <text x="206" y="89" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="700">C</text>
@@ -1153,7 +1177,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
 
         {id === 'c6h5oh' && (
           <g className="diazo-fade">
-            <polygon points={hexPts} fill="var(--accent-warn-soft)" stroke="var(--ink)" strokeWidth="2" />
+            <polygon points={hexPts} fill="color-mix(in srgb, var(--accent-warn) 12%, var(--bg-solid))" stroke="var(--ink)" strokeWidth="2" />
             <circle cx="124" cy="84" r="19" fill="none" stroke="var(--accent-warn)" strokeWidth="1.8" />
             <line x1="158" y1="84" x2="204" y2="84" stroke="var(--ink)" strokeWidth="2.1" />
             <text x="216" y="90" fill="var(--accent-warn)" fontFamily="var(--font-mono)" fontSize="16" fontWeight="700">O⁻</text>
@@ -1183,7 +1207,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
           <g className="diazo-fade">
             <text x="108" y="92" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="16" fontWeight="600">H</text>
             <line x1="126" y1="86" x2="176" y2="86" stroke="var(--ink)" strokeWidth="2.2" />
-            <circle cx="194" cy="86" r="16" fill="var(--accent-warn-soft)" stroke="var(--accent-warn)" strokeWidth="1.5" />
+            <circle cx="194" cy="86" r="16" fill="color-mix(in srgb, var(--accent-warn) 13%, var(--bg-solid))" stroke="var(--accent-warn)" strokeWidth="1.5" />
             <text x="194" y="92" textAnchor="middle" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="700">O⁻</text>
             <text x="260" y="76" fill="var(--ink)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="600">
               {lang === 'zh' ? '中性参照体系（无额外推拉电子效应）' : 'Neutral reference (no +I or π delocalisation)'}
@@ -1200,7 +1224,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
             <line x1="138" y1="86" x2="192" y2="86" stroke="var(--ink)" strokeWidth="2.2" />
             <line x1="142" y1="100" x2="188" y2="100" stroke="var(--accent-ok)" strokeWidth="2.2" markerEnd="url(#ab-arr-ok)" />
             <text x="165" y="118" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="10.2" fontWeight="700">+I push</text>
-            <circle cx="212" cy="86" r="17" fill="var(--accent-err-soft)" stroke="var(--accent-err)" strokeWidth="1.7" />
+            <circle cx="212" cy="86" r="17" fill="color-mix(in srgb, var(--accent-err) 12%, var(--bg-solid))" stroke="var(--accent-err)" strokeWidth="1.7" />
             <text x="212" y="92" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="700">O⁻</text>
             <text x="268" y="74" fill="var(--ink)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="600">
               {lang === 'zh' ? '乙基 +I 推电子使 O⁻ 负电荷更集中' : 'Ethyl +I intensifies negative charge on O⁻'}
@@ -1212,13 +1236,38 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
         )}
 
         {/* Basicity species SVGs */}
+        {id === 'et2nh' && (
+          <g className="diazo-fade">
+            <text x="64" y="64" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="600">C₂H₅</text>
+            <line x1="112" y1="62" x2="174" y2="82" stroke="var(--ink)" strokeWidth="2.1" />
+            <line x1="118" y1="73" x2="164" y2="88" stroke="var(--accent-ok)" strokeWidth="2" markerEnd="url(#ab-arr-ok)" />
+            <text x="64" y="114" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="13.5" fontWeight="600">C₂H₅</text>
+            <line x1="112" y1="108" x2="174" y2="90" stroke="var(--ink)" strokeWidth="2.1" />
+            <line x1="118" y1="120" x2="164" y2="104" stroke="var(--accent-ok)" strokeWidth="2" markerEnd="url(#ab-arr-ok)" />
+            <text x="142" y="132" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="700">2× (+I)</text>
+            <circle cx="198" cy="86" r="19" fill="color-mix(in srgb, var(--accent-ok) 13%, var(--bg-solid))" stroke="var(--accent-ok)" strokeWidth="1.9" />
+            <text x="198" y="92" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="15" fontWeight="700">NH</text>
+            <circle cx="193" cy="60" r="2.8" fill="var(--accent-ok)" />
+            <circle cx="203" cy="60" r="2.8" fill="var(--accent-ok)" />
+            <text x="256" y="72" fill="var(--accent-ok)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="700">
+              {lang === 'zh' ? '双乙基 +I 叠加富集 N 孤对电子（2° 胺最强）' : 'Two +I ethyl groups maximise N lone-pair density (2° strongest)'}
+            </text>
+            <text x="256" y="94" fill="var(--ink-secondary)" fontFamily="var(--font-sans)" fontSize="11.2">
+              {lang === 'zh' ? '• 共轭酸 pKa = 11.0 > 乙胺 (10.7) > NH₃ (9.25)' : '• Conjugate-acid pKa 11.0 > EtNH₂ (10.7) > NH₃ (9.25)'}
+            </text>
+            <text x="256" y="114" fill="var(--ink-secondary)" fontFamily="var(--font-sans)" fontSize="11.2">
+              {lang === 'zh' ? '• CIE 高频排序：Et₂NH > EtNH₂ > EtCONH₂' : '• CIE Paper 4 ranking: Et₂NH > EtNH₂ > EtCONH₂'}
+            </text>
+          </g>
+        )}
+
         {id === 'ch3ch2nh2' && (
           <g className="diazo-fade">
             <text x="46" y="92" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="15" fontWeight="600">CH₃—CH₂</text>
             <line x1="136" y1="86" x2="188" y2="86" stroke="var(--ink)" strokeWidth="2.2" />
             <line x1="140" y1="100" x2="184" y2="100" stroke="var(--accent-ok)" strokeWidth="2.3" markerEnd="url(#ab-arr-ok)" />
             <text x="162" y="118" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="10.2" fontWeight="700">+I push</text>
-            <circle cx="212" cy="86" r="18" fill="var(--accent-ok-soft)" stroke="var(--accent-ok)" strokeWidth="1.7" />
+            <circle cx="212" cy="86" r="18" fill="color-mix(in srgb, var(--accent-ok) 13%, var(--bg-solid))" stroke="var(--accent-ok)" strokeWidth="1.7" />
             <text x="212" y="92" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="15" fontWeight="700">NH₂</text>
             <circle cx="207" cy="61" r="2.7" fill="var(--accent-ok)" />
             <circle cx="217" cy="61" r="2.7" fill="var(--accent-ok)" />
@@ -1250,7 +1299,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
 
         {id === 'c6h5nh2' && (
           <g className="diazo-fade">
-            <polygon points={hexPts} fill="var(--accent-warn-soft)" stroke="var(--ink)" strokeWidth="2" />
+            <polygon points={hexPts} fill="color-mix(in srgb, var(--accent-warn) 12%, var(--bg-solid))" stroke="var(--ink)" strokeWidth="2" />
             <circle cx="124" cy="84" r="19" fill="none" stroke="var(--accent-warn)" strokeWidth="1.8" />
             <line x1="158" y1="84" x2="196" y2="84" stroke="var(--ink)" strokeWidth="2.1" />
             <text x="204" y="90" fill="var(--accent-warn)" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="700">NH₂</text>
@@ -1449,6 +1498,12 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
                 {lang === 'zh'
                   ? 'C₆H₅NH₂ + NaNO₂(aq) + 稀 HCl(aq)（原位生成不稳定的 HNO₂）。'
                   : 'C₆H₅NH₂ + NaNO₂(aq) + dil. HCl(aq) (generates unstable HNO₂ in situ).'}
+              </div>
+              <div style={{ fontSize: '12px', color: 'var(--accent)', marginTop: 6, lineHeight: 1.5 }}>
+                <strong>{lang === 'zh' ? 'Sandmeyer 卤代延伸：' : 'Sandmeyer Substitution: '}</strong>
+                {lang === 'zh'
+                  ? 'C₆H₅N₂⁺Cl⁻ + CuCl (微热) → C₆H₅Cl + N₂↑；+ KI → C₆H₅I + N₂↑。'
+                  : 'C₆H₅N₂⁺Cl⁻ + CuCl (warm) → C₆H₅Cl + N₂↑; + KI → C₆H₅I + N₂↑.'}
               </div>
             </div>
 

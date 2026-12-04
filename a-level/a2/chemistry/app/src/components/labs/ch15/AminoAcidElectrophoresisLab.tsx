@@ -13,7 +13,7 @@ interface IonisableGroup {
 }
 
 interface AminoSpecies {
-  id: 'gly' | 'ala' | 'glu' | 'lys' | 'ala-glu';
+  id: 'gly' | 'ala' | 'ser' | 'asn' | 'asp' | 'glu' | 'lys' | 'ala-glu';
   short: string;
   name: BilingualText;
   mr: number;
@@ -56,6 +56,59 @@ const SPECIES: AminoSpecies[] = [
       if (ph < 2.34) return { formula: 'H₃N⁺–CH(CH₃)–COOH', dominantCharge: +1 };
       if (ph <= 9.69) return { formula: 'H₃N⁺–CH(CH₃)–COO⁻', dominantCharge: 0 };
       return { formula: 'H₂N–CH(CH₃)–COO⁻', dominantCharge: -1 };
+    },
+  },
+  {
+    id: 'ser',
+    short: 'Ser',
+    name: { zh: 'Serine (丝氨酸 · 中性 –CH₂OH)', en: 'Serine (neutral –CH₂OH)' },
+    mr: 105,
+    pI: 5.7,
+    groups: [
+      { type: 'acid', pka: 2.21 },
+      { type: 'base', pka: 9.15 },
+    ],
+    colorVar: 'var(--accent)',
+    formulaForPh: (ph) => {
+      if (ph < 2.21) return { formula: 'H₃N⁺–CH(CH₂OH)–COOH', dominantCharge: +1 };
+      if (ph <= 9.15) return { formula: 'H₃N⁺–CH(CH₂OH)–COO⁻', dominantCharge: 0 };
+      return { formula: 'H₂N–CH(CH₂OH)–COO⁻', dominantCharge: -1 };
+    },
+  },
+  {
+    id: 'asn',
+    short: 'Asn',
+    name: { zh: 'Asparagine (天冬酰胺 · –CONH₂ 不质子化)', en: 'Asparagine (neutral –CONH₂)' },
+    mr: 132,
+    pI: 5.4,
+    groups: [
+      { type: 'acid', pka: 2.02 },
+      { type: 'base', pka: 8.80 },
+    ],
+    colorVar: 'var(--accent-energetics-cool)',
+    formulaForPh: (ph) => {
+      if (ph < 2.02) return { formula: 'H₃N⁺–CH(CH₂CONH₂)–COOH (酰胺侧链中性)', dominantCharge: +1 };
+      if (ph <= 8.80) return { formula: 'H₃N⁺–CH(CH₂CONH₂)–COO⁻', dominantCharge: 0 };
+      return { formula: 'H₂N–CH(CH₂CONH₂)–COO⁻', dominantCharge: -1 };
+    },
+  },
+  {
+    id: 'asp',
+    short: 'Asp',
+    name: { zh: 'Aspartic acid (天冬氨酸)', en: 'Aspartic acid' },
+    mr: 133,
+    pI: 3.0,
+    groups: [
+      { type: 'acid', pka: 2.09 },
+      { type: 'acid', pka: 3.86 },
+      { type: 'base', pka: 9.82 },
+    ],
+    colorVar: 'var(--accent-err)',
+    formulaForPh: (ph) => {
+      if (ph < 2.09) return { formula: 'H₃N⁺–CH(CH₂COOH)–COOH', dominantCharge: +1 };
+      if (ph < 3.86) return { formula: 'H₃N⁺–CH(CH₂COOH)–COO⁻', dominantCharge: 0 };
+      if (ph <= 9.82) return { formula: 'H₃N⁺–CH(CH₂COO⁻)–COO⁻', dominantCharge: -1 };
+      return { formula: 'H₂N–CH(CH₂COO⁻)–COO⁻', dominantCharge: -2 };
     },
   },
   {
@@ -126,8 +179,8 @@ function computeExactCharge(groups: IonisableGroup[], ph: number): number {
   }, 0);
 }
 
-const ORIGIN_X = 290; // Centre of horizontal gel strip (x: 80..500)
-const MAX_SHIFT_PX = 175; // Max migration distance from origin to electrode buffer edge
+const ORIGIN_X = 322; // Centre of active gel migration zone (x: 148..496), clear of left lane label rail
+const MAX_SHIFT_PX = 148; // Max migration distance keeping spots clear of label column & anode buffer edge
 const MOBILITY_SCALE = 2200; // Matches 50 px = 1.1 cm ruler ticks (2200 * 1.1 / 50 = 48.4)
 
 export const AminoAcidElectrophoresisLab: React.FC = () => {
@@ -278,7 +331,7 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
       <div className="lab-split lab-split--balanced">
         {/* Gel Electrophoresis Chamber SVG */}
         <div className="lab-stage" style={{ padding: 12 }}>
-          <svg viewBox="0 0 580 286" role="img" aria-label={lang === 'zh' ? '凝胶电泳槽示意图' : 'Gel electrophoresis chamber'}>
+          <svg viewBox="0 0 580 396" role="img" aria-label={lang === 'zh' ? '凝胶电泳槽示意图' : 'Gel electrophoresis chamber'}>
             {/* DC Power Supply Bar */}
             <line x1="46" y1="24" x2="242" y2="24" stroke="var(--rule-strong)" strokeWidth="1.6" />
             <line x1="338" y1="24" x2="534" y2="24" stroke="var(--rule-strong)" strokeWidth="1.6" />
@@ -289,8 +342,8 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
               y="10"
               width="96"
               height="28"
-              rx="5"
-              fill={hasRun ? 'var(--accent-soft)' : 'var(--bg-subtle)'}
+              rx="8"
+              fill={hasRun ? 'color-mix(in srgb, var(--accent) 12%, var(--bg-solid))' : 'var(--bg-solid)'}
               stroke={hasRun ? 'var(--accent)' : 'var(--rule-strong)'}
               strokeWidth="1.4"
             />
@@ -313,47 +366,71 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
             </text>
 
             {/* Cathode (-) Electrode on Left */}
-            <rect x="20" y="54" width="52" height="196" rx="6" fill="var(--bg-subtle)" stroke="var(--accent-ok)" strokeWidth="1.7" />
-            <text x="46" y="138" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="22" fontWeight="700">
+            <rect x="20" y="54" width="52" height="306" rx="8" fill="color-mix(in srgb, var(--accent-ok) 7%, var(--bg-solid))" stroke="var(--accent-ok)" strokeWidth="1.7" />
+            <text x="46" y="192" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="22" fontWeight="700">
               −
             </text>
-            <text x="46" y="160" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">
+            <text x="46" y="214" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">
               CATHODE
             </text>
-            <text x="46" y="175" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-sans)" fontSize="9.5">
+            <text x="46" y="229" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-sans)" fontSize="9.5">
               {lang === 'zh' ? '阴极' : 'neg.'}
             </text>
 
             {/* Anode (+) Electrode on Right */}
-            <rect x="508" y="54" width="52" height="196" rx="6" fill="var(--bg-subtle)" stroke="var(--accent-err)" strokeWidth="1.7" />
-            <text x="534" y="138" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="22" fontWeight="700">
+            <rect x="508" y="54" width="52" height="306" rx="8" fill="color-mix(in srgb, var(--accent-err) 7%, var(--bg-solid))" stroke="var(--accent-err)" strokeWidth="1.7" />
+            <text x="534" y="192" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="22" fontWeight="700">
               +
             </text>
-            <text x="534" y="160" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">
+            <text x="534" y="214" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">
               ANODE
             </text>
-            <text x="534" y="175" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-sans)" fontSize="9.5">
+            <text x="534" y="229" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-sans)" fontSize="9.5">
               {lang === 'zh' ? '阳极' : 'pos.'}
             </text>
 
-            {/* Buffered Gel Strip */}
-            <rect x="78" y="54" width="424" height="196" rx="6" fill="var(--bg-elevated)" stroke="var(--rule-strong)" strokeWidth="1.3" />
+            {/* Layer 1: Opaque Buffered Gel Strip */}
+            <rect x="78" y="54" width="424" height="306" rx="8" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.3" />
 
-            {/* Distance Ruler Ticks */}
+            {/* Layer 2: Lane Dividers & Active Lane Highlight (below origin guide & spots) */}
+            {computed.map((sp, idx) => {
+              const laneY = 78 + idx * 37;
+              const isSelected = sp.id === selectedId;
+              return (
+                <g key={`bg-${sp.id}`}>
+                  {idx > 0 && (
+                    <line x1="82" y1={laneY - 19} x2="498" y2={laneY - 19} stroke="var(--rule)" strokeWidth="0.8" />
+                  )}
+                  {isSelected && (
+                    <rect
+                      x="80"
+                      y={laneY - 17}
+                      width="420"
+                      height="34"
+                      rx="5"
+                      fill="color-mix(in srgb, var(--accent) 9%, var(--bg-solid))"
+                    />
+                  )}
+                </g>
+              );
+            })}
+
+            {/* Layer 3: Left Lane-Label Rail Divider & Distance Ruler Ticks + ORIGIN Line */}
+            <line x1="146" y1="54" x2="146" y2="360" stroke="var(--rule)" strokeWidth="1" />
             {[-150, -100, -50, 0, 50, 100, 150].map((offset) => (
               <g key={offset}>
                 <line
                   x1={ORIGIN_X + offset}
                   y1="54"
                   x2={ORIGIN_X + offset}
-                  y2={offset === 0 ? '250' : '62'}
+                  y2={offset === 0 ? '360' : '62'}
                   stroke={offset === 0 ? 'var(--accent)' : 'var(--rule)'}
                   strokeWidth={offset === 0 ? 1.3 : 1}
                   strokeDasharray={offset === 0 ? '4 3' : undefined}
                 />
                 <text
                   x={ORIGIN_X + offset}
-                  y="268"
+                  y="378"
                   textAnchor="middle"
                   fill={offset === 0 ? 'var(--accent)' : 'var(--ink-muted)'}
                   fontFamily="var(--font-mono)"
@@ -369,7 +446,7 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
               </g>
             ))}
 
-            {/* 5 Electrophoresis Lanes */}
+            {/* Layer 4 (Topmost): Interactive Lanes, Labels, Trails & Migrating Spots */}
             {computed.map((sp, idx) => {
               const laneY = 78 + idx * 37;
               const isSelected = sp.id === selectedId;
@@ -379,28 +456,16 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
                   style={{ cursor: 'pointer' }}
                   onClick={() => setSelectedId(sp.id)}
                 >
-                  {/* Subtle lane divider */}
-                  {idx > 0 && (
-                    <line x1="84" y1={laneY - 19} x2="496" y2={laneY - 19} stroke="var(--rule)" strokeWidth="0.8" />
-                  )}
-                  {isSelected && (
-                    <rect
-                      x="80"
-                      y={laneY - 17}
-                      width="420"
-                      height="34"
-                      rx="4"
-                      fill="var(--accent-soft)"
-                      opacity="0.45"
-                    />
-                  )}
-                  {/* Lane label on left edge */}
+                  {/* Full-lane invisible click target */}
+                  <rect x="80" y={laneY - 17} width="420" height="34" fill="transparent" />
+
+                  {/* Lane label inside dedicated left rail */}
                   <text
-                    x="88"
+                    x="86"
                     y={laneY + 4}
                     fill={isSelected ? 'var(--ink)' : 'var(--ink-secondary)'}
                     fontFamily="var(--font-mono)"
-                    fontSize="10.5"
+                    fontSize="10.4"
                     fontWeight={isSelected ? '700' : '500'}
                   >
                     {sp.short}
@@ -427,15 +492,15 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
                       rx="14"
                       ry="9"
                       fill={sp.colorVar}
-                      opacity={isSelected ? 0.95 : 0.78}
-                      stroke={isSelected ? 'var(--ink)' : 'none'}
-                      strokeWidth={isSelected ? 1.5 : 0}
+                      opacity={isSelected ? 0.96 : 0.84}
+                      stroke={isSelected ? 'var(--ink)' : 'var(--bg-solid)'}
+                      strokeWidth={isSelected ? 1.6 : 1}
                     />
                     <text
                       x={ORIGIN_X}
                       y={laneY + 3.5}
                       textAnchor="middle"
-                      fill="var(--bg-elevated)"
+                      fill="var(--bg-solid)"
                       fontFamily="var(--font-mono)"
                       fontSize="9"
                       fontWeight="700"
@@ -552,8 +617,9 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
                 textAlign: 'left',
                 padding: '10px 12px',
                 borderRadius: 'var(--radius-sm)',
-                background: isSel ? 'var(--accent-soft)' : 'var(--bg-subtle)',
-                border: `1.3px solid ${isSel ? 'var(--accent)' : 'var(--rule)'}`,
+                background: isSel ? 'color-mix(in srgb, var(--accent) 10%, var(--bg-solid))' : 'var(--bg-solid)',
+                border: `1.3px solid ${isSel ? 'var(--accent)' : 'var(--glass-stroke)'}`,
+                boxShadow: 'var(--glass-inset), var(--shadow-sm)',
                 cursor: 'pointer',
                 display: 'flex',
                 flexDirection: 'column',

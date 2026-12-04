@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useMemo } from 'react';
 import { UI_STRINGS } from '../data/i18nStrings';
 import type { BilingualText, Locale } from '../types/chemistry';
-import { useStorage } from './StorageContext';
+import { usePrefsStorage } from './StorageContext';
 
 interface I18nContextValue {
   lang: Locale;
@@ -13,7 +13,7 @@ interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { lang, setLang } = useStorage();
+  const { lang, setLang } = usePrefsStorage();
 
   const t = useCallback(
     (key: string, params?: Record<string, string | number>): string => {

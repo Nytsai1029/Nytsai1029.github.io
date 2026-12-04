@@ -9,7 +9,7 @@ gsap.registerPlugin(useGSAP);
 
 type LabMode = 'mechanism' | 'directing';
 type MechanismId = 'nitration' | 'bromination' | 'acylation' | 'acyl-ethanol';
-type SubstituentId = 'OH' | 'NH2' | 'CH3' | 'Cl' | 'NO2' | 'COOH' | 'COCH3';
+type SubstituentId = 'OH' | 'NH2' | 'OCH3' | 'CH3' | 'Cl' | 'COOCH3' | 'NO2' | 'COOH' | 'COCH3';
 
 interface MechanismStepInfo {
   title: BilingualText;
@@ -385,8 +385,8 @@ const SUBSTITUENTS: SubstituentSpec[] = [
       en: 'Br₂(aq) at r.t. → 2,4,6-tribromophenol (white ppt); dil. HNO₃ → 2- & 4-nitrophenol',
     },
     examSummary: {
-      zh: '无需卤素载体催化剂即可剧烈溴化与硝化；O 孤对电子显著提高 2,4,6-位电子云密度。',
-      en: 'Reacts rapidly without a halogen carrier catalyst; lone pair on O strongly enriches positions 2, 4 and 6.',
+      zh: '无需卤素载体催化剂即可剧烈溴化与硝化；O 孤对电子显著提高 2,4,6-位电子云密度。注意：与无水 AlCl₃ 会形成路易斯酸碱配合物 PhOH⁺–AlCl₃⁻，故不发生 Friedel–Crafts 环取代。',
+      en: 'Reacts rapidly without a halogen carrier; O lone pair enriches C-2, 4, 6. Complexes with AlCl₃ (PhOH⁺–AlCl₃⁻), so phenol fails Friedel–Crafts ring substitution.',
     },
   },
   {
@@ -404,8 +404,27 @@ const SUBSTITUENTS: SubstituentSpec[] = [
       en: 'Br₂(aq) at r.t. → 2,4,6-tribromophenylamine (white ppt)',
     },
     examSummary: {
-      zh: '同一个电子效应解释两道高频题：苯环更易被 Br₂ 亲电取代，且 N 孤对电子更难结合 H⁺（弱碱）。',
-      en: 'One electronic effect explains two Paper 4 classics: super-activated ring towards Br₂(aq) AND weaker basicity than NH₃.',
+      zh: '同一个电子效应解释两道高频题：苯环更易被 Br₂ 亲电取代，且 N 孤对电子更难结合 H⁺（弱碱）；另外 N 孤对与 AlCl₃ 配位使苯胺不发生 Friedel–Crafts 反应。',
+      en: 'Explains super-activated Br₂(aq) substitution AND weaker basicity than NH₃; N lone pair also complexes with AlCl₃ so phenylamine fails Friedel–Crafts.',
+    },
+  },
+  {
+    id: 'OCH3',
+    formula: '–OCH₃',
+    name: { zh: 'Methoxybenzene (烷氧基 –OR)', en: 'Methoxybenzene (–OR)' },
+    directing: '2,4',
+    reactivity: 'strong-act',
+    reactivityLabel: { zh: '强活化 (Strongly Activating)', en: 'Strongly Activating' },
+    electronicEffect: { zh: 'O 原子直接连苯环，孤对电子强 +M 离域（同 –OCOR 酯氧端）', en: 'O bonded to ring donates lone pair via +M (same as –OCOR ester oxygen)' },
+    arrowDir: 'into-ring',
+    hasLonePair: true,
+    exampleProduct: {
+      zh: 'Br₂ → 2- 与 4-bromomethoxybenzene；苯甲酸苯酯中 –OCOPh 所在苯环更具活性',
+      en: 'Br₂ → 2- & 4-bromomethoxybenzene; in phenyl benzoate, the O-linked ring reacts selectively',
+    },
+    examSummary: {
+      zh: '凡氧原子直接连苯环的基团（–OH, –OR, –OCOR）均通过 +M 活化苯环并走 2,4,6-配对定位。',
+      en: 'Any substituent bonded to the ring through oxygen (–OH, –OR, –OCOR) activates the ring via +M and directs via 2,4,6-pairing.',
     },
   },
   {
@@ -442,8 +461,27 @@ const SUBSTITUENTS: SubstituentSpec[] = [
       en: 'CH₃Cl / AlCl₃ → 1-chloro-2-methylbenzene and 1-chloro-4-methylbenzene',
     },
     examSummary: {
-      zh: '唯一“钝化却 2,4-定位”的常见取代基！同时 Cl 孤对电子离域赋予 C–Cl 部分双键性，使其不与 NaOH 水解。',
-      en: 'Classic exception: deactivates the ring overall via –I, yet directs electrophiles to positions 2 and 4.',
+      zh: '唯一“钝化却 2,4-定位”的常见取代基（Cl 3p 与 C 2p 轨道尺寸失配使 +M 弱于 –I）；同时 Cl 孤对离域赋予 C–Cl 部分双键性，使其不与 NaOH 水解。',
+      en: 'Classic exception: 3p–2p orbital mismatch makes +M weaker than –I (overall deactivating), yet Cl lone pair stabilises 2,4-intermediates and strengthens C–Cl against hydrolysis.',
+    },
+  },
+  {
+    id: 'COOCH3',
+    formula: '–COOCH₃',
+    name: { zh: 'Methyl Benzoate (酯羰基 –COOR)', en: 'Methyl Benzoate (–COOR)' },
+    directing: '3',
+    reactivity: 'strong-deact',
+    reactivityLabel: { zh: '钝化 (Deactivating)', en: 'Deactivating' },
+    electronicEffect: { zh: 'C=O 碳直接连苯环，–I 与 –M 拉电子（与 –OCOR 方向相反！）', en: 'Carbonyl C bonded to ring withdraws via –I / –M (opposite to –OCOR!)' },
+    arrowDir: 'out-of-ring',
+    hasLonePair: false,
+    exampleProduct: {
+      zh: '浓 HNO₃ / 浓 H₂SO₄ → methyl 3-nitrobenzoate（3,5-定位）',
+      en: 'Conc. HNO₃ / conc. H₂SO₄ → methyl 3-nitrobenzoate (1,3,5-pairing)',
+    },
+    examSummary: {
+      zh: '辨析酯基朝向：–COOR 以羰基碳连环呈钝化 3-定位，而 –OCOR 以氧连环呈活化 2,4-定位。',
+      en: 'Inspect ester orientation: –COOR (C=O on ring) is deactivating 3-directing, whereas –OCOR (O on ring) is activating 2,4-directing.',
     },
   },
   {
@@ -674,8 +712,8 @@ export const AromaticMechanismLab: React.FC = () => {
               y="34"
               width="424"
               height="168"
-              rx="8"
-              fill="var(--bg-subtle)"
+              rx="10"
+              fill="var(--bg-solid)"
               stroke="var(--rule-strong)"
               strokeWidth="1.2"
             />
@@ -697,7 +735,7 @@ export const AromaticMechanismLab: React.FC = () => {
                   HNO₃ + 2H₂SO₄
                 </text>
                 <line x1="184" y1="101" x2="220" y2="101" stroke="var(--ink-secondary)" strokeWidth="1.8" markerEnd="url(#am-arrow-head)" />
-                <rect x="230" y="82" width="84" height="36" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.6" />
+                <rect x="230" y="82" width="84" height="36" rx="8" fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))" stroke="var(--accent)" strokeWidth="1.6" />
                 <text x="272" y="105" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="15.5" fontWeight="700">
                   O=N⁺=O
                 </text>
@@ -755,7 +793,7 @@ export const AromaticMechanismLab: React.FC = () => {
                   markerEnd="url(#am-curly-head)"
                 />
                 <line x1="234" y1="116" x2="270" y2="116" stroke="var(--ink-secondary)" strokeWidth="1.8" markerEnd="url(#am-arrow-head)" />
-                <rect x="280" y="97" width="58" height="36" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.6" />
+                <rect x="280" y="97" width="58" height="36" rx="8" fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))" stroke="var(--accent)" strokeWidth="1.6" />
                 <text x="309" y="120" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="16" fontWeight="700">
                   Br⁺
                 </text>
@@ -813,7 +851,7 @@ export const AromaticMechanismLab: React.FC = () => {
                   markerEnd="url(#am-curly-head)"
                 />
                 <line x1="232" y1="120" x2="262" y2="120" stroke="var(--ink-secondary)" strokeWidth="1.8" markerEnd="url(#am-arrow-head)" />
-                <rect x="270" y="100" width="100" height="36" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.6" />
+                <rect x="270" y="100" width="100" height="36" rx="8" fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))" stroke="var(--accent)" strokeWidth="1.6" />
                 <text x="320" y="123" textAnchor="middle" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="14.5" fontWeight="700">
                   ⁺C(=O)CH₃
                 </text>
@@ -868,7 +906,11 @@ export const AromaticMechanismLab: React.FC = () => {
                 cx={cAttack.x}
                 cy={cAttack.y}
                 r="11"
-                fill={stepIdx === 2 ? 'var(--accent-warn-soft)' : 'var(--accent-ok-soft)'}
+                fill={
+                  stepIdx === 2
+                    ? 'color-mix(in srgb, var(--accent-warn) 15%, var(--bg-solid))'
+                    : 'color-mix(in srgb, var(--accent-ok) 15%, var(--bg-solid))'
+                }
                 stroke={stepIdx === 2 ? 'var(--accent-warn)' : 'var(--accent-ok)'}
                 strokeWidth="1.6"
               />
@@ -896,8 +938,8 @@ export const AromaticMechanismLab: React.FC = () => {
                       y="30"
                       width="118"
                       height="68"
-                      rx="8"
-                      fill="var(--accent-soft)"
+                      rx="10"
+                      fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))"
                       stroke="var(--accent)"
                       strokeWidth="1.6"
                     />
@@ -933,8 +975,8 @@ export const AromaticMechanismLab: React.FC = () => {
                       y="56"
                       width="66"
                       height="34"
-                      rx="6"
-                      fill="var(--accent-soft)"
+                      rx="8"
+                      fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))"
                       stroke="var(--accent)"
                       strokeWidth="1.6"
                     />
@@ -1082,7 +1124,11 @@ export const AromaticMechanismLab: React.FC = () => {
             cx={cx}
             cy={cy}
             r="15"
-            fill={stepIdx === 2 ? 'var(--accent-warn-soft)' : 'var(--accent-ok-soft)'}
+            fill={
+              stepIdx === 2
+                ? 'color-mix(in srgb, var(--accent-warn) 15%, var(--bg-solid))'
+                : 'color-mix(in srgb, var(--accent-ok) 15%, var(--bg-solid))'
+            }
             stroke={stepIdx === 2 ? 'var(--accent-warn)' : 'var(--accent-ok)'}
             strokeWidth="1.6"
           />
@@ -1376,7 +1422,7 @@ export const AromaticMechanismLab: React.FC = () => {
                     cx={v.x}
                     cy={v.y}
                     r="11"
-                    fill="var(--accent-soft)"
+                    fill="color-mix(in srgb, var(--accent) 15%, var(--bg-solid))"
                     stroke="var(--accent)"
                     strokeWidth="2"
                   />
@@ -1420,11 +1466,11 @@ export const AromaticMechanismLab: React.FC = () => {
           >
             {sub.directing === '2,4'
               ? lang === 'zh'
-                ? '2, 4, (6)-定位'
-                : '2, 4, (6)-directing'
+                ? '2,4,6-配对（邻/对位 2,4-定位）'
+                : '2,4,6-Pairing (2,4-directing)'
               : lang === 'zh'
-                ? '3, (5)-定位'
-                : '3, (5)-directing'}
+                ? '1,3,5-配对（间位 3,5-定位）'
+                : '1,3,5-Pairing (3,5-directing)'}
           </text>
         </g>
 
@@ -1435,9 +1481,9 @@ export const AromaticMechanismLab: React.FC = () => {
             y="8"
             width="188"
             height="206"
-            rx="8"
-            fill="var(--bg-subtle)"
-            stroke="var(--rule)"
+            rx="10"
+            fill="var(--bg-solid)"
+            stroke="var(--rule-strong)"
             strokeWidth="1.2"
           />
           <text

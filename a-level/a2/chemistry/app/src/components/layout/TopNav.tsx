@@ -3,8 +3,9 @@ import { Globe, Moon, Settings, Sun } from 'lucide-react';
 import gsap from 'gsap';
 import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import { useI18n } from '../../context/I18nContext';
-import { useStorage } from '../../context/StorageContext';
+import { usePrefsStorage } from '../../context/StorageContext';
 import { isChapterId, preloadChapter } from '../../data/chapterRegistry';
+import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
 
 export type RouteState =
   | { view: 'home' }
@@ -20,16 +21,74 @@ interface TopNavProps {
 
 export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) => {
   const { t, lang, setLang } = useI18n();
-  const { resolvedTheme, setTheme } = useStorage();
+  const { resolvedTheme, setTheme } = usePrefsStorage();
   const [isIsland, setIsIsland] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
   const pillRef = useRef<HTMLSpanElement | null>(null);
   const hasMeasuredRef = useRef(false);
+  const prevXRef = useRef<number | null>(null);
+  const themeGlyphRef = useRef<HTMLSpanElement | null>(null);
+  const langGlyphRef = useRef<HTMLSpanElement | null>(null);
+  const animateThemeRef = useRef(false);
+  const animateLangRef = useRef(false);
 
   const toggleQuickTheme = () => {
+    animateThemeRef.current = true;
     setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
   };
+
+  const toggleQuickLang = () => {
+    animateLangRef.current = true;
+    setLang(lang === 'zh' ? 'en' : 'zh');
+  };
+
+  // Tactile pop-spin when the user toggles Light/Dark theme
+  useLayoutEffect(() => {
+    if (!animateThemeRef.current) return;
+    animateThemeRef.current = false;
+    const el = themeGlyphRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.killTweensOf(el);
+    gsap.fromTo(
+      el,
+      { rotation: -85, scale: 0.55, opacity: 0.25 },
+      {
+        rotation: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.46,
+        ease: 'back.out(2.1)',
+        clearProps: 'transform,opacity',
+      }
+    );
+    return () => {
+      gsap.killTweensOf(el);
+    };
+  }, [resolvedTheme]);
+
+  // Crisp twist-pop when the user switches ZH/EN
+  useLayoutEffect(() => {
+    if (!animateLangRef.current) return;
+    animateLangRef.current = false;
+    const el = langGlyphRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.killTweensOf(el);
+    gsap.fromTo(
+      el,
+      { rotation: -120, scale: 0.68 },
+      {
+        rotation: 0,
+        scale: 1,
+        duration: 0.42,
+        ease: 'back.out(2.1)',
+        clearProps: 'transform',
+      }
+    );
+    return () => {
+      gsap.killTweensOf(el);
+    };
+  }, [lang]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -88,34 +147,49 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
     const pillEl = pillRef.current;
     if (!navEl || !pillEl) return;
 
+    let cancelled = false;
+
     const syncPill = (animate: boolean) => {
+      if (cancelled) return;
       const activeLink = navEl.querySelector<HTMLAnchorElement>('.nav-link.is-active');
       if (!activeLink) {
+        pillEl.classList.remove('is-gliding');
         gsap.to(pillEl, { opacity: 0, duration: 0.16, overwrite: 'auto' });
+        prevXRef.current = null;
         return;
       }
       const x = activeLink.offsetLeft;
       const width = activeLink.offsetWidth;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!animate || reduce) {
-        gsap.set(pillEl, { x, width, opacity: 1, scaleX: 1, scaleY: 1 });
-      } else {
-        // Subtle iOS 26 elastic droplet stretch during tab glide
-        const tl = gsap.timeline({ overwrite: 'auto' });
-        tl.to(pillEl, {
-          x,
-          width,
-          opacity: 1,
-          duration: 0.36,
-          ease: 'power3.out',
-        })
-          .to(pillEl, { scaleX: 1.07, scaleY: 0.94, duration: 0.14, ease: 'power2.out' }, 0)
-          .to(pillEl, { scaleX: 1, scaleY: 1, duration: 0.28, ease: 'elastic.out(1, 0.72)' }, 0.12);
-      }
+      const prevX = prevXRef.current;
+      const delta = prevX !== null ? x - prevX : 0;
+      prevXRef.current = x;
+
+      animateLiquidSelector(
+        pillEl,
+        { x, width },
+        {
+          axis: 'x',
+          distance: Math.abs(delta),
+          direction: delta >= 0 ? 1 : -1,
+          immediate: !animate || prevX === null,
+          contained: true,
+        }
+      );
     };
 
+    const unbindPress = bindLiquidPress(navEl, pillEl);
     syncPill(hasMeasuredRef.current);
     hasMeasuredRef.current = true;
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => syncPill(false))
+        : null;
+    ro?.observe(navEl);
+
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) syncPill(false);
+    });
 
     let resizeRaf = 0;
     const onResize = () => {
@@ -127,8 +201,12 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
     };
     window.addEventListener('resize', onResize, { passive: true });
     return () => {
+      cancelled = true;
+      unbindPress();
+      ro?.disconnect();
       window.removeEventListener('resize', onResize);
       if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      gsap.killTweensOf(pillEl);
     };
   }, [route, lang]);
 
@@ -137,59 +215,75 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
   return (
     <>
       <div className={`topbar-shell${isIsland ? ' is-island' : ''}`}>
-        <LiquidGlass
-          variant="clear"
-          className="topbar-island"
-          contentClassName="topbar-inner"
-        >
-          <a
-            href="#/"
-            className="brand-link"
-            onClick={(e) => handleLinkClick(e, '#/')}
+        <div className="topbar-cluster">
+          <LiquidGlass
+            interactive
+            variant="clear"
+            className="topbar-pill topbar-brand-pill"
+            contentClassName="topbar-pill-inner"
           >
-            <svg className="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <polygon
-                points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-              />
-              <circle cx="12" cy="12" r="4.1" stroke="var(--accent-primary)" strokeWidth="1.6" />
-            </svg>
-            <span className="brand-text">{t('nav.brand')}</span>
-          </a>
+            <a
+              href="#/"
+              className="brand-link"
+              onClick={(e) => handleLinkClick(e, '#/')}
+            >
+              <svg className="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon
+                  points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+                <circle cx="12" cy="12" r="4.1" stroke="var(--accent-primary)" strokeWidth="1.7" />
+              </svg>
+              <span className="brand-text">{t('nav.brand')}</span>
+            </a>
+          </LiquidGlass>
 
-          <nav ref={navRef} className="topbar-nav" aria-label={t('nav.primaryAria')}>
-            <span ref={pillRef} className="nav-glass-pill" aria-hidden="true" />
-            {navItems.map((item) => {
-              const chMatch = item.hash.match(/^#\/chapter\/(\d+)$/);
-              const prefetchId = chMatch && isChapterId(chMatch[1]) ? chMatch[1] : null;
-              return (
-                <a
-                  key={item.hash}
-                  href={item.hash}
-                  title={item.title}
-                  className={`nav-link${item.active ? ' is-active' : ''}`}
-                  aria-current={item.active ? 'page' : undefined}
-                  onPointerEnter={prefetchId ? () => preloadChapter(prefetchId) : undefined}
-                  onFocus={prefetchId ? () => preloadChapter(prefetchId) : undefined}
-                  onClick={(e) => handleLinkClick(e, item.hash)}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
+          <LiquidGlass
+            variant="clear"
+            className="topbar-pill topbar-nav-pill"
+            contentClassName="topbar-nav-inner"
+          >
+            <nav ref={navRef} className="topbar-nav" aria-label={t('nav.primaryAria')}>
+              <span ref={pillRef} className="nav-glass-pill" aria-hidden="true" />
+              {navItems.map((item) => {
+                const chMatch = item.hash.match(/^#\/chapter\/(\d+)$/);
+                const prefetchId = chMatch && isChapterId(chMatch[1]) ? chMatch[1] : null;
+                return (
+                  <a
+                    key={item.hash}
+                    href={item.hash}
+                    title={item.title}
+                    className={`nav-link${item.active ? ' is-active' : ''}`}
+                    aria-current={item.active ? 'page' : undefined}
+                    onPointerEnter={prefetchId ? () => preloadChapter(prefetchId) : undefined}
+                    onFocus={prefetchId ? () => preloadChapter(prefetchId) : undefined}
+                    onClick={(e) => handleLinkClick(e, item.hash)}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+          </LiquidGlass>
 
-          <div className="topbar-actions">
+          <LiquidGlass
+            interactive
+            variant="clear"
+            className="topbar-pill topbar-actions-pill"
+            contentClassName="topbar-actions"
+          >
             <button
               type="button"
               className="icon-btn"
-              onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
+              onClick={toggleQuickLang}
               title={t('nav.switchLang')}
               aria-label={t('nav.switchLang')}
             >
-              <Globe size={13} aria-hidden="true" />
+              <span ref={langGlyphRef} className="icon-btn-glyph" aria-hidden="true">
+                <Globe size={13} />
+              </span>
               <span>{lang === 'zh' ? '中' : 'EN'}</span>
             </button>
             <button
@@ -199,11 +293,9 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
               title={themeActionLabel}
               aria-label={themeActionLabel}
             >
-              {resolvedTheme === 'dark' ? (
-                <Sun size={15} aria-hidden="true" />
-              ) : (
-                <Moon size={15} aria-hidden="true" />
-              )}
+              <span ref={themeGlyphRef} className="icon-btn-glyph" aria-hidden="true">
+                {resolvedTheme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              </span>
             </button>
             <a
               href="#/settings"
@@ -215,8 +307,8 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
             >
               <Settings size={15} aria-hidden="true" />
             </a>
-          </div>
-        </LiquidGlass>
+          </LiquidGlass>
+        </div>
       </div>
 
       <nav className="mobile-nav-strip" aria-label={t('nav.mobileAria')}>

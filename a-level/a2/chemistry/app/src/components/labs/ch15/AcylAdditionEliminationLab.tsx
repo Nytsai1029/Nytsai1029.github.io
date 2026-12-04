@@ -15,7 +15,7 @@ import type { BilingualText } from '../../../types/chemistry';
 gsap.registerPlugin(useGSAP);
 
 type AcylMode = 'mechanism' | 'hydrolysis';
-type NucleophileId = 'water' | 'methanol' | 'ammonia' | 'methylamine';
+type NucleophileId = 'water' | 'methanol' | 'phenol' | 'ammonia' | 'methylamine' | 'dimethylamine';
 type HydrolysisCompoundId = 'ch3cocl' | 'c6h5ch2cl' | 'ch3ch2cl' | 'c6h5cl';
 
 interface NucleophileSpec {
@@ -25,6 +25,7 @@ interface NucleophileSpec {
   donorAtom: 'O' | 'N';
   rightGroup: string;
   hasThirdH: boolean;
+  thirdGroup?: string;
   productFormula: string;
   productSubstituent: string;
   productName: BilingualText;
@@ -123,6 +124,48 @@ const NUCLEOPHILES: NucleophileSpec[] = [
     ],
   },
   {
+    id: 'phenol',
+    formula: 'C₆H₅OH',
+    label: { zh: 'C₆H₅OH（中性苯酚制苯酯）', en: 'C₆H₅OH (Neutral Phenol)' },
+    donorAtom: 'O',
+    rightGroup: 'C₆H₅',
+    hasThirdH: false,
+    productFormula: 'CH₃COOC₆H₅',
+    productSubstituent: 'OC₆H₅',
+    productName: { zh: 'Phenyl ethanoate（乙酸苯酯）', en: 'Phenyl ethanoate' },
+    reactionType: { zh: '室温直接成苯酯（无需 NaOH）', en: 'Direct phenyl esterification at r.t.' },
+    overallEquation: 'CH₃COCl + C₆H₅OH → CH₃COOC₆H₅ + HCl(g)',
+    byproductShort: 'HCl(g) ↑',
+    observation: {
+      zh: '室温直接反应生成 phenyl ethanoate 并放出白雾 HCl(g)（若预先加 NaOH 转为 C₆H₅O⁻ 速率更快且副产 NaCl）。',
+      en: 'Reacts directly with neutral phenol at r.t. evolving steamy HCl(g) fumes (converting phenol to C₆H₅O⁻ in NaOH speeds it up further).',
+    },
+    stepEquations: [
+      'CH₃C(δ⁺)(=Oδ⁻)Cl(δ⁻)  +  :O(H)C₆H₅',
+      'CH₃COCl + C₆H₅OH → CH₃C(O⁻)(Cl)(⁺OHC₆H₅)',
+      'CH₃C(O⁻)(Cl)(⁺OHC₆H₅) → CH₃COOC₆H₅ + HCl(g)',
+      'CH₃COCl + C₆H₅OH → CH₃COOC₆H₅ + HCl(g)',
+    ],
+    stepDescriptions: [
+      {
+        zh: '虽因苯环共轭使苯酚亲核性弱于脂肪醇，但酰氯羰基碳 δ⁺ 极强，室温仍可直接吸引中性苯酚 O 孤对电子。',
+        en: 'Although ring delocalisation weakens phenol as a nucleophile, the strongly δ⁺ acyl carbonyl carbon still attracts the neutral phenol O lone pair.',
+      },
+      {
+        zh: '中性苯酚 O 孤对电子沿弯箭头进攻羰基 C(δ⁺)，C=O π 电子对移向氧生成四面体中间体（9701/41/O/N/23 Q9(b) 真题机理）。',
+        en: 'The neutral phenol O lone pair attacks carbonyl C(δ⁺) while the C=O π bond breaks onto O (9701/41/O/N/23 Q9(b) mechanism).',
+      },
+      {
+        zh: 'O⁻ 孤对回落重建 C=O，C–Cl 异裂离去 Cl⁻，同时 O–H 键断裂电子对归还 O⁺ 脱去 H⁺。',
+        en: 'O⁻ lone pair reforms C=O, C–Cl breaks heterolytically to Cl⁻, and O–H breaks onto O⁺ to lose H⁺.',
+      },
+      {
+        zh: '生成乙酸苯酯（CH₃COOC₆H₅）与白雾状 HCl(g)（对比羧酸无法直接与苯酚成酯）。',
+        en: 'Yields phenyl ethanoate (CH₃COOC₆H₅) and steamy HCl(g) fumes—whereas carboxylic acids cannot esterify phenol directly.',
+      },
+    ],
+  },
+  {
     id: 'ammonia',
     formula: 'NH₃',
     label: { zh: 'NH₃（制一级酰胺）', en: 'NH₃ (Primary Amide)' },
@@ -205,6 +248,50 @@ const NUCLEOPHILES: NucleophileSpec[] = [
       {
         zh: '生成 N-methylethanamide（CH₃CONHCH₃）；释放的 HCl 与第二分子过量 CH₃NH₂ 反应生成甲基氯化铵盐 CH₃NH₃⁺Cl⁻。',
         en: 'N-Methylethanamide (CH₃CONHCH₃) forms; excess CH₃NH₂ neutralises HCl to produce methylammonium chloride (CH₃NH₃⁺Cl⁻).',
+      },
+    ],
+  },
+  {
+    id: 'dimethylamine',
+    formula: '(CH₃)₂NH',
+    label: { zh: '(CH₃)₂NH（N,N-二取代酰胺）', en: '(CH₃)₂NH (N,N-Disub. Amide)' },
+    donorAtom: 'N',
+    rightGroup: 'CH₃',
+    hasThirdH: true,
+    thirdGroup: 'CH₃',
+    productFormula: 'CH₃CON(CH₃)₂',
+    productSubstituent: 'N(CH₃)₂',
+    productName: { zh: 'N,N-Dimethylethanamide（N,N-二甲基乙酰胺）', en: 'N,N-Dimethylethanamide' },
+    reactionType: { zh: '室温仲胺胺解制 N,N-二取代酰胺', en: '2° amine aminolysis to N,N-disub. amide' },
+    overallEquation: 'CH₃COCl + 2(CH₃)₂NH → CH₃CON(CH₃)₂ + (CH₃)₂NH₂⁺Cl⁻',
+    excessBaseEquation: '(CH₃)₂NH + HCl → (CH₃)₂NH₂⁺Cl⁻',
+    byproductShort: 'HCl → (CH₃)₂NH₂⁺Cl⁻',
+    observation: {
+      zh: '仲胺带两个 +I 甲基，亲核性极强；室温剧烈生成 N,N-dimethylethanamide，过量仲胺中和 HCl 成盐。',
+      en: 'Two +I methyl groups make dimethylamine a potent nucleophile, vigorously yielding N,N-dimethylethanamide plus (CH₃)₂NH₂⁺Cl⁻.',
+    },
+    stepEquations: [
+      'CH₃C(δ⁺)(=Oδ⁻)Cl(δ⁻)  +  :NH(CH₃)₂',
+      'CH₃COCl + (CH₃)₂NH → CH₃C(O⁻)(Cl)(⁺NH(CH₃)₂)',
+      'CH₃C(O⁻)(Cl)(⁺NH(CH₃)₂) → CH₃CON(CH₃)₂ + HCl',
+      'CH₃COCl + 2(CH₃)₂NH → CH₃CON(CH₃)₂ + (CH₃)₂NH₂⁺Cl⁻',
+    ],
+    stepDescriptions: [
+      {
+        zh: '二甲胺（2° 胺）受两个甲基 +I 推电子作用，N 孤对电子云密度最高，迅速靠近羰基碳 C(δ⁺)。',
+        en: 'Dimethylamine (2° amine) has two +I methyl groups enriching the N lone pair as it approaches carbonyl C(δ⁺).',
+      },
+      {
+        zh: 'N 孤对电子进攻羰基 C(δ⁺) 形成 C–N 键，C=O π 键移至 O 形成四面体中间体（氮上仅剩 1 个可脱去的 H）。',
+        en: 'The N lone pair attacks carbonyl C(δ⁺) while C=O breaks onto O, forming the tetrahedral intermediate (one N–H remains to eliminate).',
+      },
+      {
+        zh: 'O⁻ 重建 C=O 双键，C–Cl 异裂离去 Cl⁻，N 唯一的 N–H 键断裂完成去质子（叔胺无 N–H 故无法完成此消除）。',
+        en: 'O⁻ reforms C=O, Cl⁻ leaves, and the sole N–H bond cleaves onto N⁺ (tertiary amines lack N–H and cannot form amides).',
+      },
+      {
+        zh: '生成 N,N-dimethylethanamide（CH₃CON(CH₃)₂），副产 HCl 被过量二甲胺中和为 (CH₃)₂NH₂⁺Cl⁻。',
+        en: 'Produces N,N-dimethylethanamide (CH₃CON(CH₃)₂); excess dimethylamine traps HCl as (CH₃)₂NH₂⁺Cl⁻.',
       },
     ],
   },
@@ -502,7 +589,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
               if (reduce) {
                 gsap.set(fumes, { opacity: 0.72, y: -6 });
               } else {
-                gsap.fromTo(
+                const fumeTween = gsap.fromTo(
                   fumes,
                   { opacity: 0, y: 4 },
                   {
@@ -515,6 +602,15 @@ export const AcylAdditionEliminationLab: React.FC = () => {
                     ease: 'sine.inOut',
                   }
                 );
+                const el = containerRef.current;
+                if (el && typeof IntersectionObserver !== 'undefined') {
+                  const io = new IntersectionObserver(
+                    ([entry]) => fumeTween.paused(!entry.isIntersecting),
+                    { threshold: 0.01 }
+                  );
+                  io.observe(el);
+                  return () => io.disconnect();
+                }
               }
             }
           });
@@ -552,8 +648,8 @@ export const AcylAdditionEliminationLab: React.FC = () => {
           width="172"
           height="26"
           rx="13"
-          fill="var(--bg-subtle)"
-          stroke="var(--rule)"
+          fill="var(--bg-solid)"
+          stroke="var(--rule-strong)"
           strokeWidth="1"
         />
         <text
@@ -574,7 +670,11 @@ export const AcylAdditionEliminationLab: React.FC = () => {
             cx={cx}
             cy={cy}
             r="16"
-            fill={stepIdx === 2 ? 'var(--accent-warn-soft)' : 'var(--accent-ok-soft)'}
+            fill={
+              stepIdx === 2
+                ? 'color-mix(in srgb, var(--accent-warn) 14%, var(--bg-solid))'
+                : 'color-mix(in srgb, var(--accent-ok) 14%, var(--bg-solid))'
+            }
             stroke={stepIdx === 2 ? 'var(--accent-warn)' : 'var(--accent-ok)'}
             strokeWidth="1.7"
           />
@@ -697,7 +797,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
             >
               {nuc.rightGroup}
             </text>
-            {/* Bottom third N-H bond for NH3 and CH3NH2 */}
+            {/* Bottom third N-H / N-CH3 bond for NH3, CH3NH2 and (CH3)2NH */}
             {nuc.hasThirdH && (
               <>
                 <line x1={cx} y1={cy + 95} x2={cx} y2={cy + 125} stroke="var(--ink)" strokeWidth="1.9" />
@@ -710,7 +810,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
                   fontSize="14"
                   fontWeight="600"
                 >
-                  H
+                  {nuc.thirdGroup ?? 'H'}
                 </text>
               </>
             )}
@@ -719,25 +819,25 @@ export const AcylAdditionEliminationLab: React.FC = () => {
             {stepIdx === 0 ? (
               <g className="acyl-fade-in">
                 <rect
-                  x="344"
+                  x="334"
                   y="56"
-                  width="142"
+                  width="158"
                   height="96"
-                  rx="8"
-                  fill="var(--bg-subtle)"
-                  stroke="var(--rule)"
-                  strokeWidth="1.1"
+                  rx="10"
+                  fill="var(--bg-solid)"
+                  stroke="var(--rule-strong)"
+                  strokeWidth="1.15"
                 />
-                <text x="356" y="77" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="700">
+                <text x="346" y="77" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="700">
                   {lang === 'zh' ? '极化与亲核中心' : 'POLARITY CUES'}
                 </text>
-                <text x="356" y="98" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="11.5">
+                <text x="346" y="98" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="11.5">
                   C(δ⁺)=O(δ⁻)
                 </text>
-                <text x="356" y="116" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="11.5">
+                <text x="346" y="116" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="11.5">
                   C(δ⁺)–Cl(δ⁻)
                 </text>
-                <text x="356" y="138" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="11">
+                <text x="346" y="138" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="10.8">
                   :{nuc.donorAtom} → {lang === 'zh' ? '孤对电子亲核进攻' : 'lone-pair donor'}
                 </text>
               </g>
@@ -765,14 +865,14 @@ export const AcylAdditionEliminationLab: React.FC = () => {
                 />
                 <g className="acyl-fade-in">
                   <rect
-                    x="342"
+                    x="338"
                     y="62"
-                    width="144"
+                    width="152"
                     height="82"
-                    rx="8"
-                    fill="var(--bg-subtle)"
-                    stroke="var(--rule)"
-                    strokeWidth="1.1"
+                    rx="10"
+                    fill="var(--bg-solid)"
+                    stroke="var(--rule-strong)"
+                    strokeWidth="1.15"
                   />
                   <text x="354" y="83" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="700">
                     {lang === 'zh' ? '第 1 步 · 加成弯箭头' : 'STEP 1 · ADDITION'}
@@ -863,7 +963,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
               {nuc.rightGroup}
             </text>
 
-            {/* Bottom N-H for NH3 / CH3NH2 */}
+            {/* Bottom N-H / N-CH3 for NH3 / CH3NH2 / (CH3)2NH */}
             {nuc.hasThirdH && (
               <>
                 <line x1={cx} y1={cy + 87} x2={cx} y2={cy + 118} stroke="var(--ink)" strokeWidth="2" />
@@ -876,7 +976,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
                   fontSize="14"
                   fontWeight="600"
                 >
-                  H
+                  {nuc.thirdGroup ?? 'H'}
                 </text>
               </>
             )}
@@ -915,14 +1015,14 @@ export const AcylAdditionEliminationLab: React.FC = () => {
             {/* Right-side 3-arrow legend */}
             <g className="acyl-fade-in">
               <rect
-                x="342"
+                x="338"
                 y="56"
-                width="146"
+                width="152"
                 height="108"
-                rx="8"
-                fill="var(--bg-subtle)"
-                stroke="var(--rule)"
-                strokeWidth="1.1"
+                rx="10"
+                fill="var(--bg-solid)"
+                stroke="var(--rule-strong)"
+                strokeWidth="1.15"
               />
               <text x="354" y="77" fill="var(--accent-warn)" fontFamily="var(--font-mono)" fontSize="10.5" fontWeight="700">
                 {lang === 'zh' ? '四面体中间体 · 3 箭头' : 'ELIMINATION · 3 ARROWS'}
@@ -974,12 +1074,12 @@ export const AcylAdditionEliminationLab: React.FC = () => {
             <rect
               x="362"
               y="84"
-              width="124"
+              width="126"
               height={nuc.excessBaseEquation ? 84 : 54}
-              rx="8"
-              fill="var(--accent-soft)"
+              rx="10"
+              fill="color-mix(in srgb, var(--accent) 10%, var(--bg-solid))"
               stroke="var(--accent)"
-              strokeWidth="1.2"
+              strokeWidth="1.25"
             />
             <text
               x="424"
@@ -1035,10 +1135,10 @@ export const AcylAdditionEliminationLab: React.FC = () => {
               y="206"
               width="336"
               height="44"
-              rx="8"
-              fill="var(--accent-ok-soft)"
+              rx="10"
+              fill="color-mix(in srgb, var(--accent-ok) 11%, var(--bg-solid))"
               stroke="var(--accent-ok)"
-              strokeWidth="1.2"
+              strokeWidth="1.25"
             />
             <text
               x="250"
@@ -1111,9 +1211,9 @@ export const AcylAdditionEliminationLab: React.FC = () => {
           width="504"
           height="144"
           rx="10"
-          fill="var(--bg-subtle)"
-          stroke="var(--rule)"
-          strokeWidth="1.1"
+          fill="var(--bg-solid)"
+          stroke="var(--rule-strong)"
+          strokeWidth="1.15"
         />
         <text
           x="24"
@@ -1135,7 +1235,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
               CH₃
             </text>
             <line x1="100" y1="91" x2="146" y2="91" stroke="var(--ink)" strokeWidth="2.1" />
-            <circle cx="162" cy="91" r="15" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.6" />
+            <circle cx="162" cy="91" r="15" fill="color-mix(in srgb, var(--accent) 13%, var(--bg-solid))" stroke="var(--accent)" strokeWidth="1.6" />
             <text x="162" y="96" textAnchor="middle" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="15" fontWeight="700">
               C
             </text>
@@ -1184,11 +1284,11 @@ export const AcylAdditionEliminationLab: React.FC = () => {
 
         {selectedHydro === 'c6h5ch2cl' && (
           <g className="acyl-fade-in">
-            <polygon points={hexPts} fill="var(--accent-ok-soft)" stroke="var(--ink)" strokeWidth="2" />
+            <polygon points={hexPts} fill="color-mix(in srgb, var(--accent-ok) 11%, var(--bg-solid))" stroke="var(--ink)" strokeWidth="2" />
             <circle cx={hexCx} cy={hexCy} r="21" fill="none" stroke="var(--accent-energetics-cool)" strokeWidth="1.9" />
             {/* C-CH2-Cl */}
             <line x1={hexCx + hexR} y1={hexCy} x2={hexCx + hexR + 30} y2={hexCy} stroke="var(--ink)" strokeWidth="2.1" />
-            <circle cx={hexCx + hexR + 46} cy={hexCy} r="15" fill="var(--accent-ok-soft)" stroke="var(--accent-energetics-cool)" strokeWidth="1.6" />
+            <circle cx={hexCx + hexR + 46} cy={hexCy} r="15" fill="color-mix(in srgb, var(--accent-ok) 11%, var(--bg-solid))" stroke="var(--accent-energetics-cool)" strokeWidth="1.6" />
             <text x={hexCx + hexR + 46} y={hexCy + 5} textAnchor="middle" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="12.5" fontWeight="700">
               CH₂
             </text>
@@ -1250,7 +1350,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
 
         {selectedHydro === 'c6h5cl' && (
           <g className="acyl-fade-in">
-            <polygon points={hexPts} fill="var(--accent-err-soft)" stroke="var(--ink)" strokeWidth="2" />
+            <polygon points={hexPts} fill="color-mix(in srgb, var(--accent-err) 11%, var(--bg-solid))" stroke="var(--ink)" strokeWidth="2" />
             <circle cx={hexCx} cy={hexCy} r="21" fill="none" stroke="var(--accent-err)" strokeWidth="1.9" />
             {/* Partial double bond C...Cl */}
             <line x1={hexCx + hexR} y1={hexCy - 2} x2={hexCx + hexR + 54} y2={hexCy - 2} stroke="var(--ink)" strokeWidth="2.2" />
@@ -1319,10 +1419,30 @@ export const AcylAdditionEliminationLab: React.FC = () => {
             : 'AgNO₃(aq) / ETHANOL HYDROLYSIS BENCH — CLICK ANY TUBE TO INSPECT'}
         </text>
 
-        {/* Glass Rack Rails */}
+        {/* Layer 1: Selection Spotlight Card (opaque, BEHIND rack rails & test tubes) */}
+        {HYDROLYSIS_COMPOUNDS.map((comp, idx) => {
+          if (comp.id !== selectedHydro) return null;
+          const tx = tubeCenters[idx];
+          return (
+            <rect
+              key={`spot-${comp.id}`}
+              x={tx - 44}
+              y="32"
+              width="88"
+              height="186"
+              rx="12"
+              fill="color-mix(in srgb, var(--accent) 9%, var(--bg-solid))"
+              stroke="var(--accent)"
+              strokeWidth="1.4"
+            />
+          );
+        })}
+
+        {/* Layer 2: Glass Rack Rails */}
         <rect x="24" y="68" width="462" height="7" rx="3.5" fill="var(--rule-strong)" opacity="0.55" />
         <rect x="24" y="176" width="462" height="9" rx="4.5" fill="var(--rule-strong)" opacity="0.7" />
 
+        {/* Layer 3: Test Tubes & Labels */}
         {HYDROLYSIS_COMPOUNDS.map((comp, idx) => {
           const tx = tubeCenters[idx];
           const isSel = comp.id === selectedHydro;
@@ -1347,19 +1467,8 @@ export const AcylAdditionEliminationLab: React.FC = () => {
                 }
               }}
             >
-              {/* Selection Spotlight Backdrop */}
-              {isSel && (
-                <rect
-                  x={tx - 44}
-                  y="32"
-                  width="88"
-                  height="186"
-                  rx="10"
-                  fill="var(--accent-soft)"
-                  stroke="var(--accent)"
-                  strokeWidth="1.4"
-                />
-              )}
+              {/* Invisible full-column hit target */}
+              <rect x={tx - 44} y="32" width="88" height="186" rx="12" fill="transparent" />
 
               {/* Steamy HCl fumes for CH3COCl */}
               {comp.hasFumes && (
@@ -1413,7 +1522,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
                 width={tubeW + 8}
                 height="6"
                 rx="3"
-                fill="var(--bg-elevated)"
+                fill="var(--bg-solid)"
                 stroke={isSel ? 'var(--accent)' : 'var(--rule-strong)'}
                 strokeWidth="1.3"
               />

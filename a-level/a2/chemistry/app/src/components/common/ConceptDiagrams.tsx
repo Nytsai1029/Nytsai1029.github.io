@@ -28,6 +28,13 @@ const DIAGRAM_META: Record<DiagramId, DiagramMeta> = {
       en: 'Ion–Dipole Hydration Shell & Hess Solution Triangle',
     },
   },
+  'entropy-phase-steps': {
+    tag: 'CH.13.3 & 13.4',
+    title: {
+      zh: '相变熵阶跃图 (S–T) 与水蒸发 ΔG⊖–T 判据',
+      en: 'Entropy vs Temperature (S–T) & Phase-Change ΔG⊖–T',
+    },
+  },
   'gibbs-quadrants': {
     tag: 'CH.13.4',
     title: {
@@ -49,6 +56,13 @@ const DIAGRAM_META: Record<DiagramId, DiagramMeta> = {
       en: 'Acidic Buffer Dual-Reservoir Mechanism',
     },
   },
+  'basic-buffer-and-exhaustion': {
+    tag: 'CH.14.2',
+    title: {
+      zh: '碱性 / 磷酸盐缓冲储库与缓冲容量耗尽对比',
+      en: 'Basic & Phosphate Buffer Reservoirs vs Capacity Exhaustion',
+    },
+  },
   'partition-funnel': {
     tag: 'CH.14.4',
     title: {
@@ -61,6 +75,13 @@ const DIAGRAM_META: Record<DiagramId, DiagramMeta> = {
     title: {
       zh: '苯环 sp² 骨架、离域 π 电子云与氢化焓阶梯',
       en: 'Benzene sp² Framework, Delocalised π-Cloud & Hydrogenation Energy',
+    },
+  },
+  'directing-resonance-pairing': {
+    tag: 'CH.15.1',
+    title: {
+      zh: '苯环 2,4,6 与 1,3,5 共振定位配对及多取代协同判别',
+      en: '2,4,6 vs 1,3,5 Resonance Pairing & Multi-Substituent Directing',
     },
   },
   'phenol-vs-benzene-activation': {
@@ -118,7 +139,7 @@ const LatticeChargeDensitySvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </defs>
 
       {/* Left Panel: NaCl (+1 / -1) */}
-      <rect x="14" y="12" width="298" height="202" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="14" y="12" width="298" height="202" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="28" y="32" fontFamily={MONO} fontSize="12" fontWeight="700" fill="var(--ink)">
         NaCl{' '}
         <tspan fontSize="10" fontWeight="500" fill="var(--ink-muted)">
@@ -153,7 +174,7 @@ const LatticeChargeDensitySvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
 
       {/* Na+ ion (102 pm -> r=28) with 1 faint ring */}
       <circle cx="122" cy="118" r="34" fill="none" stroke="var(--ink-muted)" strokeOpacity="0.32" strokeWidth="1" strokeDasharray="3 3" />
-      <circle cx="122" cy="118" r="28" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.5" />
+      <circle cx="122" cy="118" r="28" fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))" stroke="var(--accent)" strokeWidth="1.5" />
       <text x="122" y="116" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--ink)">
         Na<tspan dy="-3.5" fontSize="8">⁺</tspan>
       </text>
@@ -162,7 +183,7 @@ const LatticeChargeDensitySvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Cl- ion (181 pm -> r=50), tangent at x=150 */}
-      <circle cx="200" cy="118" r="50" fill="var(--accent-energetics-cool)" fillOpacity="0.11" stroke="var(--accent-energetics-cool)" strokeWidth="1.5" />
+      <circle cx="200" cy="118" r="50" fill="color-mix(in srgb, var(--accent-energetics-cool) 11%, var(--bg-solid))" stroke="var(--accent-energetics-cool)" strokeWidth="1.5" />
       <text x="200" y="116" textAnchor="middle" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill="var(--ink)">
         Cl<tspan dy="-3.5" fontSize="8.5">⁻</tspan>
       </text>
@@ -182,7 +203,7 @@ const LatticeChargeDensitySvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Center Scale Bridge */}
-      <rect x="319" y="96" width="42" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="1.2" />
+      <rect x="319" y="96" width="42" height="44" rx="8" fill="color-mix(in srgb, var(--accent) 11%, var(--bg-solid))" stroke="var(--accent-border)" strokeWidth="1.2" />
       <text x="340" y="115" textAnchor="middle" fontFamily={MONO} fontSize="12" fontWeight="700" fill="var(--accent)">
         ~5×
       </text>
@@ -192,7 +213,7 @@ const LatticeChargeDensitySvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       <line x1="322" y1="152" x2="356" y2="152" stroke="var(--accent)" strokeWidth="1.6" markerEnd={`url(#${mAccent})`} />
 
       {/* Right Panel: MgO (+2 / -2) */}
-      <rect x="368" y="12" width="298" height="202" rx="10" fill="var(--bg-subtle)" stroke="var(--accent-border)" strokeWidth="1.4" />
+      <rect x="368" y="12" width="298" height="202" rx="10" fill="var(--bg-solid)" stroke="var(--accent-border)" strokeWidth="1.4" />
       <text x="382" y="32" fontFamily={MONO} fontSize="12" fontWeight="700" fill="var(--accent)">
         MgO{' '}
         <tspan fontSize="10" fontWeight="600" fill="var(--accent)">
@@ -263,7 +284,7 @@ const LatticeChargeDensitySvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Bottom Proportional Coulomb Law Banner */}
-      <rect x="14" y="224" width="652" height="30" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="1.1" />
+      <rect x="14" y="224" width="652" height="30" rx="8" fill="color-mix(in srgb, var(--accent) 10%, var(--bg-solid))" stroke="var(--accent-border)" strokeWidth="1.1" />
       <text x="340" y="243" textAnchor="middle" fontFamily={MONO} fontSize="10.8" fontWeight="600" fill="var(--ink)">
         <tspan fill="var(--accent)" fontWeight="700">
           |ΔH<tspan dy="-3" fontSize="7.5">⊖</tspan>
@@ -358,7 +379,7 @@ const HydrationShellSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
         <line x1={w.ox} y1={w.oy} x2={h1x} y2={h1y} stroke="var(--ink-secondary)" strokeWidth="1.3" />
         <line x1={w.ox} y1={w.oy} x2={h2x} y2={h2y} stroke="var(--ink-secondary)" strokeWidth="1.3" />
         {/* Oxygen */}
-        <circle cx={w.ox} cy={w.oy} r="7.5" fill="var(--accent-err)" fillOpacity="0.18" stroke="var(--accent-err)" strokeWidth="1.3" />
+        <circle cx={w.ox} cy={w.oy} r="7.5" fill="color-mix(in srgb, var(--accent-err) 18%, var(--bg-solid))" stroke="var(--accent-err)" strokeWidth="1.3" />
         <text x={w.ox} y={w.oy + 2.8} textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill="var(--ink)">
           O
         </text>
@@ -404,7 +425,7 @@ const HydrationShellSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </defs>
 
       {/* Left Panel: Ion-Dipole Hydration Shells */}
-      <rect x="14" y="10" width="340" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="14" y="10" width="340" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="28" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? '水合壳中的离子–偶极吸引' : 'Ion–Dipole Orientation in Hydration'}
       </text>
@@ -415,7 +436,7 @@ const HydrationShellSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
 
       {/* Mg2+ Cation Hydration Cluster */}
       {mgWaters.map((w, idx) => renderWater(w, `mg-${idx}`, true))}
-      <circle cx="96" cy="134" r="19" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.8" />
+      <circle cx="96" cy="134" r="19" fill="color-mix(in srgb, var(--accent) 14%, var(--bg-solid))" stroke="var(--accent)" strokeWidth="1.8" />
       <text x="96" y="138" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="700" fill="var(--ink)">
         Mg<tspan dy="-3.5" fontSize="7.5">2+</tspan>
       </text>
@@ -431,7 +452,7 @@ const HydrationShellSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
 
       {/* Cl- Anion Hydration Cluster */}
       {clWaters.map((w, idx) => renderWater(w, `cl-${idx}`, false))}
-      <circle cx="266" cy="134" r="22" fill="var(--accent-energetics-cool)" fillOpacity="0.16" stroke="var(--accent-energetics-cool)" strokeWidth="1.8" />
+      <circle cx="266" cy="134" r="22" fill="color-mix(in srgb, var(--accent-energetics-cool) 16%, var(--bg-solid))" stroke="var(--accent-energetics-cool)" strokeWidth="1.8" />
       <text x="266" y="138" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--ink)">
         Cl<tspan dy="-3.5" fontSize="8">−</tspan>
       </text>
@@ -446,36 +467,13 @@ const HydrationShellSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Right Panel: Hess Enthalpy Triangle */}
-      <rect x="366" y="10" width="300" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="366" y="10" width="300" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="380" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? '溶解焓盖斯循环三角形' : 'Hess Solution Enthalpy Triangle'}
       </text>
       <line x1="378" y1="38" x2="654" y2="38" stroke="var(--rule)" strokeWidth="1" />
 
-      {/* Top Node: M+(g) + X-(g) */}
-      <rect x="444" y="50" width="144" height="30" rx="7" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.4" />
-      <text x="516" y="69" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--ink)">
-        M<tspan dy="-3.5" fontSize="7.5">+</tspan>
-        <tspan dy="3.5">(g) + X</tspan>
-        <tspan dy="-3.5" fontSize="7.5">−</tspan>
-        <tspan dy="3.5">(g)</tspan>
-      </text>
-
-      {/* Bottom-Left Node: MX(s) */}
-      <rect x="378" y="158" width="76" height="30" rx="7" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.4" />
-      <text x="416" y="177" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--ink)">
-        MX(s)
-      </text>
-
-      {/* Bottom-Right Node: M+(aq) + X-(aq) */}
-      <rect x="526" y="158" width="130" height="30" rx="7" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="1.4" />
-      <text x="591" y="177" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="700" fill="var(--ink)">
-        M<tspan dy="-3.5" fontSize="7.5">+</tspan>
-        <tspan dy="3.5">(aq) + X</tspan>
-        <tspan dy="-3.5" fontSize="7.5">−</tspan>
-        <tspan dy="3.5">(aq)</tspan>
-      </text>
-
+      {/* Triangle Arrows (rendered before opaque node boxes) */}
       {/* Left Diagonal Arrow UP: MX(s) -> M+(g) + X-(g) (-ΔH_latt) */}
       <line x1="428" y1="154" x2="484" y2="85" stroke="var(--accent-warn)" strokeWidth="1.8" markerEnd={`url(#${mWarn})`} />
       <text x="448" y="112" textAnchor="end" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill="var(--accent-warn)">
@@ -506,8 +504,32 @@ const HydrationShellSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
         +(aq)
       </text>
 
+      {/* Top Node: M+(g) + X-(g) */}
+      <rect x="444" y="50" width="144" height="30" rx="7" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.4" />
+      <text x="516" y="69" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--ink)">
+        M<tspan dy="-3.5" fontSize="7.5">+</tspan>
+        <tspan dy="3.5">(g) + X</tspan>
+        <tspan dy="-3.5" fontSize="7.5">−</tspan>
+        <tspan dy="3.5">(g)</tspan>
+      </text>
+
+      {/* Bottom-Left Node: MX(s) */}
+      <rect x="378" y="158" width="76" height="30" rx="7" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.4" />
+      <text x="416" y="177" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--ink)">
+        MX(s)
+      </text>
+
+      {/* Bottom-Right Node: M+(aq) + X-(aq) */}
+      <rect x="526" y="158" width="130" height="30" rx="7" fill="color-mix(in srgb, var(--accent) 11%, var(--bg-solid))" stroke="var(--accent-border)" strokeWidth="1.4" />
+      <text x="591" y="177" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="700" fill="var(--ink)">
+        M<tspan dy="-3.5" fontSize="7.5">+</tspan>
+        <tspan dy="3.5">(aq) + X</tspan>
+        <tspan dy="-3.5" fontSize="7.5">−</tspan>
+        <tspan dy="3.5">(aq)</tspan>
+      </text>
+
       {/* Bottom Formula Badge */}
-      <rect x="378" y="210" width="276" height="33" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="1.2" />
+      <rect x="378" y="210" width="276" height="33" rx="8" fill="color-mix(in srgb, var(--accent) 10%, var(--bg-solid))" stroke="var(--accent-border)" strokeWidth="1.2" />
       <text x="516" y="231" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--accent)">
         ΔH<tspan dy="-3.5" fontSize="7.5">⊖</tspan>
         <tspan dy="5.5" fontSize="7.5">sol</tspan>
@@ -597,7 +619,7 @@ const GibbsQuadrantsSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
       aria-label={zh ? 'ΔG = ΔH − TΔS 四象限自发性与 ΔG-T 关系图' : 'Four thermodynamic quadrants of Gibbs free energy versus temperature'}
     >
       {/* Top Column Headers */}
-      <rect x="108" y="8" width="276" height="24" rx="6" fill="var(--bg-subtle)" stroke="var(--rule)" strokeWidth="1" />
+      <rect x="108" y="8" width="276" height="24" rx="6" fill="color-mix(in srgb, var(--ink) 4%, var(--bg-solid))" stroke="var(--rule)" strokeWidth="1" />
       <text x="246" y="24" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill="var(--accent-energetics-cool)">
         ΔS<tspan dy="-3" fontSize="7.5">⊖</tspan>
         <tspan dy="3"> &gt; 0</tspan>
@@ -606,7 +628,7 @@ const GibbsQuadrantsSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
         </tspan>
       </text>
 
-      <rect x="392" y="8" width="276" height="24" rx="6" fill="var(--bg-subtle)" stroke="var(--rule)" strokeWidth="1" />
+      <rect x="392" y="8" width="276" height="24" rx="6" fill="color-mix(in srgb, var(--ink) 4%, var(--bg-solid))" stroke="var(--rule)" strokeWidth="1" />
       <text x="530" y="24" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill="var(--accent-warn)">
         ΔS<tspan dy="-3" fontSize="7.5">⊖</tspan>
         <tspan dy="3"> &lt; 0</tspan>
@@ -616,7 +638,7 @@ const GibbsQuadrantsSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
       </text>
 
       {/* Left Row Headers */}
-      <rect x="12" y="38" width="88" height="98" rx="8" fill="var(--bg-subtle)" stroke="var(--rule)" strokeWidth="1" />
+      <rect x="12" y="38" width="88" height="98" rx="8" fill="color-mix(in srgb, var(--ink) 4%, var(--bg-solid))" stroke="var(--rule)" strokeWidth="1" />
       <text x="56" y="82" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--accent-ok)">
         ΔH<tspan dy="-3.5" fontSize="7.5">⊖</tspan>
         <tspan dy="3.5"> &lt; 0</tspan>
@@ -625,7 +647,7 @@ const GibbsQuadrantsSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
         {zh ? '放热反应' : 'Exothermic'}
       </text>
 
-      <rect x="12" y="144" width="88" height="98" rx="8" fill="var(--bg-subtle)" stroke="var(--rule)" strokeWidth="1" />
+      <rect x="12" y="144" width="88" height="98" rx="8" fill="color-mix(in srgb, var(--ink) 4%, var(--bg-solid))" stroke="var(--rule)" strokeWidth="1" />
       <text x="56" y="188" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill="var(--accent-err)">
         ΔH<tspan dy="-3.5" fontSize="7.5">⊖</tspan>
         <tspan dy="3.5"> &gt; 0</tspan>
@@ -646,14 +668,14 @@ const GibbsQuadrantsSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
               width="276"
               height="98"
               rx="9"
-              fill="var(--bg-subtle)"
+              fill="var(--bg-solid)"
               stroke={q.tone}
               strokeOpacity="0.4"
               strokeWidth="1.3"
             />
 
             {/* Status Pill */}
-            <rect x={q.x + 12} y={q.y + 12} width="128" height="22" rx="5" fill={q.tone} fillOpacity="0.13" />
+            <rect x={q.x + 12} y={q.y + 12} width="128" height="22" rx="6" fill={`color-mix(in srgb, ${q.tone} 13%, var(--bg-solid))`} />
             <text x={q.x + 76} y={q.y + 26.5} textAnchor="middle" fontFamily={SANS} fontSize="10" fontWeight="700" fill={q.tone}>
               {zh ? q.badge.zh : q.badge.en}
             </text>
@@ -771,7 +793,7 @@ const ConjugateProtonTransferSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </defs>
 
       {/* Top Panel: Proton Transfer & Conjugate Pairs */}
-      <rect x="14" y="8" width="652" height="138" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="14" y="8" width="652" height="138" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
 
       {/* Conjugate Pair 1 Bracket (HA <-> A-) */}
       <path d="M 136 58 L 136 20 L 434 20 L 434 58" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
@@ -789,7 +811,7 @@ const ConjugateProtonTransferSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
 
       {/* Equation Species Row (y=60..88) */}
       {/* HA */}
-      <rect x="102" y="60" width="68" height="28" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.5" />
+      <rect x="102" y="60" width="68" height="28" rx="7" fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))" stroke="var(--accent)" strokeWidth="1.5" />
       <text x="136" y="79" textAnchor="middle" fontFamily={MONO} fontSize="13" fontWeight="700" fill="var(--ink)">
         HA
       </text>
@@ -802,7 +824,7 @@ const ConjugateProtonTransferSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* H2O */}
-      <rect x="214" y="60" width="72" height="28" rx="7" fill="var(--accent-energetics-cool)" fillOpacity="0.14" stroke="var(--accent-energetics-cool)" strokeWidth="1.5" />
+      <rect x="214" y="60" width="72" height="28" rx="7" fill="color-mix(in srgb, var(--accent-energetics-cool) 14%, var(--bg-solid))" stroke="var(--accent-energetics-cool)" strokeWidth="1.5" />
       <text x="250" y="79" textAnchor="middle" fontFamily={MONO} fontSize="13" fontWeight="700" fill="var(--ink)">
         H<tspan dy="2.5" fontSize="9">2</tspan>
         <tspan dy="-2.5">O</tspan>
@@ -818,7 +840,7 @@ const ConjugateProtonTransferSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </g>
 
       {/* A- */}
-      <rect x="400" y="60" width="68" height="28" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.5" />
+      <rect x="400" y="60" width="68" height="28" rx="7" fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))" stroke="var(--accent)" strokeWidth="1.5" />
       <text x="434" y="79" textAnchor="middle" fontFamily={MONO} fontSize="13" fontWeight="700" fill="var(--ink)">
         A<tspan dy="-4" fontSize="9">−</tspan>
       </text>
@@ -831,7 +853,7 @@ const ConjugateProtonTransferSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* H3O+ */}
-      <rect x="510" y="60" width="76" height="28" rx="7" fill="var(--accent-energetics-cool)" fillOpacity="0.14" stroke="var(--accent-energetics-cool)" strokeWidth="1.5" />
+      <rect x="510" y="60" width="76" height="28" rx="7" fill="color-mix(in srgb, var(--accent-energetics-cool) 14%, var(--bg-solid))" stroke="var(--accent-energetics-cool)" strokeWidth="1.5" />
       <text x="548" y="79" textAnchor="middle" fontFamily={MONO} fontSize="13" fontWeight="700" fill="var(--ink)">
         H<tspan dy="2.5" fontSize="9">3</tspan>
         <tspan dy="-2.5">O</tspan>
@@ -849,7 +871,7 @@ const ConjugateProtonTransferSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Bottom Panel: Logarithmic pKa Strength Axis */}
-      <rect x="14" y="154" width="652" height="103" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="14" y="154" width="652" height="103" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
 
       {/* Directional Trend Labels */}
       <text x="42" y="172" fontFamily={SANS} fontSize="9.8" fontWeight="700" fill="var(--accent)">
@@ -928,7 +950,7 @@ const BufferReservoirSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </defs>
 
       {/* Incoming +OH- into HA Reservoir */}
-      <rect x="64" y="12" width="136" height="24" rx="12" fill="var(--accent-warn)" fillOpacity="0.14" stroke="var(--accent-warn)" strokeWidth="1.2" />
+      <rect x="64" y="12" width="136" height="24" rx="12" fill="color-mix(in srgb, var(--accent-warn) 14%, var(--bg-solid))" stroke="var(--accent-warn)" strokeWidth="1.2" />
       <text x="132" y="28" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill="var(--accent-warn)">
         + OH⁻{' '}
         <tspan fontFamily={SANS} fontWeight="500" fontSize="9.2">
@@ -938,7 +960,7 @@ const BufferReservoirSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       <line x1="132" y1="36" x2="132" y2="83" stroke="var(--accent-warn)" strokeWidth="1.8" markerEnd={`url(#${mWarn})`} />
 
       {/* Incoming +H+ into A- Reservoir */}
-      <rect x="480" y="12" width="136" height="24" rx="12" fill="var(--accent-err)" fillOpacity="0.13" stroke="var(--accent-err)" strokeWidth="1.2" />
+      <rect x="480" y="12" width="136" height="24" rx="12" fill="color-mix(in srgb, var(--accent-err) 13%, var(--bg-solid))" stroke="var(--accent-err)" strokeWidth="1.2" />
       <text x="548" y="28" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill="var(--accent-err)">
         + H⁺{' '}
         <tspan fontFamily={SANS} fontWeight="500" fontSize="9.2">
@@ -987,7 +1009,7 @@ const BufferReservoirSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       {/* Center Equilibrium Bridge */}
       <line x1="220" y1="150" x2="246" y2="150" stroke="var(--rule-strong)" strokeWidth="2" />
       <line x1="434" y1="150" x2="460" y2="150" stroke="var(--rule-strong)" strokeWidth="2" />
-      <rect x="246" y="108" width="188" height="84" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.3" />
+      <rect x="246" y="108" width="188" height="84" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.3" />
       <text x="340" y="128" textAnchor="middle" fontFamily={SANS} fontSize="9.5" fontWeight="600" fill="var(--ink-muted)">
         {zh ? '缓冲解离平衡' : 'Buffer Equilibrium'}
       </text>
@@ -1022,7 +1044,7 @@ const BufferReservoirSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Bottom Henderson-Hasselbalch Summary Strip */}
-      <rect x="44" y="222" width="592" height="32" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="1.1" />
+      <rect x="44" y="222" width="592" height="32" rx="8" fill="color-mix(in srgb, var(--accent) 10%, var(--bg-solid))" stroke="var(--accent-border)" strokeWidth="1.1" />
       <text x="340" y="242" textAnchor="middle" fontFamily={MONO} fontSize="10.8" fontWeight="700" fill="var(--accent)">
         pH = pK<tspan dy="2" fontSize="7.5">a</tspan>
         <tspan dy="-2"> + log₁₀([A⁻]/[HA])</tspan>
@@ -1106,7 +1128,7 @@ const PartitionFunnelSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </defs>
 
       {/* Left Panel: Separating Funnel */}
-      <rect x="14" y="10" width="292" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="14" y="10" width="292" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="28" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? '分液漏斗两相分配平衡' : 'Two-Phase Partition Equilibrium'}
       </text>
@@ -1182,7 +1204,7 @@ const PartitionFunnelSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Right Panel: Sequential Extraction Efficiency Bars */}
-      <rect x="318" y="10" width="348" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="318" y="10" width="348" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="334" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? '分批萃取效率对比（Kpc = 5，总溶剂 100 cm³）' : 'Sequential Extraction (Kpc = 5, 100 cm³ total)'}
       </text>
@@ -1238,7 +1260,7 @@ const PartitionFunnelSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       })}
 
       {/* Bottom Takeaway Strip */}
-      <rect x="332" y="220" width="320" height="25" rx="6" fill="var(--accent-ok)" fillOpacity="0.12" />
+      <rect x="332" y="220" width="320" height="25" rx="6" fill="color-mix(in srgb, var(--accent-ok) 12%, var(--bg-solid))" />
       <text x="492" y="236" textAnchor="middle" fontFamily={SANS} fontSize="9.5" fontWeight="600" fill="var(--accent-ok)">
         {zh ? '少量多次分批萃取效率远高于单次大体积萃取' : 'Multiple small portions always beat one large portion'}
       </text>
@@ -1333,7 +1355,7 @@ const BenzenePiOrbitalsSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </defs>
 
       {/* Left Panel: 3D Benzene sp2 + Delocalised π-Cloud */}
-      <rect x="14" y="10" width="316" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="14" y="10" width="316" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="28" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? 'sp² 平面骨架与离域 π 电子云' : 'sp² Framework & Delocalised π-Cloud'}
       </text>
@@ -1387,7 +1409,7 @@ const BenzenePiOrbitalsSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
         C–C = 0.139 nm
       </text>
 
-      <rect x="176" y="213" width="142" height="30" rx="7" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="1.1" />
+      <rect x="176" y="213" width="142" height="30" rx="7" fill="color-mix(in srgb, var(--accent) 11%, var(--bg-solid))" stroke="var(--accent-border)" strokeWidth="1.1" />
       <text x="247" y="232" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill="var(--accent)">
         sp² · 120°{' '}
         <tspan fontFamily={SANS} fontSize="9.2" fontWeight="500" fill="var(--ink-secondary)">
@@ -1396,7 +1418,7 @@ const BenzenePiOrbitalsSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Right Panel: Hydrogenation Enthalpy Ladder */}
-      <rect x="342" y="10" width="324" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="342" y="10" width="324" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="356" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? '氢化焓阶梯与离域稳定能' : 'Hydrogenation Enthalpy Ladder'}
       </text>
@@ -1510,7 +1532,7 @@ const PhenolActivationSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </defs>
 
       {/* Left Panel: Phenol Lone-Pair Overlap & 2,4,6 Activation */}
-      <rect x="14" y="10" width="328" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="14" y="10" width="328" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="28" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? 'O 孤对电子融入苯环 π 体系' : 'O Lone-Pair Overlap into Ring π-System'}
       </text>
@@ -1579,7 +1601,7 @@ const PhenolActivationSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Right Panel: Direct Comparison Badge (Benzene vs Phenol) */}
-      <rect x="354" y="10" width="312" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="354" y="10" width="312" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="368" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? '溴代反应条件与产物直接对比' : 'Bromination Comparison: Benzene vs Phenol'}
       </text>
@@ -1620,7 +1642,7 @@ const PhenolActivationSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       </text>
 
       {/* Card 2: Phenol + 3Br2(aq) */}
-      <rect x="366" y="145" width="288" height="100" rx="8" fill="var(--accent-ok)" fillOpacity="0.09" stroke="var(--accent-ok)" strokeWidth="1.5" />
+      <rect x="366" y="145" width="288" height="100" rx="8" fill="color-mix(in srgb, var(--accent-ok) 9%, var(--bg-solid))" stroke="var(--accent-ok)" strokeWidth="1.5" />
       <text x="378" y="161" fontFamily={MONO} fontSize="10" fontWeight="700" fill="var(--accent-ok)">
         {zh ? '苯酚 PHENOL' : 'PHENOL'}
       </text>
@@ -1789,7 +1811,7 @@ const ZwitterionOptical3dSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
       aria-label={zh ? '氨基酸两性离子在不同 pH 下的三态转化及手性碳 3D 镜像对映体' : 'Amino acid zwitterion three-state pH equilibrium and 3D chiral enantiomer mirror images'}
     >
       {/* Left Panel: Zwitterion 3-State pH Spectrum */}
-      <rect x="14" y="10" width="342" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="14" y="10" width="342" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="28" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? '氨基酸两性离子 pH 三态平衡' : 'Zwitterion 3-State pH Spectrum'}
       </text>
@@ -1806,7 +1828,7 @@ const ZwitterionOptical3dSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
       <text x="200" y="72" textAnchor="middle" fontFamily={MONO} fontSize="11.8" fontWeight="700" fill="var(--ink)">
         H₃N⁺–CHR–COOH
       </text>
-      <rect x="302" y="56" width="32" height="24" rx="6" fill="var(--accent-soft)" />
+      <rect x="302" y="56" width="32" height="24" rx="6" fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))" />
       <text x="318" y="72" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="700" fill="var(--accent)">
         +1
       </text>
@@ -1823,7 +1845,7 @@ const ZwitterionOptical3dSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
       </text>
 
       {/* State 2: pH = pI (0 Zwitterion — Highlighted) */}
-      <rect x="26" y="109" width="318" height="48" rx="8" fill="var(--accent-ok)" fillOpacity="0.11" stroke="var(--accent-ok)" strokeWidth="1.6" />
+      <rect x="26" y="109" width="318" height="48" rx="8" fill="color-mix(in srgb, var(--accent-ok) 10%, var(--bg-solid))" stroke="var(--accent-ok)" strokeWidth="1.6" />
       <text x="36" y="129" fontFamily={MONO} fontSize="10" fontWeight="700" fill="var(--accent-ok)">
         pH = pI
       </text>
@@ -1833,7 +1855,7 @@ const ZwitterionOptical3dSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
       <text x="200" y="137" textAnchor="middle" fontFamily={MONO} fontSize="11.8" fontWeight="700" fill="var(--ink)">
         H₃N⁺–CHR–COO⁻
       </text>
-      <rect x="302" y="121" width="32" height="24" rx="6" fill="var(--accent-ok)" fillOpacity="0.2" />
+      <rect x="302" y="121" width="32" height="24" rx="6" fill="color-mix(in srgb, var(--accent-ok) 20%, var(--bg-solid))" />
       <text x="318" y="137" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="700" fill="var(--accent-ok)">
         0
       </text>
@@ -1860,7 +1882,7 @@ const ZwitterionOptical3dSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
       <text x="200" y="202" textAnchor="middle" fontFamily={MONO} fontSize="11.8" fontWeight="700" fill="var(--ink)">
         H₂N–CHR–COO⁻
       </text>
-      <rect x="302" y="186" width="32" height="24" rx="6" fill="var(--accent-energetics-cool)" fillOpacity="0.16" />
+      <rect x="302" y="186" width="32" height="24" rx="6" fill="color-mix(in srgb, var(--accent-energetics-cool) 16%, var(--bg-solid))" />
       <text x="318" y="202" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="700" fill="var(--accent-energetics-cool)">
         −1
       </text>
@@ -1871,7 +1893,7 @@ const ZwitterionOptical3dSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
       </text>
 
       {/* Right Panel: 3D Tetrahedral Chiral Carbon & Mirror Plane */}
-      <rect x="368" y="10" width="298" height="245" rx="10" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.2" />
+      <rect x="368" y="10" width="298" height="245" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.2" />
       <text x="382" y="29" fontFamily={SANS} fontSize="11" fontWeight="600" fill="var(--ink)">
         {zh ? '3D 手性中心与不可重叠对映体' : '3D Chiral Carbon & Mirror Plane'}
       </text>
@@ -1907,14 +1929,611 @@ const ZwitterionOptical3dSvg: React.FC<DiagramSvgProps> = ({ zh }) => {
   );
 };
 
+/* ============================================================================
+   10. CH.13.3 & 13.4 — Entropy Phase-Change Steps & Water Evaporation ΔG⊖–T
+   ============================================================================ */
+const EntropyPhaseStepsSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
+  const mAxis = `${uid}-ep-axis`;
+  const mJump = `${uid}-ep-jump`;
+
+  return (
+    <svg
+      viewBox="0 0 680 278"
+      role="img"
+      aria-label={
+        zh
+          ? '相变熵随温度阶跃变化图与水蒸发吉布斯自由能随温度变化直线图'
+          : 'Entropy versus temperature step curve across phase changes and Gibbs free energy versus temperature for water evaporation'
+      }
+    >
+      <defs>
+        <marker id={mAxis} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink-muted)" />
+        </marker>
+        <marker id={mJump} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+
+      {/* Left Panel: S vs T Phase-Change Steps */}
+      <rect x="12" y="10" width="320" height="256" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.15" />
+      <text x="172" y="31" textAnchor="middle" fontFamily={SANS} fontSize="10.8" fontWeight="700" fill="var(--ink)">
+        {zh ? '相变熵阶跃：S–T 曲线' : 'Phase-Change Entropy: S–T Curve'}
+      </text>
+
+      {/* Axes */}
+      <line x1="50" y1="226" x2="314" y2="226" stroke="var(--rule-strong)" strokeWidth="1.4" markerEnd={`url(#${mAxis})`} />
+      <line x1="50" y1="226" x2="50" y2="48" stroke="var(--rule-strong)" strokeWidth="1.4" markerEnd={`url(#${mAxis})`} />
+      <text x="58" y="54" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--ink-secondary)">
+        S / J K⁻¹ mol⁻¹
+      </text>
+      <text x="312" y="242" textAnchor="end" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--ink-secondary)">
+        T / K
+      </text>
+
+      {/* Dashed drop lines for Tm and Tb */}
+      <line x1="126" y1="164" x2="126" y2="226" stroke="var(--rule-strong)" strokeWidth="1" strokeDasharray="3 3" />
+      <line x1="214" y1="74" x2="214" y2="226" stroke="var(--rule-strong)" strokeWidth="1" strokeDasharray="3 3" />
+      <text x="126" y="241" textAnchor="middle" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill="var(--accent)">
+        T<tspan dy="2" fontSize="7">m</tspan>
+      </text>
+      <text x="214" y="241" textAnchor="middle" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill="var(--accent-warn)">
+        T<tspan dy="2" fontSize="7">b</tspan>
+      </text>
+
+      {/* S-T polyline: solid -> melt jump -> liquid -> boil jump -> gas */}
+      <path
+        d="M 54 222 Q 92 214 126 196 L 126 164 Q 170 156 214 140 L 214 74 Q 258 65 300 56"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* State labels */}
+      <text x="86" y="200" textAnchor="middle" fontFamily={SANS} fontSize="9.2" fontWeight="600" fill="var(--ink-secondary)">
+        {zh ? '固态 (s)' : 'Solid (s)'}
+      </text>
+      <text x="168" y="144" textAnchor="middle" fontFamily={SANS} fontSize="9.2" fontWeight="600" fill="var(--ink-secondary)">
+        {zh ? '液态 (l)' : 'Liquid (l)'}
+      </text>
+      <text x="266" y="54" textAnchor="middle" fontFamily={SANS} fontSize="9.2" fontWeight="600" fill="var(--accent-ok)">
+        {zh ? '气态 (g)' : 'Gas (g)'}
+      </text>
+
+      {/* Jump annotations ΔS1 & ΔS2 */}
+      <rect x="64" y="166" width="56" height="20" rx="5" fill="color-mix(in srgb, var(--accent) 12%, var(--bg-solid))" />
+      <text x="92" y="179.5" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill="var(--accent)">
+        ΔS₁ ({zh ? '熔' : 'fus'})
+      </text>
+      <rect x="220" y="96" width="98" height="24" rx="5" fill="color-mix(in srgb, var(--accent-warn) 14%, var(--bg-solid))" stroke="var(--accent-warn)" strokeOpacity="0.45" />
+      <text x="269" y="111.5" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill="var(--accent-warn)">
+        ΔS₂ ({zh ? '沸' : 'vap'}) ≫ ΔS₁
+      </text>
+
+      <text x="172" y="258" textAnchor="middle" fontFamily={SANS} fontSize="8.8" fill="var(--ink-muted)">
+        {zh ? '沸腾打破分子间引力，自由度与无序度剧增' : 'Boiling breaks IMFs; gas particles move freely → huge ΔS₂'}
+      </text>
+
+      {/* Right Panel: Water Evaporation ΔG⊖ vs T (°C) */}
+      <rect x="348" y="10" width="320" height="256" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.15" />
+      <text x="508" y="31" textAnchor="middle" fontFamily={SANS} fontSize="10.8" fontWeight="700" fill="var(--ink)">
+        {zh ? '相变判据：H₂O(l) → H₂O(g) 的 ΔG⊖–T' : 'Phase Feasibility: H₂O(l) → H₂O(g)'}
+      </text>
+
+      {/* Plot box */}
+      <rect x="394" y="50" width="256" height="168" rx="6" fill="var(--bg-solid)" stroke="var(--rule)" strokeWidth="1" />
+
+      {/* Feasible zone shading (below ΔG=0, y=156..218, x=556..650) */}
+      <polygon points="556,156 650,156 650,218 556,218" fill="var(--accent-ok)" fillOpacity="0.11" />
+      {/* Non-feasible zone tint above 0 left of 100°C */}
+      <polygon points="394,50 556,50 556,156 394,156" fill="var(--accent-err)" fillOpacity="0.06" />
+
+      {/* Horizontal ΔG=0 axis */}
+      <line x1="394" y1="156" x2="650" y2="156" stroke="var(--rule-strong)" strokeWidth="1.3" strokeDasharray="4 3" />
+      <text x="389" y="159" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill="var(--ink)">
+        0
+      </text>
+      <text x="389" y="64" textAnchor="end" fontFamily={MONO} fontSize="8" fill="var(--ink-muted)">
+        +12
+      </text>
+      <text x="389" y="101" textAnchor="end" fontFamily={MONO} fontSize="8" fill="var(--accent-err)">
+        +8.6
+      </text>
+      <text x="389" y="210" textAnchor="end" fontFamily={MONO} fontSize="8" fill="var(--accent-ok)">
+        −6
+      </text>
+      <text x="399" y="62" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill="var(--ink-secondary)">
+        ΔG⊖ / kJ mol⁻¹
+      </text>
+
+      {/* T ticks: 0°C=394, 25°C=434.5, 100°C=556, 150°C=637 */}
+      <line x1="434.5" y1="98" x2="434.5" y2="218" stroke="var(--rule)" strokeWidth="1" strokeDasharray="2.5 2.5" />
+      <line x1="556" y1="156" x2="556" y2="218" stroke="var(--accent)" strokeWidth="1.1" strokeDasharray="3 2.5" />
+      <text x="434.5" y="232" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill="var(--ink-secondary)">
+        25 °C
+      </text>
+      <text x="556" y="232" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill="var(--accent)">
+        100 °C (T<tspan dy="2" fontSize="6.8">b</tspan><tspan dy="-2">)</tspan>
+      </text>
+      <text x="637" y="232" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill="var(--ink-secondary)">
+        150 °C
+      </text>
+
+      {/* Straight ΔG(T) line: passes through (25°C, +8.6 -> 434.5, 98) and (100°C, 0 -> 556, 156) and (150°C, -5.7 -> 637, 195) */}
+      <line x1="418" y1="90" x2="642" y2="197" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
+
+      {/* Key points */}
+      <circle cx="434.5" cy="98" r="3.6" fill="var(--bg-solid)" stroke="var(--accent-err)" strokeWidth="2" />
+      <text x="442" y="92" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill="var(--accent-err)">
+        (25 °C, +8.6)
+      </text>
+
+      <circle cx="556" cy="156" r="4.2" fill="var(--bg-solid)" stroke="var(--accent)" strokeWidth="2.2" />
+      <rect x="530" y="114" width="114" height="22" rx="6" fill="color-mix(in srgb, var(--accent) 13%, var(--bg-solid))" stroke="var(--accent-border)" strokeWidth="1" />
+      <text x="587" y="128.5" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill="var(--accent)">
+        ΔG⊖ = 0 ({zh ? '相变平衡' : 'equilibrium'})
+      </text>
+
+      {/* Regime badges */}
+      <text x="404" y="146" fontFamily={SANS} fontSize="8.6" fontWeight="600" fill="var(--accent-err)">
+        {zh ? 'ΔG > 0 · 液态稳定' : 'ΔG > 0 · liquid stable'}
+      </text>
+      <text x="644" y="210" textAnchor="end" fontFamily={SANS} fontSize="8.6" fontWeight="700" fill="var(--accent-ok)">
+        {zh ? 'ΔG < 0 · 沸腾自发' : 'ΔG < 0 · boiling feasible'}
+      </text>
+
+      <text x="508" y="258" textAnchor="middle" fontFamily={SANS} fontSize="8.8" fill="var(--ink-muted)">
+        {zh ? '斜率 = −ΔS⊖ < 0；升温至熔/沸点时 ΔG 归零即开启相变' : 'Slope = −ΔS⊖ < 0; reaching ΔG = 0 at mp / bp initiates phase change'}
+      </text>
+    </svg>
+  );
+};
+
+/* ============================================================================
+   11. CH.14.2 — Basic & Phosphate Buffer Reservoirs vs Capacity Exhaustion
+   ============================================================================ */
+const BasicBufferExhaustionSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
+  const mOk = `${uid}-bb-ok`;
+  const mErr = `${uid}-bb-err`;
+
+  return (
+    <svg
+      viewBox="0 0 680 282"
+      role="img"
+      aria-label={
+        zh
+          ? '氨-铵碱性缓冲、磷酸盐胞内缓冲机制与缓冲容量耗尽对比图'
+          : 'Basic ammonia-ammonium buffer, intracellular phosphate buffer, and buffer capacity exhaustion curve'
+      }
+    >
+      <defs>
+        <marker id={mOk} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-ok)" />
+        </marker>
+        <marker id={mErr} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-err)" />
+        </marker>
+      </defs>
+
+      {/* Left Panel: Basic Buffer & Phosphate Buffer Reservoirs */}
+      <rect x="12" y="10" width="356" height="260" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.15" />
+      <text x="190" y="31" textAnchor="middle" fontFamily={SANS} fontSize="10.8" fontWeight="700" fill="var(--ink)">
+        {zh ? '碱性缓冲（CIE 直用 Ka）与磷酸盐胞内缓冲' : 'Basic Buffer (Direct Ka) & Phosphate Buffer'}
+      </text>
+
+      {/* Top Row: NH3 / NH4+ */}
+      <rect x="24" y="42" width="332" height="104" rx="8" fill="var(--bg-solid)" stroke="var(--accent)" strokeOpacity="0.35" strokeWidth="1.2" />
+      <rect x="34" y="51" width="128" height="20" rx="4" fill="var(--accent)" fillOpacity="0.13" />
+      <text x="98" y="64.5" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--accent)">
+        NH₃ / NH₄⁺ ({zh ? '碱性缓冲' : 'Basic'})
+      </text>
+      <text x="346" y="64.5" textAnchor="end" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill="var(--ink-secondary)">
+        NH₄⁺ ⇌ NH₃ + H⁺ · Ka(NH₄⁺)
+      </text>
+
+      <rect x="34" y="79" width="150" height="56" rx="6" fill="var(--accent-err)" fillOpacity="0.07" stroke="var(--accent-err)" strokeOpacity="0.3" />
+      <text x="44" y="95" fontFamily={SANS} fontSize="8.8" fontWeight="700" fill="var(--accent-err)">
+        {zh ? '加入少量 H⁺' : 'Add small H⁺'}
+      </text>
+      <text x="44" y="111" fontFamily={MONO} fontSize="8.8" fontWeight="600" fill="var(--ink)">
+        NH₃ + H⁺ → NH₄⁺
+      </text>
+      <text x="44" y="126" fontFamily={SANS} fontSize="8.1" fill="var(--ink-muted)">
+        {zh ? '平衡左移，吸收 H⁺' : 'Shifts left, consumes H⁺'}
+      </text>
+
+      <rect x="194" y="79" width="152" height="56" rx="6" fill="var(--accent-ok)" fillOpacity="0.07" stroke="var(--accent-ok)" strokeOpacity="0.3" />
+      <text x="204" y="95" fontFamily={SANS} fontSize="8.8" fontWeight="700" fill="var(--accent-ok)">
+        {zh ? '加入少量 OH⁻' : 'Add small OH⁻'}
+      </text>
+      <text x="204" y="111" fontFamily={MONO} fontSize="8.6" fontWeight="600" fill="var(--ink)">
+        NH₄⁺ + OH⁻ → NH₃ + H₂O
+      </text>
+      <text x="204" y="126" fontFamily={SANS} fontSize="8.1" fill="var(--ink-muted)">
+        {zh ? '平衡右移，消耗 OH⁻' : 'Shifts right, neutralises OH⁻'}
+      </text>
+
+      {/* Bottom Row: H2PO4- / HPO4^2- */}
+      <rect x="24" y="156" width="332" height="104" rx="8" fill="var(--bg-solid)" stroke="var(--accent-energetics-cool)" strokeOpacity="0.35" strokeWidth="1.2" />
+      <rect x="34" y="165" width="154" height="20" rx="4" fill="var(--accent-energetics-cool)" fillOpacity="0.13" />
+      <text x="111" y="178.5" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill="var(--accent-energetics-cool)">
+        H₂PO₄⁻ / HPO₄²⁻ ({zh ? '磷酸盐' : 'Phosphate'})
+      </text>
+      <text x="346" y="178.5" textAnchor="end" fontFamily={MONO} fontSize="8.4" fontWeight="600" fill="var(--ink-secondary)">
+        {zh ? '单盐 Ca(H₂PO₄)₂ 亦可缓冲' : 'Single salt Ca(H₂PO₄)₂'}
+      </text>
+
+      <rect x="34" y="193" width="150" height="56" rx="6" fill="var(--accent-err)" fillOpacity="0.07" stroke="var(--accent-err)" strokeOpacity="0.3" />
+      <text x="44" y="209" fontFamily={SANS} fontSize="8.8" fontWeight="700" fill="var(--accent-err)">
+        {zh ? '加入少量 H⁺' : 'Add small H⁺'}
+      </text>
+      <text x="44" y="225" fontFamily={MONO} fontSize="8.5" fontWeight="600" fill="var(--ink)">
+        HPO₄²⁻ + H⁺ → H₂PO₄⁻
+      </text>
+      <text x="44" y="240" fontFamily={SANS} fontSize="8.1" fill="var(--ink-muted)">
+        {zh ? '共轭碱吸收外加质子' : 'Conjugate base absorbs H⁺'}
+      </text>
+
+      <rect x="194" y="193" width="152" height="56" rx="6" fill="var(--accent-ok)" fillOpacity="0.07" stroke="var(--accent-ok)" strokeOpacity="0.3" />
+      <text x="204" y="209" fontFamily={SANS} fontSize="8.8" fontWeight="700" fill="var(--accent-ok)">
+        {zh ? '加入少量 OH⁻' : 'Add small OH⁻'}
+      </text>
+      <text x="204" y="225" fontFamily={MONO} fontSize="8.1" fontWeight="600" fill="var(--ink)">
+        H₂PO₄⁻ + OH⁻ → HPO₄²⁻ + H₂O
+      </text>
+      <text x="204" y="240" fontFamily={SANS} fontSize="8.1" fill="var(--ink-muted)">
+        {zh ? '共轭酸提供质子中和' : 'Conjugate acid donates H⁺'}
+      </text>
+
+      {/* Right Panel: Buffer Capacity Exhaustion & One-Sided Trap */}
+      <rect x="380" y="10" width="288" height="260" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.15" />
+      <text x="524" y="31" textAnchor="middle" fontFamily={SANS} fontSize="10.8" fontWeight="700" fill="var(--ink)">
+        {zh ? '缓冲容量耗尽曲线与单侧陷阱' : 'Buffer Exhaustion & One-Sided Trap'}
+      </text>
+
+      <rect x="406" y="44" width="248" height="148" rx="6" fill="var(--bg-solid)" stroke="var(--rule)" strokeWidth="1" />
+      {/* Buffer plateau highlight */}
+      <rect x="406" y="76" width="142" height="44" fill="var(--accent-ok)" fillOpacity="0.1" />
+      {/* Exhausted cliff highlight */}
+      <rect x="548" y="44" width="106" height="148" fill="var(--accent-err)" fillOpacity="0.07" />
+
+      {/* Axes labels */}
+      <text x="401" y="54" textAnchor="end" fontFamily={MONO} fontSize="8" fill="var(--ink-muted)">
+        pH
+      </text>
+      <text x="401" y="96" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="700" fill="var(--accent-ok)">
+        pKa
+      </text>
+      <text x="401" y="168" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="700" fill="var(--accent-err)">
+        ≈1
+      </text>
+      <text x="646" y="187" textAnchor="end" fontFamily={SANS} fontSize="8" fill="var(--ink-muted)">
+        {zh ? '加入强酸 H⁺ 物质的量 →' : 'Added strong acid H⁺ →'}
+      </text>
+
+      {/* Vertical exhaustion threshold */}
+      <line x1="548" y1="48" x2="548" y2="174" stroke="var(--accent-err)" strokeWidth="1.2" strokeDasharray="3 3" />
+      <text x="548" y="61" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill="var(--accent-err)">
+        [A⁻] → 0
+      </text>
+
+      {/* pH vs added H+ curve */}
+      <path
+        d="M 412 86 C 460 90, 512 96, 542 104 C 553 110, 558 148, 574 160 C 594 166, 622 168, 646 169"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <text x="476" y="70" textAnchor="middle" fontFamily={SANS} fontSize="8.5" fontWeight="700" fill="var(--accent-ok)">
+        {zh ? '有效缓冲平台' : 'Active buffer plateau'}
+      </text>
+      <text x="602" y="128" textAnchor="middle" fontFamily={SANS} fontSize="8.3" fontWeight="700" fill="var(--accent-err)">
+        {zh ? 'A⁻ 耗尽' : 'A⁻ depleted'}
+      </text>
+      <text x="602" y="141" textAnchor="middle" fontFamily={SANS} fontSize="8" fill="var(--ink-secondary)">
+        {zh ? '过量 H⁺ 致 pH 骤降' : 'Excess H⁺ → pH ≈ 1'}
+      </text>
+
+      {/* One-sided non-buffer trap card */}
+      <rect x="394" y="202" width="260" height="58" rx="7" fill="color-mix(in srgb, var(--accent-warn) 10%, var(--bg-solid))" stroke="var(--accent-warn)" strokeOpacity="0.45" />
+      <text x="404" y="218" fontFamily={SANS} fontSize="8.8" fontWeight="700" fill="var(--accent-warn)">
+        {zh ? '单侧缓冲对比：CH₃CH₂COOH + NaCl' : 'One-Sided System: CH₃CH₂COOH + NaCl'}
+      </text>
+      <text x="404" y="234" fontFamily={SANS} fontSize="8.3" fill="var(--ink-secondary)">
+        {zh ? '• 加 NaOH：中和生成共轭碱 → 形成缓冲' : '• +NaOH: forms conjugate base → buffers'}
+      </text>
+      <text x="404" y="249" fontFamily={SANS} fontSize="8.3" fill="var(--accent-err)">
+        {zh ? '• 加 H₂SO₄：无共轭碱储库 → 缓冲失效' : '• +H₂SO₄: no A⁻ reservoir → fails immediately'}
+      </text>
+    </svg>
+  );
+};
+
+/* ============================================================================
+   12. CH.15.1 — 2,4,6 vs 1,3,5 Resonance Pairing & Multi-Substituent Directing
+   ============================================================================ */
+const DirectingResonancePairingSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
+  const mArrow = `${uid}-dp-arr`;
+  const mStar = `${uid}-dp-star`;
+
+  // Helper: regular hexagon vertices centred at (cx, cy) with C1 at top, clockwise C1..C6
+  const hexPts = (cx: number, cy: number, r: number) => {
+    const pts: [number, number][] = [];
+    for (let i = 0; i < 6; i++) {
+      const a = ((-90 + i * 60) * Math.PI) / 180;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+    return pts;
+  };
+
+  const renderHex = (cx: number, cy: number, r: number, mode: 'edg' | 'ewg') => {
+    const pts = hexPts(cx, cy, r);
+    const poly = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    const hotIndices = mode === 'edg' ? [1, 3, 5] : [2, 4]; // C2,C4,C6 vs C3,C5
+    const depIndices = mode === 'ewg' ? [1, 3, 5] : [];
+    const labelOffsets: [number, number][] = [
+      [0, -13],
+      [13, -4],
+      [13, 6],
+      [0, 15],
+      [-13, 6],
+      [-13, -4],
+    ];
+    return (
+      <g>
+        <polygon points={poly} fill="var(--bg-solid)" stroke="var(--ink)" strokeWidth="1.7" />
+        <circle cx={cx} cy={cy} r={r * 0.54} fill="none" stroke="var(--ink-secondary)" strokeWidth="1.2" strokeDasharray="3 2" />
+        {/* Substituent bond at C1 */}
+        <line x1={pts[0][0]} y1={pts[0][1]} x2={pts[0][0]} y2={pts[0][1] - 18} stroke="var(--ink)" strokeWidth="1.7" />
+        <rect
+          x={pts[0][0] - 22}
+          y={pts[0][1] - 36}
+          width="44"
+          height="18"
+          rx="5"
+          fill={
+            mode === 'edg'
+              ? 'color-mix(in srgb, var(--accent-ok) 15%, var(--bg-solid))'
+              : 'color-mix(in srgb, var(--accent-err) 15%, var(--bg-solid))'
+          }
+          stroke={mode === 'edg' ? 'var(--accent-ok)' : 'var(--accent-err)'}
+        />
+        <text
+          x={pts[0][0]}
+          y={pts[0][1] - 24}
+          textAnchor="middle"
+          fontFamily={MONO}
+          fontSize="8.8"
+          fontWeight="700"
+          fill={mode === 'edg' ? 'var(--accent-ok)' : 'var(--accent-err)'}
+        >
+          {mode === 'edg' ? 'EDG / X' : 'EWG'}
+        </text>
+        {/* Ring vertices & pairing badges (opaque discs hide underlying ring corners cleanly) */}
+        {pts.map(([x, y], idx) => {
+          const isHot = hotIndices.includes(idx);
+          const isDep = depIndices.includes(idx);
+          const [ox, oy] = labelOffsets[idx];
+          return (
+            <g key={idx}>
+              {isHot ? (
+                <circle
+                  cx={x}
+                  cy={y}
+                  r="7.8"
+                  fill={
+                    mode === 'edg'
+                      ? 'color-mix(in srgb, var(--accent-ok) 20%, var(--bg-solid))'
+                      : 'color-mix(in srgb, var(--accent) 20%, var(--bg-solid))'
+                  }
+                  stroke={mode === 'edg' ? 'var(--accent-ok)' : 'var(--accent)'}
+                  strokeWidth="1.4"
+                />
+              ) : isDep ? (
+                <circle
+                  cx={x}
+                  cy={y}
+                  r="6.6"
+                  fill="color-mix(in srgb, var(--accent-err) 15%, var(--bg-solid))"
+                  stroke="var(--accent-err)"
+                  strokeWidth="1.1"
+                  strokeDasharray="2 1.5"
+                />
+              ) : (
+                <circle cx={x} cy={y} r="6.2" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="0.9" />
+              )}
+              <text
+                x={x}
+                y={y + 3}
+                textAnchor="middle"
+                fontFamily={MONO}
+                fontSize="8"
+                fontWeight="700"
+                fill={isHot ? (mode === 'edg' ? 'var(--accent-ok)' : 'var(--accent)') : isDep ? 'var(--accent-err)' : 'var(--ink)'}
+              >
+                {idx + 1}
+              </text>
+              {(isHot || isDep) && (
+                <text
+                  x={x + ox * 1.15}
+                  y={y + oy * 1.15}
+                  textAnchor="middle"
+                  fontFamily={MONO}
+                  fontSize="7.8"
+                  fontWeight="700"
+                  fill={isHot ? (mode === 'edg' ? 'var(--accent-ok)' : 'var(--accent)') : 'var(--accent-err)'}
+                >
+                  {mode === 'edg' ? 'δ⁻' : isDep ? 'δ⁺' : 'E⁺'}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </g>
+    );
+  };
+
+  // Right panel multi-substituent ring: 2-chloro-3-nitrobenzoic acid
+  const mPts = hexPts(516, 134, 44);
+  const mPoly = mPts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+  return (
+    <svg
+      viewBox="0 0 680 288"
+      role="img"
+      aria-label={
+        zh
+          ? '苯环 2,4,6 与 1,3,5 共振定位配对以及多取代苯协同定位判别图解'
+          : 'Benzene 2,4,6 versus 1,3,5 resonance charge pairing and multi-substituent cooperative directing diagram'
+      }
+    >
+      <defs>
+        <marker id={mArrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+        <marker id={mStar} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-ok)" />
+        </marker>
+      </defs>
+
+      {/* Left Panel: 2,4,6-Pairing vs 1,3,5-Pairing */}
+      <rect x="12" y="10" width="356" height="266" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.15" />
+      <text x="190" y="31" textAnchor="middle" fontFamily={SANS} fontSize="10.8" fontWeight="700" fill="var(--ink)">
+        {zh ? '共振交替分布：2,4,6-配对 vs 1,3,5-配对' : 'Alternating Resonance: 2,4,6 vs 1,3,5 Pairing'}
+      </text>
+
+      {/* Sub-card 1: 2,4,6 */}
+      <rect x="22" y="42" width="164" height="222" rx="8" fill="var(--bg-solid)" stroke="var(--accent-ok)" strokeOpacity="0.35" />
+      <rect x="36" y="50" width="136" height="20" rx="4" fill="var(--accent-ok)" fillOpacity="0.14" />
+      <text x="104" y="63.5" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--accent-ok)">
+        2,4,6-{zh ? '配对 (邻/对位)' : 'Pairing (o/p)'}
+      </text>
+      {renderHex(104, 146, 36, 'edg')}
+      <text x="104" y="218" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill="var(--ink)">
+        −NH₂, −OH, −OR, −R, −Cl
+      </text>
+      <text x="104" y="235" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fill="var(--ink-secondary)">
+        {zh ? 'C-2, 4, 6 富电子 (δ⁻)' : 'High e⁻ density on C-2, 4, 6'}
+      </text>
+      <text x="104" y="251" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fontWeight="600" fill="var(--accent-ok)">
+        {zh ? '→ 2,4- 或 2,4,6-三取代' : '→ 2,4- or 2,4,6-trisubst.'}
+      </text>
+
+      {/* Sub-card 2: 1,3,5 */}
+      <rect x="194" y="42" width="164" height="222" rx="8" fill="var(--bg-solid)" stroke="var(--accent)" strokeOpacity="0.35" />
+      <rect x="208" y="50" width="136" height="20" rx="4" fill="var(--accent)" fillOpacity="0.14" />
+      <text x="276" y="63.5" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--accent)">
+        1,3,5-{zh ? '配对 (间位 3,5)' : 'Pairing (meta 3,5)'}
+      </text>
+      {renderHex(276, 146, 36, 'ewg')}
+      <text x="276" y="218" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill="var(--ink)">
+        −NO₂, −COOH, −COR, −COOR
+      </text>
+      <text x="276" y="235" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fill="var(--ink-secondary)">
+        {zh ? 'C-2, 4, 6 缺电子 (δ⁺)' : 'C-2, 4, 6 depleted (δ⁺)'}
+      </text>
+      <text x="276" y="251" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fontWeight="600" fill="var(--accent)">
+        {zh ? '→ 走 C-3, 5 得 1,3,5-产物' : '→ C-3, 5 → 1,3,5-products'}
+      </text>
+
+      {/* Right Panel: Multi-Substituent Cooperative Pairing */}
+      <rect x="380" y="10" width="288" height="266" rx="10" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.15" />
+      <text x="524" y="31" textAnchor="middle" fontFamily={SANS} fontSize="10.8" fontWeight="700" fill="var(--ink)">
+        {zh ? '多取代苯协同定位示例' : 'Multi-Substituent Cooperative Pairing'}
+      </text>
+      <text x="524" y="47" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fill="var(--ink-secondary)">
+        2-chloro-3-nitrobenzoic acid + Cl₂ / AlCl₃
+      </text>
+
+      {/* Hexagon for 2-chloro-3-nitrobenzoic acid */}
+      <polygon points={mPoly} fill="var(--bg-solid)" stroke="var(--ink)" strokeWidth="1.8" />
+      <circle cx="516" cy="134" r="24" fill="none" stroke="var(--ink-secondary)" strokeWidth="1.2" strokeDasharray="3 2" />
+
+      {/* C1 (-COOH), C2 (-Cl), C3 (-NO2) bonds & badges */}
+      <line x1={mPts[0][0]} y1={mPts[0][1]} x2={mPts[0][0]} y2={mPts[0][1] - 20} stroke="var(--ink)" strokeWidth="1.7" />
+      <text x={mPts[0][0]} y={mPts[0][1] - 25} textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--accent)">
+        −COOH (1)
+      </text>
+
+      <line x1={mPts[1][0]} y1={mPts[1][1]} x2={mPts[1][0] + 19} y2={mPts[1][1] - 10} stroke="var(--ink)" strokeWidth="1.7" />
+      <text x={mPts[1][0] + 23} y={mPts[1][1] - 9} fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--accent-ok)">
+        −Cl (2)
+      </text>
+
+      <line x1={mPts[2][0]} y1={mPts[2][1]} x2={mPts[2][0] + 19} y2={mPts[2][1] + 10} stroke="var(--ink)" strokeWidth="1.7" />
+      <text x={mPts[2][0] + 23} y={mPts[2][1] + 14} fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--accent-err)">
+        −NO₂ (3)
+      </text>
+
+      {/* Vertex numbering (opaque discs keep numbers legible over hexagon strokes) */}
+      {mPts.map(([x, y], idx) => {
+        const isTarget = idx === 4; // C5
+        return (
+          <g key={idx}>
+            {isTarget ? (
+              <circle cx={x} cy={y} r="10.5" fill="color-mix(in srgb, var(--accent-ok) 22%, var(--bg-solid))" stroke="var(--accent-ok)" strokeWidth="2" />
+            ) : (
+              <circle cx={x} cy={y} r="6.8" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="0.9" />
+            )}
+            <text
+              x={x}
+              y={y + 3.2}
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize={isTarget ? '9.5' : '8.2'}
+              fontWeight="700"
+              fill={isTarget ? 'var(--accent-ok)' : 'var(--ink)'}
+            >
+              {idx + 1}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Cooperative callout pointing to C5 */}
+      <line x1="432" y1="156" x2={mPts[4][0] - 13} y2={mPts[4][1]} stroke="var(--accent-ok)" strokeWidth="2" markerEnd={`url(#${mStar})`} />
+      <rect x="388" y="138" width="44" height="36" rx="7" fill="color-mix(in srgb, var(--accent-ok) 15%, var(--bg-solid))" stroke="var(--accent-ok)" />
+      <text x="410" y="153" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill="var(--accent-ok)">
+        C-5
+      </text>
+      <text x="410" y="167" textAnchor="middle" fontFamily={SANS} fontSize="7.6" fontWeight="700" fill="var(--accent-ok)">
+        {zh ? '3×协同' : '3×Match'}
+      </text>
+
+      {/* Mapping legend rows */}
+      <rect x="392" y="192" width="264" height="44" rx="6" fill="var(--bg-solid)" stroke="var(--rule)" />
+      <text x="402" y="207" fontFamily={MONO} fontSize="8" fill="var(--ink-secondary)">
+        • C1 (−COOH, 3-dir) → <tspan fontWeight="700" fill="var(--accent-ok)">C5</tspan>   • C2 (−Cl, 2,4-dir) → <tspan fontWeight="700" fill="var(--accent-ok)">C5</tspan>
+      </text>
+      <text x="402" y="224" fontFamily={MONO} fontSize="8" fill="var(--ink-secondary)">
+        • C3 (−NO₂, 3-dir)  → <tspan fontWeight="700" fill="var(--accent-ok)">C5</tspan>   ({zh ? 'C1/C3 已占 → 主产物落 C5' : 'C1/C3 occupied → major at C5'})
+      </text>
+
+      {/* Tie-breaker priority strip */}
+      <rect x="392" y="242" width="264" height="24" rx="6" fill="color-mix(in srgb, var(--accent) 11%, var(--bg-solid))" />
+      <text x="524" y="257.5" textAnchor="middle" fontFamily={SANS} fontSize="8.1" fontWeight="700" fill="var(--accent)">
+        {zh
+          ? '竞争时强活化基主导：−NH₂/−OH > −OR/−OCOR > −R > −X > EWG'
+          : 'Competing tie-breaker: −NH₂/−OH > −OR/−OCOR > −R > −X > EWG'}
+      </text>
+    </svg>
+  );
+};
+
 const DIAGRAM_RENDERERS: Record<DiagramId, React.FC<DiagramSvgProps>> = {
   'lattice-charge-density': LatticeChargeDensitySvg,
   'hydration-shell': HydrationShellSvg,
+  'entropy-phase-steps': EntropyPhaseStepsSvg,
   'gibbs-quadrants': GibbsQuadrantsSvg,
   'conjugate-proton-transfer': ConjugateProtonTransferSvg,
   'buffer-reservoir': BufferReservoirSvg,
+  'basic-buffer-and-exhaustion': BasicBufferExhaustionSvg,
   'partition-funnel': PartitionFunnelSvg,
   'benzene-pi-orbitals': BenzenePiOrbitalsSvg,
+  'directing-resonance-pairing': DirectingResonancePairingSvg,
   'phenol-vs-benzene-activation': PhenolActivationSvg,
   'zwitterion-optical-3d': ZwitterionOptical3dSvg,
 };

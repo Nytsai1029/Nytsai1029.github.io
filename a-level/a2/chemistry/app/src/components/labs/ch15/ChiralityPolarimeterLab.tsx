@@ -249,12 +249,12 @@ export const ChiralityPolarimeterLab: React.FC = () => {
             />
           )}
 
-          {/* Substituent pill */}
+          {/* Substituent pill (100% opaque so back bonds never bleed through) */}
           <circle
             cx={a.sx}
             cy={a.sy}
             r={17 * a.scale}
-            fill={isClashing ? 'var(--accent-err-soft)' : 'var(--bg-elevated)'}
+            fill={isClashing ? 'color-mix(in srgb, var(--accent-err) 14%, var(--bg-solid))' : 'var(--bg-solid)'}
             stroke={isClashing ? 'var(--accent-err)' : a.color}
             strokeWidth={isClashing ? 2.4 : 2}
           />
@@ -281,7 +281,7 @@ export const ChiralityPolarimeterLab: React.FC = () => {
           cx={centerX}
           cy={CY}
           r="13"
-          fill="var(--bg-elevated)"
+          fill="var(--bg-solid)"
           stroke="var(--ink)"
           strokeWidth="2"
         />
@@ -352,7 +352,7 @@ export const ChiralityPolarimeterLab: React.FC = () => {
                 strokeWidth="1.6"
                 strokeDasharray="6 4"
               />
-              <rect x="216" y="218" width="48" height="18" rx="4" fill="var(--bg-subtle)" stroke="var(--rule)" />
+              <rect x="214" y="218" width="52" height="19" rx="9.5" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1" />
               <text x="240" y="230.5" textAnchor="middle" fill="var(--ink-secondary)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
                 {lang === 'zh' ? '镜面' : 'MIRROR'}
               </text>
@@ -521,7 +521,7 @@ export const ChiralityPolarimeterLab: React.FC = () => {
           <div className="lab-stage" style={{ padding: 8 }}>
             <svg viewBox="0 0 320 176" role="img" aria-label={lang === 'zh' ? '旋光仪平面偏振光偏转示数' : 'Polarimeter plane-polarised light rotation'}>
               {/* Circular Analyzer Dial */}
-              <circle cx="110" cy="92" r="66" fill="var(--bg-subtle)" stroke="var(--rule-strong)" strokeWidth="1.5" />
+              <circle cx="110" cy="92" r="66" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.5" />
               {/* Degree ticks around top */}
               {[-13.5, -6.75, 0, 6.75, 13.5].map((deg) => {
                 const rad = ((-90 + deg * 3.2) * Math.PI) / 180;
@@ -675,7 +675,7 @@ export const ChiralityPolarimeterLab: React.FC = () => {
                 <line x1="86" y1="62" x2="46" y2="96" stroke="var(--ink)" strokeWidth="2" />
                 <line x1="86" y1="62" x2="86" y2="96" stroke="var(--ink)" strokeWidth="2" />
                 <line x1="86" y1="62" x2="126" y2="96" stroke="var(--ink)" strokeWidth="2" />
-                <circle cx="86" cy="58" r="10" fill="var(--bg-elevated)" stroke="var(--ink)" strokeWidth="1.6" />
+                <circle cx="86" cy="58" r="10" fill="var(--bg-solid)" stroke="var(--ink)" strokeWidth="1.6" />
                 <text x="86" y="61.5" textAnchor="middle" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">C*</text>
                 {/* 3 Complementary binding tips: Triangle (COOH), Circle (OH/NH2), Square (CH3) */}
                 <polygon points="46,110 37,93 55,93" fill="var(--accent)" />
@@ -685,7 +685,7 @@ export const ChiralityPolarimeterLab: React.FC = () => {
                 {/* Chiral Enzyme Pocket Surface */}
                 <path
                   d="M 18 118 L 34 118 L 46 135 L 58 118 L 74 118 A 12 12 0 0 0 98 118 L 114 118 L 114 134 L 138 134 L 138 118 L 154 118 L 154 166 L 18 166 Z"
-                  fill="var(--accent-ok-soft)"
+                  fill="color-mix(in srgb, var(--accent-ok) 11%, var(--bg-solid))"
                   stroke="var(--accent-ok)"
                   strokeWidth="1.5"
                 />
@@ -703,24 +703,23 @@ export const ChiralityPolarimeterLab: React.FC = () => {
                 <line x1="86" y1="62" x2="46" y2="96" stroke="var(--ink)" strokeWidth="2" />
                 <line x1="86" y1="62" x2="86" y2="96" stroke="var(--ink)" strokeWidth="2" />
                 <line x1="86" y1="62" x2="126" y2="96" stroke="var(--ink)" strokeWidth="2" />
-                <circle cx="86" cy="58" r="10" fill="var(--bg-elevated)" stroke="var(--ink)" strokeWidth="1.6" />
+                <circle cx="86" cy="58" r="10" fill="var(--bg-solid)" stroke="var(--ink)" strokeWidth="1.6" />
                 <text x="86" y="61.5" textAnchor="middle" fill="var(--ink)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">C*</text>
                 {/* Swapped: Square on left, Circle middle, Triangle on right */}
                 <rect x="38" y="93" width="16" height="16" rx="2" fill="var(--accent-warn)" />
                 <circle cx="86" cy="101" r="8.5" fill="var(--accent-ok)" />
                 <polygon points="126,110 117,93 135,93" fill="var(--accent)" />
 
-                {/* Clash marks */}
-                <text x="46" y="129" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="11" fontWeight="700">✕</text>
-                <text x="126" y="129" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="11" fontWeight="700">✕</text>
-
                 {/* Identical Chiral Enzyme Pocket Surface */}
                 <path
                   d="M 18 118 L 34 118 L 46 135 L 58 118 L 74 118 A 12 12 0 0 0 98 118 L 114 118 L 114 134 L 138 134 L 138 118 L 154 118 L 154 166 L 18 166 Z"
-                  fill="var(--accent-err-soft)"
+                  fill="color-mix(in srgb, var(--accent-err) 11%, var(--bg-solid))"
                   stroke="var(--accent-err)"
                   strokeWidth="1.5"
                 />
+                {/* Clash marks rendered on top of pocket */}
+                <text x="46" y="129" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="11" fontWeight="700">✕</text>
+                <text x="126" y="129" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="11" fontWeight="700">✕</text>
                 <text x="86" y="153" textAnchor="middle" fill="var(--accent-err)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">
                   {lang === 'zh' ? '无法结合 / 副作用' : 'NO BINDING / SIDE EFFECT'}
                 </text>

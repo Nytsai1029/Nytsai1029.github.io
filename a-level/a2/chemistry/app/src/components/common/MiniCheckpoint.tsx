@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Check, RotateCcw, X } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import type { CheckpointData } from '../../types/chemistry';
 import { useI18n } from '../../context/I18nContext';
 import { RichText } from './RichText';
+
+gsap.registerPlugin(useGSAP);
 
 interface MiniCheckpointProps {
   data: CheckpointData;
@@ -14,9 +18,83 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data 
   const { t, pick } = useI18n();
   const [selected, setSelected] = useState<string | null>(null);
   const isCorrect = selected === data.correctId;
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+  const optionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useGSAP(
+    () => {
+      if (!selected) return;
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        if (feedbackRef.current) {
+          gsap.fromTo(
+            feedbackRef.current,
+            { opacity: 0, y: 10, scale: 0.97 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.3,
+              ease: 'back.out(1.35)',
+              clearProps: 'transform,opacity',
+            }
+          );
+        }
+
+        const pickedBtn = optionRefs.current[selected];
+        const correctBtn = optionRefs.current[data.correctId];
+        if (selected === data.correctId && pickedBtn) {
+          const tl = gsap.timeline();
+          tl.to(pickedBtn, { scale: 1.03, duration: 0.12, ease: 'power2.out' }).to(pickedBtn, {
+            scale: 1,
+            duration: 0.38,
+            ease: 'elastic.out(1.05, 0.5)',
+            clearProps: 'transform',
+          });
+          const mark = pickedBtn.querySelector('.checkpoint-opt-mark');
+          if (mark) {
+            gsap.fromTo(
+              mark,
+              { scale: 0.3, rotation: -24 },
+              {
+                scale: 1,
+                rotation: 0,
+                duration: 0.4,
+                ease: 'back.out(2.4)',
+                clearProps: 'transform',
+              }
+            );
+          }
+        } else {
+          if (pickedBtn) {
+            gsap.to(pickedBtn, {
+              keyframes: [
+                { x: -5, duration: 0.055 },
+                { x: 5, duration: 0.06 },
+                { x: -3, duration: 0.055 },
+                { x: 3, duration: 0.055 },
+                { x: 0, duration: 0.06 },
+              ],
+              ease: 'power2.out',
+              clearProps: 'transform',
+            });
+          }
+          if (correctBtn) {
+            gsap.fromTo(
+              correctBtn,
+              { scale: 0.98 },
+              { scale: 1, duration: 0.34, ease: 'elastic.out(1, 0.55)', clearProps: 'transform' }
+            );
+          }
+        }
+      });
+    },
+    { scope: cardRef, dependencies: [selected], revertOnUpdate: true }
+  );
 
   return (
-    <div className="checkpoint-card">
+    <div ref={cardRef} className="checkpoint-card">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="checkpoint-eyebrow">{t('check.eyebrow')}</span>
         {selected && (
@@ -39,6 +117,9 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data 
           return (
             <button
               key={opt.id}
+              ref={(node) => {
+                optionRefs.current[opt.id] = node;
+              }}
               type="button"
               disabled={selected !== null}
               aria-pressed={isPicked}
@@ -66,6 +147,7 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data 
 
       {selected && (
         <div
+          ref={feedbackRef}
           role="status"
           aria-live="polite"
           className={`checkpoint-feedback${isCorrect ? '' : ' is-wrong'}`}

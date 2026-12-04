@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Download, HardDrive, Monitor, Moon, Sun, Trash2, Upload } from 'lucide-react';
+import gsap from 'gsap';
 import {
   formatBytes,
   LOCAL_STORAGE_QUOTA_BYTES,
@@ -7,6 +8,107 @@ import {
 } from '../../context/StorageContext';
 import { useI18n } from '../../context/I18nContext';
 import type { Locale, ThemeMode } from '../../types/chemistry';
+import { animateLiquidSelector, bindLiquidPress } from '../common/liquidSelector';
+
+interface FluidSegmentedOption<T extends string> {
+  value: T;
+  label: string;
+  icon?: React.ReactNode;
+}
+
+function FluidSegmentedControl<T extends string>({
+  ariaLabel,
+  value,
+  options,
+  onChange,
+  layoutKey,
+}: {
+  ariaLabel: string;
+  value: T;
+  options: FluidSegmentedOption<T>[];
+  onChange: (next: T) => void;
+  layoutKey: string;
+}) {
+  const groupRef = useRef<HTMLDivElement | null>(null);
+  const indicatorRef = useRef<HTMLSpanElement | null>(null);
+  const readyRef = useRef(false);
+  const prevXRef = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const groupEl = groupRef.current;
+    const indEl = indicatorRef.current;
+    if (!groupEl || !indEl) return;
+
+    let cancelled = false;
+
+    const sync = (animate: boolean) => {
+      if (cancelled) return;
+      const activeBtn = groupEl.querySelector<HTMLButtonElement>('.segmented-btn.is-active');
+      if (!activeBtn) {
+        gsap.set(indEl, { opacity: 0 });
+        prevXRef.current = null;
+        return;
+      }
+      const x = activeBtn.offsetLeft;
+      const y = activeBtn.offsetTop;
+      const width = activeBtn.offsetWidth;
+      const height = activeBtn.offsetHeight;
+      const prevX = prevXRef.current;
+      const delta = prevX !== null ? x - prevX : 0;
+      prevXRef.current = x;
+
+      animateLiquidSelector(
+        indEl,
+        { x, y, width, height },
+        {
+          axis: 'x',
+          distance: Math.abs(delta),
+          direction: delta >= 0 ? 1 : -1,
+          immediate: !animate || !readyRef.current || prevX === null,
+        }
+      );
+      readyRef.current = true;
+    };
+
+    const unbindPress = bindLiquidPress(groupEl, indEl);
+    sync(readyRef.current);
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => sync(false))
+        : null;
+    ro?.observe(groupEl);
+
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) sync(false);
+    });
+
+    return () => {
+      cancelled = true;
+      unbindPress();
+      ro?.disconnect();
+      gsap.killTweensOf(indEl);
+    };
+  }, [value, layoutKey]);
+
+  return (
+    <div ref={groupRef} className="segmented-control has-indicator" role="group" aria-label={ariaLabel}>
+      <span ref={indicatorRef} className="segmented-indicator" aria-hidden="true" />
+      {options.map((item) => (
+        <button
+          key={item.value}
+          type="button"
+          aria-pressed={value === item.value}
+          className={`segmented-btn${value === item.value ? ' is-active' : ''}`}
+          onClick={() => onChange(item.value)}
+        >
+          {item.icon}
+          <span>{item.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 const CAT_COLORS = [
   'var(--accent-energetics)',
@@ -107,20 +209,13 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ defaultExpanded = 
           <h3 className="settings-row-title">{t('settings.themeTitle')}</h3>
           <p className="settings-row-desc">{t('settings.themeDesc')}</p>
         </div>
-        <div className="segmented-control" role="group" aria-label={t('settings.themeTitle')}>
-          {themes.map((item) => (
-            <button
-              key={item.value}
-              type="button"
-              aria-pressed={theme === item.value}
-              className={`segmented-btn${theme === item.value ? ' is-active' : ''}`}
-              onClick={() => setTheme(item.value)}
-            >
-              {item.icon}
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </div>
+        <FluidSegmentedControl
+          ariaLabel={t('settings.themeTitle')}
+          value={theme}
+          options={themes}
+          onChange={setTheme}
+          layoutKey={lang}
+        />
       </div>
 
       {/* Language */}
@@ -129,19 +224,13 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ defaultExpanded = 
           <h3 className="settings-row-title">{t('settings.langTitle')}</h3>
           <p className="settings-row-desc">{t('settings.langDesc')}</p>
         </div>
-        <div className="segmented-control" role="group" aria-label={t('settings.langTitle')}>
-          {langs.map((item) => (
-            <button
-              key={item.value}
-              type="button"
-              aria-pressed={lang === item.value}
-              className={`segmented-btn${lang === item.value ? ' is-active' : ''}`}
-              onClick={() => setLang(item.value)}
-            >
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </div>
+        <FluidSegmentedControl
+          ariaLabel={t('settings.langTitle')}
+          value={lang}
+          options={langs}
+          onChange={setLang}
+          layoutKey={lang}
+        />
       </div>
 
       {/* Browser Storage & Detailed Breakdown */}

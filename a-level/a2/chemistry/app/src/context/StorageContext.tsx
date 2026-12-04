@@ -25,23 +25,49 @@ interface OriginEstimate {
   quota?: number;
 }
 
-interface StorageContextValue {
-  storageAllowed: boolean;
-  setStorageAllowed: (allow: boolean) => void;
+interface PrefsContextValue {
   theme: ThemeMode;
   resolvedTheme: ResolvedTheme;
   setTheme: (theme: ThemeMode) => void;
   lang: Locale;
   setLang: (lang: Locale) => void;
+  storageAllowed: boolean;
+  setStorageAllowed: (allow: boolean) => void;
+}
+
+interface ProgressContextValue {
   completedSections: Record<string, boolean>;
   toggleSectionComplete: (sectionKey: string) => void;
+}
+
+interface ExamContextValue {
   examCheckedPoints: Record<string, boolean>;
   toggleExamPoint: (pointKey: string) => void;
   examDrafts: Record<string, string>;
   setExamDraft: (partKey: string, text: string) => void;
+  storageAllowed: boolean;
+}
+
+interface BookmarksContextValue {
   bookmarks: string[];
   toggleBookmark: (termId: string) => void;
   isBookmarked: (termId: string) => boolean;
+}
+
+interface DiagnosticsContextValue {
+  storageTick: number;
+  originEstimate: OriginEstimate | null;
+  refreshOriginEstimate: () => void;
+  exportBackupJson: () => string;
+  importBackupJson: (raw: string) => boolean;
+  clearStudyData: () => void;
+}
+
+interface StorageContextValue
+  extends PrefsContextValue,
+    ProgressContextValue,
+    ExamContextValue,
+    BookmarksContextValue {
   categoryStats: StorageCategoryStat[];
   totalBytes: number;
   originEstimate: OriginEstimate | null;
@@ -51,7 +77,11 @@ interface StorageContextValue {
   clearStudyData: () => void;
 }
 
-const StorageContext = createContext<StorageContextValue | null>(null);
+const PrefsContext = createContext<PrefsContextValue | null>(null);
+const ProgressContext = createContext<ProgressContextValue | null>(null);
+const ExamContext = createContext<ExamContextValue | null>(null);
+const BookmarksContext = createContext<BookmarksContextValue | null>(null);
+const DiagnosticsContext = createContext<DiagnosticsContextValue | null>(null);
 
 const textEncoder = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
 
@@ -110,14 +140,36 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
     () => safeReadJson<StoredExamState>(STORAGE_KEYS.exam, { checkedPoints: {}, drafts: {} }),
     []
   );
-  const [examCheckedPoints, setExamCheckedPoints] = useState<Record<string, boolean>>(initialExam.checkedPoints);
+  const [examCheckedPoints, setExamCheckedPoints] = useState<Record<string, boolean>>(
+    initialExam.checkedPoints
+  );
   const [examDrafts, setExamDrafts] = useState<Record<string, string>>(initialExam.drafts);
 
-  const [bookmarks, setBookmarks] = useState<string[]>(() => safeReadJson<string[]>(STORAGE_KEYS.bookmarks, []));
+  const [bookmarks, setBookmarks] = useState<string[]>(() =>
+    safeReadJson<string[]>(STORAGE_KEYS.bookmarks, [])
+  );
   const [storageTick, setStorageTick] = useState(0);
   const [originEstimate, setOriginEstimate] = useState<OriginEstimate | null>(null);
 
   const resolvedTheme: ResolvedTheme = theme === 'system' ? systemTheme : theme;
+
+  // Keep refs to latest snapshots so callbacks stay referentially stable across keystrokes
+  const latestRef = useRef({
+    theme,
+    lang,
+    completedSections,
+    examCheckedPoints,
+    examDrafts,
+    bookmarks,
+  });
+  latestRef.current = {
+    theme,
+    lang,
+    completedSections,
+    examCheckedPoints,
+    examDrafts,
+    bookmarks,
+  };
 
   // Listen to OS color-scheme changes
   useEffect(() => {
@@ -160,8 +212,6 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [bookmarks, persistKey]);
 
   // Debounce exam persistence so typing in Paper 4 textareas never stalls main thread
-  const latestExamRef = useRef({ checkedPoints: examCheckedPoints, drafts: examDrafts });
-  latestExamRef.current = { checkedPoints: examCheckedPoints, drafts: examDrafts };
   const examDirtyRef = useRef(false);
   const examFirstMountRef = useRef(true);
 
@@ -174,7 +224,11 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
     examDirtyRef.current = true;
     const timer = window.setTimeout(() => {
       examDirtyRef.current = false;
-      persistKey(STORAGE_KEYS.exam, latestExamRef.current);
+      const cur = latestRef.current;
+      persistKey(STORAGE_KEYS.exam, {
+        checkedPoints: cur.examCheckedPoints,
+        drafts: cur.examDrafts,
+      });
     }, 350);
     return () => window.clearTimeout(timer);
   }, [examCheckedPoints, examDrafts, storageAllowed, persistKey]);
@@ -185,7 +239,11 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (!examDirtyRef.current || !storageAllowed) return;
       examDirtyRef.current = false;
       try {
-        window.localStorage.setItem(STORAGE_KEYS.exam, JSON.stringify(latestExamRef.current));
+        const cur = latestRef.current;
+        window.localStorage.setItem(
+          STORAGE_KEYS.exam,
+          JSON.stringify({ checkedPoints: cur.examCheckedPoints, drafts: cur.examDrafts })
+        );
       } catch {
         // Ignore
       }
@@ -203,28 +261,29 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   }, []);
 
-  const setStorageAllowed = useCallback(
-    (allow: boolean) => {
-      setStorageAllowedState(allow);
-      try {
-        if (!allow) {
-          Object.values(STORAGE_KEYS).forEach((k) => window.localStorage.removeItem(k));
-        } else {
-          window.localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify({ theme, lang }));
-          window.localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(completedSections));
-          window.localStorage.setItem(
-            STORAGE_KEYS.exam,
-            JSON.stringify({ checkedPoints: examCheckedPoints, drafts: examDrafts })
-          );
-          window.localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(bookmarks));
-        }
-      } catch {
-        // Ignore browser restriction errors
+  const setStorageAllowed = useCallback((allow: boolean) => {
+    setStorageAllowedState(allow);
+    const cur = latestRef.current;
+    try {
+      if (!allow) {
+        Object.values(STORAGE_KEYS).forEach((k) => window.localStorage.removeItem(k));
+      } else {
+        window.localStorage.setItem(
+          STORAGE_KEYS.prefs,
+          JSON.stringify({ theme: cur.theme, lang: cur.lang })
+        );
+        window.localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(cur.completedSections));
+        window.localStorage.setItem(
+          STORAGE_KEYS.exam,
+          JSON.stringify({ checkedPoints: cur.examCheckedPoints, drafts: cur.examDrafts })
+        );
+        window.localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(cur.bookmarks));
       }
-      setStorageTick((t) => t + 1);
-    },
-    [theme, lang, completedSections, examCheckedPoints, examDrafts, bookmarks]
-  );
+    } catch {
+      // Ignore browser restriction errors
+    }
+    setStorageTick((t) => t + 1);
+  }, []);
 
   const toggleSectionComplete = useCallback((sectionKey: string) => {
     setCompletedSections((prev) => {
@@ -258,7 +317,9 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, []);
 
   const toggleBookmark = useCallback((termId: string) => {
-    setBookmarks((prev) => (prev.includes(termId) ? prev.filter((id) => id !== termId) : [...prev, termId]));
+    setBookmarks((prev) =>
+      prev.includes(termId) ? prev.filter((id) => id !== termId) : [...prev, termId]
+    );
   }, []);
 
   const bookmarkSet = useMemo(() => new Set(bookmarks), [bookmarks]);
@@ -283,19 +344,20 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [storageAllowed]);
 
   const exportBackupJson = useCallback(() => {
+    const cur = latestRef.current;
     return JSON.stringify(
       {
         schema: 'a2chem.backup.v1',
         exportedAt: new Date().toISOString(),
-        prefs: { theme, lang },
-        completedSections,
-        exam: { checkedPoints: examCheckedPoints, drafts: examDrafts },
-        bookmarks,
+        prefs: { theme: cur.theme, lang: cur.lang },
+        completedSections: cur.completedSections,
+        exam: { checkedPoints: cur.examCheckedPoints, drafts: cur.examDrafts },
+        bookmarks: cur.bookmarks,
       },
       null,
       2
     );
-  }, [theme, lang, completedSections, examCheckedPoints, examDrafts, bookmarks]);
+  }, []);
 
   const importBackupJson = useCallback((raw: string): boolean => {
     try {
@@ -321,10 +383,115 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   }, []);
 
+  const prefsValue = useMemo<PrefsContextValue>(
+    () => ({
+      theme,
+      resolvedTheme,
+      setTheme: setThemeState,
+      lang,
+      setLang: setLangState,
+      storageAllowed,
+      setStorageAllowed,
+    }),
+    [theme, resolvedTheme, lang, storageAllowed, setStorageAllowed]
+  );
+
+  const progressValue = useMemo<ProgressContextValue>(
+    () => ({ completedSections, toggleSectionComplete }),
+    [completedSections, toggleSectionComplete]
+  );
+
+  const examValue = useMemo<ExamContextValue>(
+    () => ({
+      examCheckedPoints,
+      toggleExamPoint,
+      examDrafts,
+      setExamDraft,
+      storageAllowed,
+    }),
+    [examCheckedPoints, toggleExamPoint, examDrafts, setExamDraft, storageAllowed]
+  );
+
+  const bookmarksValue = useMemo<BookmarksContextValue>(
+    () => ({ bookmarks, toggleBookmark, isBookmarked }),
+    [bookmarks, toggleBookmark, isBookmarked]
+  );
+
+  const diagnosticsValue = useMemo<DiagnosticsContextValue>(
+    () => ({
+      storageTick,
+      originEstimate,
+      refreshOriginEstimate,
+      exportBackupJson,
+      importBackupJson,
+      clearStudyData,
+    }),
+    [
+      storageTick,
+      originEstimate,
+      refreshOriginEstimate,
+      exportBackupJson,
+      importBackupJson,
+      clearStudyData,
+    ]
+  );
+
+  return (
+    <PrefsContext.Provider value={prefsValue}>
+      <ProgressContext.Provider value={progressValue}>
+        <BookmarksContext.Provider value={bookmarksValue}>
+          <ExamContext.Provider value={examValue}>
+            <DiagnosticsContext.Provider value={diagnosticsValue}>
+              {children}
+            </DiagnosticsContext.Provider>
+          </ExamContext.Provider>
+        </BookmarksContext.Provider>
+      </ProgressContext.Provider>
+    </PrefsContext.Provider>
+  );
+};
+
+export function usePrefsStorage(): PrefsContextValue {
+  const ctx = useContext(PrefsContext);
+  if (!ctx) throw new Error('usePrefsStorage must be used inside StorageProvider');
+  return ctx;
+}
+
+export function useProgressStorage(): ProgressContextValue {
+  const ctx = useContext(ProgressContext);
+  if (!ctx) throw new Error('useProgressStorage must be used inside StorageProvider');
+  return ctx;
+}
+
+export function useExamStorage(): ExamContextValue {
+  const ctx = useContext(ExamContext);
+  if (!ctx) throw new Error('useExamStorage must be used inside StorageProvider');
+  return ctx;
+}
+
+export function useBookmarksStorage(): BookmarksContextValue {
+  const ctx = useContext(BookmarksContext);
+  if (!ctx) throw new Error('useBookmarksStorage must be used inside StorageProvider');
+  return ctx;
+}
+
+/**
+ * Full storage hook (including lazy byte diagnostics) — used by SettingsPanel & HomeView.
+ * Granular views should prefer usePrefsStorage / useProgressStorage / useExamStorage / useBookmarksStorage
+ * so typing in Paper 4 textareas or toggling bookmarks never triggers unrelated subtree re-renders.
+ */
+export function useStorage(): StorageContextValue {
+  const prefs = usePrefsStorage();
+  const progress = useProgressStorage();
+  const bookmarksCtx = useBookmarksStorage();
+  const exam = useExamStorage();
+  const diag = useContext(DiagnosticsContext);
+  if (!diag) throw new Error('useStorage must be used inside StorageProvider');
+
   const categoryStats: StorageCategoryStat[] = useMemo(() => {
-    void storageTick;
+    void diag.storageTick;
     const readBytes = (k: string) => {
-      if (!storageAllowed) return 0;
+      if (!prefs.storageAllowed) return 0;
       try {
         const val = window.localStorage.getItem(k);
         return val ? byteLength(k) + byteLength(val) : 0;
@@ -344,84 +511,50 @@ export const StorageProvider: React.FC<{ children: React.ReactNode }> = ({ child
         key: STORAGE_KEYS.progress,
         labelKey: 'settings.catProgress',
         bytes: readBytes(STORAGE_KEYS.progress),
-        itemCount: Object.keys(completedSections).length,
+        itemCount: Object.keys(progress.completedSections).length,
       },
       {
         key: STORAGE_KEYS.exam,
         labelKey: 'settings.catExam',
         bytes: readBytes(STORAGE_KEYS.exam),
-        itemCount: Object.keys(examCheckedPoints).length + Object.keys(examDrafts).length,
+        itemCount:
+          Object.keys(exam.examCheckedPoints).length + Object.keys(exam.examDrafts).length,
       },
       {
         key: STORAGE_KEYS.bookmarks,
         labelKey: 'settings.catBookmarks',
         bytes: readBytes(STORAGE_KEYS.bookmarks),
-        itemCount: bookmarks.length,
+        itemCount: bookmarksCtx.bookmarks.length,
       },
     ];
-  }, [storageAllowed, storageTick, completedSections, examCheckedPoints, examDrafts, bookmarks]);
+  }, [
+    prefs.storageAllowed,
+    diag.storageTick,
+    progress.completedSections,
+    exam.examCheckedPoints,
+    exam.examDrafts,
+    bookmarksCtx.bookmarks,
+  ]);
 
   const totalBytes = useMemo(
     () => categoryStats.reduce((sum, item) => sum + item.bytes, 0),
     [categoryStats]
   );
 
-  const value = useMemo<StorageContextValue>(
+  return useMemo(
     () => ({
-      storageAllowed,
-      setStorageAllowed,
-      theme,
-      resolvedTheme,
-      setTheme: setThemeState,
-      lang,
-      setLang: setLangState,
-      completedSections,
-      toggleSectionComplete,
-      examCheckedPoints,
-      toggleExamPoint,
-      examDrafts,
-      setExamDraft,
-      bookmarks,
-      toggleBookmark,
-      isBookmarked,
+      ...prefs,
+      ...progress,
+      ...bookmarksCtx,
+      ...exam,
       categoryStats,
       totalBytes,
-      originEstimate,
-      refreshOriginEstimate,
-      exportBackupJson,
-      importBackupJson,
-      clearStudyData,
+      originEstimate: diag.originEstimate,
+      refreshOriginEstimate: diag.refreshOriginEstimate,
+      exportBackupJson: diag.exportBackupJson,
+      importBackupJson: diag.importBackupJson,
+      clearStudyData: diag.clearStudyData,
     }),
-    [
-      storageAllowed,
-      setStorageAllowed,
-      theme,
-      resolvedTheme,
-      lang,
-      completedSections,
-      toggleSectionComplete,
-      examCheckedPoints,
-      toggleExamPoint,
-      examDrafts,
-      setExamDraft,
-      bookmarks,
-      toggleBookmark,
-      isBookmarked,
-      categoryStats,
-      totalBytes,
-      originEstimate,
-      refreshOriginEstimate,
-      exportBackupJson,
-      importBackupJson,
-      clearStudyData,
-    ]
+    [prefs, progress, bookmarksCtx, exam, categoryStats, totalBytes, diag]
   );
-
-  return <StorageContext.Provider value={value}>{children}</StorageContext.Provider>;
-};
-
-export function useStorage(): StorageContextValue {
-  const ctx = useContext(StorageContext);
-  if (!ctx) throw new Error('useStorage must be used inside StorageProvider');
-  return ctx;
 }
