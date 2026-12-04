@@ -156,6 +156,94 @@ html[lang="en"] .wheel-item .en {
   transform-origin: left center;
 }
 
+html.notice-lock,
+html.notice-lock body {
+  overflow: hidden;
+  height: 100%;
+}
+
+#notice {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  pointer-events: auto;
+}
+
+.notice-card {
+  width: min(32rem, 100%);
+}
+
+.notice-card h2 {
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.notice-sub {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  letter-spacing: 0.18em;
+  color: var(--dim);
+  margin-top: 0.35rem;
+}
+
+html[lang="en"] .notice-sub {
+  display: none;
+}
+
+html[lang="en"] .notice-card h2 {
+  letter-spacing: 0.08em;
+}
+
+.notice-rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  width: 2.8rem;
+  margin: 1.35rem 0 1.5rem;
+}
+
+.notice-body {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--body);
+}
+
+.notice-body p + p {
+  margin-top: 0.75rem;
+}
+
+.notice-actions {
+  margin-top: 2rem;
+}
+
+.notice-confirm {
+  font-family: inherit;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.55em 1.5em;
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.notice-confirm:hover,
+.notice-confirm:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+  outline: none;
+}
+
 #smooth-wrapper {
   height: 100%;
   overflow: hidden;
@@ -1989,7 +2077,8 @@ html.theme-dark .service-figure.is-light img {
   .download-crumb,
   .download-item,
   .contact-mail,
-  .contact-links a {
+  .contact-links a,
+  .notice-confirm {
     transition: none;
   }
 

@@ -116,7 +116,7 @@ App.intro = {
   },
 
   release(root, smoother) {
-    if (smoother) smoother.paused(false);
+    if (smoother && !(App.notice && App.notice.active)) smoother.paused(false);
     document.documentElement.classList.remove("intro-lock");
     if (root) root.remove();
   },

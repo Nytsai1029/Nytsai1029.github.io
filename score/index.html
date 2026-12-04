@@ -30,6 +30,20 @@
     <div class="intro-bar"><span class="intro-bar-fill"></span></div>
   </div>
   <div id="theme-veil" aria-hidden="true"></div>
+  <div id="notice" role="dialog" aria-modal="true" data-i18n-aria="notice.label" aria-label="入站确认">
+    <div class="notice-card">
+      <h2 data-i18n="notice.title">入站说明</h2>
+      <p class="notice-sub" data-i18n="notice.sub">Notice</p>
+      <hr class="notice-rule" />
+      <div class="notice-body">
+        <p data-i18n="notice.p1">本页面所载文本内容源自星出和弘个人网站，并非本网站制作者本人信息或原创内容。</p>
+        <p data-i18n="notice.p2">本站仅作排版与视觉展示之用。</p>
+      </div>
+      <div class="notice-actions">
+        <button type="button" class="notice-confirm" data-i18n="notice.confirm">确认进入</button>
+      </div>
+    </div>
+  </div>
   <div id="smooth-wrapper">
     <div id="smooth-content">
       <div id="stage">
@@ -299,6 +313,7 @@
   <script src="js/service.js"></script>
   <script src="js/download-data.js"></script>
   <script src="js/download.js"></script>
+  <script src="js/notice.js"></script>
   <script src="js/timeline.js"></script>
   <script src="js/main.js"></script>
 </body>

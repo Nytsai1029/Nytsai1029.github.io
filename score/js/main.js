@@ -22,6 +22,7 @@ App.boot = function () {
   const prepared = App.score.prepare();
   if (!prepared) return;
   App.timeline.build(prepared);
+  if (App.notice) App.notice.init();
 };
 
 App.boot();

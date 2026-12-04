@@ -90,6 +90,12 @@ App.i18n = {
       "lang.aria": "选择语言",
       "theme.toDark": "切换到深色主题",
       "theme.toLight": "切换到浅色主题",
+      "notice.label": "入站确认",
+      "notice.title": "入站说明",
+      "notice.sub": "Notice",
+      "notice.p1": "本页面所载文本内容源自星出和弘个人网站，并非本网站制作者本人信息或原创内容。",
+      "notice.p2": "本站仅作排版与视觉展示之用。",
+      "notice.confirm": "确认进入",
     },
     "zh-Hant": {
       "nav.label": "目錄",
@@ -163,6 +169,12 @@ App.i18n = {
       "lang.aria": "選擇語言",
       "theme.toDark": "切換到深色主題",
       "theme.toLight": "切換到淺色主題",
+      "notice.label": "入站確認",
+      "notice.title": "入站說明",
+      "notice.sub": "Notice",
+      "notice.p1": "本頁面所載文本內容源自星出和弘個人網站，並非本網站製作者本人資訊或原創內容。",
+      "notice.p2": "本站僅作排版與視覺展示之用。",
+      "notice.confirm": "確認進入",
     },
     en: {
       "nav.label": "Menu",
@@ -236,6 +248,12 @@ App.i18n = {
       "lang.aria": "Choose language",
       "theme.toDark": "Switch to dark theme",
       "theme.toLight": "Switch to light theme",
+      "notice.label": "Entry Notice",
+      "notice.title": "Notice",
+      "notice.sub": "Notice",
+      "notice.p1": "The text content on this page is sourced from Kazuhiro Hoshide's personal website and does not represent the creator of this site.",
+      "notice.p2": "This site is presented for showcase and display purposes only.",
+      "notice.confirm": "Enter",
     },
     ja: {
       "nav.label": "目次",
@@ -309,6 +327,12 @@ App.i18n = {
       "lang.aria": "言語を選択",
       "theme.toDark": "ダークテーマに切り替え",
       "theme.toLight": "ライトテーマに切り替え",
+      "notice.label": "閲覧確認",
+      "notice.title": "ご案内",
+      "notice.sub": "Notice",
+      "notice.p1": "本ページに掲載されているテキストは星出和弘氏の個人ウェブサイトを出典としており、本サイト制作者自身のものではありません。",
+      "notice.p2": "本サイトはデザインおよび表示のデモとしてのみ公開しています。",
+      "notice.confirm": "確認して進む",
     },
     ko: {
       "nav.label": "목차",
@@ -382,6 +406,12 @@ App.i18n = {
       "lang.aria": "언어 선택",
       "theme.toDark": "어두운 테마로 전환",
       "theme.toLight": "밝은 테마로 전환",
+      "notice.label": "입장 안내",
+      "notice.title": "안내",
+      "notice.sub": "Notice",
+      "notice.p1": "본 페이지의 텍스트 내용은 호시데 가즈히로 개인 웹사이트에서 인용한 것으로, 본 사이트 제작자의 정보가 아닙니다.",
+      "notice.p2": "본 사이트는 전시 및 시연 목적으로만 제공됩니다.",
+      "notice.confirm": "확인 후 입장",
     },
   },
   roles: {
@@ -491,6 +521,11 @@ App.i18n = {
     if (contact) {
       if (this.locale === "ja") contact.setAttribute("lang", "ja");
       else contact.removeAttribute("lang");
+    }
+    const notice = document.getElementById("notice");
+    if (notice) {
+      if (this.locale === "ja") notice.setAttribute("lang", "ja");
+      else notice.removeAttribute("lang");
     }
     const toggle = document.querySelector(".lang-toggle");
     if (toggle) toggle.setAttribute("aria-label", this.t("lang.aria"));
