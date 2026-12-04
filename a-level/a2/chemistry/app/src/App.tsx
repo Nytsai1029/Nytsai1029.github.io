@@ -1,21 +1,36 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { StorageProvider } from './context/StorageContext';
 import { I18nProvider, useI18n } from './context/I18nContext';
-import { GlossaryProvider, useGlossary } from './context/GlossaryContext';
-import { ACTIVE_CHAPTERS, isChapterId } from './data/chapterRegistry';
+import { GlossaryProvider, useGlossaryActions } from './context/GlossaryContext';
+import {
+  getCachedChapter,
+  getChapterManifest,
+  isChapterId,
+  loadChapter,
+} from './data/chapterRegistry';
+import type { ChapterData, ChapterId } from './types/chemistry';
 import { TopNav, type RouteState } from './components/layout/TopNav';
 import { HomeView } from './components/layout/HomeView';
-import { ChapterView } from './components/layout/ChapterView';
-import { LabsHubView } from './components/layout/LabsHubView';
-import { GlossaryView } from './components/layout/GlossaryView';
-import { SettingsPanel } from './components/layout/SettingsPanel';
 import { TermPopover } from './components/common/TermPopover';
 import { LiquidGlassRuntime } from './components/common/LiquidGlassRuntime';
 
 gsap.registerPlugin(useGSAP);
+
+const ChapterView = lazy(() =>
+  import('./components/layout/ChapterView').then((m) => ({ default: m.ChapterView }))
+);
+const LabsHubView = lazy(() =>
+  import('./components/layout/LabsHubView').then((m) => ({ default: m.LabsHubView }))
+);
+const GlossaryView = lazy(() =>
+  import('./components/layout/GlossaryView').then((m) => ({ default: m.GlossaryView }))
+);
+const SettingsPanel = lazy(() =>
+  import('./components/layout/SettingsPanel').then((m) => ({ default: m.SettingsPanel }))
+);
 
 function parseHash(rawHash: string): RouteState {
   const clean = rawHash.replace(/^#/, '') || '/';
@@ -35,9 +50,45 @@ function parseHash(rawHash: string): RouteState {
   return { view: 'home' };
 }
 
+const ChapterRouteLoader: React.FC<{
+  chapterId: ChapterId;
+  navigate: (hash: string) => void;
+}> = ({ chapterId, navigate }) => {
+  const [chapter, setChapter] = useState<ChapterData | undefined>(() =>
+    getCachedChapter(chapterId)
+  );
+
+  useEffect(() => {
+    const cached = getCachedChapter(chapterId);
+    if (cached) {
+      setChapter(cached);
+      return;
+    }
+    let active = true;
+    loadChapter(chapterId).then((data) => {
+      if (active) setChapter(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, [chapterId]);
+
+  if (!chapter || chapter.id !== chapterId) {
+    return (
+      <div className="page-shell" aria-busy="true" style={{ minHeight: '60vh' }}>
+        <div className="chapter-header" style={{ opacity: 0.45 }}>
+          <div className="chapter-breadcrumb">CH.{chapterId}…</div>
+        </div>
+      </div>
+    );
+  }
+
+  return <ChapterView chapter={chapter} navigate={navigate} />;
+};
+
 const AppInner: React.FC = () => {
   const { t, pick, lang } = useI18n();
-  const { closeTerm } = useGlossary();
+  const { closeTerm, ensureGlossaryLoaded } = useGlossaryActions();
   const [route, setRoute] = useState<RouteState>(() => parseHash(window.location.hash));
   const mainRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -46,6 +97,24 @@ const AppInner: React.FC = () => {
 
   const routeKey =
     route.view === 'chapter' ? `chapter-${route.chapterId}` : route.view;
+
+  // Load glossary chunk on demand for chapters/glossary; prefetch on idle on home
+  useEffect(() => {
+    if (route.view === 'chapter' || route.view === 'glossary') {
+      ensureGlossaryLoaded();
+      return;
+    }
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(() => ensureGlossaryLoaded(), { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => ensureGlossaryLoaded(), 1000);
+    return () => window.clearTimeout(timer);
+  }, [route.view, ensureGlossaryLoaded]);
 
   useEffect(() => {
     if (isFirstFocus.current) {
@@ -71,7 +140,7 @@ const AppInner: React.FC = () => {
           {
             opacity: 1,
             y: 0,
-            duration: 0.24,
+            duration: 0.22,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
           }
@@ -83,8 +152,10 @@ const AppInner: React.FC = () => {
 
   useEffect(() => {
     if (route.view === 'chapter') {
-      const ch = ACTIVE_CHAPTERS[route.chapterId];
-      document.title = t('title.chapter', { num: ch.numberLabel, title: pick(ch.title) });
+      const ch = getChapterManifest(route.chapterId);
+      if (ch) {
+        document.title = t('title.chapter', { num: ch.numberLabel, title: pick(ch.title) });
+      }
     } else if (route.view === 'labs') {
       document.title = t('title.labs');
     } else if (route.view === 'glossary') {
@@ -120,25 +191,36 @@ const AppInner: React.FC = () => {
 
   return (
     <>
-      <LiquidGlassRuntime routeKey={routeKey} />
-      <div className="ambient-backdrop" aria-hidden="true">
-        <div className="ambient-orb ambient-orb--1" />
-        <div className="ambient-orb ambient-orb--2" />
-        <div className="ambient-orb ambient-orb--3" />
-      </div>
+      <LiquidGlassRuntime />
+      <div className="ambient-backdrop" aria-hidden="true" />
       <a className="skip-link" href="#main-content">
         {t('nav.skipMain')}
       </a>
       <TopNav route={route} navigate={navigate} />
 
-      <main id="main-content" ref={mainRef} tabIndex={-1} style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <main
+        id="main-content"
+        ref={mainRef}
+        tabIndex={-1}
+        style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
+      >
         <div ref={stageRef} className="route-stage">
           {route.view === 'home' && <HomeView navigate={navigate} />}
           {route.view === 'chapter' && (
-            <ChapterView chapter={ACTIVE_CHAPTERS[route.chapterId]} navigate={navigate} />
+            <Suspense fallback={<div className="page-shell" style={{ minHeight: '60vh' }} />}>
+              <ChapterRouteLoader chapterId={route.chapterId} navigate={navigate} />
+            </Suspense>
           )}
-          {route.view === 'labs' && <LabsHubView initialLabId={route.labId} navigate={navigate} />}
-          {route.view === 'glossary' && <GlossaryView navigate={navigate} />}
+          {route.view === 'labs' && (
+            <Suspense fallback={<div className="page-shell" style={{ minHeight: '60vh' }} />}>
+              <LabsHubView initialLabId={route.labId} navigate={navigate} />
+            </Suspense>
+          )}
+          {route.view === 'glossary' && (
+            <Suspense fallback={<div className="page-shell" style={{ minHeight: '60vh' }} />}>
+              <GlossaryView navigate={navigate} />
+            </Suspense>
+          )}
           {route.view === 'settings' && (
             <div className="page-shell">
               <header className="chapter-header">
@@ -151,7 +233,9 @@ const AppInner: React.FC = () => {
                 </div>
                 <h1>{t('home.settingsTitle')}</h1>
               </header>
-              <SettingsPanel defaultExpanded />
+              <Suspense fallback={<div className="settings-list" style={{ minHeight: 240 }} />}>
+                <SettingsPanel defaultExpanded />
+              </Suspense>
             </div>
           )}
         </div>

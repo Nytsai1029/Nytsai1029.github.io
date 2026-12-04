@@ -9,7 +9,7 @@ interface WorkedExampleProps {
   data: WorkedExampleData;
 }
 
-export const WorkedExample: React.FC<WorkedExampleProps> = ({ data }) => {
+export const WorkedExample: React.FC<WorkedExampleProps> = React.memo(({ data }) => {
   const { t, pick } = useI18n();
   const [revealedCount, setRevealedCount] = useState(1);
   const allRevealed = revealedCount >= data.steps.length;
@@ -87,4 +87,4 @@ export const WorkedExample: React.FC<WorkedExampleProps> = ({ data }) => {
       </div>
     </div>
   );
-};
+});

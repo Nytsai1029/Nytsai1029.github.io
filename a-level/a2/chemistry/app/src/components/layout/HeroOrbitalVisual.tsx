@@ -19,13 +19,15 @@ const HEX_PATH = HEX_VERTICES.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFi
 const TITRATION_PATH =
   'M 56,204 C 86,192 126,184 164,177 C 188,172 199,164 205,132 C 211,96 220,76 248,68 C 276,61 304,58 326,56';
 
-export const HeroOrbitalVisual: React.FC = () => {
+export const HeroOrbitalVisual: React.FC = React.memo(() => {
   const { t } = useI18n();
   const [mode, setMode] = useState<VisualMode>('orbital');
   const frameRef = useRef<HTMLDivElement | null>(null);
   const parallaxRef = useRef<SVGGElement | null>(null);
   const quickXRef = useRef<((v: number) => void) | null>(null);
   const quickYRef = useRef<((v: number) => void) | null>(null);
+  const rectCacheRef = useRef<DOMRect | null>(null);
+  const loopTweensRef = useRef<gsap.core.Tween[]>([]);
 
   useEffect(() => {
     const el = parallaxRef.current;
@@ -35,8 +37,24 @@ export const HeroOrbitalVisual: React.FC = () => {
     quickYRef.current = gsap.quickTo(el, 'y', { duration: 0.65, ease: 'power3.out' });
   }, []);
 
+  // Pause infinite orbital/beacon tweens when scrolled out of the viewport
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const paused = !entry.isIntersecting;
+        loopTweensRef.current.forEach((tw) => tw.paused(paused));
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   useGSAP(
     () => {
+      loopTweensRef.current = [];
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         if (mode === 'orbital') {
@@ -45,29 +63,31 @@ export const HeroOrbitalVisual: React.FC = () => {
             { opacity: 0, scale: 0.94, svgOrigin: '180 132' },
             { opacity: 1, scale: 1, duration: 0.52, stagger: 0.04, ease: 'power3.out' }
           );
-          gsap.to('.orbital-spin', {
-            rotation: 360,
-            svgOrigin: '180 132',
-            duration: 28,
-            repeat: -1,
-            ease: 'none',
-          });
-          gsap.to('.orbital-counter-spin', {
-            rotation: -360,
-            svgOrigin: '180 132',
-            duration: 42,
-            repeat: -1,
-            ease: 'none',
-          });
-          gsap.to('.orbital-pulse', {
-            scale: 1.07,
-            opacity: 0.55,
-            svgOrigin: '180 132',
-            duration: 2.8,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-          });
+          loopTweensRef.current.push(
+            gsap.to('.orbital-spin', {
+              rotation: 360,
+              svgOrigin: '180 132',
+              duration: 28,
+              repeat: -1,
+              ease: 'none',
+            }),
+            gsap.to('.orbital-counter-spin', {
+              rotation: -360,
+              svgOrigin: '180 132',
+              duration: 42,
+              repeat: -1,
+              ease: 'none',
+            }),
+            gsap.to('.orbital-pulse', {
+              scale: 1.07,
+              opacity: 0.55,
+              svgOrigin: '180 132',
+              duration: 2.8,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut',
+            })
+          );
         } else if (mode === 'gibbs') {
           gsap.fromTo(
             '.gibbs-line',
@@ -79,14 +99,16 @@ export const HeroOrbitalVisual: React.FC = () => {
             { opacity: 0, y: 6 },
             { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power3.out' }
           );
-          gsap.to('.gibbs-beacon', {
-            scale: 1.75,
-            opacity: 0,
-            svgOrigin: '202 134',
-            duration: 2.1,
-            repeat: -1,
-            ease: 'power2.out',
-          });
+          loopTweensRef.current.push(
+            gsap.to('.gibbs-beacon', {
+              scale: 1.75,
+              opacity: 0,
+              svgOrigin: '202 134',
+              duration: 2.1,
+              repeat: -1,
+              ease: 'power2.out',
+            })
+          );
         } else {
           gsap.fromTo(
             '.titration-stroke',
@@ -98,23 +120,30 @@ export const HeroOrbitalVisual: React.FC = () => {
             { opacity: 0, y: 6 },
             { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power3.out' }
           );
-          gsap.to('.titration-beacon', {
-            scale: 1.75,
-            opacity: 0,
-            svgOrigin: '205 132',
-            duration: 2.2,
-            repeat: -1,
-            ease: 'power2.out',
-          });
+          loopTweensRef.current.push(
+            gsap.to('.titration-beacon', {
+              scale: 1.75,
+              opacity: 0,
+              svgOrigin: '205 132',
+              duration: 2.2,
+              repeat: -1,
+              ease: 'power2.out',
+            })
+          );
         }
       });
     },
     { scope: frameRef, dependencies: [mode], revertOnUpdate: true }
   );
 
+  const handlePointerEnter = () => {
+    if (frameRef.current) rectCacheRef.current = frameRef.current.getBoundingClientRect();
+  };
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!frameRef.current || !quickXRef.current || !quickYRef.current) return;
-    const rect = frameRef.current.getBoundingClientRect();
+    if (!quickXRef.current || !quickYRef.current) return;
+    const rect = rectCacheRef.current ?? frameRef.current?.getBoundingClientRect();
+    if (!rect || !rect.width || !rect.height) return;
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     quickXRef.current(nx * 9);
@@ -122,6 +151,7 @@ export const HeroOrbitalVisual: React.FC = () => {
   };
 
   const handlePointerLeave = () => {
+    rectCacheRef.current = null;
     quickXRef.current?.(0);
     quickYRef.current?.(0);
   };
@@ -136,13 +166,12 @@ export const HeroOrbitalVisual: React.FC = () => {
     <div className="hero-visual-panel anim-hero">
       <LiquidGlass
         macro
-        variant="regular"
-        lens
-        lensOptions={{ bezel: 18, refraction: 0.85, dispersion: 4 }}
+        variant="clear"
         className="hero-visual-frame"
       >
         <div
           ref={frameRef}
+          onPointerEnter={handlePointerEnter}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
         >
@@ -416,4 +445,4 @@ export const HeroOrbitalVisual: React.FC = () => {
       </div>
     </div>
   );
-};
+});

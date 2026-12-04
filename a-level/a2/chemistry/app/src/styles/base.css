@@ -20,79 +20,20 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
-/* Luminous cool optical light field behind Liquid Glass surfaces */
+/* Static multi-stop optical mesh: zero filter:blur(88px) rasterization & zero idle backdrop invalidation */
 .ambient-backdrop {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
-}
-
-.ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(88px);
-  will-change: transform;
-  opacity: 0.92;
-}
-
-.ambient-orb--1 {
-  width: min(680px, 72vw);
-  height: min(520px, 58vw);
-  top: -16%;
-  left: -8%;
-  background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
-  animation: orbDriftA 22s ease-in-out infinite alternate;
-}
-
-.ambient-orb--2 {
-  width: min(620px, 68vw);
-  height: min(500px, 55vw);
-  top: -10%;
-  right: -10%;
-  background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
-  animation: orbDriftB 26s ease-in-out infinite alternate;
-}
-
-.ambient-orb--3 {
-  width: min(760px, 80vw);
-  height: min(460px, 50vw);
-  bottom: -18%;
-  left: 22%;
-  background: radial-gradient(circle, var(--orb-3) 0%, transparent 72%);
-  animation: orbDriftC 30s ease-in-out infinite alternate;
-}
-
-@keyframes orbDriftA {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(5%, 6%, 0) scale(1.08);
-  }
-}
-
-@keyframes orbDriftB {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(-6%, 8%, 0) scale(1.06);
-  }
-}
-
-@keyframes orbDriftC {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(4%, -5%, 0) scale(1.05);
-  }
+  contain: strict;
+  background:
+    radial-gradient(62% 52% at 14% 6%, var(--orb-1) 0%, transparent 68%),
+    radial-gradient(56% 48% at 88% 12%, var(--orb-2) 0%, transparent 66%),
+    radial-gradient(64% 46% at 52% 96%, var(--orb-3) 0%, transparent 70%);
 }
 
 .skip-link {
@@ -222,9 +163,7 @@ select:focus-visible {
 .math-display {
   margin: 1rem 0;
   padding: 0.95rem 1.3rem;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  background: var(--surface-card);
   border: 1px solid var(--glass-stroke);
   border-left: 2.5px solid var(--accent);
   box-shadow: var(--glass-inset);
@@ -318,10 +257,6 @@ input[type="range"].chem-slider::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .ambient-orb {
-    animation: none !important;
   }
 
   *,

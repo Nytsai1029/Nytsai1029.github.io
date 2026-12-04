@@ -2,14 +2,15 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { Bookmark, X } from 'lucide-react';
 import gsap from 'gsap';
 import { LiquidGlass } from '@sohumsuthar/liquid-glass';
-import { useGlossary } from '../../context/GlossaryContext';
+import { useActivePopover, useGlossaryActions } from '../../context/GlossaryContext';
 import { useStorage } from '../../context/StorageContext';
 import { useI18n } from '../../context/I18nContext';
 import { MathFormula } from './MathFormula';
 import { RichText } from './RichText';
 
-export const TermPopover: React.FC = () => {
-  const { activePopover, closeTerm } = useGlossary();
+export const TermPopover: React.FC = React.memo(() => {
+  const activePopover = useActivePopover();
+  const { closeTerm } = useGlossaryActions();
   const { isBookmarked, toggleBookmark } = useStorage();
   const { t, pick } = useI18n();
   const popRef = useRef<HTMLDivElement | null>(null);
@@ -121,9 +122,8 @@ export const TermPopover: React.FC = () => {
         }}
       >
         <LiquidGlass
-          variant="regular"
-          lens
-          lensOptions={{ bezel: 12, refraction: 0.75, dispersion: 3 }}
+          macro
+          variant="clear"
           className="term-popover"
           contentClassName="term-popover-inner"
         >
@@ -179,4 +179,4 @@ export const TermPopover: React.FC = () => {
       </div>
     </>
   );
-};
+});

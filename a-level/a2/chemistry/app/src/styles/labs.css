@@ -1,9 +1,29 @@
 /* =========================================================
-   Apple Liquid Glass × Precision Scientific Lab Instruments
+   Precision Scientific Lab Instruments (Clean Content Layer)
    ========================================================= */
 
-.lab-frame.liquid-glass {
-  --lg-radius: var(--radius-lg);
+.lab-frame {
+  position: relative;
+  background: var(--surface-card-strong);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
+  overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+.lab-placeholder {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--rule-strong);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
 }
 
 .lab-header {
@@ -138,11 +158,9 @@ html[data-theme="dark"] .lab-stage {
   gap: 14px;
 }
 
-/* Floating Frosted Control Pod */
+/* Clean Control Pod */
 .lab-control-group {
-  background: var(--bg-subtle);
-  backdrop-filter: blur(14px) saturate(165%);
-  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  background: var(--surface-subtle);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-sm);
   box-shadow: var(--glass-inset);
@@ -178,13 +196,11 @@ html[data-theme="dark"] .lab-stage {
   gap: 7px;
 }
 
-/* Liquid Glass Pill Button */
+/* Tactile Pill Button */
 .lab-pill {
   appearance: none;
   border: 1px solid var(--glass-stroke);
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(12px) saturate(165%);
-  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  background: var(--surface-card-strong);
   box-shadow: var(--glass-inset), var(--shadow-sm);
   color: var(--ink-secondary);
   font-size: 12.2px;
@@ -275,9 +291,7 @@ html[data-theme="dark"] .lab-stage {
 .lab-hub-card {
   position: relative;
   text-align: left;
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(185%);
-  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
   box-shadow: var(--glass-shadow), var(--glass-inset);

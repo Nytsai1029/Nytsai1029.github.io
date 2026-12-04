@@ -313,7 +313,18 @@ export const GibbsEntropyLab: React.FC = () => {
   }, [tab, stSample.phase, Math.round(stSample.phaseFrac * 8)]);
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const paused = !entry.isIntersecting;
+        particleJitterRef.current.forEach((tw) => tw.paused(paused));
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(el);
     return () => {
+      io.disconnect();
       particleJitterRef.current.forEach((tw) => tw.kill());
       particleJitterRef.current = [];
     };

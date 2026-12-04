@@ -10,7 +10,7 @@ interface MiniCheckpointProps {
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-export const MiniCheckpoint: React.FC<MiniCheckpointProps> = ({ data }) => {
+export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data }) => {
   const { t, pick } = useI18n();
   const [selected, setSelected] = useState<string | null>(null);
   const isCorrect = selected === data.correctId;
@@ -76,4 +76,4 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = ({ data }) => {
       )}
     </div>
   );
-};
+});

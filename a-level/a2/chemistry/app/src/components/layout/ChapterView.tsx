@@ -22,43 +22,32 @@ interface ChapterViewProps {
   navigate: (hash: string) => void;
 }
 
-export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) => {
+const RAIL_BAR_BASE_HEIGHT = 28;
+
+// Isolated ScrollSpy + sticky TOC rail so scrolling across section boundaries
+// NEVER triggers a React re-render of the heavy article body or past-paper exam.
+const ChapterRail: React.FC<{
+  chapter: ChapterData;
+  completedSections: Record<string, boolean>;
+  doneCount: number;
+  onScrollTo: (id: string) => void;
+}> = React.memo(({ chapter, completedSections, doneCount, onScrollTo }) => {
   const { t, pick } = useI18n();
-  const { completedSections, toggleSectionComplete } = useStorage();
-  const [objectivesOpen, setObjectivesOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>(chapter.sections[0]?.id ?? 'past-paper');
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const railListRef = useRef<HTMLUListElement | null>(null);
   const railBarRef = useRef<HTMLSpanElement | null>(null);
   const railReadyRef = useRef(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
     setActiveId(chapter.sections[0]?.id ?? 'past-paper');
-    setObjectivesOpen(false);
     railReadyRef.current = false;
-  }, [chapter.id]);
+  }, [chapter.id, chapter.sections]);
 
-  // Reading progress bar
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${ratio})`;
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [chapter.id]);
-
-  // Active section ScrollSpy
   useEffect(() => {
     const ids = [...chapter.sections.map((s) => s.id), 'past-paper'];
-    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
     if (!els.length) return;
 
     const io = new IntersectionObserver(
@@ -76,7 +65,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
     return () => io.disconnect();
   }, [chapter.id, chapter.sections]);
 
-  // Smooth GSAP vertical indicator gliding along the borderless left TOC rail
+  // GPU-composited y + scaleY glide (zero layout-triggering height animation)
   useLayoutEffect(() => {
     const listEl = railListRef.current;
     const barEl = railBarRef.current;
@@ -89,15 +78,15 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
     }
 
     const y = activeBtn.offsetTop + 4;
-    const height = Math.max(18, activeBtn.offsetHeight - 8);
+    const scaleY = Math.max(18, activeBtn.offsetHeight - 8) / RAIL_BAR_BASE_HEIGHT;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!railReadyRef.current || reduce) {
-      gsap.set(barEl, { y, height, opacity: 1 });
+      gsap.set(barEl, { y, scaleY, opacity: 1 });
       railReadyRef.current = true;
     } else {
       gsap.to(barEl, {
         y,
-        height,
+        scaleY,
         opacity: 1,
         duration: 0.28,
         ease: 'power3.out',
@@ -106,27 +95,61 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
     }
   }, [activeId, chapter.id]);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.chapter-entrance', {
-          y: 14,
-          opacity: 0,
-          duration: 0.38,
-          stagger: 0.045,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      });
-    },
-    { scope: containerRef, dependencies: [chapter.id], revertOnUpdate: true }
+  return (
+    <aside className="chapter-rail" aria-label={t('chapter.outline')}>
+      <div className="rail-label">
+        <span>{t('chapter.outline')}</span>
+        <span>
+          {doneCount}/{chapter.sections.length}
+        </span>
+      </div>
+      <div className="rail-list-wrap">
+        <span ref={railBarRef} className="rail-active-bar" aria-hidden="true" />
+        <ul ref={railListRef} className="rail-list">
+          {chapter.sections.map((sec) => {
+            const isDone = !!completedSections[`${chapter.id}:${sec.id}`];
+            return (
+              <li key={sec.id}>
+                <button
+                  type="button"
+                  className={`rail-item-btn${activeId === sec.id ? ' is-active' : ''}`}
+                  aria-current={activeId === sec.id ? 'location' : undefined}
+                  onClick={() => onScrollTo(sec.id)}
+                >
+                  <span className="rail-code">{sec.code}</span>
+                  <span>{pick(sec.title)}</span>
+                  <span className="rail-check">{isDone ? <Check size={13} aria-hidden="true" /> : null}</span>
+                </button>
+              </li>
+            );
+          })}
+          <li>
+            <button
+              type="button"
+              className={`rail-item-btn${activeId === 'past-paper' ? ' is-active' : ''}`}
+              aria-current={activeId === 'past-paper' ? 'location' : undefined}
+              onClick={() => onScrollTo('past-paper')}
+            >
+              <span className="rail-code">P4</span>
+              <span>{t('chapter.pastPaperNav')}</span>
+              <span className="rail-check" style={{ color: 'var(--accent)' }}>
+                <FileSpreadsheet size={13} aria-hidden="true" />
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </aside>
   );
+});
 
-  const scrollToId = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+const StudySectionItem: React.FC<{
+  section: ChapterData['sections'][number];
+  sectionKey: string;
+  isDone: boolean;
+  onToggleDone: (sectionKey: string) => void;
+}> = React.memo(({ section, sectionKey, isDone, onToggleDone }) => {
+  const { t, pick } = useI18n();
 
   const renderBlock = (block: SectionBlock, idx: number) => {
     switch (block.type) {
@@ -219,6 +242,113 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
     }
   };
 
+  return (
+    <section id={section.id} className="study-section">
+      <div className="study-section-head">
+        <div>
+          <div className="study-section-code">
+            <span>{section.code}</span>
+            <span className="syllabus-meta">· {t('chapter.estMin', { n: section.estimatedMinutes })}</span>
+            {section.syllabusRefs.length > 0 && (
+              <span className="syllabus-meta">· {section.syllabusRefs.join(', ')}</span>
+            )}
+          </div>
+          <h2>
+            <RichText text={pick(section.title)} interactiveTerms={false} />
+          </h2>
+          <p className="study-section-summary">
+            <RichText text={pick(section.summary)} />
+          </p>
+        </div>
+        <button
+          type="button"
+          className={`complete-toggle-btn${isDone ? ' is-done' : ''}`}
+          aria-pressed={isDone}
+          onClick={() => onToggleDone(sectionKey)}
+        >
+          <Check size={13} aria-hidden="true" />
+          <span>{isDone ? t('chapter.done') : t('chapter.markDone')}</span>
+        </button>
+      </div>
+
+      <div className="section-blocks">
+        {section.blocks.map((block, bIdx) => renderBlock(block, bIdx))}
+      </div>
+    </section>
+  );
+});
+
+export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) => {
+  const { t, pick } = useI18n();
+  const { completedSections, toggleSectionComplete } = useStorage();
+  const [objectivesOpen, setObjectivesOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setObjectivesOpen(false);
+  }, [chapter.id]);
+
+  // Reading progress bar: cached maxScroll + rAF throttle avoids scrollHeight reflow per scroll event
+  useEffect(() => {
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    let rafId = 0;
+
+    const updateBar = () => {
+      rafId = 0;
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+
+    const refreshBounds = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (!rafId) rafId = requestAnimationFrame(updateBar);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateBar);
+    };
+
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(refreshBounds) : null;
+    ro?.observe(document.documentElement);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', refreshBounds, { passive: true });
+    updateBar();
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', refreshBounds);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [chapter.id]);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.chapter-entrance', {
+          y: 14,
+          opacity: 0,
+          duration: 0.36,
+          stagger: 0.045,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      });
+    },
+    { scope: containerRef, dependencies: [chapter.id], revertOnUpdate: true }
+  );
+
+  const scrollToId = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const doneCount = chapter.sections.filter((s) => completedSections[`${chapter.id}:${s.id}`]).length;
 
   return (
@@ -276,88 +406,24 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
         </header>
 
         <div className="chapter-layout">
-          <aside className="chapter-rail" aria-label={t('chapter.outline')}>
-            <div className="rail-label">
-              <span>{t('chapter.outline')}</span>
-              <span>
-                {doneCount}/{chapter.sections.length}
-              </span>
-            </div>
-            <div className="rail-list-wrap">
-              <span ref={railBarRef} className="rail-active-bar" aria-hidden="true" />
-              <ul ref={railListRef} className="rail-list">
-                {chapter.sections.map((sec) => {
-                  const isDone = !!completedSections[`${chapter.id}:${sec.id}`];
-                  return (
-                    <li key={sec.id}>
-                      <button
-                        type="button"
-                        className={`rail-item-btn${activeId === sec.id ? ' is-active' : ''}`}
-                        aria-current={activeId === sec.id ? 'location' : undefined}
-                        onClick={() => scrollToId(sec.id)}
-                      >
-                        <span className="rail-code">{sec.code}</span>
-                        <span>{pick(sec.title)}</span>
-                        <span className="rail-check">{isDone ? <Check size={13} aria-hidden="true" /> : null}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-                <li>
-                  <button
-                    type="button"
-                    className={`rail-item-btn${activeId === 'past-paper' ? ' is-active' : ''}`}
-                    aria-current={activeId === 'past-paper' ? 'location' : undefined}
-                    onClick={() => scrollToId('past-paper')}
-                  >
-                    <span className="rail-code">P4</span>
-                    <span>{t('chapter.pastPaperNav')}</span>
-                    <span className="rail-check" style={{ color: 'var(--accent)' }}>
-                      <FileSpreadsheet size={13} aria-hidden="true" />
-                    </span>
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </aside>
+          <ChapterRail
+            chapter={chapter}
+            completedSections={completedSections}
+            doneCount={doneCount}
+            onScrollTo={scrollToId}
+          />
 
           <div className="chapter-article">
             {chapter.sections.map((sec) => {
               const secKey = `${chapter.id}:${sec.id}`;
-              const isDone = !!completedSections[secKey];
               return (
-                <section key={sec.id} id={sec.id} className="study-section">
-                  <div className="study-section-head">
-                    <div>
-                      <div className="study-section-code">
-                        <span>{sec.code}</span>
-                        <span className="syllabus-meta">· {t('chapter.estMin', { n: sec.estimatedMinutes })}</span>
-                        {sec.syllabusRefs.length > 0 && (
-                          <span className="syllabus-meta">· {sec.syllabusRefs.join(', ')}</span>
-                        )}
-                      </div>
-                      <h2>
-                        <RichText text={pick(sec.title)} interactiveTerms={false} />
-                      </h2>
-                      <p className="study-section-summary">
-                        <RichText text={pick(sec.summary)} />
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      className={`complete-toggle-btn${isDone ? ' is-done' : ''}`}
-                      aria-pressed={isDone}
-                      onClick={() => toggleSectionComplete(secKey)}
-                    >
-                      <Check size={13} aria-hidden="true" />
-                      <span>{isDone ? t('chapter.done') : t('chapter.markDone')}</span>
-                    </button>
-                  </div>
-
-                  <div className="section-blocks">
-                    {sec.blocks.map((block, bIdx) => renderBlock(block, bIdx))}
-                  </div>
-                </section>
+                <StudySectionItem
+                  key={sec.id}
+                  section={sec}
+                  sectionKey={secKey}
+                  isDone={!!completedSections[secKey]}
+                  onToggleDone={toggleSectionComplete}
+                />
               );
             })}
 

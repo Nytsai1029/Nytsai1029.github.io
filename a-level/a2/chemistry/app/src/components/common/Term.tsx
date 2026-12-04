@@ -1,28 +1,23 @@
 import React from 'react';
-import { useGlossary } from '../../context/GlossaryContext';
+import { useGlossaryActions } from '../../context/GlossaryContext';
 
 interface TermProps {
   id: string;
   label?: string;
 }
 
-export const Term: React.FC<TermProps> = ({ id, label }) => {
-  const { getTerm, openTerm, activePopover } = useGlossary();
+export const Term: React.FC<TermProps> = React.memo(({ id, label }) => {
+  const { getTerm, openTerm } = useGlossaryActions();
   const term = getTerm(id);
   const display = label || term?.en || id;
-  const isOpen = activePopover?.term.id === id;
-
-  if (!term) {
-    return <span className="chem-term">{display}</span>;
-  }
 
   return (
     <button
       type="button"
-      className={`chem-term${isOpen ? ' is-open' : ''}`}
-      aria-expanded={isOpen}
+      className="chem-term"
+      aria-expanded={false}
       aria-haspopup="dialog"
-      title={`${term.en} — ${term.zh}`}
+      title={term ? `${term.en} — ${term.zh}` : display}
       onClick={(e) => {
         e.stopPropagation();
         openTerm(id, e.currentTarget);
@@ -31,4 +26,4 @@ export const Term: React.FC<TermProps> = ({ id, label }) => {
       {display}
     </button>
   );
-};
+});

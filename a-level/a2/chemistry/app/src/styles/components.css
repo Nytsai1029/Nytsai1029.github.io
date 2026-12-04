@@ -46,7 +46,25 @@
 
 .term-popover.liquid-glass {
   --lg-radius: var(--radius-md);
+  --lg-blur: 6px;
+  --lg-saturate: 195%;
   box-shadow: var(--shadow-popover);
+}
+
+html:not(.dark) .term-popover.liquid-glass > .liquid-glass-tint {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(244, 249, 255, 0.66) 100%
+  );
+}
+
+html.dark .term-popover.liquid-glass > .liquid-glass-tint {
+  background: linear-gradient(
+    165deg,
+    rgba(22, 34, 54, 0.78) 0%,
+    rgba(13, 21, 35, 0.7) 100%
+  );
 }
 
 .term-popover-inner {
@@ -201,9 +219,7 @@
 }
 
 .compare-col {
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px) saturate(165%);
-  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-top: 2.5px solid var(--accent);
   border-radius: var(--radius-sm);
@@ -311,9 +327,7 @@
 
 .formula-tile {
   position: relative;
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-sm);
   box-shadow: var(--glass-inset), var(--shadow-sm);
@@ -348,12 +362,10 @@
   line-height: 1.55;
 }
 
-/* Bilingual CIE Mark-Scheme Definition (Luminous Frosted Surface) */
+/* Bilingual CIE Mark-Scheme Definition */
 .definition-card {
   position: relative;
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius-md);
@@ -462,15 +474,13 @@
   color: var(--ink-secondary);
 }
 
-/* Callout — Frosted Tinted Glass Accent Wash */
+/* Callout — Clean Tinted Content Accent Wash */
 .callout {
   border-radius: var(--radius-sm);
   border: 1px solid var(--glass-stroke);
   border-left: 3px solid var(--accent);
   padding: 15px 19px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(170%);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  background: var(--surface-card);
   box-shadow: var(--glass-inset);
   display: flex;
   flex-direction: column;
@@ -532,9 +542,7 @@
   overflow-x: auto;
   border-top: 1.5px solid var(--rule-strong);
   border-bottom: 1.5px solid var(--rule-strong);
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--surface-card-strong);
 }
 
 .concept-table {
@@ -563,12 +571,10 @@
   border-bottom: 1px solid var(--rule-strong);
 }
 
-/* Worked Example — Frosted Liquid Glass Surface */
+/* Worked Example */
 .worked-card {
   position: relative;
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
   box-shadow: var(--glass-shadow), var(--glass-inset);
@@ -659,9 +665,7 @@
 /* Mini Checkpoint */
 .checkpoint-card {
   position: relative;
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
   box-shadow: var(--glass-shadow), var(--glass-inset);
@@ -777,9 +781,7 @@
   padding: 0 36px 0 16px;
   border: 1px solid var(--glass-stroke);
   border-radius: 999px;
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: var(--surface-card-strong);
   box-shadow: var(--glass-inset), var(--shadow-sm);
   font-size: 14px;
   transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
@@ -818,9 +820,7 @@
 
 .glossary-card {
   position: relative;
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
   box-shadow: var(--glass-shadow), var(--glass-inset);
@@ -828,6 +828,8 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
   transition: border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
 }
 
@@ -839,13 +841,13 @@
 /* Inline Vector Scientific Concept Diagrams */
 .diagram-figure {
   margin: 0;
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(175%);
-  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   border-radius: var(--radius-md);
   box-shadow: var(--glass-shadow), var(--glass-inset);
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 
 .diagram-head {

@@ -19,9 +19,10 @@ export default defineConfig({
           if (id.includes('node_modules/gsap') || id.includes('@gsap/react')) return 'motion';
           if (id.includes('node_modules/katex')) return 'math';
           if (id.includes('node_modules/lucide-react')) return 'icons';
-          if (id.includes('/data/ch13') || id.includes('/labs/ch13/')) return 'chapter-13';
-          if (id.includes('/data/ch14') || id.includes('/labs/ch14/')) return 'chapter-14';
-          if (id.includes('/data/ch15') || id.includes('/labs/ch15/')) return 'chapter-15';
+          if (id.includes('/data/glossary')) return 'glossary';
+          if (id.includes('/data/ch13')) return 'chapter-13-data';
+          if (id.includes('/data/ch14')) return 'chapter-14-data';
+          if (id.includes('/data/ch15')) return 'chapter-15-data';
           return undefined;
         },
       },

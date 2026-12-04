@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Download, HardDrive, Monitor, Moon, Sun, Trash2, Upload } from 'lucide-react';
-import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import {
   formatBytes,
   LOCAL_STORAGE_QUOTA_BYTES,
@@ -32,10 +31,15 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ defaultExpanded = 
     categoryStats,
     totalBytes,
     originEstimate,
+    refreshOriginEstimate,
     exportBackupJson,
     importBackupJson,
     clearStudyData,
   } = useStorage();
+
+  useEffect(() => {
+    refreshOriginEstimate();
+  }, [refreshOriginEstimate, storageAllowed, totalBytes]);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const statusTimerRef = useRef<number | null>(null);
@@ -96,7 +100,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ defaultExpanded = 
   ];
 
   return (
-    <LiquidGlass macro variant="regular" className="settings-list">
+    <div className="settings-list">
       {/* Appearance */}
       <div className="settings-row">
         <div className="settings-row-info">
@@ -301,6 +305,6 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ defaultExpanded = 
           </div>
         )}
       </div>
-    </LiquidGlass>
+    </div>
   );
 };

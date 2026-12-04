@@ -1919,7 +1919,7 @@ const DIAGRAM_RENDERERS: Record<DiagramId, React.FC<DiagramSvgProps>> = {
   'zwitterion-optical-3d': ZwitterionOptical3dSvg,
 };
 
-export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ diagramId, caption }) => {
+export const ConceptDiagram: React.FC<ConceptDiagramProps> = React.memo(({ diagramId, caption }) => {
   const { lang, pick } = useI18n();
   const zh = lang === 'zh';
   const uid = useId().replace(/:/g, '');
@@ -1944,4 +1944,4 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ diagramId, capti
       )}
     </figure>
   );
-};
+});

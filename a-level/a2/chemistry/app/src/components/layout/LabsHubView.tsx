@@ -125,7 +125,7 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({ initialLabId, navigate
             <ArrowUpRight size={14} />
           </button>
         </div>
-        <LabHost labId={selectedMeta.id} />
+        <LabHost labId={selectedMeta.id} eager />
       </section>
     </div>
   );

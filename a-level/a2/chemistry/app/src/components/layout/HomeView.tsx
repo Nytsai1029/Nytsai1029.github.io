@@ -1,17 +1,25 @@
-import React, { useRef } from 'react';
+import React, { Suspense, lazy, useMemo, useRef } from 'react';
 import { ArrowRight, ArrowUpRight, FlaskConical } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { LiquidGlass } from '@sohumsuthar/liquid-glass';
-import { ACTIVE_CHAPTER_LIST, CHAPTER_MANIFEST } from '../../data/chapterRegistry';
+import {
+  CHAPTER_LEDGER_LIST,
+  CHAPTER_LEDGER_META,
+  CHAPTER_MANIFEST,
+  isChapterId,
+  preloadChapter,
+} from '../../data/chapterRegistry';
 import { useI18n } from '../../context/I18nContext';
 import { useStorage } from '../../context/StorageContext';
 import { RichText } from '../common/RichText';
 import { HeroOrbitalVisual } from './HeroOrbitalVisual';
-import { SettingsPanel } from './SettingsPanel';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const SettingsPanel = lazy(() =>
+  import('./SettingsPanel').then((m) => ({ default: m.SettingsPanel }))
+);
 
 interface HomeViewProps {
   navigate: (hash: string) => void;
@@ -21,6 +29,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
   const { t, pick } = useI18n();
   const { storageAllowed, completedSections, examCheckedPoints, bookmarks } = useStorage();
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const cardRectsRef = useRef<WeakMap<HTMLAnchorElement, DOMRect>>(new WeakMap());
 
   useGSAP(
     () => {
@@ -66,38 +75,59 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
     { scope: containerRef }
   );
 
-  const totalSections = ACTIVE_CHAPTER_LIST.reduce((sum, ch) => sum + ch.sections.length, 0);
-  const doneSections = ACTIVE_CHAPTER_LIST.reduce(
-    (sum, ch) => sum + ch.sections.filter((s) => completedSections[`${ch.id}:${s.id}`]).length,
-    0
+  const { totalSections, doneSections, totalExamMarks, earnedExamMarks } = useMemo(() => {
+    let secTotal = 0;
+    let secDone = 0;
+    let markTotal = 0;
+    let markEarned = 0;
+    const checkedKeys = Object.keys(examCheckedPoints);
+
+    for (const ch of CHAPTER_LEDGER_LIST) {
+      secTotal += ch.sectionIds.length;
+      for (const sid of ch.sectionIds) {
+        if (completedSections[`${ch.id}:${sid}`]) secDone += 1;
+      }
+      markTotal += ch.totalMarks;
+      if (checkedKeys.length > 0) {
+        for (const part of ch.examPartCaps) {
+          let count = 0;
+          for (const k of checkedKeys) {
+            if (examCheckedPoints[k] && k.startsWith(part.prefix)) count += 1;
+          }
+          markEarned += Math.min(count, part.max);
+        }
+      }
+    }
+    return {
+      totalSections: secTotal,
+      doneSections: secDone,
+      totalExamMarks: markTotal,
+      earnedExamMarks: markEarned,
+    };
+  }, [completedSections, examCheckedPoints]);
+
+  const activeEntries = useMemo(
+    () => CHAPTER_MANIFEST.filter((c) => c.status === 'available'),
+    []
+  );
+  const plannedEntries = useMemo(
+    () => CHAPTER_MANIFEST.filter((c) => c.status === 'planned'),
+    []
   );
 
-  const totalExamMarks = ACTIVE_CHAPTER_LIST.reduce((sum, ch) => sum + ch.pastPaper.totalMarks, 0);
-  const earnedExamMarks = ACTIVE_CHAPTER_LIST.reduce((chSum, ch) => {
-    return (
-      chSum +
-      ch.pastPaper.questions.reduce((qSum, q) => {
-        return (
-          qSum +
-          q.parts.reduce((pSum, part) => {
-            const pts = part.markScheme.reduce(
-              (ptSum, pt) => ptSum + (examCheckedPoints[`${ch.id}:${q.id}:${part.id}:${pt.code}`] ? 1 : 0),
-              0
-            );
-            return pSum + Math.min(pts, part.marks);
-          }, 0)
-        );
-      }, 0)
-    );
-  }, 0);
-
-  const activeEntries = CHAPTER_MANIFEST.filter((c) => c.status === 'available');
-  const plannedEntries = CHAPTER_MANIFEST.filter((c) => c.status === 'planned');
+  const handleCardPointerEnter = (e: React.PointerEvent<HTMLAnchorElement>, id: string) => {
+    cardRectsRef.current.set(e.currentTarget, e.currentTarget.getBoundingClientRect());
+    if (isChapterId(id)) preloadChapter(id);
+  };
 
   const handleCardPointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = cardRectsRef.current.get(e.currentTarget) ?? e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
     e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
+  const handleCardPointerLeave = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    cardRectsRef.current.delete(e.currentTarget);
   };
 
   return (
@@ -115,6 +145,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
             <button
               type="button"
               className="btn btn-primary"
+              onMouseEnter={() => preloadChapter('13')}
               onClick={() => navigate('#/chapter/13')}
             >
               <span>{t('hero.ctaPrimary')}</span>
@@ -170,61 +201,60 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
 
         <div className="chapter-grid">
           {activeEntries.map((entry) => {
-            const chapter = ACTIVE_CHAPTER_LIST.find((c) => c.id === entry.id);
-            const secTotal = chapter?.sections.length ?? 0;
-            const secDone = chapter
-              ? chapter.sections.filter((s) => completedSections[`${chapter.id}:${s.id}`]).length
+            const meta = isChapterId(entry.id) ? CHAPTER_LEDGER_META[entry.id] : undefined;
+            const secTotal = meta?.sectionIds.length ?? 0;
+            const secDone = meta
+              ? meta.sectionIds.filter((sid) => completedSections[`${meta.id}:${sid}`]).length
               : 0;
             const pct = secTotal > 0 ? Math.round((secDone / secTotal) * 100) : 0;
 
             return (
-              <LiquidGlass
+              <a
                 key={entry.id}
-                variant="regular"
-                interactive
-                className="chapter-card-glass anim-card"
+                href={`#/chapter/${entry.id}`}
+                className="chapter-card anim-card"
                 data-accent={entry.accent}
+                onPointerEnter={(e) => handleCardPointerEnter(e, entry.id)}
+                onPointerMove={handleCardPointerMove}
+                onPointerLeave={handleCardPointerLeave}
+                onFocus={() => {
+                  if (isChapterId(entry.id)) preloadChapter(entry.id);
+                }}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate(`#/chapter/${entry.id}`);
+                  }
+                }}
               >
-                <a
-                  href={`#/chapter/${entry.id}`}
-                  className="chapter-card"
-                  onPointerMove={handleCardPointerMove}
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                      e.preventDefault();
-                      navigate(`#/chapter/${entry.id}`);
-                    }
-                  }}
-                >
-                  <div className="chapter-card-top">
-                    <span className="chapter-num">{entry.numberLabel}</span>
-                    <span className="chapter-cie">{entry.cieTopic}</span>
-                  </div>
-                  <h3 className="chapter-card-title">{pick(entry.title)}</h3>
-                  <div className="chapter-card-en">{entry.englishSubtitle}</div>
-                  <p className="chapter-card-summary">
-                    <RichText text={pick(entry.summary)} interactiveTerms={false} />
-                  </p>
+                <div className="chapter-card-top">
+                  <span className="chapter-num">{entry.numberLabel}</span>
+                  <span className="chapter-cie">{entry.cieTopic}</span>
+                </div>
+                <h3 className="chapter-card-title">{pick(entry.title)}</h3>
+                <div className="chapter-card-en">{entry.englishSubtitle}</div>
+                <p className="chapter-card-summary">
+                  <RichText text={pick(entry.summary)} interactiveTerms={false} />
+                </p>
 
-                  <div className="chapter-card-meta-line">
-                    {t('home.sectionsCount', { n: entry.sectionCount ?? 0 })} ·{' '}
-                    {t('home.labsCount', { n: entry.labCount ?? 0 })} ·{' '}
-                    {t('home.paperMarks', { n: entry.pastPaperMarks ?? 0 })}
-                  </div>
+                <div className="chapter-card-meta-line">
+                  {t('home.sectionsCount', { n: entry.sectionCount ?? 0 })} ·{' '}
+                  {t('home.labsCount', { n: entry.labCount ?? 0 })} ·{' '}
+                  {t('home.paperMarks', { n: entry.pastPaperMarks ?? 0 })}
+                </div>
 
-                  <div className="chapter-progress-bar" aria-hidden="true">
-                    <div className="chapter-progress-fill" style={{ transform: `scaleX(${pct / 100})` }} />
-                  </div>
+                <div className="chapter-progress-bar" aria-hidden="true">
+                  <div className="chapter-progress-fill" style={{ transform: `scaleX(${pct / 100})` }} />
+                </div>
 
-                  <div className="chapter-card-foot">
-                    <span className="mono">{t('home.completedPct', { pct })}</span>
-                    <span className="chapter-card-cta">
-                      <span>{secDone > 0 ? t('home.continueStudy') : t('home.startStudy')}</span>
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </span>
-                  </div>
-                </a>
-              </LiquidGlass>
+                <div className="chapter-card-foot">
+                  <span className="mono">{t('home.completedPct', { pct })}</span>
+                  <span className="chapter-card-cta">
+                    <span>{secDone > 0 ? t('home.continueStudy') : t('home.startStudy')}</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
             );
           })}
         </div>
@@ -263,7 +293,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
             </h2>
           </div>
         </div>
-        <SettingsPanel />
+        <Suspense fallback={<div className="settings-list" style={{ minHeight: 220 }} />}>
+          <SettingsPanel />
+        </Suspense>
       </section>
     </div>
   );

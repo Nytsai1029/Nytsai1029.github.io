@@ -11,8 +11,6 @@
 
 .exam-masthead {
   background: var(--paper-bg);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
   color: var(--paper-ink);
   border: 1px solid var(--paper-rule);
   border-radius: var(--radius-md);
@@ -95,21 +93,27 @@
 
 .exam-sticky-bar {
   position: sticky;
-  top: calc(var(--nav-h) + 6px);
+  top: calc(var(--nav-h) + 4px);
   z-index: 35;
   background: var(--glass-island-bg);
-  backdrop-filter: blur(22px) saturate(195%);
-  -webkit-backdrop-filter: blur(22px) saturate(195%);
-  border: 1px solid var(--glass-stroke);
+  backdrop-filter: blur(4px) saturate(195%) brightness(1.04);
+  -webkit-backdrop-filter: blur(4px) saturate(195%) brightness(1.04);
+  border: 1px solid var(--glass-border);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 6px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  box-shadow: var(--glass-shadow), var(--glass-inset);
+  box-shadow: var(--glass-shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   animation: panelReveal 200ms var(--ease-out);
+}
+
+html.dark .exam-sticky-bar {
+  backdrop-filter: blur(5px) saturate(190%) brightness(0.95);
+  -webkit-backdrop-filter: blur(5px) saturate(190%) brightness(0.95);
+  box-shadow: var(--glass-shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .exam-save-notice {
@@ -130,6 +134,8 @@
   border: 1px solid var(--paper-rule);
   border-radius: var(--radius-sm);
   padding: clamp(26px, 4vw, 42px) clamp(20px, 5vw, 56px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 920px;
 }
 
 /* Authentic Cambridge corner registration L-brackets */
@@ -371,9 +377,7 @@
 
 .exam-mini-btn {
   appearance: none;
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--surface-card-strong);
   border: 1px solid var(--glass-stroke);
   box-shadow: var(--glass-inset);
   border-radius: 999px;

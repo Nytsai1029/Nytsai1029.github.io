@@ -359,9 +359,27 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [isPlaying, tab]);
 
+  const bubbleTweensRef = useRef<gsap.core.Tween[]>([]);
+
+  // Pause infinite N2 bubble tweens when scrolled out of view
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const paused = !entry.isIntersecting;
+        bubbleTweensRef.current.forEach((tw) => tw.paused(paused));
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // GSAP animations for Tab 1 (N2 bubbles), Tab 2 (curly arrows + chromophore), Tab 3 (bars + orbital arrows)
   useGSAP(
     () => {
+      bubbleTweensRef.current = [];
       const mm = gsap.matchMedia();
       mm.add(
         {
@@ -380,17 +398,19 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
               } else {
                 const speed = Math.max(0.75, 1.9 - (tempC - 10) * 0.02);
                 bubbles.forEach((b, i) => {
-                  gsap.fromTo(
-                    b,
-                    { y: 12, opacity: 0 },
-                    {
-                      y: -74,
-                      opacity: 0.9,
-                      duration: speed + (i % 3) * 0.2,
-                      delay: i * 0.17,
-                      repeat: -1,
-                      ease: 'sine.out',
-                    }
+                  bubbleTweensRef.current.push(
+                    gsap.fromTo(
+                      b,
+                      { y: 12, opacity: 0 },
+                      {
+                        y: -74,
+                        opacity: 0.9,
+                        duration: speed + (i % 3) * 0.2,
+                        delay: i * 0.17,
+                        repeat: -1,
+                        ease: 'sine.out',
+                      }
+                    )
                   );
                 });
               }

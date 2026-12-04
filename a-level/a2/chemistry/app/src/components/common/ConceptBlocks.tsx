@@ -10,7 +10,7 @@ import { useI18n } from '../../context/I18nContext';
 import { MathFormula } from './MathFormula';
 import { RichText } from './RichText';
 
-export const Callout: React.FC<{ data: CalloutBlockData }> = ({ data }) => {
+export const Callout: React.FC<{ data: CalloutBlockData }> = React.memo(({ data }) => {
   const { pick } = useI18n();
   const Icon =
     data.variant === 'trap'
@@ -35,9 +35,9 @@ export const Callout: React.FC<{ data: CalloutBlockData }> = ({ data }) => {
       {data.equationTex && <MathFormula tex={data.equationTex} display />}
     </div>
   );
-};
+});
 
-export const ConceptTable: React.FC<{ data: ConceptTableData }> = ({ data }) => {
+export const ConceptTable: React.FC<{ data: ConceptTableData }> = React.memo(({ data }) => {
   const { pick } = useI18n();
   return (
     <div className="concept-table-wrap">
@@ -70,9 +70,9 @@ export const ConceptTable: React.FC<{ data: ConceptTableData }> = ({ data }) => 
       </div>
     </div>
   );
-};
+});
 
-export const CompareGrid: React.FC<{ data: CompareBlockData }> = ({ data }) => {
+export const CompareGrid: React.FC<{ data: CompareBlockData }> = React.memo(({ data }) => {
   const { pick } = useI18n();
   return (
     <div className="compare-section">
@@ -114,9 +114,9 @@ export const CompareGrid: React.FC<{ data: CompareBlockData }> = ({ data }) => {
       </div>
     </div>
   );
-};
+});
 
-export const CausalFlow: React.FC<{ data: FlowBlockData }> = ({ data }) => {
+export const CausalFlow: React.FC<{ data: FlowBlockData }> = React.memo(({ data }) => {
   const { pick } = useI18n();
   return (
     <div className="flow-section">
@@ -149,4 +149,4 @@ export const CausalFlow: React.FC<{ data: FlowBlockData }> = ({ data }) => {
       </div>
     </div>
   );
-};
+});

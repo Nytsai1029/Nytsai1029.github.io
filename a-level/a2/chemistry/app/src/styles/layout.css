@@ -1,7 +1,94 @@
 /* =========================================================
-   Scroll-Morphing Liquid Glass Dynamic Island Navbar
-   Expanded Full-Width at Top -> Floating Center Capsule on Scroll
+   iOS 26 Liquid Glass — Optical Navigation & Floating Chrome
+   (Strictly follows WWDC 25 HIG: glass on floating chrome only;
+   content surfaces stay clean & sharp underneath to refract.)
    ========================================================= */
+
+/* Subtle iOS 26 top scroll-edge progressive dissolve (zero backdrop-filter cost) */
+.ios-scroll-edge-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62px;
+  pointer-events: none;
+  z-index: 65;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 78%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 32%, transparent) 52%,
+    transparent 100%
+  );
+}
+
+/* Optically pure crystal: disable library's per-element feTurbulence noise SVG pass */
+.liquid-glass::before {
+  display: none !important;
+}
+
+/* Disable unused hover pseudo-glow on non-interactive floating chrome */
+.liquid-glass:not(.lg-interactive)::after {
+  display: none !important;
+}
+
+/* Calibrate @sohumsuthar/liquid-glass clear variant to real iOS 26 optical clarity */
+.liquid-glass {
+  --lg-blur: 3.5px;
+  --lg-saturate: 195%;
+  --lg-brightness: 1.05;
+  --lg-contrast: 1.04;
+}
+
+html.dark .liquid-glass {
+  --lg-blur: 4px;
+  --lg-saturate: 190%;
+  --lg-brightness: 0.94;
+  --lg-contrast: 1.05;
+}
+
+/* Crystal-clear translucent tint (never a 72% opaque milky white slab) */
+html:not(.dark) .liquid-glass > .liquid-glass-tint,
+html:not(.dark) .liquid-glass.lg-macro > .liquid-glass-tint {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(244, 249, 255, 0.24) 52%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+}
+
+html.dark .liquid-glass > .liquid-glass-tint,
+html.dark .liquid-glass.lg-macro > .liquid-glass-tint {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 44, 68, 0.38) 0%,
+    rgba(14, 22, 38, 0.28) 54%,
+    rgba(24, 37, 58, 0.34) 100%
+  );
+}
+
+/* Dual-tone iOS 26 Fresnel specular bezel (visible over both light and dark content) */
+html:not(.dark) .liquid-glass > .liquid-glass-shine,
+html:not(.dark) .liquid-glass.lg-macro > .liquid-glass-shine {
+  --lg-rim-lit: 0.96;
+  --lg-rim-dark: 0.14;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 12px 16px -12px rgba(255, 255, 255, 0.65),
+    inset 0 -10px 14px -10px rgba(26, 95, 180, 0.12);
+}
+
+html.dark .liquid-glass > .liquid-glass-shine,
+html.dark .liquid-glass.lg-macro > .liquid-glass-shine {
+  --lg-rim-lit: 0.48;
+  --lg-rim-dark: 0.45;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 14px 18px -14px rgba(175, 216, 255, 0.28),
+    inset 0 -12px 16px -12px rgba(99, 174, 248, 0.14);
+}
 
 .topbar-shell {
   position: sticky;
@@ -15,61 +102,61 @@
   pointer-events: none;
 }
 
-/* Harmonize @sohumsuthar/liquid-glass cool glacial tint & light-mode crispness */
-html:not(.dark) .liquid-glass.lg-regular > .liquid-glass-tint,
-html:not(.dark) .liquid-glass.lg-regular.lg-macro > .liquid-glass-tint {
-  background: rgba(246, 250, 255, 0.72);
-}
-
-html.dark .liquid-glass.lg-regular > .liquid-glass-tint,
-html.dark .liquid-glass.lg-regular.lg-macro > .liquid-glass-tint {
-  background: rgba(15, 25, 42, 0.62);
-}
-
-html:not(.dark) .liquid-glass {
-  --lg-brightness: 1.02;
-  --lg-saturate: 165%;
-  box-shadow:
-    0 0 0 0.5px rgba(15, 38, 74, 0.08),
-    0 12px 32px -6px rgba(15, 38, 74, 0.08),
-    0 2px 6px -1px rgba(15, 38, 74, 0.04);
-}
-
-html:not(.dark) .liquid-glass:hover {
-  box-shadow:
-    0 0 0 0.5px rgba(26, 95, 180, 0.16),
-    0 16px 38px -6px rgba(15, 38, 74, 0.12),
-    0 3px 8px -1px rgba(15, 38, 74, 0.05);
-}
-
+/* Docked full-width header at scrollY <= 44 (no SVG displacement needed while docked) */
 .topbar-island.liquid-glass {
   pointer-events: auto;
   position: relative;
   width: 100%;
   max-width: 100%;
-  height: 62px;
+  height: 58px;
   margin-top: 0;
   --lg-radius: 0px;
+  --lg-blur: 10px;
+  --lg-saturate: 165%;
+  --lg-refract: none;
   border-radius: 0px;
   border-bottom: 1px solid var(--glass-stroke);
   box-shadow: none;
   transition:
-    max-width 480ms var(--ease-apple-out),
-    height 420ms var(--ease-apple-out),
-    margin-top 420ms var(--ease-apple-out),
-    border-radius 460ms var(--ease-apple-out),
-    box-shadow 420ms var(--ease-apple-out);
+    max-width 440ms var(--ease-apple-out),
+    height 380ms var(--ease-apple-out),
+    margin-top 380ms var(--ease-apple-out),
+    border-radius 420ms var(--ease-apple-out),
+    box-shadow 380ms var(--ease-apple-out);
 }
 
-/* Morphed Floating Liquid Glass Dynamic Island State */
+.topbar-shell:not(.is-island) .topbar-island.liquid-glass > .liquid-glass-tint {
+  background: var(--glass-bar-bg);
+}
+
+.topbar-shell:not(.is-island) .topbar-island.liquid-glass > .liquid-glass-shine {
+  opacity: 0;
+  transition: opacity 260ms var(--ease-apple-out);
+}
+
+/* Morphed Floating iOS 26 Liquid Glass Dynamic Island Capsule */
 .topbar-shell.is-island .topbar-island.liquid-glass {
-  max-width: min(760px, calc(100vw - 24px));
-  height: 50px;
+  max-width: min(748px, calc(100vw - 24px));
+  height: 48px;
   margin-top: 10px;
   --lg-radius: 999px;
+  --lg-blur: 3px;
+  --lg-saturate: 200%;
+  --lg-brightness: 1.06;
+  --lg-contrast: 1.04;
+  --lg-refract: url(#lg-refract-pill);
   border-radius: 999px;
   border-bottom-color: transparent;
   box-shadow: var(--glass-shadow-float);
+}
+
+html.dark .topbar-shell.is-island .topbar-island.liquid-glass {
+  --lg-brightness: 0.94;
+  --lg-contrast: 1.06;
+}
+
+.topbar-shell.is-island .topbar-island.liquid-glass > .liquid-glass-shine {
+  opacity: 1;
 }
 
 .topbar-inner {
@@ -81,36 +168,31 @@ html:not(.dark) .liquid-glass:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  transition: padding 420ms var(--ease-out), gap 420ms var(--ease-out);
+  gap: 14px;
+  transition: padding 380ms var(--ease-apple-out), gap 380ms var(--ease-apple-out);
 }
 
 .topbar-shell.is-island .topbar-inner {
   max-width: 100%;
-  padding: 0 10px 0 16px;
-  gap: 10px;
+  padding: 0 9px 0 16px;
+  gap: 8px;
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   flex-shrink: 0;
   white-space: nowrap;
   padding: 4px 0;
 }
 
 .brand-mark {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  color: var(--ink);
-  transition: transform var(--t-base) var(--ease-out), width 360ms var(--ease-out), height 360ms var(--ease-out);
-}
-
-.topbar-shell.is-island .brand-mark {
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
+  color: var(--ink);
+  transition: transform var(--t-base) var(--ease-out);
 }
 
 .brand-link:hover .brand-mark {
@@ -119,16 +201,11 @@ html:not(.dark) .liquid-glass:hover {
 
 .brand-text {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--ink);
   white-space: nowrap;
-  transition: font-size 360ms var(--ease-out);
-}
-
-.topbar-shell.is-island .brand-text {
-  font-size: 15.5px;
 }
 
 .topbar-nav {
@@ -142,7 +219,7 @@ html:not(.dark) .liquid-glass:hover {
   border-radius: 999px;
 }
 
-/* Gliding Liquid Glass Active Pill inside Navbar */
+/* iOS 26 Gliding Inner Liquid Glass Droplet */
 .nav-glass-pill {
   position: absolute;
   top: 3px;
@@ -150,35 +227,40 @@ html:not(.dark) .liquid-glass:hover {
   height: calc(100% - 6px);
   border-radius: 999px;
   background: var(--glass-pill-bg);
-  border: 1px solid var(--accent-primary-border);
-  box-shadow: var(--glass-inset), 0 2px 10px rgba(26, 95, 180, 0.12);
+  border: 0.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 2px 10px rgba(15, 38, 74, 0.1),
+    0 0.5px 2px rgba(15, 38, 74, 0.08);
   pointer-events: none;
   opacity: 0;
   z-index: 0;
-  will-change: transform, width;
+  will-change: transform;
 }
 
+html.dark .nav-glass-pill {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 12px rgba(0, 0, 0, 0.38);
+}
+
+/* Invariant dimensions across docked/island prevent ResizeObserver reflows during scroll */
 .nav-link {
   position: relative;
   z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
-  padding: 0 12px;
+  height: 32px;
+  padding: 0 11px;
   border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 450;
+  font-size: 13.2px;
+  font-weight: 480;
   color: var(--ink-secondary);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: color var(--t-fast) var(--ease-out), padding 360ms var(--ease-out);
-}
-
-.topbar-shell.is-island .nav-link {
-  height: 32px;
-  padding: 0 10px;
-  font-size: 13px;
+  transition: color var(--t-fast) var(--ease-out);
 }
 
 .nav-link:hover {
@@ -384,7 +466,10 @@ html:not(.dark) .liquid-glass:hover {
 
 .hero-visual-frame.liquid-glass {
   --lg-radius: var(--radius-lg);
+  --lg-blur: 4px;
+  --lg-saturate: 190%;
   padding: 18px;
+  box-shadow: var(--glass-shadow-float);
 }
 
 .hero-visual-svg {
@@ -406,9 +491,7 @@ html:not(.dark) .liquid-glass:hover {
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(170%);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  background: var(--surface-card);
   border: 1px solid var(--glass-stroke);
   box-shadow: var(--glass-inset);
   border-radius: 999px;
@@ -479,23 +562,11 @@ html:not(.dark) .liquid-glass:hover {
   margin-top: 4px;
 }
 
-/* Liquid Glass Chapter Cards with Refractive Pointer Caustic */
+/* Clean Content-Layer Chapter Cards with Tactile Specular Highlight */
 .chapter-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-}
-
-.chapter-card-glass.liquid-glass {
-  --lg-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-}
-
-.chapter-card-glass > .liquid-glass-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
 }
 
 .chapter-card {
@@ -504,10 +575,24 @@ html:not(.dark) .liquid-glass:hover {
   position: relative;
   display: flex;
   flex-direction: column;
-  flex: 1;
   padding: 26px 24px 22px;
   text-align: left;
+  border-radius: var(--radius-md);
+  background: var(--surface-card-strong);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   overflow: hidden;
+  transition: transform var(--t-base) var(--ease-apple-out), box-shadow var(--t-base) var(--ease-apple-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.chapter-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: var(--glass-inset), var(--shadow-md);
+}
+
+.chapter-card:active {
+  transform: scale(0.99);
 }
 
 .chapter-card::after {
@@ -801,7 +886,8 @@ html:not(.dark) .liquid-glass:hover {
   box-shadow: 0 0 10px var(--accent-soft);
   pointer-events: none;
   opacity: 0;
-  will-change: transform, height;
+  transform-origin: top center;
+  will-change: transform;
 }
 
 .rail-list {
@@ -865,6 +951,8 @@ html:not(.dark) .liquid-glass:hover {
   scroll-margin-top: calc(var(--nav-h) + 20px);
   padding-bottom: 52px;
   border-bottom: 1px solid var(--rule);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 960px;
 }
 
 .study-section-head {
@@ -911,9 +999,7 @@ html:not(.dark) .liquid-glass:hover {
   flex-shrink: 0;
   appearance: none;
   border: 1px solid var(--glass-stroke);
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px) saturate(170%);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  background: var(--surface-card-strong);
   box-shadow: var(--glass-inset), var(--shadow-sm);
   color: var(--ink-secondary);
   font-size: 12.5px;
@@ -948,14 +1034,14 @@ html:not(.dark) .liquid-glass:hover {
 }
 
 /* =========================================================
-   Settings — Liquid Glass Hairline Surface
+   Settings — Clean Content-Layer Hairline Surface
    ========================================================= */
 
-.settings-list.liquid-glass {
-  --lg-radius: var(--radius-lg);
-}
-
-.settings-list > .liquid-glass-content {
+.settings-list {
+  background: var(--surface-card-strong);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-inset), var(--glass-shadow);
   padding: 6px 26px;
 }
 
@@ -1161,13 +1247,11 @@ html:not(.dark) .liquid-glass:hover {
   gap: 8px;
 }
 
-/* Liquid Glass Tactile Buttons */
+/* Tactile Pill Buttons */
 .btn {
   appearance: none;
   border: 1px solid var(--glass-stroke);
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(14px) saturate(170%);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  background: var(--surface-card-strong);
   box-shadow: var(--glass-inset), var(--shadow-sm);
   color: var(--ink);
   font-size: 13.5px;
@@ -1269,8 +1353,6 @@ html[data-theme="dark"] .btn.btn-primary {
   display: none;
   border-bottom: 1px solid var(--glass-stroke);
   background: var(--glass-bar-bg);
-  backdrop-filter: blur(20px) saturate(185%);
-  -webkit-backdrop-filter: blur(20px) saturate(185%);
   padding: 7px 14px;
   gap: 4px;
   overflow-x: auto;
@@ -1326,8 +1408,6 @@ html[data-theme="dark"] .btn.btn-primary {
     top: var(--nav-h);
     z-index: 40;
     background: var(--glass-bar-bg);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
     margin-inline: calc(clamp(18px, 4vw, 36px) * -1);
     padding: 8px clamp(18px, 4vw, 36px);
     border-bottom: 1px solid var(--glass-stroke);

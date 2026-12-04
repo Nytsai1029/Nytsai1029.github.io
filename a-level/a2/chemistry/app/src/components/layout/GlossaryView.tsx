@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import { Bookmark, X } from 'lucide-react';
-import { useGlossary } from '../../context/GlossaryContext';
+import { useGlossaryActions } from '../../context/GlossaryContext';
 import { useI18n } from '../../context/I18nContext';
 import { useStorage } from '../../context/StorageContext';
+import type { GlossaryTerm } from '../../types/chemistry';
 import { MathFormula } from '../common/MathFormula';
 import { RichText } from '../common/RichText';
 
@@ -10,28 +11,80 @@ interface GlossaryViewProps {
   navigate: (hash: string) => void;
 }
 
-export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
-  const { allTerms } = useGlossary();
+const GlossaryCard: React.FC<{
+  term: GlossaryTerm;
+  saved: boolean;
+  onToggleBookmark: (id: string) => void;
+}> = React.memo(({ term, saved, onToggleBookmark }) => {
   const { t, pick } = useI18n();
+  return (
+    <article className="glossary-card">
+      <div className="term-popover-head">
+        <div>
+          <div className="term-popover-en">
+            {term.en}
+            {term.symbol && (
+              <span className="term-popover-sym">
+                <MathFormula tex={term.symbol} />
+              </span>
+            )}
+          </div>
+          <div className="term-popover-zh">{term.zh}</div>
+        </div>
+        <button
+          type="button"
+          className={`exam-mini-btn${saved ? ' is-active' : ''}`}
+          aria-pressed={saved}
+          onClick={() => onToggleBookmark(term.id)}
+          title={saved ? t('term.bookmarked') : t('term.bookmark')}
+          aria-label={saved ? `${t('term.bookmarked')}: ${term.en}` : `${t('term.bookmark')}: ${term.en}`}
+        >
+          <Bookmark size={12} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
+        </button>
+      </div>
+      <p className="term-popover-body">
+        <RichText text={pick(term.definition)} />
+      </p>
+      {term.examCue && (
+        <div className="term-popover-cue">
+          <strong>{t('term.examCue')} · </strong>
+          <RichText text={pick(term.examCue)} />
+        </div>
+      )}
+    </article>
+  );
+});
+
+export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
+  const { allTerms } = useGlossaryActions();
+  const { t } = useI18n();
   const { isBookmarked, toggleBookmark } = useStorage();
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [filter, setFilter] = useState<'all' | '13' | '14' | '15' | 'bookmarked'>('all');
 
+  // Pre-build lowercase search haystacks once when glossary loads
+  const indexedTerms = useMemo(
+    () =>
+      allTerms.map((term) => ({
+        term,
+        haystack: `${term.en}\0${term.zh}\0${term.symbol ?? ''}\0${term.definition.zh}\0${term.definition.en}`.toLowerCase(),
+      })),
+    [allTerms]
+  );
+
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return allTerms.filter((term) => {
-      if (filter === 'bookmarked' && !isBookmarked(term.id)) return false;
-      if ((filter === '13' || filter === '14' || filter === '15') && term.chapter !== filter) return false;
-      if (!q) return true;
-      return (
-        term.en.toLowerCase().includes(q) ||
-        term.zh.toLowerCase().includes(q) ||
-        (term.symbol?.toLowerCase().includes(q) ?? false) ||
-        term.definition.zh.toLowerCase().includes(q) ||
-        term.definition.en.toLowerCase().includes(q)
-      );
-    });
-  }, [allTerms, filter, query, isBookmarked]);
+    const q = deferredQuery.trim().toLowerCase();
+    const out: GlossaryTerm[] = [];
+    for (const item of indexedTerms) {
+      const { term, haystack } = item;
+      if (filter === 'bookmarked' && !isBookmarked(term.id)) continue;
+      if ((filter === '13' || filter === '14' || filter === '15') && term.chapter !== filter) continue;
+      if (q && !haystack.includes(q)) continue;
+      out.push(term);
+    }
+    return out;
+  }, [indexedTerms, filter, deferredQuery, isBookmarked]);
 
   return (
     <div className="page-shell">
@@ -109,45 +162,14 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
         </div>
       ) : (
         <div className="glossary-grid">
-          {filtered.map((term) => {
-            const saved = isBookmarked(term.id);
-            return (
-              <article key={term.id} className="glossary-card">
-                <div className="term-popover-head">
-                  <div>
-                    <div className="term-popover-en">
-                      {term.en}
-                      {term.symbol && (
-                        <span className="term-popover-sym">
-                          <MathFormula tex={term.symbol} />
-                        </span>
-                      )}
-                    </div>
-                    <div className="term-popover-zh">{term.zh}</div>
-                  </div>
-                  <button
-                    type="button"
-                    className={`exam-mini-btn${saved ? ' is-active' : ''}`}
-                    aria-pressed={saved}
-                    onClick={() => toggleBookmark(term.id)}
-                    title={saved ? t('term.bookmarked') : t('term.bookmark')}
-                    aria-label={saved ? `${t('term.bookmarked')}: ${term.en}` : `${t('term.bookmark')}: ${term.en}`}
-                  >
-                    <Bookmark size={12} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
-                  </button>
-                </div>
-                <p className="term-popover-body">
-                  <RichText text={pick(term.definition)} />
-                </p>
-                {term.examCue && (
-                  <div className="term-popover-cue">
-                    <strong>{t('term.examCue')} · </strong>
-                    <RichText text={pick(term.examCue)} />
-                  </div>
-                )}
-              </article>
-            );
-          })}
+          {filtered.map((term) => (
+            <GlossaryCard
+              key={term.id}
+              term={term}
+              saved={isBookmarked(term.id)}
+              onToggleBookmark={toggleBookmark}
+            />
+          ))}
         </div>
       )}
     </div>

@@ -59,7 +59,7 @@ const ExamFigure: React.FC<{ fig: ExamFigureSpec; showZh: boolean }> = ({ fig, s
   </div>
 );
 
-export const ExamQuestionCard: React.FC<ExamQuestionCardProps> = ({
+export const ExamQuestionCard: React.FC<ExamQuestionCardProps> = React.memo(({
   chapterId,
   question,
   globalShowZh,
@@ -259,4 +259,4 @@ export const ExamQuestionCard: React.FC<ExamQuestionCardProps> = ({
       </div>
     </article>
   );
-};
+});

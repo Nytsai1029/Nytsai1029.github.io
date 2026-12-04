@@ -9,7 +9,7 @@ interface ExamPaperViewProps {
   chapter: ChapterData;
 }
 
-export const ExamPaperView: React.FC<ExamPaperViewProps> = ({ chapter }) => {
+export const ExamPaperView: React.FC<ExamPaperViewProps> = React.memo(({ chapter }) => {
   const { t } = useI18n();
   const { examCheckedPoints, storageAllowed } = useStorage();
   const { pastPaper } = chapter;
@@ -168,4 +168,4 @@ export const ExamPaperView: React.FC<ExamPaperViewProps> = ({ chapter }) => {
       ))}
     </section>
   );
-};
+});

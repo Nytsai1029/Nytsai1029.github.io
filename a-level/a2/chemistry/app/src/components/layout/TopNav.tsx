@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import { useI18n } from '../../context/I18nContext';
 import { useStorage } from '../../context/StorageContext';
+import { isChapterId, preloadChapter } from '../../data/chapterRegistry';
 
 export type RouteState =
   | { view: 'home' }
@@ -17,7 +18,7 @@ interface TopNavProps {
   navigate: (hash: string) => void;
 }
 
-export const TopNav: React.FC<TopNavProps> = ({ route, navigate }) => {
+export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) => {
   const { t, lang, setLang } = useI18n();
   const { resolvedTheme, setTheme } = useStorage();
   const [isIsland, setIsIsland] = useState(false);
@@ -37,15 +38,23 @@ export const TopNav: React.FC<TopNavProps> = ({ route, navigate }) => {
     }
   };
 
-  // Hysteresis scroll threshold prevents flicker during Island morph
+  // Hysteresis scroll threshold throttled to rAF prevents flicker and redundant state checks
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+    const syncScroll = () => {
+      rafId = 0;
       const y = window.scrollY;
       setIsIsland((prev) => (prev ? y > 16 : y > 44));
     };
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(syncScroll);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    syncScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const navItems: { label: string; title?: string; hash: string; active: boolean }[] = [
@@ -72,6 +81,8 @@ export const TopNav: React.FC<TopNavProps> = ({ route, navigate }) => {
     { label: t('nav.glossary'), hash: '#/glossary', active: route.view === 'glossary' },
   ];
 
+  // Nav link dimensions stay invariant across docked/island states, so the inner glass
+  // droplet only needs to re-sync on route/language changes or viewport resize (0 scroll reflows).
   useLayoutEffect(() => {
     const navEl = navRef.current;
     const pillEl = pillRef.current;
@@ -87,33 +98,39 @@ export const TopNav: React.FC<TopNavProps> = ({ route, navigate }) => {
       const width = activeLink.offsetWidth;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!animate || reduce) {
-        gsap.set(pillEl, { x, width, opacity: 1 });
+        gsap.set(pillEl, { x, width, opacity: 1, scaleX: 1, scaleY: 1 });
       } else {
-        gsap.to(pillEl, {
+        // Subtle iOS 26 elastic droplet stretch during tab glide
+        const tl = gsap.timeline({ overwrite: 'auto' });
+        tl.to(pillEl, {
           x,
           width,
           opacity: 1,
-          duration: 0.34,
+          duration: 0.36,
           ease: 'power3.out',
-          overwrite: 'auto',
-        });
+        })
+          .to(pillEl, { scaleX: 1.07, scaleY: 0.94, duration: 0.14, ease: 'power2.out' }, 0)
+          .to(pillEl, { scaleX: 1, scaleY: 1, duration: 0.28, ease: 'elastic.out(1, 0.72)' }, 0.12);
       }
     };
 
     syncPill(hasMeasuredRef.current);
     hasMeasuredRef.current = true;
 
-    const ro = new ResizeObserver(() => syncPill(false));
-    ro.observe(navEl);
-    navEl.querySelectorAll('.nav-link').forEach((el) => ro.observe(el));
-
-    const onResize = () => syncPill(false);
+    let resizeRaf = 0;
+    const onResize = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        syncPill(false);
+      });
+    };
     window.addEventListener('resize', onResize, { passive: true });
     return () => {
-      ro.disconnect();
       window.removeEventListener('resize', onResize);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
     };
-  }, [route, lang, isIsland]);
+  }, [route, lang]);
 
   const themeActionLabel = resolvedTheme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark');
 
@@ -121,9 +138,7 @@ export const TopNav: React.FC<TopNavProps> = ({ route, navigate }) => {
     <>
       <div className={`topbar-shell${isIsland ? ' is-island' : ''}`}>
         <LiquidGlass
-          variant="regular"
-          lens={isIsland}
-          lensOptions={{ bezel: 14, refraction: 0.85, dispersion: 4, radius: 999 }}
+          variant="clear"
           className="topbar-island"
           contentClassName="topbar-inner"
         >
@@ -146,18 +161,24 @@ export const TopNav: React.FC<TopNavProps> = ({ route, navigate }) => {
 
           <nav ref={navRef} className="topbar-nav" aria-label={t('nav.primaryAria')}>
             <span ref={pillRef} className="nav-glass-pill" aria-hidden="true" />
-            {navItems.map((item) => (
-              <a
-                key={item.hash}
-                href={item.hash}
-                title={item.title}
-                className={`nav-link${item.active ? ' is-active' : ''}`}
-                aria-current={item.active ? 'page' : undefined}
-                onClick={(e) => handleLinkClick(e, item.hash)}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const chMatch = item.hash.match(/^#\/chapter\/(\d+)$/);
+              const prefetchId = chMatch && isChapterId(chMatch[1]) ? chMatch[1] : null;
+              return (
+                <a
+                  key={item.hash}
+                  href={item.hash}
+                  title={item.title}
+                  className={`nav-link${item.active ? ' is-active' : ''}`}
+                  aria-current={item.active ? 'page' : undefined}
+                  onPointerEnter={prefetchId ? () => preloadChapter(prefetchId) : undefined}
+                  onFocus={prefetchId ? () => preloadChapter(prefetchId) : undefined}
+                  onClick={(e) => handleLinkClick(e, item.hash)}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="topbar-actions">
@@ -213,4 +234,4 @@ export const TopNav: React.FC<TopNavProps> = ({ route, navigate }) => {
       </nav>
     </>
   );
-};
+});

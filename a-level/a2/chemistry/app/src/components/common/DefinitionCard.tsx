@@ -9,7 +9,7 @@ interface DefinitionCardProps {
   data: DefinitionBlockData;
 }
 
-export const DefinitionCard: React.FC<DefinitionCardProps> = ({ data }) => {
+export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data }) => {
   const { t, pick } = useI18n();
   const [masked, setMasked] = useState(false);
   const [revealedKeys, setRevealedKeys] = useState<Record<number, boolean>>({});
@@ -99,4 +99,4 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = ({ data }) => {
       )}
     </div>
   );
-};
+});

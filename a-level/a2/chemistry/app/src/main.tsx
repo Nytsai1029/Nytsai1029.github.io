@@ -2,7 +2,6 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import 'katex/dist/katex.min.css';
 import '@sohumsuthar/liquid-glass/css/liquid-glass-core.css';
-import '@sohumsuthar/liquid-glass/css/liquid-glass-effects.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
