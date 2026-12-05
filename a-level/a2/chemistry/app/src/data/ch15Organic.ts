@@ -437,8 +437,8 @@ export const CH15_DATA: ChapterData = {
             [
               { zh: '{{term:nitration|Nitration}}（{{term:electrophilic-substitution}}）', en: '{{term:nitration|Nitration}} ({{term:electrophilic-substitution|ES}})' },
               {
-                zh: 'conc. $\\text{HNO}_3$ + conc. $\\text{H}_2\\text{SO}_4$，**$50\\text{--}55\\,^\\circ\\text{C}$**（benzene $25\\text{--}60\\,^\\circ\\text{C}$；methylbenzene $<30\\,^\\circ\\text{C}$）',
-                en: 'conc. $\\text{HNO}_3$ + conc. $\\text{H}_2\\text{SO}_4$, **$50\\text{--}55\\,^\\circ\\text{C}$** (benzene); **$<30\\,^\\circ\\text{C}$** for methylbenzene',
+                zh: 'conc. $\\text{HNO}_3$ + conc. $\\text{H}_2\\text{SO}_4$，**$25\\text{--}60\\,^\\circ\\text{C}$**（benzene 常用 $50\\text{--}55\\,^\\circ\\text{C}$）；methylbenzene **$<30\\,^\\circ\\text{C}$**',
+                en: 'conc. $\\text{HNO}_3$ + conc. $\\text{H}_2\\text{SO}_4$, **$25\\text{--}60\\,^\\circ\\text{C}$** (commonly $50\\text{--}55\\,^\\circ\\text{C}$ for benzene); **$<30\\,^\\circ\\text{C}$** for methylbenzene',
               },
               {
                 zh: 'Nitrobenzene + $\\text{H}_2\\text{O}$；温度过高会继续 {{term:nitration}} 生成 1,3-dinitrobenzene',
@@ -503,8 +503,20 @@ export const CH15_DATA: ChapterData = {
               },
             },
             {
-              label: { zh: 'Complete Methyl / Ethylbenzene Oxidation', en: 'Complete Methyl / Ethylbenzene [O]' },
-              tex: '\\text{C}_7\\text{H}_8 + 3[\\text{O}] \\rightarrow \\text{C}_7\\text{H}_6\\text{O}_2 + \\text{H}_2\\text{O} \\qquad \\text{C}_8\\text{H}_{10} + 6[\\text{O}] \\rightarrow \\text{C}_7\\text{H}_6\\text{O}_2 + \\text{CO}_2 + 2\\text{H}_2\\text{O}',
+              label: { zh: 'Methylbenzene Complete Oxidation', en: 'Methylbenzene Complete Oxidation' },
+              tex: '\\text{C}_7\\text{H}_8 + 3[\\text{O}] \\rightarrow \\text{C}_7\\text{H}_6\\text{O}_2 + \\text{H}_2\\text{O}',
+            },
+            {
+              label: { zh: 'Ethylbenzene Complete Oxidation', en: 'Ethylbenzene Complete Oxidation' },
+              tex: '\\text{C}_8\\text{H}_{10}\\;(\\text{ethylbenzene}) + 6[\\text{O}] \\rightarrow \\text{C}_7\\text{H}_6\\text{O}_2 + \\text{CO}_2 + 2\\text{H}_2\\text{O}',
+            },
+            {
+              label: { zh: 'Dimethylbenzene (Xylene) Complete Oxidation → Diacid', en: 'Dimethylbenzene (Xylene) Complete Oxidation → Dicarboxylic Acid' },
+              tex: '\\text{C}_8\\text{H}_{10}\\;(\\text{xylene}) + 6[\\text{O}] \\rightarrow \\text{C}_8\\text{H}_6\\text{O}_4 + 2\\text{H}_2\\text{O}',
+              note: {
+                zh: '同为 $\\text{C}_8\\text{H}_{10}$，ethylbenzene 截断多出的碳生成 benzoic acid + $\\text{CO}_2$，而 dimethylbenzene（xylene）两个 $-\\text{CH}_3$ 分别氧化为两个 $-\\text{COOH}$ 得芳香二羧酸 $\\text{C}_8\\text{H}_6\\text{O}_4$。',
+                en: 'Both share $\\text{C}_8\\text{H}_{10}$: ethylbenzene cleaves its outer carbon to benzoic acid + $\\text{CO}_2$, whereas dimethylbenzene (xylene) oxidises both $-\\text{CH}_3$ groups to a dicarboxylic acid ($\\text{C}_8\\text{H}_6\\text{O}_4$).',
+              },
             },
             {
               label: { zh: '1,4-Diethylbenzene → Aromatic Diacid', en: '1,4-Diethylbenzene → Diacid' },
@@ -758,6 +770,41 @@ export const CH15_DATA: ChapterData = {
           ],
         },
         {
+          type: 'prose',
+          heading: {
+            zh: '芳基卤（Aryl Halides）：Chlorobenzene 的制备、定位悖论与取代惰性',
+            en: 'Aryl Halides (Chlorobenzene): Preparation, Directing Paradox & Inertness',
+          },
+          paragraphs: [
+            {
+              zh: '氯原子直接连在苯环上的芳基卤（如 chlorobenzene，$\\text{C}_6\\text{H}_5\\text{Cl}$）在制备、二次取代与 {{term:nucleophilic-substitution}} 活性上，都与脂肪族卤代烷截然不同：',
+              en: 'Aryl halides such as chlorobenzene ($\\text{C}_6\\text{H}_5\\text{Cl}$), where halogen is bonded directly to the ring, behave very differently from aliphatic halogenoalkanes across synthesis, directing effects, and {{term:nucleophilic-substitution}}:',
+            },
+          ],
+          bullets: [
+            {
+              zh: '**制备路线（环上 {{term:halogenation}}）**：由 {{term:benzene}} 与 $\\text{Cl}_2$ 在无水 {{term:halogen-carrier}}（$\\text{AlCl}_3$，亦可用无水 $\\text{FeCl}_3$）催化下，**室温、避光**经 {{term:electrophilic-substitution}} 制得：$\\text{C}_6\\text{H}_6 + \\text{Cl}_2 \\to \\text{C}_6\\text{H}_5\\text{Cl} + \\text{HCl}$。',
+              en: '**Preparation (ring {{term:halogenation}})**: Made from {{term:benzene}} and $\\text{Cl}_2$ with an anhydrous {{term:halogen-carrier}} ($\\text{AlCl}_3$ or $\\text{FeCl}_3$) at **room temperature in the dark** via {{term:electrophilic-substitution}}: $\\text{C}_6\\text{H}_6 + \\text{Cl}_2 \\to \\text{C}_6\\text{H}_5\\text{Cl} + \\text{HCl}$.',
+            },
+            {
+              zh: '**钝化却 2,4-定位的电子效应悖论**：$-\\text{Cl}$ 电负性强，强 $-I$ {{term:inductive-effect}} 从苯环抽电子使环总体**钝化**（二次取代慢于 {{term:benzene}}）；但 $\\text{Cl}$ 孤对电子的 $+M$ {{term:resonance-effect}} 仍能稳定 2,4-进攻生成的 {{term:arenium-ion}}，因此呈 **2,4-（邻/对位）{{term:directing-effect}}**。',
+              en: '**Directing & reactivity paradox**: Electronegative $-\\text{Cl}$ exerts a strong $-I$ {{term:inductive-effect}} that **deactivates** the ring overall (slower than {{term:benzene}}), yet $+M$ lone-pair {{term:resonance-effect}} stabilises 2,4-{{term:arenium-ion|arenium intermediates}}, directing incoming electrophiles to **2,4- ($o/p$) positions**.',
+            },
+            {
+              zh: '**抵抗 {{term:nucleophilic-substitution}}（不与 $\\text{NaOH(aq)}$ 水解）**：$\\text{Cl}$ 原子一对孤对电子与苯环 {{term:delocalised-pi-system}} 发生 **$p\\text{–}\\pi$ 重叠离域**，使 $\\text{C}-\\text{Cl}$ 键获得 **partial double-bond character**、键长缩短且键能增强；此外富电子的苯环 $\\pi$ 云静电排斥带负电的 {{term:nucleophile}}（如 $\\text{OH}^-$），故加热回流 $\\text{NaOH(aq)}$ 亦不发生 {{term:hydrolysis}}（详见 15.2 含氯化合物对比）。',
+              en: '**Resistance to {{term:nucleophilic-substitution}} ($\\text{NaOH(aq)}$ hydrolysis)**: **$p\\text{–}\\pi$ overlap** of a $\\text{Cl}$ lone pair with the benzene {{term:delocalised-pi-system}} gives the $\\text{C}-\\text{Cl}$ bond **partial double-bond character**, shortening and strengthening it; the electron-rich $\\pi$ ring also repels incoming {{term:nucleophile|nucleophiles}} such as $\\text{OH}^-$ (contrasted with $\\text{RCl}$ and $\\text{RCOCl}$ in Section 15.2).',
+            },
+            {
+              zh: '**{{term:friedel-crafts-alkylation|Friedel–Crafts}} 烷基化限制**：芳基 $\\text{C}-\\text{Cl}$ 键极强且芳基正离子极不稳定，因此芳基卤（如 $\\text{C}_6\\text{H}_5\\text{Cl}$）与无水 $\\text{AlCl}_3$ **不会生成芳基 {{term:carbocation}}**，不能充当 {{term:friedel-crafts-alkylation}} 的烷基化试剂。',
+              en: '**{{term:friedel-crafts-alkylation|Friedel–Crafts}} limitation**: Because the aryl $\\text{C}-\\text{Cl}$ bond is strong and aryl cations are too unstable, aryl halides such as $\\text{C}_6\\text{H}_5\\text{Cl}$ **do not form aryl {{term:carbocation|carbocations}}** with $\\text{AlCl}_3$ and cannot act as alkylating agents in {{term:friedel-crafts-alkylation}}.',
+            },
+          ],
+          takeaway: {
+            zh: '同一机制（$\\text{Cl}$ 孤对电子与苯环的 $p\\text{–}\\pi$ 离域）同时塑造了芳基卤的两大特征：环上呈 **2,4-定位**，而 $\\text{C}-\\text{Cl}$ 键因部分双键性质对 $\\text{NaOH(aq)}$ 水解与 Friedel–Crafts 烷基化均呈高度惰性。',
+            en: '$p\\text{–}\\pi$ delocalisation of a $\\text{Cl}$ lone pair explains both hallmarks of chlorobenzene: **2,4-direction** on the ring, and a strengthened $\\text{C}-\\text{Cl}$ bond inert toward $\\text{NaOH(aq)}$ hydrolysis and Friedel–Crafts alkylation.',
+          },
+        },
+        {
           type: 'lab',
           labId: 'aromatic-mechanism',
           caption: {
@@ -909,7 +956,7 @@ export const CH15_DATA: ChapterData = {
         zh: '苯酚、羧酸相对酸性与酰氯反应机理',
         en: 'Phenol, Carboxylic Acids & Acyl Chlorides',
       },
-      syllabusRefs: ['31.1', '32.1', '32.2', '33.1', '33.3'],
+      syllabusRefs: ['31.1', '32.1', '32.2', '33.1', '33.2', '33.3'],
       summary: {
         zh: '梳理 {{term:phenol}} 的环活化与弱酸性、跨官能团酸性排序（含 {{term:chloroethanoic-acid}} 与 benzoic acid）、methanoic / ethanedioic acid 的特殊氧化，以及 {{term:acyl-chloride}} 的 {{term:nucleophilic-addition-elimination}} 与含氯有机物 {{term:hydrolysis}} 对比。',
         en: 'Master phenol ring activation, relative acidity trends (including chloroethanoic and benzoic acids), oxidation of methanoic and ethanedioic acids, acyl chloride addition–elimination, and organochlorine hydrolysis rates.',
@@ -938,16 +985,20 @@ export const CH15_DATA: ChapterData = {
               en: '**Intermolecular {{term:hydrogen-bonding}} & rapid bromination**: {{term:hydrogen-bonding|Hydrogen bonding}} raises its melting point ($43\\,^\\circ\\text{C}$), while strong 2,4,6-activation drives instant room-temperature bromination with $\\text{Br}_2(\\text{aq})$ without a {{term:halogen-carrier}}.',
             },
             {
-              zh: '**温和 {{term:nitration}} 与异构体分离**：室温与稀 $\\text{HNO}_3$ 得 2- 与 4-nitrophenol 混合物（两者**沸点不同，可用 fractional distillation 分离**）；换用浓 $\\text{HNO}_3$ 则直接三取代得 2,4,6-trinitrophenol。',
-              en: '**Mild {{term:nitration}} & separation**: Dilute $\\text{HNO}_3$ at room temperature gives 2- and 4-nitrophenol (separable by **fractional distillation** owing to different boiling points); conc. $\\text{HNO}_3$ yields 2,4,6-trinitrophenol.',
+              zh: '**温和 {{term:nitration}} 与异构体分离**：室温与稀 $\\text{HNO}_3$ 得 2- 与 4-nitrophenol 混合物，可用**水蒸气蒸馏（steam distillation）**分离——2-nitrophenol 形成**分子内 {{term:hydrogen-bonding}}** 而随水蒸气馏出，4-nitrophenol 形成**分子间 {{term:hydrogen-bonding}}** 挥发性低而留在残液中；换用浓 $\\text{HNO}_3$ 则直接三取代得 2,4,6-trinitrophenol。',
+              en: '**Mild {{term:nitration}} & separation**: Dilute $\\text{HNO}_3$ at room temperature gives 2- and 4-nitrophenol, separated by **steam distillation**—2-nitrophenol forms **intramolecular {{term:hydrogen-bonding}}** and distils over with steam, whereas 4-nitrophenol forms **intermolecular {{term:hydrogen-bonding}}** and remains in the residue; conc. $\\text{HNO}_3$ yields 2,4,6-trinitrophenol.',
             },
             {
-              zh: '**{{term:kolbe-schmitt-reaction}} — Step 1（2024 CIE 机理）**：先标出 $\\text{O}^{\\delta-}=\\text{C}^{\\delta+}=\\text{O}^{\\delta-}$ 偶极；{{term:phenoxide-ion}}（$\\text{C}_6\\text{H}_5\\text{O}^-$）环 $\\pi$ 电子进攻 $\\text{C}^{\\delta+}$，同时一条 $\\text{C}=\\text{O}$ $\\pi$ 键断向 $\\text{O}^{\\delta-}$，生成 C-1 连 $-\\text{O}^-$、缺口正对 C-2（连 $-\\text{H}$ 与 $-\\text{COO}^-$）、环内标 `+` 的 {{term:arenium-ion}}。',
-              en: '**{{term:kolbe-schmitt-reaction}} — Step 1 (2024 CIE)**: Label $\\text{O}^{\\delta-}=\\text{C}^{\\delta+}=\\text{O}^{\\delta-}$ dipoles; ring $\\pi$ electrons of {{term:phenoxide-ion}} ($\\text{C}_6\\text{H}_5\\text{O}^-$) attack $\\text{C}^{\\delta+}$ as one $\\text{C}=\\text{O}$ $\\pi$ bond breaks onto $\\text{O}^{\\delta-}$, giving a horseshoe {{term:arenium-ion}} (C-1 bearing $-\\text{O}^-$, gap facing C-2 with $-\\text{H}$ and $-\\text{COO}^-$, `+` inside).',
+              zh: '**{{term:kolbe-schmitt-reaction}} — 条件与 Step 1（2024 CIE 机理）**：先用 $\\text{NaOH(aq)}$ 将 {{term:phenol}} 转为 {{term:phenoxide-ion|sodium phenoxide}}（$\\text{C}_6\\text{H}_5\\text{O}^-\\text{Na}^+$），再通入 $\\text{CO}_2$ 在**加热（约 $125\\,^\\circ\\text{C}$）与高压（high pressure）**下反应。机理先标出 $\\text{O}^{\\delta-}=\\text{C}^{\\delta+}=\\text{O}^{\\delta-}$ 偶极；{{term:phenoxide-ion}} 环 $\\pi$ 电子进攻 $\\text{C}^{\\delta+}$，同时一条 $\\text{C}=\\text{O}$ $\\pi$ 键断向 $\\text{O}^{\\delta-}$，生成 C-1 连 $-\\text{O}^-$、缺口正对 C-2（连 $-\\text{H}$ 与 $-\\text{COO}^-$）、环内标 `+` 的 {{term:arenium-ion}}。',
+              en: '**{{term:kolbe-schmitt-reaction}} — Conditions & Step 1 (2024 CIE)**: Treat {{term:phenol}} with $\\text{NaOH(aq)}$ to form sodium phenoxide ($\\text{C}_6\\text{H}_5\\text{O}^-\\text{Na}^+$), then react with $\\text{CO}_2$ under **heat ($\\approx 125\\,^\\circ\\text{C}$) and high pressure**. Label $\\text{O}^{\\delta-}=\\text{C}^{\\delta+}=\\text{O}^{\\delta-}$ dipoles; ring $\\pi$ electrons of {{term:phenoxide-ion}} attack $\\text{C}^{\\delta+}$ as one $\\text{C}=\\text{O}$ $\\pi$ bond breaks onto $\\text{O}^{\\delta-}$, giving a horseshoe {{term:arenium-ion}} (C-1 bearing $-\\text{O}^-$, gap facing C-2 with $-\\text{H}$ and $-\\text{COO}^-$, `+` inside).',
             },
             {
-              zh: '**{{term:kolbe-schmitt-reaction}} — Step 2**：C-2 上 $\\text{C–H}$ 键电子回流进环完成 {{term:deprotonation}}，恢复芳香环得 $2\\text{-O}^-\\text{C}_6\\text{H}_4\\text{COO}^-$，最后酸化即得水杨酸（2-hydroxybenzoic acid）。',
-              en: '**{{term:kolbe-schmitt-reaction}} — Step 2**: $\\text{C–H}$ bond electrons at C-2 return into the ring via {{term:deprotonation}} to restore aromaticity, giving salicylate ($2\\text{-O}^-\\text{C}_6\\text{H}_4\\text{COO}^-$), which acidifies to salicylic acid.',
+              zh: '**{{term:kolbe-schmitt-reaction}} — Step 2 与酸化**：C-2 上 $\\text{C–H}$ 键电子回流进环完成 {{term:deprotonation}}，恢复芳香环得 $2\\text{-O}^-\\text{C}_6\\text{H}_4\\text{COO}^-$，最后用**稀酸酸化（acidify with dilute acid）**即得 2-hydroxybenzoic acid（salicylic acid）。',
+              en: '**{{term:kolbe-schmitt-reaction}} — Step 2 & Acidification**: $\\text{C–H}$ bond electrons at C-2 return into the ring via {{term:deprotonation}} to restore aromaticity, giving salicylate ($2\\text{-O}^-\\text{C}_6\\text{H}_4\\text{COO}^-$); finally **acidify with dilute acid** to obtain 2-hydroxybenzoic acid (salicylic acid).',
+            },
+            {
+              zh: '**{{term:phenol|Phenol}} 制备与碱性偶联（详见 15.3 · CIE 32.2.1 & 32.2.2(c)）**：由 {{term:phenylamine}} 在 $<10\\,^\\circ\\text{C}$ 经 {{term:diazotisation}}（$\\text{NaNO}_2 + \\text{dil. HCl}$）制得 benzenediazonium chloride（$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$），再与 $\\text{H}_2\\text{O}$ 加热 {{term:hydrolysis}} 即可制得 {{term:phenol}}；在冷 $\\text{NaOH(aq)}$ 中，{{term:phenoxide-ion}} 还能与 {{term:diazonium-salt}} 在 $<10\\,^\\circ\\text{C}$ 发生 {{term:azo-coupling}} 生成 {{term:azo-dye}}（完整流程与机理见 15.3）。',
+              en: '**Preparation & alkaline coupling of {{term:phenol}} (see Section 15.3 · CIE 32.2.1 & 32.2.2(c))**: {{term:phenol|Phenol}} is prepared from {{term:phenylamine}} via {{term:diazotisation}} ($\\text{NaNO}_2 + \\text{dil. HCl}$, $<10\\,^\\circ\\text{C}$) to benzenediazonium chloride ($\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$), then warming with $\\text{H}_2\\text{O}$; in cold $\\text{NaOH(aq)}$, {{term:phenoxide-ion}} also undergoes alkaline {{term:azo-coupling}} ($<10\\,^\\circ\\text{C}$) to yield an {{term:azo-dye}} (full steps in 15.3).',
             },
           ],
           takeaway: {
@@ -1075,7 +1126,7 @@ export const CH15_DATA: ChapterData = {
             ],
             [
               { zh: '$\\text{CH}_3\\text{COOH} + \\text{conc. H}_2\\text{SO}_4$', en: '$\\text{CH}_3\\text{COOH} + \\text{conc. H}_2\\text{SO}_4$' },
-              { zh: '无 {{term:esterification}}（须改用 {{term:acyl-chloride}} $\\text{CH}_3\\text{COCl}$）', en: 'No {{term:esterification}} (requires {{term:acyl-chloride}} $\\text{CH}_3\\text{COCl}$)' },
+              { zh: '不与羧酸直接 {{term:esterification}}，须改用 {{term:acyl-chloride}}（如 $\\text{CH}_3\\text{COCl}$）或酸酐', en: 'No direct {{term:esterification}} with carboxylic acids; requires an {{term:acyl-chloride}} (e.g. $\\text{CH}_3\\text{COCl}$) or acid anhydride' },
               { zh: '回流可逆 {{term:esterification}} 生成酯 + $\\text{H}_2\\text{O}$', en: 'Reflux gives reversible {{term:esterification}} to ester + $\\text{H}_2\\text{O}$' },
             ],
           ],
@@ -1176,8 +1227,8 @@ export const CH15_DATA: ChapterData = {
             en: 'Unique Oxidations: Methanoic Acid & Ethanedioic Acid',
           },
           body: {
-            zh: '普通 {{term:carboxylic-acid}}（如 $\\text{CH}_3\\text{COOH}$）很耐氧化，但下面这两种特例在 CIE 32.1 里常被单独考查：',
-            en: 'Ordinary {{term:carboxylic-acid|carboxylic acids}} resist oxidation, but CIE 32.1 frequently tests these two exceptions:',
+            zh: '普通 {{term:carboxylic-acid}}（如 $\\text{CH}_3\\text{COOH}$）很耐氧化，但下面这两种特例在 CIE 33.1.3 里常被单独考查：',
+            en: 'Ordinary {{term:carboxylic-acid|carboxylic acids}} resist oxidation, but CIE 33.1.3 frequently tests these two exceptions:',
           },
           points: [
             {
@@ -1185,8 +1236,8 @@ export const CH15_DATA: ChapterData = {
               en: '**Methanoic acid ($\\text{HCOOH}$)**: contains an aldehyde-like $\\text{H}-\\text{C}=\\text{O}$ unit and is oxidised to $\\text{CO}_2 + \\text{H}_2\\text{O}$ by warm Fehling’s, Tollens’, acidified $\\text{K}_2\\text{Cr}_2\\text{O}_7$ or $\\text{KMnO}_4$.',
             },
             {
-              zh: '**Ethanedioic acid（$\\text{HOOCCOOH}$）**：不与 Fehling’s、Tollens’ 或 $\\text{K}_2\\text{Cr}_2\\text{O}_7$ 反应；CIE 32.1 指定的两种氧化试剂为 **① 温热酸化 $\\text{KMnO}_4(\\text{aq})$**（紫红褪为无色）与 **② $\\text{O}_2$（完全燃烧）**，产物均为 $\\text{CO}_2 + \\text{H}_2\\text{O}$。',
-              en: '**Ethanedioic acid ($\\text{HOOCCOOH}$)**: unreactive toward Fehling’s, Tollens’ and $\\text{K}_2\\text{Cr}_2\\text{O}_7$; per CIE 32.1, the two reagents oxidising it to $\\text{CO}_2 + \\text{H}_2\\text{O}$ are **(1) warm acidified $\\text{KMnO}_4(\\text{aq})$** and **(2) oxygen ($\\text{O}_2$, complete combustion)**.',
+              zh: '**Ethanedioic acid（$\\text{HOOCCOOH}$）**：不与 Fehling’s 或 Tollens’ 反应，在 CIE 33.1.3 考纲中也不以酸化 $\\text{K}_2\\text{Cr}_2\\text{O}_7$ 作为氧化检验试剂；CIE 33.1.3 指定的两种氧化试剂为 **① 温热酸化 $\\text{KMnO}_4(\\text{aq})$**（紫红褪为无色）与 **② $\\text{O}_2$（完全燃烧）**，产物均为 $\\text{CO}_2 + \\text{H}_2\\text{O}$。',
+              en: '**Ethanedioic acid ($\\text{HOOCCOOH}$)**: unreactive toward Fehling’s and Tollens’, and acidified $\\text{K}_2\\text{Cr}_2\\text{O}_7$ is not used as the CIE test reagent; within CIE 33.1.3, the two reagents oxidising it to $\\text{CO}_2 + \\text{H}_2\\text{O}$ are **(1) warm acidified $\\text{KMnO}_4(\\text{aq})$** (purple decolourises) and **(2) oxygen ($\\text{O}_2$, complete combustion)**.',
             },
           ],
           equationTex: '\\text{HCOOH} + [\\text{O}] \\rightarrow \\text{CO}_2 + \\text{H}_2\\text{O} \\qquad 5\\text{HOOCCOOH} + 2\\text{MnO}_4^- + 6\\text{H}^+ \\rightarrow 10\\text{CO}_2 + 2\\text{Mn}^{2+} + 8\\text{H}_2\\text{O}',
@@ -1231,7 +1282,7 @@ export const CH15_DATA: ChapterData = {
             [
               { zh: '热过量 $\\text{NaOH(aq)}$（回流）', en: 'Hot excess $\\text{NaOH(aq)}$ (reflux)' },
               { zh: '中和 $-\\text{COOH}$ ($\\to -\\text{COO}^-$) 与酚 $-\\text{OH}$ ($\\to -\\text{O}^-$)；**{{term:hydrolysis|hydrolyses}} 酯、{{term:amide}} 与 haloalkane**（如 $\\text{ClCH}_2\\text{CH}_2\\text{COOC}_2\\text{H}_5$ 同步酯水解 + {{term:nucleophilic-substitution}} 得 $\\text{HOCH}_2\\text{CH}_2\\text{COONa}$！）', en: 'Neutralises $-\\text{COOH}$ & phenol; **hydrolyses esters, amides AND haloalkanes** (e.g. $\\text{ClCH}_2\\text{CH}_2\\text{COOC}_2\\text{H}_5 \\to \\text{HOCH}_2\\text{CH}_2\\text{COONa}$ + $\\text{C}_2\\text{H}_5\\text{OH}$)' },
-              { zh: '醚键（$-\\text{OCH}_3$）、$\\text{C}=\\text{C}$、脂肪醇与胺均保持惰性/中性', en: 'Ethers ($-\\text{OCH}_3$), $\\text{C}=\\text{C}$, aliphatic alcohols & amines remain intact/neutral' },
+              { zh: '真正醚键（$\\text{R–O–R}^\\prime$，如 $\\text{Ar–OCH}_3$）、$\\text{C}=\\text{C}$、脂肪醇与胺均保持惰性/中性', en: 'True ethers ($\\text{R–O–R}^\\prime$, e.g. $\\text{Ar–OCH}_3$), $\\text{C}=\\text{C}$, aliphatic alcohols & amines remain intact/neutral' },
             ],
             [
               { zh: '热过量 $\\text{HCl(aq)}$（回流）', en: 'Hot excess $\\text{HCl(aq)}$ (reflux)' },
@@ -1417,7 +1468,7 @@ export const CH15_DATA: ChapterData = {
                 zh: '$\\text{CH}_3\\text{COCl} + \\text{C}_6\\text{H}_5\\text{OH} \\rightarrow \\text{CH}_3\\text{COOC}_6\\text{H}_5 + \\text{HCl}$（碱中得 $+ \\text{NaCl}$）',
                 en: '$\\text{CH}_3\\text{COCl} + \\text{C}_6\\text{H}_5\\text{OH} \\rightarrow \\text{CH}_3\\text{COOC}_6\\text{H}_5 + \\text{HCl}$ (alkaline: $+ \\text{NaCl}$)',
               },
-              { zh: 'Phenyl ester（室温即可与中性 {{term:phenol}} 直接反应放白雾 $\\text{HCl}$；加 $\\text{NaOH}$ 转为 {{term:phenoxide-ion}} 速率更快）', en: 'Phenyl ester (reacts directly with neutral phenol at r.t. releasing $\\text{HCl}$; faster with $\\text{C}_6\\text{H}_5\\text{O}^-$)' },
+              { zh: 'Phenyl ester（中性 {{term:phenol}} 室温即可缓慢反应放白雾 $\\text{HCl}$；加入 $\\text{NaOH(aq)}$ 转为 {{term:phenoxide-ion}} 后反应更快，是讲义标准加速路线）', en: 'Phenyl ester (neutral {{term:phenol}} reacts slowly at r.t. releasing steamy $\\text{HCl}$; adding $\\text{NaOH(aq)}$ to form the {{term:phenoxide-ion}} reacts much faster and is the standard accelerated route)' },
             ],
             [
               { zh: '浓氨水 $\\text{NH}_3$（过量）', en: 'Conc. $\\text{NH}_3$ (excess)' },
@@ -1434,6 +1485,53 @@ export const CH15_DATA: ChapterData = {
                 en: '$1^\\circ$: $\\text{CH}_3\\text{COCl} + 2\\text{CH}_3\\text{NH}_2 \\rightarrow \\text{CH}_3\\text{CONHCH}_3 + \\text{CH}_3\\text{NH}_3^+\\text{Cl}^-$; $2^\\circ$: $\\text{CH}_3\\text{COCl} + 2(\\text{CH}_3)_2\\text{NH} \\rightarrow \\text{CH}_3\\text{CON}(\\text{CH}_3)_2 + (\\text{CH}_3)_2\\text{NH}_2^+\\text{Cl}^-$',
               },
               { zh: '不过量胺放白雾 $\\text{HCl(g)}$；过量胺生成白色铵盐烟雾（也可用温和弱碱 **$\\text{CH}_3\\text{COONa(aq)}$** 中和 $\\text{HCl}$：$\\text{CH}_3\\text{COO}^- + \\text{H}^+ \\to \\text{CH}_3\\text{COOH}$，避免强碱 $\\text{NaOH}$ 引发 {{term:hydrolysis}}）；叔胺 $\\text{R}_3\\text{N}$ 无 $\\text{N–H}$ 键不能成 {{term:amide}}', en: 'Limited amine releases steamy $\\text{HCl(g)}$; excess amine yields white ammonium salt smoke (or use mild **$\\text{CH}_3\\text{COONa(aq)}$** to scavenge $\\text{HCl}$ without hydrolysis); $3^\\circ$ amines cannot form amides' },
+            ],
+          ],
+        },
+        {
+          type: 'table',
+          caption: {
+            zh: '速查表 · 芳香羧酸、取代酚与 {{term:acyl-chloride|Acyl Chlorides}} 系统 IUPAC 命名（CIE 29.1）',
+            en: 'Reference · Systematic IUPAC Naming of Aromatic Acids, Substituted Phenols & Acyl Chlorides (CIE 29.1)',
+          },
+          headers: [
+            { zh: '化合物类别', en: 'Compound Class' },
+            { zh: 'IUPAC 命名与编号规则', en: 'IUPAC Naming & Numbering Rule' },
+            { zh: 'CIE 典型实例', en: 'CIE Examples' },
+          ],
+          rows: [
+            [
+              { zh: '芳香 {{term:carboxylic-acid|Carboxylic Acids}}', en: 'Aromatic {{term:carboxylic-acid|Carboxylic Acids}}' },
+              {
+                zh: '以 `-benzoic acid` 为母体，连 $-\\text{COOH}$ 的环碳固定为 **C-1**；其余取代基（`nitro-`、`hydroxy-`、`chloro-` 等）按字母序作前缀并取最小位号',
+                en: 'Use the `-benzoic acid` stem with the $-\\text{COOH}$ ring carbon fixed as **C-1**; list other groups (`nitro-`, `hydroxy-`, `chloro-`) alphabetically with lowest locants',
+              },
+              {
+                zh: '**3-nitrobenzoic acid**（$\\text{3-O}_2\\text{NC}_6\\text{H}_4\\text{COOH}$）、**4-hydroxybenzoic acid**（$\\text{4-HOC}_6\\text{H}_4\\text{COOH}$）、**2-hydroxybenzoic acid**（salicylic acid）',
+                en: '**3-nitrobenzoic acid** ($\\text{3-O}_2\\text{NC}_6\\text{H}_4\\text{COOH}$), **4-hydroxybenzoic acid** ($\\text{4-HOC}_6\\text{H}_4\\text{COOH}$), **2-hydroxybenzoic acid** (salicylic acid)',
+              },
+            ],
+            [
+              { zh: '取代 {{term:phenol|Phenols}}', en: 'Substituted {{term:phenol|Phenols}}' },
+              {
+                zh: '当 $-\\text{OH}$ 为最高优先官能团时以 `-phenol` 为母体，连 $-\\text{OH}$ 的环碳定为 **C-1**；多取代标全数字位号（若含 $-\\text{COOH}$ 则改用前缀 `hydroxy-`）',
+                en: 'Use `-phenol` as stem when $-\\text{OH}$ is highest priority (C-1 on the $-\\text{OH}$ carbon) with full numeric locants; use prefix `hydroxy-` if $-\\text{COOH}$ is present',
+              },
+              {
+                zh: '**2-nitrophenol**、**4-nitrophenol**、**2,4,6-tribromophenol**（$\\text{2,4,6-Br}_3\\text{C}_6\\text{H}_2\\text{OH}$）',
+                en: '**2-nitrophenol**, **4-nitrophenol**, **2,4,6-tribromophenol** ($\\text{2,4,6-Br}_3\\text{C}_6\\text{H}_2\\text{OH}$)',
+              },
+            ],
+            [
+              { zh: '{{term:acyl-chloride|Acyl Chlorides}}（$\\text{RCOCl}$）', en: '{{term:acyl-chloride|Acyl Chlorides}} ($\\text{RCOCl}$)' },
+              {
+                zh: '将对应 {{term:carboxylic-acid}} 词尾 `-ic acid` 替换为 **`-oyl chloride`**，羰基碳固定为 **C-1** 编号',
+                en: 'Replace `-ic acid` in the parent {{term:carboxylic-acid}} name with **`-oyl chloride`**, numbering from the carbonyl carbon as **C-1**',
+              },
+              {
+                zh: '**ethanoyl chloride**（$\\text{CH}_3\\text{COCl}$）、**propanoyl chloride**（$\\text{CH}_3\\text{CH}_2\\text{COCl}$）、**benzoyl chloride**（$\\text{C}_6\\text{H}_5\\text{COCl}$）',
+                en: '**ethanoyl chloride** ($\\text{CH}_3\\text{COCl}$), **propanoyl chloride** ($\\text{CH}_3\\text{CH}_2\\text{COCl}$), **benzoyl chloride** ($\\text{C}_6\\text{H}_5\\text{COCl}$)',
+              },
             ],
           ],
         },
@@ -1559,9 +1657,74 @@ export const CH15_DATA: ChapterData = {
             'electron-withdrawing C=O',
           ],
           examNote: {
-            zh: '① CIE 共轭酸 $\\text{p}K_a$ 参考：$\\text{Et}_2\\text{NH}_2^+\\ (11.0) > \\text{EtNH}_3^+\\ (10.7) > \\text{NH}_4^+\\ (9.25) > \\text{C}_6\\text{H}_5\\text{NH}_3^+\\ (4.6) > \\text{CH}_3\\text{CONH}_3^+\\ (\\approx -0.5)$；水溶液中 **$3^\\circ$ 叔胺因 {{term:steric-hindrance}} 削弱 $\\text{R}_3\\text{NH}^+$ 水合反而弱于 $2^\\circ$ 仲胺**（仅气相呈 $3^\\circ > 2^\\circ$）。Benzylamine（$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$）因 $-\\text{CH}_2-$ 隔断共轭仍强于 $\\text{NH}_3$。② **胺为何可作 {{term:nucleophile}}（CIE 1 分标答）**：**`lone pair of electrons on the N atom can be donated`**（向缺电子碳原子提供孤对电子形成共价/配位键）。③ 胺与稀酸成盐：$\\text{RNH}_2 + \\text{HCl} \\to \\text{RNH}_3^+\\text{Cl}^-$。',
-            en: '(1) Conjugate-acid $\\text{p}K_a$ scale: $\\text{Et}_2\\text{NH}_2^+\\ (11.0) > \\text{EtNH}_3^+\\ (10.7) > \\text{NH}_4^+\\ (9.25) > \\text{C}_6\\text{H}_5\\text{NH}_3^+\\ (4.6) > \\text{CH}_3\\text{CONH}_3^+\\ (\\approx -0.5)$; in aqueous solution **$3^\\circ$ amines are weaker bases than $2^\\circ$ amines** because steric hindrance lowers hydration of $\\text{R}_3\\text{NH}^+$ (gas phase only: $3^\\circ > 2^\\circ$). (2) **Why amines act as nucleophiles (CIE 1-mark phrase)**: **`lone pair of electrons on the N atom can be donated`** to an electron-deficient carbon. (3) Salt formation: $\\text{RNH}_2 + \\text{HCl} \\to \\text{RNH}_3^+\\text{Cl}^-$.',
+            zh: '① CIE 共轭酸 $\\text{p}K_a$ 参考：$\\text{Et}_2\\text{NH}_2^+\\ (11.0) > \\text{EtNH}_3^+\\ (10.7) > \\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_3^+\\ (9.33) \\approx \\text{NH}_4^+\\ (9.25) > \\text{C}_6\\text{H}_5\\text{NH}_3^+\\ (4.6) > \\text{CH}_3\\text{CONH}_3^+\\ (\\approx -0.5)$。气相（纯 $+I$）呈 $3^\\circ > 2^\\circ > 1^\\circ$；水溶液中 $3^\\circ$ 叔胺因 {{term:steric-hindrance}} 削弱 $\\text{R}_3\\text{NH}^+$ 水合，变为 **$2^\\circ > 1^\\circ > 3^\\circ$（甲基系）**或 **$2^\\circ > 3^\\circ > 1^\\circ$（乙基系）**——CIE 主考 $2^\\circ > 1^\\circ > \\text{NH}_3 > \\text{ArNH}_2 > \\text{amide}$。② **胺为何可作 {{term:nucleophile}}（CIE 1 分标答）**：**`lone pair of electrons on the N atom can be donated`**（向缺电子碳原子提供孤对电子形成共价/配位键）。③ **成盐与碱液游离回收**：$\\text{RNH}_2 + \\text{HCl} \\to \\text{RNH}_3^+\\text{Cl}^-$（水溶性离子盐）；加碱回收游离胺：$\\text{RNH}_3^+\\text{Cl}^- + \\text{NaOH} \\to \\text{RNH}_2 + \\text{NaCl} + \\text{H}_2\\text{O}$。',
+            en: '(1) Conjugate-acid $\\text{p}K_a$ scale: $\\text{Et}_2\\text{NH}_2^+\\ (11.0) > \\text{EtNH}_3^+\\ (10.7) > \\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_3^+\\ (9.33) \\approx \\text{NH}_4^+\\ (9.25) > \\text{C}_6\\text{H}_5\\text{NH}_3^+\\ (4.6) > \\text{CH}_3\\text{CONH}_3^+\\ (\\approx -0.5)$. In the gas phase (pure $+I$), $3^\\circ > 2^\\circ > 1^\\circ$; in aqueous solution, {{term:steric-hindrance}} reduces hydration of $\\text{R}_3\\text{NH}^+$, giving **$2^\\circ > 1^\\circ > 3^\\circ$ (methyl series)** or **$2^\\circ > 3^\\circ > 1^\\circ$ (ethyl series)**—CIE focuses on $2^\\circ > 1^\\circ > \\text{NH}_3 > \\text{ArNH}_2 > \\text{amide}$. (2) **Why amines act as nucleophiles (CIE 1-mark phrase)**: **`lone pair of electrons on the N atom can be donated`** to an electron-deficient carbon. (3) **Salt formation & recovery**: $\\text{RNH}_2 + \\text{HCl} \\to \\text{RNH}_3^+\\text{Cl}^-$; regenerate the free amine with alkali: $\\text{RNH}_3^+\\text{Cl}^- + \\text{NaOH} \\to \\text{RNH}_2 + \\text{NaCl} + \\text{H}_2\\text{O}$.',
           },
+        },
+        {
+          type: 'table',
+          caption: {
+            zh: '速查表 · 胺的系统命名（对照 {{term:amide}} 命名）与胺盐萃取回收',
+            en: 'Reference · Amine Nomenclature (Contrasted with Amides) & Amine Salt Recovery',
+          },
+          headers: [
+            { zh: '结构简式与类别', en: 'Formula & Class' },
+            { zh: 'CIE / IUPAC 名称', en: 'CIE / IUPAC Name' },
+            { zh: '命名要点与 {{term:amide}} 对照', en: 'Rule & Contrast with Amides' },
+          ],
+          rows: [
+            [
+              { zh: '$\\text{CH}_3\\text{NH}_2$（$1^\\circ$ 伯胺）', en: '$\\text{CH}_3\\text{NH}_2$ ($1^\\circ$ amine)' },
+              { zh: '**methylamine**（或 methanamine）', en: '**methylamine** (or methanamine)' },
+              {
+                zh: '简单伯胺可用 `alkyl + amine`；对照无取代 {{term:amide}} 用 `-amide` 后缀（如 **ethanamide** $\\text{CH}_3\\text{CONH}_2$）',
+                en: 'Simple $1^\\circ$ amines use `alkyl + amine`; unsubstituted {{term:amide|amides}} end in `-amide` (e.g. **ethanamide**, $\\text{CH}_3\\text{CONH}_2$)',
+              },
+            ],
+            [
+              { zh: '$(\\text{CH}_3)_2\\text{NH}$（$2^\\circ$ 仲胺）', en: '$(\\text{CH}_3)_2\\text{NH}$ ($2^\\circ$ amine)' },
+              { zh: '**dimethylamine**（或 $N$-methylmethanamine）', en: '**dimethylamine** (or $N$-methylmethanamine)' },
+              {
+                zh: '两个相同烃基可用 `di-` 前缀；仍为 `-amine`（不含羰基）',
+                en: 'Identical alkyl groups take `di-` ahead of `-amine` (no carbonyl group)',
+              },
+            ],
+            [
+              { zh: '$(\\text{CH}_3)_3\\text{N}$（$3^\\circ$ 叔胺）', en: '$(\\text{CH}_3)_3\\text{N}$ ($3^\\circ$ amine)' },
+              { zh: '**trimethylamine**（或 $N,N$-dimethylmethanamine）', en: '**trimethylamine** (or $N,N$-dimethylmethanamine)' },
+              {
+                zh: '三个相同烃基用 `tri-` 前缀；N 上无 $\\text{N–H}$ 键，不能与 {{term:acyl-chloride}} 生成 {{term:amide}}',
+                en: 'Three identical groups take `tri-`; lacks an $\\text{N–H}$ bond so cannot form an {{term:amide}} with {{term:acyl-chloride|acyl chlorides}}',
+              },
+            ],
+            [
+              { zh: '$\\text{CH}_3\\text{NHCH}_2\\text{CH}_3$（$2^\\circ$ 混烃胺）', en: '$\\text{CH}_3\\text{NHCH}_2\\text{CH}_3$ (unsymmetrical $2^\\circ$)' },
+              { zh: '**$N$-methylethanamine**', en: '**$N$-methylethanamine**' },
+              {
+                zh: '选**最长碳链**作母体 `-ethanamine`，其余连在 N 上的基团标 `$N$-`；对照 {{term:amide}} 固定以含 $\\text{C}=\\text{O}$ 的酰基链为母体（如 **$N$-methylethanamide** $\\text{CH}_3\\text{CONHCH}_3$）',
+                en: 'Longest carbon chain forms the `-ethanamine` stem and other groups on N take `$N$-`; contrast {{term:amide|amides}}, where the $\\text{C}=\\text{O}$ acyl chain always sets the `-amide` stem (e.g. **$N$-methylethanamide**, $\\text{CH}_3\\text{CONHCH}_3$)',
+              },
+            ],
+            [
+              { zh: '$(\\text{CH}_3)_2\\text{NC}_2\\text{H}_5$（$3^\\circ$ 混烃胺）', en: '$(\\text{CH}_3)_2\\text{NC}_2\\text{H}_5$ (unsymmetrical $3^\\circ$)' },
+              { zh: '**$N,N$-dimethylethanamine**', en: '**$N,N$-dimethylethanamine**' },
+              {
+                zh: '两个较短取代基标为 `$N,N$-dimethyl-`，后缀仍为 `-amine`；对照含羰基的 **$N,N$-dimethylethanamide** $\\text{CH}_3\\text{CON}(\\text{CH}_3)_2$',
+                en: 'Shorter substituents on N take `$N,N$-dimethyl-` with `-amine`; contrast carbonyl-containing **$N,N$-dimethylethanamide** ($\\text{CH}_3\\text{CON}(\\text{CH}_3)_2$)',
+              },
+            ],
+            [
+              { zh: '胺盐回收与酸碱萃取', en: 'Amine salt recovery & acid–base extraction' },
+              {
+                zh: '$\\text{RNH}_3^+\\text{Cl}^- + \\text{NaOH} \\rightarrow \\text{RNH}_2 + \\text{NaCl} + \\text{H}_2\\text{O}$',
+                en: '$\\text{RNH}_3^+\\text{Cl}^- + \\text{NaOH} \\rightarrow \\text{RNH}_2 + \\text{NaCl} + \\text{H}_2\\text{O}$',
+              },
+              {
+                zh: '先加稀 $\\text{HCl}$ 使胺成水溶性盐 $\\text{RNH}_3^+\\text{Cl}^-$ 进入水层（与不溶中性有机物分离），再向水层加过量 $\\text{NaOH(aq)}$ 中和游离并再生纯胺 $\\text{RNH}_2$',
+                en: 'Dilute $\\text{HCl}$ converts the amine into water-soluble $\\text{RNH}_3^+\\text{Cl}^-$ to extract it into the aqueous layer away from neutral organics; excess $\\text{NaOH(aq)}$ then regenerates the free amine $\\text{RNH}_2$',
+              },
+            ],
+          ],
         },
         {
           type: 'compare',
@@ -1571,21 +1734,21 @@ export const CH15_DATA: ChapterData = {
           },
           columns: [
             {
-              title: { zh: 'Alkylamines & Benzylamine', en: 'Alkylamines & Benzylamine' },
-              subtitle: { zh: '$\\text{RNH}_2$, $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$ · 最强', en: '$\\text{RNH}_2$, $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$ · Strongest' },
+              title: { zh: 'Aliphatic Alkylamines ($2^\\circ, 1^\\circ, 3^\\circ$)', en: 'Aliphatic Alkylamines ($2^\\circ, 1^\\circ, 3^\\circ$)' },
+              subtitle: { zh: '$\\text{Et}_2\\text{NH}\\,(11.0) > \\text{EtNH}_2\\,(10.7)$ · 最强梯队', en: '$\\text{Et}_2\\text{NH}\\,(11.0) > \\text{EtNH}_2\\,(10.7)$ · Strongest' },
               tone: 'ok',
               points: [
-                { zh: '烷基或 $-\\text{CH}_2-$ 发挥 $+I$ {{term:inductive-effect}} 推电子。', en: 'Alkyl / $-\\text{CH}_2-$ exerts $+I$ electron donation.' },
-                { zh: 'N 孤对电子云密度升高，最容易配位结合 $\\text{H}^+$。', en: 'Higher N electron density makes proton acceptance easiest.' },
+                { zh: '烷基发挥 $+I$ {{term:inductive-effect}} 推电子，升高 N 孤对电子密度，最易接受 $\\text{H}^+$（$2^\\circ$ 双烷基推电子强于 $1^\\circ$）。', en: '$+I$ {{term:inductive-effect}} of alkyl groups increases N lone-pair density, making proton acceptance easiest ($2^\\circ > 1^\\circ$).' },
+                { zh: '**$3^\\circ$ 叔胺 $\\text{R}_3\\text{N}$ 定位**：气相（纯 $+I$）为 $3^\\circ > 2^\\circ > 1^\\circ$；水溶液中 {{term:steric-hindrance}} 削弱 $\\text{R}_3\\text{NH}^+$ 水合，呈 $2^\\circ > 1^\\circ > 3^\\circ$（甲基系）或 $2^\\circ > 3^\\circ > 1^\\circ$（乙基系）。CIE 主考 $2^\\circ > 1^\\circ > \\text{NH}_3 > \\text{ArNH}_2 > \\text{amide}$。', en: '**$3^\\circ$ amines ($\\text{R}_3\\text{N}$)**: gas phase follows $3^\\circ > 2^\\circ > 1^\\circ$ (pure $+I$), while aqueous {{term:steric-hindrance}} reduces $\\text{R}_3\\text{NH}^+$ hydration, giving $2^\\circ > 1^\\circ > 3^\\circ$ (methyl) or $2^\\circ > 3^\\circ > 1^\\circ$ (ethyl); CIE focuses on $2^\\circ > 1^\\circ > \\text{NH}_3 > \\text{ArNH}_2 > \\text{amide}$.' },
               ],
             },
             {
-              title: { zh: 'Ammonia', en: 'Ammonia' },
-              subtitle: { zh: '$\\text{NH}_3$ · 基准对比', en: '$\\text{NH}_3$ · Benchmark' },
+              title: { zh: 'Benzylamine & Ammonia', en: 'Benzylamine & Ammonia' },
+              subtitle: { zh: '$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2\\,(9.33) \\approx \\text{NH}_3\\,(9.25)$ · 基准梯队', en: '$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2\\,(9.33) \\approx \\text{NH}_3\\,(9.25)$ · Benchmark' },
               tone: 'cool',
               points: [
-                { zh: 'N 孤对电子局域存在，既无 $+I$ 也无共轭离域。', en: 'Localised N lone pair with neither $+I$ nor delocalisation.' },
-                { zh: '{{term:basicity|Basicity}} 刚好落在脂肪胺与 {{term:phenylamine}} 之间。', en: 'Intermediate between alkylamines and phenylamine.' },
+                { zh: '**Benzylamine（共轭酸 $\\text{p}K_a \\approx 9.33$）**：$-\\text{CH}_2-$ 隔断 N 孤对与苯环共轭，但 $sp^2$ 苯环微弱 $-I$ 抵消了部分推电子效应，故**仅略强于 $\\text{NH}_3$（$9.25$），明显弱于脂肪胺 $\\text{EtNH}_2 / \\text{Et}_2\\text{NH}$**。', en: '**Benzylamine (conjugate acid $\\text{p}K_a \\approx 9.33$)**: $-\\text{CH}_2-$ insulates the N lone pair from the ring, yet the ring’s weak $-I$ leaves it **only slightly stronger than $\\text{NH}_3$ ($9.25$)** and well below aliphatic $\\text{EtNH}_2 / \\text{Et}_2\\text{NH}$.' },
+                { zh: '**$\\text{NH}_3$（$9.25$）**：N 孤对电子局域存在，既无烷基 $+I$ 也无芳环离域，作为 {{term:basicity}} 基准。', en: '**$\\text{NH}_3$ ($9.25$)**: localised N lone pair with neither alkyl $+I$ nor ring delocalisation—serves as the {{term:basicity}} benchmark.' },
               ],
             },
             {
@@ -1634,8 +1797,8 @@ export const CH15_DATA: ChapterData = {
             [
               { zh: '$\\text{R}^1\\text{–X} + 1^\\circ/2^\\circ$ 胺 $\\to 2^\\circ/3^\\circ$ 胺', en: '$\\text{R}^1\\text{–X} + 1^\\circ/2^\\circ$ amine $\\to 2^\\circ/3^\\circ$ amine' },
               {
-                zh: '乙醇中加压加热：$\\text{C}_2\\text{H}_5\\text{NH}_2 + \\text{C}_2\\text{H}_5\\text{Br} \\to (\\text{C}_2\\text{H}_5)_2\\text{NH}$',
-                en: 'Ethanol, heat under pressure: $\\text{C}_2\\text{H}_5\\text{NH}_2 + \\text{C}_2\\text{H}_5\\text{Br} \\to (\\text{C}_2\\text{H}_5)_2\\text{NH}$',
+                zh: '乙醇中加压加热：$\\text{C}_2\\text{H}_5\\text{NH}_2 + \\text{C}_2\\text{H}_5\\text{Br} \\to (\\text{C}_2\\text{H}_5)_2\\text{NH} + \\text{HBr}$（过量伯胺中和 $\\text{HBr}$：$2\\text{C}_2\\text{H}_5\\text{NH}_2 + \\text{C}_2\\text{H}_5\\text{Br} \\to (\\text{C}_2\\text{H}_5)_2\\text{NH} + \\text{C}_2\\text{H}_5\\text{NH}_3^+\\text{Br}^-$）',
+                en: 'Ethanol, heat under pressure: $\\text{C}_2\\text{H}_5\\text{NH}_2 + \\text{C}_2\\text{H}_5\\text{Br} \\to (\\text{C}_2\\text{H}_5)_2\\text{NH} + \\text{HBr}$ (excess $1^\\circ$ amine neutralises $\\text{HBr}$: $2\\text{C}_2\\text{H}_5\\text{NH}_2 + \\text{C}_2\\text{H}_5\\text{Br} \\to (\\text{C}_2\\text{H}_5)_2\\text{NH} + \\text{C}_2\\text{H}_5\\text{NH}_3^+\\text{Br}^-$)',
               },
               {
                 zh: '**逆合成芳基卤限制**：制 $\\text{C}_6\\text{H}_5\\text{NHC}_2\\text{H}_5$ 须选 **$\\text{C}_2\\text{H}_5\\text{Cl} + \\text{C}_6\\text{H}_5\\text{NH}_2$**（因为 chlorobenzene 惰性不发生 {{term:nucleophilic-substitution}}）',
@@ -1680,11 +1843,11 @@ export const CH15_DATA: ChapterData = {
         {
           type: 'table',
           caption: {
-            zh: '表 15.4B · 还原剂 {{term:chemoselectivity}} 对照（LiAlH₄ vs NaBH₄ vs H₂/Ni）',
-            en: 'Table 15.4B · {{term:chemoselectivity|Chemoselectivity}} Matrix of Reducing Agents',
+            zh: '表 15.4B · 还原剂 {{term:chemoselectivity}} 对照（$\\text{LiAlH}_4$ vs $\\text{NaBH}_4$ vs $\\text{H}_2/\\text{Ni}$ vs $\\text{Sn/HCl}$）',
+            en: 'Table 15.4B · {{term:chemoselectivity|Chemoselectivity}} Matrix of Reducing Agents ($\\text{LiAlH}_4$, $\\text{NaBH}_4$, $\\text{H}_2/\\text{Ni}$ & $\\text{Sn/HCl}$)',
           },
           headers: [
-            { zh: '还原剂', en: 'Reducing Agent' },
+            { zh: '还原剂 / 底物', en: 'Reducing Agent / Target' },
             { zh: '可还原的官能团', en: 'Groups Reduced' },
             { zh: '保留不动的官能团与多官能团实例', en: 'Untouched Groups & Multifunctional Example' },
           ],
@@ -1692,17 +1855,22 @@ export const CH15_DATA: ChapterData = {
             [
               { zh: '$\\text{LiAlH}_4$ / dry ether（最强）', en: '$\\text{LiAlH}_4$ / dry ether (strongest)' },
               { zh: '醛、酮、**{{term:carboxylic-acid}}**、**酯**、**{{term:amide}}**、**腈**', en: 'Aldehydes, ketones, **$-\\text{COOH}$**, **esters**, **amides**, **nitriles**' },
-              { zh: '保留 $\\text{C}=\\text{C}$、苯环、醚（$-\\text{OCH}_3$）与 {{term:phenol}}；例：Asp $\\to \\text{HOCH}_2\\text{CH(NH}_2)\\text{CH}_2\\text{CH}_2\\text{OH}$，马尿酸 $\\text{PhCONHCH}_2\\text{COOH} \\to \\text{PhCH}_2\\text{NHCH}_2\\text{CH}_2\\text{OH}$，辣椒素仅还原 {{term:amide}} $\\text{C}=\\text{O}$ 保留 $\\text{C}=\\text{C}$/酚/醚', en: 'Leaves $\\text{C}=\\text{C}$, ring, $-\\text{OCH}_3$ & phenol intact; e.g. Asp $\\to$ diol, hippuric acid $\\to \\text{PhCH}_2\\text{NHCH}_2\\text{CH}_2\\text{OH}$, capsaicin reduces amide only' },
+              { zh: '保留 $\\text{C}=\\text{C}$、苯环、真正醚键（$\\text{R–O–R}^\\prime$，如 $\\text{Ar–OCH}_3$）与 {{term:phenol}}；例：Asp $\\to \\text{HOCH}_2\\text{CH(NH}_2)\\text{CH}_2\\text{CH}_2\\text{OH}$，马尿酸 $\\text{PhCONHCH}_2\\text{COOH} \\to \\text{PhCH}_2\\text{NHCH}_2\\text{CH}_2\\text{OH}$，辣椒素仅还原 {{term:amide}} $\\text{C}=\\text{O}$ 保留 $\\text{C}=\\text{C}$/酚/醚', en: 'Leaves $\\text{C}=\\text{C}$, ring, true ethers ($\\text{R–O–R}^\\prime$, e.g. $\\text{Ar–OCH}_3$) & phenol intact; e.g. Asp $\\to$ diol, hippuric acid $\\to \\text{PhCH}_2\\text{NHCH}_2\\text{CH}_2\\text{OH}$, capsaicin reduces amide only' },
             ],
             [
               { zh: '$\\text{NaBH}_4(\\text{aq / EtOH})$（温和）', en: '$\\text{NaBH}_4(\\text{aq / EtOH})$ (mild)' },
               { zh: '仅还原**醛**、**酮**', en: '**Aldehydes** & **ketones** only' },
-              { zh: '保留 $-\\text{COOH}$、酯、{{term:amide}}、腈与 $\\text{C}=\\text{C}$（如 $\\text{CH}_3\\text{COCOOH} \\to \\text{CH}_3\\text{CH(OH)COOH}$）', en: 'Leaves $-\\text{COOH}$, esters, amides, nitriles & $\\text{C}=\\text{C}$ untouched (e.g. $\\text{CH}_3\\text{COCOOH} \\to$ lactic acid)' },
+              { zh: '保留 $-\\text{COOH}$、酯、{{term:amide}}、腈、$-\\text{NO}_2$ 与 $\\text{C}=\\text{C}$（如 $\\text{CH}_3\\text{COCOOH} \\to \\text{CH}_3\\text{CH(OH)COOH}$）', en: 'Leaves $-\\text{COOH}$, esters, amides, nitriles, $-\\text{NO}_2$ & $\\text{C}=\\text{C}$ untouched (e.g. $\\text{CH}_3\\text{COCOOH} \\to$ lactic acid)' },
             ],
             [
               { zh: '$\\text{H}_2 / \\text{Ni}$ 催化剂（加热加压）', en: '$\\text{H}_2 / \\text{Ni}$ catalyst (heat & pressure)' },
-              { zh: '$\\text{C}=\\text{C}$、**腈**（$\\text{RCN} \\to \\text{RCH}_2\\text{NH}_2$）、醛/酮', en: '$\\text{C}=\\text{C}$, **nitriles** ($\\to 1^\\circ$ amine), aldehydes/ketones' },
+              { zh: '$\\text{C}=\\text{C}$、**腈**（$\\text{RCN} \\to \\text{RCH}_2\\text{NH}_2$）、**$-\\text{NO}_2$**、醛/酮', en: '$\\text{C}=\\text{C}$, **nitriles** ($\\to 1^\\circ$ amine), **$-\\text{NO}_2$**, aldehydes/ketones' },
               { zh: '保留**酯基**与 {{term:carboxylic-acid}}（如 $\\text{NC–CH}_2\\text{CH}_2\\text{COOC}_2\\text{H}_5$ 须选 $\\text{H}_2/\\text{Ni}$ 还原 $-\\text{CN}$ 并保住酯基，换 $\\text{LiAlH}_4$ 会把酯一起还原）', en: 'Leaves **esters** and $-\\text{COOH}$ intact (for $\\text{NC–CH}_2\\text{CH}_2\\text{COOC}_2\\text{H}_5$, choose $\\text{H}_2/\\text{Ni}$ because $\\text{LiAlH}_4$ would also reduce the ester)' },
+            ],
+            [
+              { zh: '**Nitro（$-\\text{NO}_2 \\to -\\text{NH}_2$）**专项对比', en: '**Nitro ($-\\text{NO}_2 \\to -\\text{NH}_2$)** selectivity' },
+              { zh: '✔ **$\\text{Sn / conc. HCl}$**（回流，后加 $\\text{NaOH}$）为 **CIE 标准试剂**；✔ **$\\text{H}_2 / \\text{Ni}$**（加热）亦可还原 $-\\text{NO}_2$（同时还原 $\\text{C}=\\text{C}$ 与 $-\\text{CN}$）', en: '✔ **$\\text{Sn / conc. HCl}$** (reflux, then $\\text{NaOH}$) is the **CIE standard**; ✔ **$\\text{H}_2 / \\text{Ni}$** (heat) also reduces $-\\text{NO}_2$ (alongside $\\text{C}=\\text{C}$ and $-\\text{CN}$)' },
+              { zh: '✗ **$\\text{NaBH}_4$**：无反应；⚠ **$\\text{LiAlH}_4$**：非硝基苯的 CIE 标准试剂（会生成偶氮副产物而非纯净 {{term:phenylamine}} $\\text{PhNH}_2$）', en: '✗ **$\\text{NaBH}_4$**: no reaction; ⚠ **$\\text{LiAlH}_4$**: not CIE standard for nitrobenzene (forms azo side-products rather than clean {{term:phenylamine}}, $\\text{PhNH}_2$)' },
             ],
           ],
         },
@@ -1740,8 +1908,8 @@ export const CH15_DATA: ChapterData = {
               en: '**Cold {{term:azo-coupling}} ($<10\\,^\\circ\\text{C}$)**: couples at C-4 of alkaline {{term:phenol}} or **1-naphthol** ($-\\text{OH}$ selectively activates **ring 1 at C-2/C-4** rather than ring 2) to form brightly coloured {{term:azo-dye|azo dyes}}.',
             },
             {
-              zh: '**Paracetamol 与 Aspirin 经典药物路线**：{{term:phenol|Phenol}} $\\xrightarrow{\\text{dil. HNO}_3}$ 4-nitrophenol $\\xrightarrow{\\text{Sn/conc. HCl}}$ 4-aminophenol $\\xrightarrow{\\text{CH}_3\\text{COCl}}$ paracetamol（选择性 $N$-酰基化）；salicylic acid + $\\text{CH}_3\\text{COCl}$ 得 aspirin。',
-              en: '**Classic drug syntheses**: {{term:phenol}} $\\xrightarrow{\\text{dil. HNO}_3}$ 4-nitrophenol $\\xrightarrow{\\text{Sn/conc. HCl}}$ 4-aminophenol $\\xrightarrow{\\text{CH}_3\\text{COCl}}$ paracetamol (selective $N$-acylation); salicylic acid + $\\text{CH}_3\\text{COCl}$ yields aspirin.',
+              zh: '**Paracetamol 与 Aspirin 经典药物路线**：{{term:phenol|Phenol}} $\\xrightarrow{\\text{dil. HNO}_3}$ 2-/4-nitrophenol 混合物，经水蒸气蒸馏（steam distillation）分离取出 **4-nitrophenol** $\\xrightarrow{\\text{Sn/conc. HCl, then NaOH}}$ 4-aminophenol $\\xrightarrow{\\text{CH}_3\\text{COCl}}$ paracetamol（选择性 $N$-酰基化）；salicylic acid + $\\text{CH}_3\\text{COCl}$ 得 aspirin。',
+              en: '**Classic drug syntheses**: {{term:phenol}} $\\xrightarrow{\\text{dil. HNO}_3}$ 2-/4-nitrophenol mixture, separate **4-nitrophenol** by steam distillation $\\xrightarrow{\\text{Sn/conc. HCl, then NaOH}}$ 4-aminophenol $\\xrightarrow{\\text{CH}_3\\text{COCl}}$ paracetamol (selective $N$-acylation); salicylic acid + $\\text{CH}_3\\text{COCl}$ yields aspirin.',
             },
           ],
           takeaway: {
@@ -1830,6 +1998,36 @@ export const CH15_DATA: ChapterData = {
           ],
         },
         {
+          type: 'callout',
+          variant: 'mechanism',
+          title: {
+            zh: '{{term:amide|Amide}} 酸碱 {{term:hydrolysis|Hydrolysis}} 分步机理（呼应 15.2 加成–消除）',
+            en: 'Step-by-Step Amide Hydrolysis Mechanism (Echoing 15.2 Addition–Elimination)',
+          },
+          body: {
+            zh: '{{term:amide|Amide}} 因 N 孤对离域使 $\\text{C–N}$ 键稳定而需强酸或强碱回流，但骨架机理与 15.2 {{term:acyl-chloride}} 的 {{term:nucleophilic-addition-elimination}} 一脉相承：',
+            en: 'Because N lone-pair delocalisation strengthens the $\\text{C–N}$ bond, {{term:amide|amides}} require reflux in strong acid or alkali, proceeding via a tetrahedral {{term:nucleophilic-addition-elimination}} pathway parallel to Section 15.2 {{term:acyl-chloride|acyl chlorides}}:',
+          },
+          points: [
+            {
+              zh: '**① 亲核进攻羰基碳**：酸性中先质子化羰基氧以增强 $\\text{C}^{\\delta+}$，再由弱 {{term:nucleophile}} $\\text{H}_2\\text{O}$ 进攻；碱性中直接由强 {{term:nucleophile}} $\\text{OH}^-$ 进攻 $\\text{C}^{\\delta+}=\\text{O}^{\\delta-}$，$\\text{C}=\\text{O}$ $\\pi$ 键断向氧。',
+              en: '**1. Nucleophilic attack on carbonyl C**: in acid, protonation of carbonyl O activates $\\text{C}^{\\delta+}$ for attack by $\\text{H}_2\\text{O}$; in alkali, strong {{term:nucleophile}} $\\text{OH}^-$ attacks $\\text{C}^{\\delta+}=\\text{O}^{\\delta-}$ directly as the $\\pi$ bond breaks onto O.',
+            },
+            {
+              zh: '**② 四面体中间体（Tetrahedral intermediate）**：中心碳由平面 $sp^2$ 转为四面体 $sp^3$，同时连有氧羟基/氧负离子与含氮基团（$-\\text{NH}_2$ 或 $-\\text{NHR}^\\prime$）。',
+              en: '**2. Tetrahedral intermediate**: the carbonyl carbon converts from planar $sp^2$ to tetrahedral $sp^3$, bonded to the hydroxyl/oxyanion group and the amino group ($-\\text{NH}_2$ or $-\\text{NHR}^\\prime$).',
+            },
+            {
+              zh: '**③ 重建 $\\text{C}=\\text{O}$ 并断裂 $\\text{C–N}$ 键**：氧孤对回落重建 $\\text{C}=\\text{O}$ 双键，同时 $\\text{C–N}$ 键断裂脱出含氮基团（酸性条件下先质子化为 $-\\text{NH}_3^+ / -\\text{NH}_2^+\\text{R}^\\prime$ 使离去更容易）。',
+              en: '**3. Collapse of $\\text{C}=\\text{O}$ & $\\text{C–N}$ cleavage**: an oxygen lone pair reforms $\\text{C}=\\text{O}$, expelling the nitrogen group (protonated to $-\\text{NH}_3^+$ / $-\\text{NH}_2^+\\text{R}^\\prime$ in acid to make a better leaving group).',
+            },
+            {
+              zh: '**④ 不可逆质子转移锁定终产物**：酸回流得中性 {{term:carboxylic-acid}} + 质子化铵盐（$\\text{NH}_4^+$ 或 $\\text{R}^\\prime\\text{NH}_3^+$）；碱回流得去质子化羧酸根 $\\text{RCOO}^-$ + 游离 $\\text{NH}_3$（或 $\\text{R}^\\prime\\text{NH}_2$），拉动反应不可逆趋向完全。',
+              en: '**4. Irreversible proton transfer**: acid reflux locks products as neutral {{term:carboxylic-acid}} + $\\text{NH}_4^+$ (or $\\text{R}^\\prime\\text{NH}_3^+$); alkaline reflux locks products as $\\text{RCOO}^-$ + free $\\text{NH}_3$ (or $\\text{R}^\\prime\\text{NH}_2$), driving {{term:hydrolysis}} to completion.',
+            },
+          ],
+        },
+        {
           type: 'lab',
           labId: 'diazonium-azo',
           caption: {
@@ -1873,10 +2071,10 @@ export const CH15_DATA: ChapterData = {
             {
               label: { zh: 'Step 4 & 5：一份热解制 {{term:phenol}}，再与另一份低温 {{term:azo-coupling}}', en: 'Steps 4 & 5: Hydrolyse one portion to phenol, then couple' },
               explanation: {
-                zh: '把第一份 {{term:diazonium-salt}} 水溶液**加热**经 {{term:hydrolysis}} 制得 {{term:phenol}}，溶于冷 $\\text{NaOH(aq)}$ 形成 {{term:phenoxide-ion}}（$\\text{C}_6\\text{H}_5\\text{O}^-$）；再在 **$<10\\,^\\circ\\text{C}$** 下缓慢滴入第二份溶液发生对位 {{term:azo-coupling}}，得到橙黄色 {{term:azo-dye}} $\\text{C}_6\\text{H}_5-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_4\\text{OH}$。',
-                en: 'Warm portion 1 with water to form phenol and dissolve it in cold $\\text{NaOH(aq)}$ to generate $\\text{C}_6\\text{H}_5\\text{O}^-$. Add portion 2 of $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$ below $10\\,^\\circ\\text{C}$ to couple at the 4-position and form $\\text{C}_6\\text{H}_5-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_4\\text{OH}$.',
+                zh: '把第一份 {{term:diazonium-salt}} 水溶液**加热**经 {{term:hydrolysis}} 制得 {{term:phenol}}，溶于冷 $\\text{NaOH(aq)}$ 形成 {{term:phenoxide-ion}}（$\\text{C}_6\\text{H}_5\\text{O}^-$）；再在 **$<10\\,^\\circ\\text{C}$** 下缓慢滴入第二份溶液发生对位 {{term:azo-coupling}}。注意在碱性 $\\text{NaOH(aq)}$ 中偶联染料以酚氧负离子 **${}^{-}\\text{O}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5$** 存在（同时生成 $\\text{H}_2\\text{O}$），随后酸化即得到中性酚形态的橙黄色 {{term:azo-dye}} **$\\text{HO}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5$**。',
+                en: 'Warm portion 1 with water to form phenol and dissolve it in cold $\\text{NaOH(aq)}$ to generate $\\text{C}_6\\text{H}_5\\text{O}^-$. Add portion 2 of $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$ below $10\\,^\\circ\\text{C}$ to couple at C-4. In alkaline $\\text{NaOH(aq)}$ the coupled dye exists as the phenoxide ion **${}^{-}\\text{O}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5$** (plus $\\text{H}_2\\text{O}$), and acidification yields the neutral phenolic {{term:azo-dye}} **$\\text{HO}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5$**.',
               },
-              mathTex: '\\text{C}_6\\text{H}_5\\text{N}_2^+ + \\text{C}_6\\text{H}_5\\text{O}^- \\xrightarrow{\\text{NaOH(aq)},\\;<10\\,^\\circ\\text{C}} \\text{C}_6\\text{H}_5-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_4\\text{OH}',
+              mathTex: '\\text{C}_6\\text{H}_5\\text{N}_2^+ + \\text{C}_6\\text{H}_5\\text{O}^- + \\text{OH}^- \\xrightarrow{<10\\,^\\circ\\text{C}} {}^{-}\\text{O}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5 + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}^+} \\text{HO}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_6\\text{H}_5',
             },
           ],
           finalAnswer: {
@@ -1973,9 +2171,63 @@ export const CH15_DATA: ChapterData = {
           ],
           equationTex: '\\text{H}_3\\text{N}^+\\text{CH(R)COOH} \\xrightleftharpoons[+\\text{H}^+]{+\\text{OH}^-}\\; \\text{H}_3\\text{N}^+\\text{CH(R)COO}^- \\;\\xrightleftharpoons[+\\text{H}^+]{+\\text{OH}^-} \\text{H}_2\\text{NCH(R)COO}^-',
           examNote: {
-            zh: '书写 {{term:amino-acid}} 水溶液缓冲方程时，一律从 **{{term:zwitterion}}** 出发：加酸质子化 $-\\text{COO}^-$，加碱令 $-\\text{NH}_3^+$ 发生 {{term:deprotonation}}。',
-            en: 'Always write amino acid buffer equations starting from the zwitterion: added $\\text{H}^+$ protonates $-\\text{COO}^-$ and added $\\text{OH}^-$ deprotonates $-\\text{NH}_3^+$.',
+            zh: '① 书写 {{term:amino-acid}} 水溶液缓冲方程时，一律从 **{{term:zwitterion}}** 出发：加酸质子化 $-\\text{COO}^-$，加碱令 $-\\text{NH}_3^+$ 发生 {{term:deprotonation}}。② **手性衔接（见 15.5）**：除 **glycine**（侧链 $\\text{R} = \\text{H}$，连有两个相同 $-\\text{H}$）外，其余所有天然蛋白质 $\\alpha$-{{term:amino-acid}} 的 $\\alpha$-碳均为 {{term:chiral-centre}} 并具 {{term:optical-activity}}。',
+            en: '(1) Always write amino acid buffer equations starting from the zwitterion: added $\\text{H}^+$ protonates $-\\text{COO}^-$ and added $\\text{OH}^-$ deprotonates $-\\text{NH}_3^+$. (2) **Chirality link (see Section 15.5)**: **every proteinogenic $\\alpha$-amino acid except glycine** ($\\text{R} = \\text{H}$) has a chiral $\\alpha$-carbon ({{term:chiral-centre}}) and exhibits {{term:optical-activity}}.',
           },
+        },
+        {
+          type: 'compare',
+          heading: {
+            zh: '$\\alpha$-{{term:amino-acid|Amino Acid}} 侧链分类、$\\text{p}I$ 区间与手性衔接',
+            en: 'Side-Chain Classification of α-Amino Acids, pI Ranges & Chirality Link',
+          },
+          columns: [
+            {
+              title: { zh: '中性侧链（Neutral R）', en: 'Neutral Side Chains' },
+              subtitle: { zh: 'Gly, Ala, Val, Ser, Asn · $\\text{p}I \\approx 5.4\\text{--}6.0$', en: 'Gly, Ala, Val, Ser, Asn · $\\text{p}I \\approx 5.4\\text{--}6.0$' },
+              tone: 'cool',
+              points: [
+                {
+                  zh: '侧链不含可电离酸碱基（如 $-\\text{H}$、$-\\text{CH}_3$、$-\\text{CH(CH}_3)_2$、醇 $-\\text{CH}_2\\text{OH}$、中性 {{term:amide}} $-\\text{CH}_2\\text{CONH}_2$）。',
+                  en: 'Side chains carry no ionisable acid/base groups ($-\\text{H}$, $-\\text{CH}_3$, $-\\text{CH(CH}_3)_2$, $-\\text{CH}_2\\text{OH}$, neutral {{term:amide}} $-\\text{CH}_2\\text{CONH}_2$).',
+                },
+                {
+                  zh: '$\\text{p}I = \\tfrac{1}{2}(\\text{p}K_{a1} + \\text{p}K_{a2})$，在 pH 6–7 附近主要呈电中性 {{term:zwitterion}}；除 **Gly** 外其余 $\\alpha$-碳均为 {{term:chiral-centre}}（见 15.5）。',
+                  en: '$\\text{p}I = \\tfrac{1}{2}(\\text{p}K_{a1} + \\text{p}K_{a2})$, existing mainly as a neutral {{term:zwitterion}} near pH 6–7; every proteinogenic $\\alpha$-amino acid except **Gly** has a chiral $\\alpha$-carbon (Section 15.5).',
+                },
+              ],
+            },
+            {
+              title: { zh: '酸性侧链（Acidic R）', en: 'Acidic Side Chains' },
+              subtitle: { zh: 'Asp, Glu · $\\text{p}I \\approx 2.8\\text{--}3.2$', en: 'Asp, Glu · $\\text{p}I \\approx 2.8\\text{--}3.2$' },
+              tone: 'accent',
+              points: [
+                {
+                  zh: '侧链另含一个 $-\\text{COOH}$（Asp 为 $-\\text{CH}_2\\text{COOH}$，Glu 为 $-\\text{CH}_2\\text{CH}_2\\text{COOH}$）。',
+                  en: 'Side chain carries an extra $-\\text{COOH}$ ($-\\text{CH}_2\\text{COOH}$ in Asp; $-\\text{CH}_2\\text{CH}_2\\text{COOH}$ in Glu).',
+                },
+                {
+                  zh: '$\\text{p}I = \\tfrac{1}{2}(\\text{p}K_{a1} + \\text{p}K_{a2})$（两个羧基 $\\text{p}K_a$ 均值：**Asp 2.77、Glu 3.2**），在 pH 6–7 带 $-1$ 移向阳极（$+$）。',
+                  en: '$\\text{p}I = \\tfrac{1}{2}(\\text{p}K_{a1} + \\text{p}K_{a2})$ (average of the two carboxyl $\\text{p}K_a$ values: **Asp 2.77, Glu 3.2**), migrating as $-1$ to the $+$ anode at pH 6–7.',
+                },
+              ],
+            },
+            {
+              title: { zh: '碱性侧链（Basic R）', en: 'Basic Side Chains' },
+              subtitle: { zh: 'Lys, Arg, His · $\\text{p}I \\approx 7.6\\text{--}10.8$', en: 'Lys, Arg, His · $\\text{p}I \\approx 7.6\\text{--}10.8$' },
+              tone: 'ok',
+              points: [
+                {
+                  zh: '侧链含可质子化的碱性含氮基团（如 Lys 的 $-(\\text{CH}_2)_4\\text{NH}_2$，以及 Arg、His 的含氮侧链）。',
+                  en: 'Side chain carries a basic nitrogen group that accepts $\\text{H}^+$ (e.g. $-(\\text{CH}_2)_4\\text{NH}_2$ in Lys, plus Arg and His).',
+                },
+                {
+                  zh: '$\\text{p}I = \\tfrac{1}{2}(\\text{p}K_{a2} + \\text{p}K_{a3})$（两个含氮基 $\\text{p}K_a$ 均值：**Lys 9.7**），在 pH 6–7 带 $+1$ 移向阴极（$-$）。',
+                  en: '$\\text{p}I = \\tfrac{1}{2}(\\text{p}K_{a2} + \\text{p}K_{a3})$ (average of the two basic-group $\\text{p}K_a$ values: **Lys 9.7**), migrating as $+1$ to the $-$ cathode at pH 6–7.',
+                },
+              ],
+            },
+          ],
         },
         {
           type: 'formula-band',
@@ -2024,12 +2276,12 @@ export const CH15_DATA: ChapterData = {
               en: '**Displayed bond & complete {{term:hydrolysis}}**: when asked to display the {{term:peptide-bond}}, show every bond of $-\\text{C}(=\\text{O})-\\text{N}(\\text{H})-$. Acid {{term:hydrolysis}} ($6\\text{ mol dm}^{-3}\\;\\text{HCl}$, $24\\text{ h}$ reflux) yields $-\\text{NH}_3^+ / -\\text{COOH}$; alkaline hydrolysis yields $-\\text{NH}_2 / -\\text{COO}^-$.',
             },
             {
-              zh: '**酸性 {{term:amino-acid}}（Glu / Asp）前两步 {{term:deprotonation}}**：参考中性 Gly（$\\text{p}K_{a1}=2.3,\\;\\text{p}K_{a2}=9.6,\\;\\text{p}I=6.0$），Glu/Asp 受邻近 $-\\text{NH}_3^+$ 强 $-I$ {{term:inductive-effect}} 影响，**先脱 $\\alpha\\text{-COOH}$**（$\\text{p}K_a\\approx 2.2 \\to$ 达 {{term:isoelectric-point}} 呈 $0$），**再脱侧链 $-\\text{COOH}$**（$\\text{p}K_a\\approx 3.7\\text{–}4.3$）。',
-              en: '**Acidic {{term:amino-acid|amino acids}} (Glu / Asp) — first two {{term:deprotonation}} steps**: Compare neutral Gly ($\\text{p}K_{a1}=2.3, \\text{p}K_{a2}=9.6, \\text{p}I=6.0$). Because adjacent $-\\text{NH}_3^+$ exerts a strong $-I$ effect, Glu/Asp deprotonate **$\\alpha\\text{-COOH}$ first** ($\\text{p}K_a\\approx 2.2 \\to 0$ at $\\text{p}I$), then **side-chain $-\\text{COOH}$** ($\\text{p}K_a\\approx 3.7\\text{–}4.3$).',
+              zh: '**酸性 {{term:amino-acid}}（Glu / Asp）前两步 {{term:deprotonation}} 与 $\\text{p}I$ 公式**：受邻近 $-\\text{NH}_3^+$ 强 $-I$ {{term:inductive-effect}} 影响，Glu/Asp **先脱 $\\alpha\\text{-COOH}$**（$\\text{p}K_{a1} \\approx 2.2$），**再脱侧链 $-\\text{COOH}$**（$\\text{p}K_{a2} \\approx 3.7\\text{–}4.3$）。在 $\\text{pH} = \\text{p}K_{a1} \\approx 2.2$ 时仅有半数 $\\alpha\\text{-COOH}$ 去质子化（净电荷约 $+0.5$，并非 $0$）；电中性 {{term:zwitterion}} 主导于 $\\text{p}K_{a1}$ 与 $\\text{p}K_{a2}$ 之间，满足 **$\\text{p}I = (\\text{p}K_{a1} + \\text{p}K_{a2})/2$**（因此 **Glu $\\text{p}I \\approx 3.2$**、**Asp $\\text{p}I \\approx 2.77$**；中性 Gly 同样按 $(2.3+9.6)/2 \\approx 6.0$；碱性氨基酸如 Lys 则取两个含氮基均值 **$\\text{p}I = (\\text{p}K_{a2} + \\text{p}K_{a3})/2 \\approx 9.7$**）。',
+              en: '**Acidic {{term:amino-acid|amino acids}} (Glu / Asp) — stepwise {{term:deprotonation}} & $\\text{p}I$ formula**: Because adjacent $-\\text{NH}_3^+$ exerts a strong $-I$ {{term:inductive-effect}}, Glu/Asp deprotonate **$\\alpha\\text{-COOH}$ first** ($\\text{p}K_{a1} \\approx 2.2$), then **side-chain $-\\text{COOH}$** ($\\text{p}K_{a2} \\approx 3.7\\text{–}4.3$). At $\\text{pH} = \\text{p}K_{a1} \\approx 2.2$, only half of $\\alpha\\text{-COOH}$ is deprotonated (net charge $\\approx +0.5$, not $0$); the neutral {{term:zwitterion}} dominates between $\\text{p}K_{a1}$ and $\\text{p}K_{a2}$ with **$\\text{p}I = (\\text{p}K_{a1} + \\text{p}K_{a2})/2$** (**Glu $\\text{p}I \\approx 3.2$**, **Asp $\\text{p}I \\approx 2.77$**; neutral Gly gives $(2.3+9.6)/2 \\approx 6.0$; basic amino acids like Lys use **$\\text{p}I = (\\text{p}K_{a2} + \\text{p}K_{a3})/2 \\approx 9.7$**).',
             },
             {
-              zh: '**Glu / Asp 在 pH 6–14 与碱性 Lys 的四态阶梯**：Glu/Asp 在 pH 6–9 唯一主导态为 **$-\\text{OOC–(CH}_2)_n\\text{–CH(NH}_3^+)\\text{–COO}^-$（$-1$ 价）**，pH 14 才脱 $\\alpha\\text{-NH}_3^+$（$\\text{p}K_a\\approx 9.6$）得 $-2$ 价；碱性 Lys 随 pH 升高依次走 $+2$（pH 2）$\\to +1$（pH 6，仅 $\\alpha\\text{-COOH}$ 脱质子）$\\to 0$（{{term:isoelectric-point}} $9.7$）$\\to -1$（pH 14）。',
-              en: '**Glu / Asp at pH 6–14 & basic Lys 4-state ladder**: At pH 6–9 Glu/Asp exist strictly as **$-\\text{OOC–(CH}_2)_n\\text{–CH(NH}_3^+)\\text{–COO}^-$ ($-1$)** before losing $\\alpha\\text{-NH}_3^+$ ($\\text{p}K_a\\approx 9.6$) to reach $-2$ at pH 14; basic Lys steps through $+2$ (pH 2) $\\to +1$ (pH 6, $\\alpha\\text{-COO}^-$) $\\to 0$ ($\\text{p}I\\,9.7$) $\\to -1$ (pH 14).',
+              zh: '**Glu / Asp 在 pH 6–14 与碱性 Lys 的四态阶梯**：Glu/Asp 在 pH 6–9 主导态为 **${}^{-}\\text{OOC}-(\\text{CH}_2)_n-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-$（$-1$ 价）**；$\\alpha\\text{-NH}_3^+$（$\\text{p}K_a \\approx 9.6$）在 $\\text{pH} > 9.7$ 以上强烈发生 {{term:deprotonation}}，因此 **pH 11 时 Glu 已主要呈 $-2$ 价（约 $96\\%$）**，至 **pH 14 完全为 $-2$ 价**（与表 15.5 一致）。碱性 Lys 随 pH 升高依次经历 $+2$（pH 1–2）$\\to +1$（pH 6–7，仅 $\\alpha\\text{-COOH}$ 脱质子）$\\to 0$（{{term:isoelectric-point}} $9.7$）$\\to -1$（pH 11–14）。',
+              en: '**Glu / Asp across pH 6–14 & basic Lys 4-state ladder**: At pH 6–9 Glu/Asp exist predominantly as **${}^{-}\\text{OOC}-(\\text{CH}_2)_n-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-$ ($-1$)**; because $\\alpha\\text{-NH}_3^+$ ($\\text{p}K_a \\approx 9.6$) deprotonates strongly above pH $9.7$, by **pH 11 Glu is already predominantly $-2$ ($\\approx 96\\%$)** and by **pH 14 completely $-2$** (matching Table 15.5). Basic Lys steps through $+2$ (pH 1–2) $\\to +1$ (pH 6–7, $\\alpha\\text{-COO}^-$) $\\to 0$ ($\\text{p}I\\,9.7$) $\\to -1$ (pH 11–14).',
             },
           ],
           takeaway: {
@@ -2063,6 +2315,12 @@ export const CH15_DATA: ChapterData = {
               { zh: '$-1$（移向 $+$ 阳极，慢于 Glu）', en: '$-1$ (to $+$ anode, slower than Glu)' },
             ],
             [
+              { zh: 'Aspartic acid（133 / 2.77）', en: 'Aspartic acid ($M_r\\,133$, $\\text{p}I\\,2.77$)' },
+              { zh: 'pH 1–2：$+1$（双 $-\\text{COOH}$）；**pH 2.77：$0$**', en: 'pH 1–2: $+1$ (two $-\\text{COOH}$); **pH 2.77: $0$**' },
+              { zh: 'pH 6–9：$-1$（双 $-\\text{COO}^- + \\alpha\\text{-NH}_3^+$，移向 $+$ 阳极，比 Glu 轻而略快）', en: 'pH 6–9: $-1$ (two $-\\text{COO}^- + \\alpha\\text{-NH}_3^+$, to $+$ anode, slightly faster than Glu)' },
+              { zh: 'pH 11–14：**$-2$**（$\\alpha\\text{-NH}_2$ 去质子化，移向 $+$ 阳极，比 Glu 更轻更快）', en: 'pH 11–14: **$-2$** (fully deprotonated, to $+$ anode, faster than Glu)' },
+            ],
+            [
               { zh: 'Glutamic acid（147 / 3.2）', en: 'Glutamic acid ($M_r\\,147$, $\\text{p}I\\,3.2$)' },
               { zh: 'pH 1–2：$+1$（双 $-\\text{COOH}$）；**pH 3.2：$0$**', en: 'pH 1–2: $+1$ (two $-\\text{COOH}$); **pH 3.2: $0$**' },
               { zh: 'pH 6–9：$-1$（双 $-\\text{COO}^- + \\alpha\\text{-NH}_3^+$，移向 $+$）', en: 'pH 6–9: $-1$ (two $-\\text{COO}^- + \\alpha\\text{-NH}_3^+$, to $+$)' },
@@ -2089,11 +2347,45 @@ export const CH15_DATA: ChapterData = {
           ],
         },
         {
+          type: 'table',
+          caption: {
+            zh: '速查表 · Glutamic Acid 四种电离形态随 pH 演变（$\\text{p}K_{a1}\\approx 2.2,\\;\\text{p}K_{a2}\\approx 4.3,\\;\\text{p}K_{a3}\\approx 9.6$）',
+            en: 'Reference · Four Ionisation States of Glutamic Acid Across pH ($\\text{p}K_{a1}\\approx 2.2,\\;\\text{p}K_{a2}\\approx 4.3,\\;\\text{p}K_{a3}\\approx 9.6$)',
+          },
+          headers: [
+            { zh: '缓冲液 pH', en: 'Buffer pH' },
+            { zh: '主导结构简式', en: 'Dominant Ionic Structure' },
+            { zh: '净电荷与 {{term:electrophoresis}} 去向', en: 'Net Charge & Electrophoresis' },
+          ],
+          rows: [
+            [
+              { zh: '**pH 1**（强酸）', en: '**pH 1** (strongly acidic)' },
+              { zh: '$\\text{HOOC}-(\\text{CH}_2)_2-\\text{CH}(\\text{NH}_3^+)-\\text{COOH}$', en: '$\\text{HOOC}-(\\text{CH}_2)_2-\\text{CH}(\\text{NH}_3^+)-\\text{COOH}$' },
+              { zh: '**$+1$**（移向 $-$ 阴极；三个可电离基全质子化）', en: '**$+1$** (to $-$ cathode; all three ionisable groups protonated)' },
+            ],
+            [
+              { zh: '**pH 3.2**（$\\text{p}I$）', en: '**pH 3.2** ($\\text{p}I$)' },
+              { zh: '$\\text{HOOC}-(\\text{CH}_2)_2-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-$', en: '$\\text{HOOC}-(\\text{CH}_2)_2-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-$' },
+              { zh: '**$0$**（{{term:zwitterion}}，停在原点；仅 $\\alpha\\text{-COOH}$ 去质子化）', en: '**$0$** ({{term:zwitterion}}, stays at origin; only $\\alpha\\text{-COOH}$ deprotonated)' },
+            ],
+            [
+              { zh: '**pH 9**（弱碱）', en: '**pH 9** (weakly alkaline)' },
+              { zh: '${}^{-}\\text{OOC}-(\\text{CH}_2)_2-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-$', en: '${}^{-}\\text{OOC}-(\\text{CH}_2)_2-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-$' },
+              { zh: '**$-1$**（移向 $+$ 阳极；双羧基均脱质子，$\\alpha\\text{-NH}_3^+$ 保留）', en: '**$-1$** (to $+$ anode; both carboxyls deprotonated, $\\alpha\\text{-NH}_3^+$ intact)' },
+            ],
+            [
+              { zh: '**pH 11–14**（强碱）', en: '**pH 11–14** (strongly alkaline)' },
+              { zh: '${}^{-}\\text{OOC}-(\\text{CH}_2)_2-\\text{CH}(\\text{NH}_2)-\\text{COO}^-$', en: '${}^{-}\\text{OOC}-(\\text{CH}_2)_2-\\text{CH}(\\text{NH}_2)-\\text{COO}^-$' },
+              { zh: '**$-2$**（移向 $+$ 阳极；pH 11 约 $96\\%$ 为 $-2$，pH 14 完全 $-2$）', en: '**$-2$** (to $+$ anode; $\\approx 96\\%$ $-2$ by pH 11, completely $-2$ at pH 14)' },
+            ],
+          ],
+        },
+        {
           type: 'lab',
           labId: 'amino-electrophoresis',
           caption: {
-            zh: '拖动缓冲液 pH（或点击 pH 2.0 / 6.0 / 11.0 真题预设），实时观察五种 {{term:amino-acid}} / 二肽的带电结构，并启动 {{term:electrophoresis}} 迁移模拟。',
-            en: 'Sweep buffer pH (or choose CIE presets pH 2.0, 6.0, 11.0) to inspect dominant ionic structures and run the live electrophoresis gel migration.',
+            zh: '拖动缓冲液 pH（或点击 pH 2.0 / 6.0 / 11.0 真题预设），实时观察八种（7 种常见 {{term:amino-acid|amino acids}} 与二肽 Ala–Glu）的带电结构，并启动 {{term:electrophoresis}} 迁移模拟。',
+            en: 'Sweep buffer pH (or choose CIE presets pH 2.0, 6.0, 11.0) to inspect dominant ionic structures of eight species (7 amino acids + dipeptide Ala–Glu) and run the live electrophoresis gel migration.',
           },
         },
         {
@@ -2126,6 +2418,48 @@ export const CH15_DATA: ChapterData = {
           finalAnswer: {
             zh: '从阴极（$-$）到阳极（$+$）：**Lysine**（移向 $-$） $\\rightarrow$ **Alanine**（停在中央原点） $\\rightarrow$ **Ala–Glu**（较近 $+$） $\\rightarrow$ **Glutamic acid**（最接近 $+$）。',
             en: 'Cathode ($-$) to Anode ($+$): **Lys** $\\rightarrow$ **Ala** (origin) $\\rightarrow$ **Ala–Glu** $\\rightarrow$ **Glu** (furthest toward $+$).',
+          },
+        },
+        {
+          type: 'worked-example',
+          id: 'we-15-4b',
+          title: {
+            zh: '经典三色分离：pH 7.0 缓冲液中 Lysine、Aspartic Acid 与 Valine 的 {{term:electrophoresis|Electrophoresis}}',
+            en: 'Classic pH 7.0 Electrophoresis: Lysine, Aspartic Acid & Valine',
+          },
+          prompt: {
+            zh: '将碱性 Lysine（$\\text{p}I=9.7$）、酸性 Aspartic acid（$\\text{p}I=2.77$）与中性 Valine（$\\text{p}I=6.0$）混合液点在浸有 **pH 7.0** 缓冲液的凝胶中央原点并通直流电。预测三者的主导离子形态及各自迁移方向。',
+            en: 'A mixture of basic lysine ($\\text{p}I=9.7$), acidic aspartic acid ($\\text{p}I=2.77$), and neutral valine ($\\text{p}I=6.0$) is spotted at the centre of a gel buffered at **pH 7.0**. Predict each dominant ionic form and migration direction.',
+          },
+          steps: [
+            {
+              label: { zh: '① Lysine（$\\text{p}I = 9.7 > \\text{pH } 7.0$）', en: '1. Lysine ($\\text{p}I = 9.7 > \\text{pH } 7.0$)' },
+              explanation: {
+                zh: '缓冲液相对 Lys 偏酸：$\\alpha\\text{-COOH}$ 去质子化为 $-\\text{COO}^-$，但 $\\alpha\\text{-NH}_3^+$ 与侧链 $-(\\text{CH}_2)_4\\text{NH}_3^+$ 均保持质子化，净电荷为 **$+1$**，因此**移向负极（$-$ cathode）**。',
+                en: 'Since $\\text{pH} < \\text{p}I$, $\\alpha\\text{-COOH}$ is deprotonated ($-\\text{COO}^-$) while both $\\alpha\\text{-NH}_3^+$ and side-chain $-(\\text{CH}_2)_4\\text{NH}_3^+$ stay protonated, giving net charge **$+1$**—Lys migrates towards the **negative ($-$) cathode**.',
+              },
+              mathTex: '\\text{H}_3\\text{N}^+-(\\text{CH}_2)_4-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-\\quad (q = +1 \\;\\rightarrow\\; -\\text{ cathode})',
+            },
+            {
+              label: { zh: '② Aspartic acid（$\\text{p}I = 2.77 < \\text{pH } 7.0$）', en: '2. Aspartic acid ($\\text{p}I = 2.77 < \\text{pH } 7.0$)' },
+              explanation: {
+                zh: '缓冲液高于 Asp 的两个羧基 $\\text{p}K_a$（$\\approx 2.1, 3.9$）而低于 $\\alpha\\text{-NH}_3^+$（$\\approx 9.8$），故双羧基均为 $-\\text{COO}^-$、氨基仍为 $-\\text{NH}_3^+$，净电荷为 **$-1$**，因此**移向正极（$+$ anode）**。',
+                en: 'pH 7.0 lies above both carboxyl $\\text{p}K_a$ values ($\\approx 2.1, 3.9$) and below $\\alpha\\text{-NH}_3^+$ ($\\approx 9.8$), leaving two $-\\text{COO}^-$ groups and one $-\\text{NH}_3^+$ (net charge **$-1$**)—Asp migrates towards the **positive ($+$) anode**.',
+              },
+              mathTex: '{}^{-}\\text{OOC}-\\text{CH}_2-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-\\quad (q = -1 \\;\\rightarrow\\; +\\text{ anode})',
+            },
+            {
+              label: { zh: '③ Valine（$\\text{p}I = 6.0$，中性侧链）', en: '3. Valine ($\\text{p}I = 6.0$, neutral side chain)' },
+              explanation: {
+                zh: 'pH 7.0 远高于 Val 的 $\\text{p}K_{a1}$（$2.3$）且远低于 $\\text{p}K_{a2}$（$9.6$），因此超过 $99.7\\%$ 的分子仍以净电荷 **$0$** 的 {{term:zwitterion}} 存在，**基本停留在原点附近**。',
+                en: 'pH 7.0 is well above $\\text{p}K_{a1}$ ($2.3$) and well below $\\text{p}K_{a2}$ ($9.6$), so $>99.7\\%$ of Val remains as its neutral {{term:zwitterion}} (net charge **$0$**) and **stays stationary near the origin**.',
+              },
+              mathTex: '(\\text{CH}_3)_2\\text{CH}-\\text{CH}(\\text{NH}_3^+)-\\text{COO}^-\\quad (q = 0 \\;\\rightarrow\\; \\text{origin})',
+            },
+          ],
+          finalAnswer: {
+            zh: '在 pH 7.0 下呈现经典三分离：**Lys（$+1$）移向（$-$）阴极**、**Val（$0$，{{term:zwitterion}}）停留在原点附近**、**Asp（$-1$）移向（$+$）阳极**。',
+            en: 'Clean three-way separation at pH 7.0: **Lys ($+1$) moves towards the ($-$) cathode**, **Val ($0$, zwitterion) remains stationary near the origin**, and **Asp ($-1$) moves towards the ($+$) anode**.',
           },
         },
         {
@@ -2167,8 +2501,8 @@ export const CH15_DATA: ChapterData = {
           ],
           correctId: 'a',
           explanation: {
-            zh: 'pH 11.0 远高于两者的 {{term:isoelectric-point}}，所有基团均完成 {{term:deprotonation}}：Gly 带 $-1$，Glu 带 $-2$，均移向正极（$+$ anode），而 Glu 的双倍电荷压过更大的 $M_r$ 让它跑得更远（9701/42/O/N/21 Q8 实考情景）。',
-            en: 'At pH 11.0 (above all $\\text{p}K_a$ values), glycine is $\\text{H}_2\\text{NCH}_2\\text{COO}^-$ ($-1$) and glutamic acid is $\\text{H}_2\\text{NCH}(\\text{CH}_2\\text{CH}_2\\text{COO}^-)\\text{COO}^-$ ($-2$). Both migrate to the positive anode, with Glu moving further owing to its double charge.',
+            zh: 'pH 11.0 远高于两者的 {{term:isoelectric-point}}，所有基团均完成 {{term:deprotonation}}：Gly 带 $-1$，Glu 带 $-2$，均移向正极（$+$ anode）。按简化判据 $|q|/M_r$ 计算，Glu（$2/147 \\approx 0.0136$）略高于 Gly（$1/75 \\approx 0.0133$，约快 $2\\%$）；按水合半径模型 $|q|/M_r^{2/3}$ 计算，Glu 约快 $28\\%$，因此 Glu 仍向阳极迁移得更远（9701/42/O/N/21 Q8 实考情景）。',
+            en: 'At pH 11.0 (above all $\\text{p}K_a$ values), glycine is $\\text{H}_2\\text{NCH}_2\\text{COO}^-$ ($-1$) and glutamic acid is $\\text{H}_2\\text{NCH}(\\text{CH}_2\\text{CH}_2\\text{COO}^-)\\text{COO}^-$ ($-2$), so both migrate towards the positive anode. Under the simplified $|q|/M_r$ ratio, Glu ($2/147 \\approx 0.0136$) is slightly above Gly ($1/75 \\approx 0.0133$, $\\approx 2\\%$ faster), and under the hydrated-radius model $|q|/M_r^{2/3}$ Glu is $\\approx 28\\%$ faster—so Glu still migrates further towards the anode.',
           },
         },
       ],
@@ -2214,6 +2548,27 @@ export const CH15_DATA: ChapterData = {
           },
         },
         {
+          type: 'formula-band',
+          items: [
+            {
+              label: { zh: 'Specific Rotation 比旋光度 [α] 与实测旋光角 α', en: 'Specific Rotation [α] vs Observed Rotation α' },
+              tex: '[\\alpha] = \\frac{\\alpha}{c \\times l}',
+              note: {
+                zh: '$\\alpha$ 为实测旋光角（$^\\circ$），$c$ 为质量浓度（$\\text{g cm}^{-3}$），$l$ 为样品管光程（$\\text{dm}$）；$[\\alpha]$ 取决于**溶剂、温度、入射光波长（常用钠 D 线 $\\text{Na D-line}$）与浓度**。例如纯 (+)-lactic acid 在标准条件下 $[\\alpha]_\\text{D} = +3.8^\\circ$，与下方偏振计实验及检测题数值直接对应。',
+                en: '$\\alpha$ is the observed optical rotation ($^\\circ$), $c$ is concentration ($\\text{g cm}^{-3}$), and $l$ is path length ($\\text{dm}$). $[\\alpha]$ depends on **solvent, temperature, wavelength (typically the $\\text{Na D-line}$), and concentration**—for example, pure (+)-lactic acid has $[\\alpha]_\\text{D} = +3.8^\\circ$, matching the polarimeter lab and checkpoint below.',
+              },
+            },
+            {
+              label: { zh: 'Enantiomeric Excess (ee) 与混合溶液净旋光角', en: 'Enantiomeric Excess (ee) & Net Rotation' },
+              tex: '\\text{ee} = |\\%(+) - \\%(-)| \\qquad \\alpha_{\\text{obs}} = \\frac{\\text{ee}}{100\\%} \\times \\alpha_{\\text{pure}}',
+              note: {
+                zh: '等量正负对映体组成 {{term:racemic-mixture}} 相互抵消，只有过量部分的 {{term:enantiomers}} 贡献净 {{term:optical-activity}}（如 $75\\%\\,(+)/25\\%\\,(-) \\Rightarrow \\text{ee}=50\\%$）。',
+                en: 'Equal amounts of (+) and (−) cancel as a {{term:racemic-mixture}}, leaving only the excess {{term:enantiomers|enantiomer}} to contribute net {{term:optical-activity}} (e.g. $75\\%\\,(+)/25\\%\\,(-) \\Rightarrow \\text{ee}=50\\%$).',
+              },
+            },
+          ],
+        },
+        {
           type: 'diagram',
           diagramId: 'zwitterion-optical-3d',
           caption: {
@@ -2238,8 +2593,8 @@ export const CH15_DATA: ChapterData = {
                   en: '**Chiral receptor fit**: only one enantiomer complements the chiral enzyme/receptor active site.',
                 },
                 {
-                  zh: '**药效更高、剂量更小**：减少给药总量，并避免另一 {{term:enantiomers|enantiomer}} 带来的毒副作用（如 thalidomide）。',
-                  en: '**Higher potency, smaller dose**: reduces required dosage and eliminates toxic side effects from the other enantiomer.',
+                  zh: '**药效更高、剂量更小（但须确保体内手性稳定）**：减少给药总量并降低另一 {{term:enantiomers|enantiomer}} 带来的脱靶副作用。经典警示案例 **thalidomide** 在体内会发生**体内消旋化（in vivo racemisation，$R \\rightleftharpoons S$）**，因此单独服用一种对映体仍无法避免致畸性——药物研发必须同时验证体内立体化学稳定性。',
+                  en: '**Higher potency, smaller dose (requires in vivo stability)**: reduces required dosage and off-target side effects from the other enantiomer. Crucially, **thalidomide** undergoes **in vivo racemisation ($R \\rightleftharpoons S$)**, so dosing a single enantiomer alone does not prevent teratogenicity—drugs must also be stereochemically stable in vivo.',
                 },
                 {
                   zh: '**定向不对称合成**：借助 {{term:chiral-catalyst}}、生物酶或天然手性池（chiral pool）直接合成单一异构体。',
@@ -2267,6 +2622,37 @@ export const CH15_DATA: ChapterData = {
               ],
             },
           ],
+        },
+        {
+          type: 'prose',
+          heading: {
+            zh: '拓展延伸 · Diastereomers、Meso 内消旋体与光学拆分 vs 不对称合成',
+            en: 'Extension · Diastereomers, Meso Compounds & Optical Resolution vs Asymmetric Synthesis',
+          },
+          paragraphs: [
+            {
+              zh: '在核心 9701 考纲之外，理解以下三点可以解释“为何立体异构体数目只是**最多** $2^n$”以及工业界如何实际获得单一 {{term:enantiomers|enantiomer}}：',
+              en: 'Beyond core 9701 definitions, three concise concepts explain why $n$ chiral centres yield **at most** $2^n$ stereoisomers and how industry obtains single {{term:enantiomers}}:',
+            },
+          ],
+          bullets: [
+            {
+              zh: '**Diastereomers 与 Meso 内消旋体（为何最多 $2^n$）**：互不为镜像的立体异构体称为 **diastereomers**（熔点、溶解度等物理性质不同）。以酒石酸（tartaric acid，$\\text{HOOC}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{COOH}$，$n=2$）为例，分子只存在 **3 种**立体异构体——一对互为镜像的 {{term:enantiomers}}，外加 1 种因分子内存在对称面（internal plane of symmetry）而整体不具 {{term:optical-activity}} 的 **meso compound**。',
+              en: '**Diastereomers & meso compounds (why at most $2^n$)**: Stereoisomers that are not mirror images are **diastereomers** (with distinct melting points and solubilities). Tartaric acid ($\\text{HOOC}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{COOH}$, $n=2$) has only **3** stereoisomers: one pair of {{term:enantiomers}} plus one optically inactive **meso compound** containing an internal plane of symmetry.',
+            },
+            {
+              zh: '**Meso 内消旋体 vs {{term:racemic-mixture|Racemate}}**：**meso compound** 是**单一纯净物分子**，由分子内两个手性中心相反旋光作用内部抵消（internal compensation）而无旋光性，无法拆分；**{{term:racemic-mixture}}** 则是等摩尔 **50:50 混合物**，可通过手性方法分离出两种具 {{term:optical-activity}} 的对映体。',
+              en: '**Meso compound vs {{term:racemic-mixture|racemate}}**: A **meso compound** is a **single internally compensated molecule** (cannot be resolved into active isomers), whereas a **{{term:racemic-mixture}}** is an equimolar **50:50 mixture** of two optically active {{term:enantiomers}}.',
+            },
+            {
+              zh: '**光学拆分（Optical resolution）vs 不对称合成（Asymmetric synthesis）**：**光学拆分**从已有 {{term:racemic-mixture}} 出发分离对映体——例如与单一手性酸/碱成非对映体盐后分步结晶（diastereomeric salt fractional crystallisation）、手性色谱（chiral chromatography）或酶法动力学拆分（enzymatic kinetic resolution），但需弃去 $50\\%$ 无效异构体；**不对称合成**则直接利用 **{{term:chiral-catalyst}} 或生物酶**高选择性生成单一对映体，从源头避免产率折半。',
+              en: '**Optical resolution vs asymmetric synthesis**: **Optical resolution** separates an existing {{term:racemic-mixture}}—e.g. fractional crystallisation of diastereomeric salts with a chiral acid/base, chiral chromatography, or enzymatic kinetic resolution—at the cost of discarding $50\\%$ of the yield; **asymmetric synthesis** uses a **{{term:chiral-catalyst}} or enzyme** to form a single enantiomer selectively from the outset.',
+            },
+          ],
+          takeaway: {
+            zh: '当多手性中心分子存在内部对称面时，会产生无旋光性的 **meso** 异构体使总数少于 $2^n$；生产单对映体药物时，{{term:chiral-catalyst}} 驱动的不对称合成在原子经济性上远优于外消旋拆分。',
+            en: 'An internal plane of symmetry creates an optically inactive **meso** isomer (fewer than $2^n$ total stereoisomers); for single-enantiomer drugs, {{term:chiral-catalyst}}-driven asymmetric synthesis avoids discarding $50\\%$ of the batch.',
+          },
         },
         {
           type: 'lab',
@@ -2300,8 +2686,8 @@ export const CH15_DATA: ChapterData = {
             {
               label: { zh: '3. 逐个标星核对总数', en: '3. Star & Total' },
               detail: {
-                zh: '每确认连着 4 个不同基团就标 `*` 为 {{term:chiral-centre}}；CIE 高频药例：甜味剂 **Neotame（2 个）**、降压药 **Perindopril（5 个，含 3 个环交界手性碳）**。',
-                en: 'Mark `*` on each verified tetrahedral centre—classic Paper 4 drugs include **Neotame (2)** and **Perindopril (5, including 3 ring carbons)**.',
+                zh: '每确认连着 4 个不同基团就标 `*` 为 {{term:chiral-centre}}；CIE 高频药例：甜味剂 **Neotame（2 个）**、降压药 **Perindopril（5 个手性碳：3 个在环上——2 个环交界碳 + 1 个连 $-\\text{COOH}$ 的环碳）**。',
+                en: 'Mark `*` on each verified tetrahedral centre—classic Paper 4 drugs include **Neotame (2)** and **Perindopril (5 chiral centres: 3 on the rings — 2 ring-junction carbons + 1 $-\\text{COOH}$-bearing ring carbon)**.',
               },
             },
           ],
@@ -2344,8 +2730,8 @@ export const CH15_DATA: ChapterData = {
             },
           ],
           finalAnswer: {
-            zh: '① {{term:hydrolysis}} + acid–base neutralisation；② 碱中羧基/酚全部 {{term:deprotonation}}（$-\\text{COO}^- / -\\text{O}^-$）、胺呈中性；酸中胺全质子化（$-\\text{NH}_2^+ / -\\text{NH}_3^+$）、羧基中性。延伸提示：含内酯 + 内酰胺的环状酯-酰胺加 $2\\text{H}_2\\text{O}$ 水解同样断成开链碎片，而醚键（$-\\text{OCH}_3$）与 $\\text{C}=\\text{C}$ 始终保持完整。',
-            en: '(1) Hydrolysis + acid–base neutralisation; (2) Excess $\\text{OH}^-$ gives $-\\text{COO}^-$ / neutral amines, whereas excess $\\text{H}^+$ gives neutral $-\\text{COOH}$ / protonated ammonium ions. Extension: cyclic ester–amides (lactone + lactam rings) likewise ring-open on hydrolysis, whereas ethers ($-\\text{OCH}_3$) and $\\text{C}=\\text{C}$ stay intact.',
+            zh: '① {{term:hydrolysis}} + acid–base neutralisation；② 甲酯基（$-\\text{COOCH}_3$）经 {{term:hydrolysis}} 生成 $\\text{CH}_3\\text{OH}$ 与羧酸根（$-\\text{COO}^-$，酸中为 $-\\text{COOH}$）；碱中羧基/酚全 {{term:deprotonation}}（$-\\text{COO}^- / -\\text{O}^-$）、胺呈中性，酸中胺全质子化（$-\\text{NH}_2^+ / -\\text{NH}_3^+$）、羧基中性。延伸提示：含内酯 + 内酰胺的环状酯-酰胺加 $2\\text{H}_2\\text{O}$ 水解同样断成开链碎片，而**真正的醚键（$\\text{R–O–R}^\\prime$）**与 $\\text{C}=\\text{C}$ 双键在酸碱水解中始终保持完整。',
+            en: '(1) Hydrolysis + acid–base neutralisation; (2) The methyl ester ($-\\text{COOCH}_3$) hydrolyses to $\\text{CH}_3\\text{OH}$ + carboxylate ($-\\text{COO}^-$ in alkali, $-\\text{COOH}$ in acid); excess $\\text{OH}^-$ gives $-\\text{COO}^-$ / neutral amines, whereas excess $\\text{H}^+$ gives neutral $-\\text{COOH}$ / protonated ammonium ions. Extension: cyclic ester–amides (lactone + lactam rings) likewise ring-open on hydrolysis, whereas **true ether linkages ($\\text{R–O–R}^\\prime$)** and $\\text{C}=\\text{C}$ bonds remain intact.',
           },
         },
         {
@@ -2644,7 +3030,7 @@ export const CH15_DATA: ChapterData = {
               {
                 code: 'M2',
                 en: 'oxygen / $\\text{O}_2$ (complete combustion)',
-                zh: '氧气 $\\text{O}_2$（完全燃烧；注意草酸不被 $\\text{K}_2\\text{Cr}_2\\text{O}_7$ 氧化）。',
+                zh: '氧气 $\\text{O}_2$（完全燃烧；CIE 33.1.3 考纲不以酸化 $\\text{K}_2\\text{Cr}_2\\text{O}_7$ 作为草酸的检验试剂）。',
               },
             ],
           },

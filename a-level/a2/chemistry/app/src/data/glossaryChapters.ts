@@ -10,11 +10,11 @@ export const CH13_GLOSSARY: GlossaryTerm[] = [
     category: 'energetics',
     definition: {
       zh: '在标准状态下，由气态离子形成 1 mol 固态离子化合物时的焓变（CIE 定义恒为放热负值）。',
-      en: 'The enthalpy change when 1 mole of an ionic solid is formed from its gaseous ions under standard conditions (always exothermic in CIE).',
+      en: 'The enthalpy change when 1 mole of an ionic compound (solid) is formed from its gaseous ions under standard conditions (always exothermic in CIE).',
     },
     examCue: {
-      zh: '定义须明确写出 "1 mole of an ionic solid" 与 "from its gaseous ions"，始态为气态离子而非元素单质。',
-      en: 'Specify "1 mole of an ionic solid" formed from "gaseous ions" (starting from gaseous ions rather than elements).',
+      zh: '定义须明确写出 1 mol 固态离子化合物（"1 mole of an ionic compound"）与 "from its gaseous ions"，始态为气态离子而非元素单质。',
+      en: 'Specify "1 mole of an ionic compound" (solid) formed from "gaseous ions" (starting from gaseous ions rather than elements).',
     },
   },
   {
@@ -42,7 +42,7 @@ export const CH13_GLOSSARY: GlossaryTerm[] = [
     category: 'energetics',
     definition: {
       zh: '在气态下断裂 1 mol 特定共价键生成气态原子所需的能量。',
-      en: 'The enthalpy change required to break 1 mole of a specific covalent bond in the gaseous state.',
+      en: 'The enthalpy change required to break 1 mole of a specific covalent bond in the gaseous state to form gaseous atoms.',
     },
     examCue: {
       zh: '断裂 1 mol Cl₂(g) 生成 2 mol Cl(g)，故 $E(\\text{Cl–Cl}) = 2\\Delta H_{\\text{at}}^{\\ominus}(\\text{Cl})$；若题表给出键能，生成 2 mol Cl(g) 直接代入一次 $E(\\text{Cl–Cl})$ 即可。',
@@ -57,8 +57,8 @@ export const CH13_GLOSSARY: GlossaryTerm[] = [
     chapter: '13',
     category: 'energetics',
     definition: {
-      zh: '从 1 mol 气态原子中移除 1 mol 电子生成 1 mol 气态 +1 价阳离子所需的能量。',
-      en: 'The energy required to remove 1 mole of electrons from 1 mole of gaseous atoms to form 1 mole of gaseous 1+ ions.',
+      zh: '从 1 mol 气态原子中移除 1 mol 电子生成 1 mol 气态 +1 价阳离子所需焓变。',
+      en: 'The enthalpy change when 1 mole of electrons is removed from 1 mole of gaseous atoms to form 1 mole of gaseous 1+ ions.',
     },
     examCue: {
       zh: '对 +2 价阳离子（如 Mg²⁺），Born–Haber 循环必须同时计入 $\\text{IE}_1 + \\text{IE}_2$。',
@@ -272,12 +272,12 @@ export const CH13_GLOSSARY: GlossaryTerm[] = [
     chapter: '13',
     category: 'energetics',
     definition: {
-      zh: '综合体系焓变与熵变的热力学判据：$\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$；当 $\\Delta G^{\\ominus} \\le 0$ 时反应热力学可行。',
-      en: 'The combined enthalpy–entropy criterion $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$; a reaction is thermodynamically feasible when $\\Delta G^{\\ominus} \\le 0$.',
+      zh: '综合体系焓变与熵变的热力学判据：$\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$（当 $\\Delta H^{\\ominus}$ 以 $\\text{kJ mol}^{-1}$、$\\Delta S^{\\ominus}$ 以 $\\text{J K}^{-1}\\text{ mol}^{-1}$ 给出时须写成 $\\Delta H^{\\ominus} - T(\\Delta S^{\\ominus}/1000)$）；当 $\\Delta G^{\\ominus} < 0$ 时反应热力学可行，$\\Delta G^{\\ominus} = 0$ 时体系处于平衡。',
+      en: 'The combined enthalpy–entropy criterion $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$ (using $\\Delta S^{\\ominus}/1000$ to convert $\\text{J K}^{-1}\\text{ mol}^{-1}$ to $\\text{kJ K}^{-1}\\text{ mol}^{-1}$); a reaction is thermodynamically feasible when $\\Delta G^{\\ominus} < 0$ and at equilibrium when $\\Delta G^{\\ominus} = 0$.',
     },
     examCue: {
-      zh: '作 $\\Delta G^{\\ominus}$ 对 $T$ 直线图时，斜率 $= -\\Delta S^{\\ominus}$，纵截距 $= \\Delta H^{\\ominus}$，横截距为临界温度 $T = \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$。',
-      en: 'On a plot of $\\Delta G^{\\ominus}$ against $T$, gradient $= -\\Delta S^{\\ominus}$, y-intercept $= \\Delta H^{\\ominus}$, and x-intercept $= \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$.',
+      zh: '代入前务必将 $\\Delta S^{\\ominus}$ 除以 $1000$（J → kJ）再乘开尔文温度 $T$；作 $\\Delta G^{\\ominus}$ 对 $T$ 直线图时，斜率 $= -\\Delta S^{\\ominus}/1000$，纵截距 $= \\Delta H^{\\ominus}$，横截距为平衡临界温度 $T = \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$（此时 $\\Delta G^{\\ominus} = 0$）。',
+      en: 'Divide $\\Delta S^{\\ominus}$ by $1000$ (J → kJ) before multiplying by $T$ (in K); on a plot of $\\Delta G^{\\ominus}$ against $T$, gradient $= -\\Delta S^{\\ominus}/1000$, y-intercept $= \\Delta H^{\\ominus}$, and x-intercept gives the equilibrium temperature $T = \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$ where $\\Delta G^{\\ominus} = 0$.',
     },
   },
   {
@@ -287,8 +287,8 @@ export const CH13_GLOSSARY: GlossaryTerm[] = [
     chapter: '13',
     category: 'energetics',
     definition: {
-      zh: '反应在给定温度下无需持续外界做功即可自发正向进行的趋势（$\\Delta G^{\\ominus} \\le 0$ 或 $\\Delta S_{\\text{total}}^{\\ominus} \\ge 0$）。',
-      en: 'Whether a reaction is energetically capable of proceeding spontaneously at a given temperature ($\\Delta G^{\\ominus} \\le 0$, i.e. $\\Delta S_{\\text{total}}^{\\ominus} \\ge 0$).',
+      zh: '反应在给定温度下无需持续外界做功即可自发正向进行的趋势（$\\Delta G^{\\ominus} < 0$，即 $\\Delta S_{\\text{total}}^{\\ominus} > 0$；$\\Delta G^{\\ominus} = 0$ 时处于平衡）。',
+      en: 'Whether a reaction is energetically capable of proceeding spontaneously at a given temperature ($\\Delta G^{\\ominus} < 0$, i.e. $\\Delta S_{\\text{total}}^{\\ominus} > 0$; $\\Delta G^{\\ominus} = 0$ at equilibrium).',
     },
     examCue: {
       zh: '热力学可行不等于反应速率快——若活化能 $E_{\\text{a}}$ 极高，反应在常温下可能呈动力学惰性。',
@@ -343,8 +343,8 @@ export const CH13_GLOSSARY: GlossaryTerm[] = [
     chapter: '13',
     category: 'energetics',
     definition: {
-      zh: '从 $1\\text{ mol}$ 气态 $+1$ 价正离子中移去 $1\\text{ mol}$ 电子生成 $1\\text{ mol}$ 气态 $+2$ 价正离子所需吸收的能量：$\\text{M}^+(\\text{g}) \\rightarrow \\text{M}^{2+}(\\text{g}) + \\text{e}^-$。',
-      en: 'The energy required to remove $1\\text{ mol}$ of electrons from $1\\text{ mol}$ of gaseous $1+$ ions to form $1\\text{ mol}$ of gaseous $2+$ ions: $\\text{M}^+(\\text{g}) \\rightarrow \\text{M}^{2+}(\\text{g}) + \\text{e}^-$.',
+      zh: '从 $1\\text{ mol}$ 气态 $+1$ 价正离子中移去 $1\\text{ mol}$ 电子生成 $1\\text{ mol}$ 气态 $+2$ 价正离子所需焓变：$\\text{M}^+(\\text{g}) \\rightarrow \\text{M}^{2+}(\\text{g}) + \\text{e}^-$。',
+      en: 'The enthalpy change when $1\\text{ mol}$ of electrons is removed from $1\\text{ mol}$ of gaseous $1+$ ions to form $1\\text{ mol}$ of gaseous $2+$ ions: $\\text{M}^+(\\text{g}) \\rightarrow \\text{M}^{2+}(\\text{g}) + \\text{e}^-$.',
     },
     examCue: {
       zh: '总比 $\\text{IE}_1$ 更大且为吸热正值，因为剩余电子更靠近原子核且受更强的净正电荷吸引。',
@@ -381,6 +381,63 @@ export const CH13_GLOSSARY: GlossaryTerm[] = [
     examCue: {
       zh: '可用盖斯型自由能循环直接求算：$\\Delta G_{\\text{r}}^{\\ominus} = \\sum \\Delta G_{\\text{f}}^{\\ominus}(\\text{products}) - \\sum \\Delta G_{\\text{f}}^{\\ominus}(\\text{reactants})$。',
       en: 'Enables direct calculation via $\\Delta G_{\\text{r}}^{\\ominus} = \\sum \\Delta G_{\\text{f}}^{\\ominus}(\\text{products}) - \\sum \\Delta G_{\\text{f}}^{\\ominus}(\\text{reactants})$.',
+    },
+  },
+  {
+    id: 'polarising-power',
+    en: 'polarising power',
+    zh: '极化能力',
+    chapter: '13',
+    category: 'energetics',
+    definition: {
+      zh: '阳离子扭曲邻近阴离子电子云的能力；阳离子电荷越高、半径越小（电荷密度越大），极化能力越强，会引入部分共价性并削弱碳酸盐/硝酸盐的热稳定性。',
+      en: 'The ability of a cation to distort the electron cloud of an adjacent anion; increases with higher cationic charge density, introducing covalent character and lowering carbonate/nitrate thermal stability.',
+    },
+  },
+  {
+    id: 'thermal-stability',
+    en: 'thermal stability',
+    zh: '热稳定性',
+    chapter: '13',
+    category: 'energetics',
+    definition: {
+      zh: '化合物在加热时抵抗分解的能力；第 2 族碳酸盐与硝酸盐自上而下阳离子半径增大、极化能力减弱，热稳定性逐渐升高。',
+      en: 'Resistance of a compound to decomposition on heating; increases down Group 2 for carbonates and nitrates because larger cations have lower charge density and weaker polarising power.',
+    },
+  },
+  {
+    id: 'ionic-bonding',
+    en: 'ionic bonding',
+    zh: '离子键',
+    chapter: '13',
+    category: 'energetics',
+    definition: {
+      zh: '巨型三维晶格中带相反电荷的阳离子与阴离子之间的强静电吸引力，其强度可用晶格能定量衡量。',
+      en: 'Strong electrostatic attraction between oppositely charged ions in a giant 3D lattice, quantified by lattice energy.',
+    },
+  },
+  {
+    id: 'enthalpy-of-neutralisation',
+    en: 'enthalpy change of neutralisation',
+    zh: '标准中和焓',
+    symbol: '\\Delta H_{\\text{neut}}^{\\ominus}',
+    chapter: '13',
+    category: 'energetics',
+    definition: {
+      zh: '在标准条件下，酸与碱发生中和反应生成 1 mol 液态水（$\\text{H}_2\\text{O}(l)$）时的焓变；强酸与强碱中和均约为 $-57\\text{ kJ mol}^{-1}$。',
+      en: 'The enthalpy change when solutions of an acid and an alkali react together under standard conditions to produce 1 mole of water.',
+    },
+  },
+  {
+    id: 'enthalpy-of-reaction',
+    en: 'enthalpy change of reaction',
+    zh: '标准反应焓',
+    symbol: '\\Delta H_{\\text{r}}^{\\ominus}',
+    chapter: '13',
+    category: 'energetics',
+    definition: {
+      zh: '在标准条件下，按给定化学方程式的化学计量数完全反应时的焓变。',
+      en: 'The enthalpy change when the molar quantities of reactants stated in an equation react completely under standard conditions.',
     },
   },
 ];
@@ -542,8 +599,8 @@ export const CH14_GLOSSARY: GlossaryTerm[] = [
     chapter: '14',
     category: 'equilibrium',
     definition: {
-      zh: '由大量弱酸 $\\text{HA}$ 与其共轭碱盐 $\\text{A}^-$ 组成的缓冲液（通常 $\\text{pH} < 7$），如 $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$。',
-      en: 'A buffer (typically pH < 7) made from a weak acid and a soluble salt of its conjugate base.',
+      zh: '按组成定义的缓冲液，由弱酸 $\\text{HA}$ 与其共轭碱可溶性盐（$\\text{A}^-$）配制而成，如 $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$；羧酸缓冲液通常 $\\text{pH} < 7$，但当弱酸 $\\text{p}K_a > 7$ 时（如 $\\text{HBrO} / \\text{NaBrO}$，$\\text{pH} = 8.70$）溶液 $\\text{pH} > 7$。',
+      en: 'A buffer defined by composition as a weak acid (HA) and a soluble salt of its conjugate base (A⁻); usually pH < 7 for carboxylic acids, though pH > 7 when pKa > 7 (e.g. HBrO / NaBrO, pH 8.70).',
     },
   },
   {
@@ -729,6 +786,50 @@ export const CH14_GLOSSARY: GlossaryTerm[] = [
     examCue: {
       zh: '一旦某侧储库（如 $\\text{A}^-$）被过量强酸耗尽，体系即刻失去缓冲能力，pH 骤降至强酸水平。',
       en: 'Once either reservoir (e.g. $\\text{A}^-$) is fully consumed by excess strong acid, unreacted $\\text{H}^+$ causes pH to plunge sharply.',
+    },
+  },
+  {
+    id: 'hydrogen-bonding',
+    en: 'hydrogen bonding',
+    zh: '氢键',
+    chapter: '14',
+    category: 'general',
+    definition: {
+      zh: '与高电负性原子（$\\text{N}$、$\\text{O}$ 或 $\\text{F}$）共价相连的 $\\delta^+$ 氢原子与另一高电负性原子上的孤对电子之间的强分子间作用力，决定水溶性与熔沸点。',
+      en: 'A strong intermolecular attraction between a $\\delta^+$ H atom bonded to N, O or F and a lone pair on another N, O or F atom, governing solubility and melting/boiling points.',
+    },
+  },
+  {
+    id: 'le-chatelier-principle',
+    en: "Le Chatelier's principle",
+    zh: '勒夏特列原理',
+    chapter: '14',
+    category: 'equilibrium',
+    definition: {
+      zh: '当处于动态平衡的体系受到浓度、压强或温度扰动时，平衡位置会向抵消该改变的方向移动。',
+      en: 'If a system at dynamic equilibrium is disturbed by a change in concentration, pressure or temperature, the position of equilibrium shifts to oppose the change.',
+    },
+  },
+  {
+    id: 'buffer-region',
+    en: 'buffer region',
+    zh: '缓冲平台区',
+    chapter: '14',
+    category: 'equilibrium',
+    definition: {
+      zh: '弱酸—强碱滴定曲线上当量点之前斜率最平缓的区间，中心为半当量点（$\\text{pH} = \\text{p}K_a$），此时 $\\text{HA}$ 与 $\\text{A}^-$ 浓度相近、抗 pH 变化能力最强。',
+      en: 'The flat region before the equivalence point on a weak acid–strong base titration curve centred at the half-equivalence point ($\\text{pH} = \\text{p}K_a$), where $[\\text{HA}] \\approx [\\text{A}^-]$.',
+    },
+  },
+  {
+    id: 'indicator',
+    en: 'acid–base indicator',
+    zh: '酸碱指示剂',
+    chapter: '14',
+    category: 'equilibrium',
+    definition: {
+      zh: '自身为弱酸（$\\text{HIn}$）且分子态与共轭碱态（$\\text{In}^-$）颜色不同的试剂；选用的指示剂变色区间必须完全落在滴定曲线的垂直突跃段内。',
+      en: 'A weak organic acid ($\\text{HIn}$) whose unionised form and conjugate base ($\\text{In}^-$) have different colours; its $\\text{pH}$ range must lie wholly within the steep vertical section of the titration curve.',
     },
   },
 ];
@@ -1167,8 +1268,8 @@ export const CH15_GLOSSARY: GlossaryTerm[] = [
     chapter: '15',
     category: 'organic',
     definition: {
-      zh: '在多官能团分子中，特定试剂优先与某一官能团反应而保留其余官能团的性质，例如 $\\text{NaBH}_4$ 选择性还原酮基保留 $-\\text{COOH}$，而 $\\text{LiAlH}_4$ 同时还原羧酸、酯、酰胺与腈但保留 $\\text{C=C}$。',
-      en: 'Preferential reaction of a reagent with one functional group in the presence of others—for instance, $\\text{NaBH}_4$ reduces ketones without touching $-\\text{COOH}$, while $\\text{H}_2/\\text{Ni}$ reduces $-\\text{CN}$ leaving esters intact.',
+      zh: '在多官能团分子中，特定试剂优先与某一官能团反应而保留其余官能团的性质：例如 $\\text{NaBH}_4$ 还原醛/酮而保留 $-\\text{COOH}$，$\\text{LiAlH}_4$ 还原 $-\\text{COOH}$、酯、酰胺与 $-\\text{CN}$ 但保留 $\\text{C=C}$，而 $\\text{H}_2/\\text{Ni}$ 还原 $\\text{C=C}$、$-\\text{CN}$ 与芳环。',
+      en: 'Preferential reaction of a reagent with one functional group in the presence of others: for instance, $\\text{NaBH}_4$ reduces aldehydes/ketones while keeping $-\\text{COOH}$ intact, $\\text{LiAlH}_4$ reduces $-\\text{COOH}$, esters, amides and $-\\text{CN}$ while preserving $\\text{C=C}$, and $\\text{H}_2/\\text{Ni}$ reduces $\\text{C=C}$, $-\\text{CN}$ and aryl rings.',
     },
   },
   {
@@ -1180,107 +1281,6 @@ export const CH15_GLOSSARY: GlossaryTerm[] = [
     definition: {
       zh: '高活性的苯酚负离子（$\\text{C}_6\\text{H}_5\\text{O}^-$）在 2-位对弱亲电试剂 $\\text{O}^{\\delta-}=\\text{C}^{\\delta+}=\\text{O}^{\\delta-}$ 发生亲电取代，酸化后生成 2-羟基苯甲酸（水杨酸，阿司匹林前体）。',
       en: 'Electrophilic substitution of the highly activated phenoxide ion ($\\text{C}_6\\text{H}_5\\text{O}^-$) at C-2 by $\\text{CO}_2$, followed by acidification to yield 2-hydroxybenzoic acid (salicylic acid).',
-    },
-  },
-  {
-    id: 'polarising-power',
-    en: 'polarising power',
-    zh: '极化能力',
-    chapter: '13',
-    category: 'energetics',
-    definition: {
-      zh: '阳离子扭曲邻近阴离子电子云的能力；阳离子电荷越高、半径越小（电荷密度越大），极化能力越强，会引入部分共价性并削弱碳酸盐/硝酸盐的热稳定性。',
-      en: 'The ability of a cation to distort the electron cloud of an adjacent anion; increases with higher cationic charge density, introducing covalent character and lowering carbonate/nitrate thermal stability.',
-    },
-  },
-  {
-    id: 'thermal-stability',
-    en: 'thermal stability',
-    zh: '热稳定性',
-    chapter: '13',
-    category: 'energetics',
-    definition: {
-      zh: '化合物在加热时抵抗分解的能力；第 2 族碳酸盐与硝酸盐自上而下阳离子半径增大、极化能力减弱，热稳定性逐渐升高。',
-      en: 'Resistance of a compound to decomposition on heating; increases down Group 2 for carbonates and nitrates because larger cations have lower charge density and weaker polarising power.',
-    },
-  },
-  {
-    id: 'ionic-bonding',
-    en: 'ionic bonding',
-    zh: '离子键',
-    chapter: '13',
-    category: 'energetics',
-    definition: {
-      zh: '巨型三维晶格中带相反电荷的阳离子与阴离子之间的强静电吸引力，其强度可用晶格能定量衡量。',
-      en: 'Strong electrostatic attraction between oppositely charged ions in a giant 3D lattice, quantified by lattice energy.',
-    },
-  },
-  {
-    id: 'enthalpy-of-neutralisation',
-    en: 'enthalpy change of neutralisation',
-    zh: '标准中和焓',
-    symbol: '\\Delta H_{\\text{neut}}^{\\ominus}',
-    chapter: '13',
-    category: 'energetics',
-    definition: {
-      zh: '在标准条件下，酸与碱发生中和反应生成 1 mol 液态水（$\\text{H}_2\\text{O}(l)$）时的焓变；强酸与强碱中和均约为 $-57\\text{ kJ mol}^{-1}$。',
-      en: 'The enthalpy change when solutions of an acid and an alkali react together under standard conditions to produce 1 mole of water.',
-    },
-  },
-  {
-    id: 'enthalpy-of-reaction',
-    en: 'enthalpy change of reaction',
-    zh: '标准反应焓',
-    symbol: '\\Delta H_{\\text{r}}^{\\ominus}',
-    chapter: '13',
-    category: 'energetics',
-    definition: {
-      zh: '在标准条件下，按给定化学方程式的化学计量数完全反应时的焓变。',
-      en: 'The enthalpy change when the molar quantities of reactants stated in an equation react completely under standard conditions.',
-    },
-  },
-  {
-    id: 'hydrogen-bonding',
-    en: 'hydrogen bonding',
-    zh: '氢键',
-    chapter: '14',
-    category: 'general',
-    definition: {
-      zh: '与高电负性原子（$\\text{N}$、$\\text{O}$ 或 $\\text{F}$）共价相连的 $\\delta^+$ 氢原子与另一高电负性原子上的孤对电子之间的强分子间作用力，决定水溶性与熔沸点。',
-      en: 'A strong intermolecular attraction between a $\\delta^+$ H atom bonded to N, O or F and a lone pair on another N, O or F atom, governing solubility and melting/boiling points.',
-    },
-  },
-  {
-    id: 'le-chatelier-principle',
-    en: "Le Chatelier's principle",
-    zh: '勒夏特列原理',
-    chapter: '14',
-    category: 'equilibrium',
-    definition: {
-      zh: '当处于动态平衡的体系受到浓度、压强或温度扰动时，平衡位置会向抵消该改变的方向移动。',
-      en: 'If a system at dynamic equilibrium is disturbed by a change in concentration, pressure or temperature, the position of equilibrium shifts to oppose the change.',
-    },
-  },
-  {
-    id: 'buffer-region',
-    en: 'buffer region',
-    zh: '缓冲平台区',
-    chapter: '14',
-    category: 'equilibrium',
-    definition: {
-      zh: '弱酸—强碱滴定曲线上当量点之前斜率最平缓的区间，中心为半当量点（$\\text{pH} = \\text{p}K_a$），此时 $\\text{HA}$ 与 $\\text{A}^-$ 浓度相近、抗 pH 变化能力最强。',
-      en: 'The flat region before the equivalence point on a weak acid–strong base titration curve centred at the half-equivalence point ($\\text{pH} = \\text{p}K_a$), where $[\\text{HA}] \\approx [\\text{A}^-]$.',
-    },
-  },
-  {
-    id: 'indicator',
-    en: 'acid–base indicator',
-    zh: '酸碱指示剂',
-    chapter: '14',
-    category: 'equilibrium',
-    definition: {
-      zh: '自身为弱酸（$\\text{HIn}$）且分子态与共轭碱态（$\\text{In}^-$）颜色不同的试剂；选用的指示剂变色区间必须完全落在滴定曲线的垂直突跃段内。',
-      en: 'A weak organic acid ($\\text{HIn}$) whose unionised form and conjugate base ($\\text{In}^-$) have different colours; its $\\text{pH}$ range must lie wholly within the steep vertical section of the titration curve.',
     },
   },
   {
@@ -1323,8 +1323,8 @@ export const CH15_GLOSSARY: GlossaryTerm[] = [
     chapter: '15',
     category: 'organic',
     definition: {
-      zh: '在 $\\text{Ni}$、$\\text{Pt}$ 或 $\\text{Pd–C}$ 催化剂作用下加 $\\text{H}_2$ 还原不饱和键（如苯环在高温高压下加氢生成 cyclohexane，或芳酮完全还原为烷基苯）。',
-      en: 'Addition of $\\text{H}_2$ over a metal catalyst ($\\text{Ni}$, $\\text{Pt}$, $\\text{Pd–C}$), converting benzene to cyclohexane under heat and pressure or reducing nitriles/aryl ketones.',
+      zh: '在 $\\text{Ni}$、$\\text{Pt}$ 或 $\\text{Pd–C}$ 催化剂作用下加 $\\text{H}_2$ 还原不饱和键，例如 $\\text{H}_2/\\text{Ni}$ 可还原烯烃 $\\text{C=C}$、将腈（$-\\text{CN}$）还原为伯胺，并在高温高压下将苯环等芳环加氢生成 cyclohexane。',
+      en: 'Addition of $\\text{H}_2$ over a metal catalyst ($\\text{Ni}$, $\\text{Pt}$ or $\\text{Pd–C}$) to reduce unsaturated bonds—for example, $\\text{H}_2/\\text{Ni}$ reduces alkene $\\text{C=C}$ bonds, reduces nitriles ($-\\text{CN}$) to primary amines, and hydrogenates aryl rings (such as benzene to cyclohexane) under heat and pressure.',
     },
   },
   {

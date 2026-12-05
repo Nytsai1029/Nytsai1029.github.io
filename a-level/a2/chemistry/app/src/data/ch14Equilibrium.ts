@@ -248,8 +248,8 @@ export const CH14_DATA: ChapterData = {
               tone: 'accent',
               points: [
                 {
-                  zh: '在水里完全电离：一元 {{term:strong-acid}} 直接取 $[\\text{H}^+] = c_{\\text{acid}}$（二元 $\\text{H}_2\\text{SO}_4$ 近似取 $2c_{\\text{acid}}$）。',
-                  en: 'Complete dissociation: monoprotic $[\\text{H}^+] = c_{\\text{acid}}$ (approx. $2c_{\\text{acid}}$ for $\\text{H}_2\\text{SO}_4$).',
+                  zh: '在水里完全电离：一元 {{term:strong-acid}} 直接取 $[\\text{H}^+] = c_{\\text{acid}}$；二元 $\\text{H}_2\\text{SO}_4$ 在低浓度 CIE 常规题里常简化为 $[\\text{H}^+] \\approx 2c_{\\text{acid}}$，但第二步电离（$\\text{HSO}_4^- \\rightleftharpoons \\text{H}^+ + \\text{SO}_4^{2-}$，$K_{\\text{a}2} \\approx 1.2 \\times 10^{-2}\\,\\moldm$）并不完全——浓度较高或题干给出 $K_{\\text{a}2}$ 时，需把第二步按平衡处理。',
+                  en: 'Complete dissociation: monoprotic $[\\text{H}^+] = c_{\\text{acid}}$; for dibasic $\\text{H}_2\\text{SO}_4$, $[\\text{H}^+] \\approx 2c_{\\text{acid}}$ is a low-concentration CIE simplification because the second ionisation ($\\text{HSO}_4^- \\rightleftharpoons \\text{H}^+ + \\text{SO}_4^{2-}$, $K_{\\text{a}2} \\approx 1.2 \\times 10^{-2}\\,\\moldm$) is incomplete — at higher concentrations or whenever $K_{\\text{a}2}$ is supplied, treat step 2 as an equilibrium.',
                 },
                 {
                   zh: '代入 {{term:ph}} 定义一步出数：$\\pH = -\\log_{10}[\\text{H}^+]$。',
@@ -364,8 +364,8 @@ export const CH14_DATA: ChapterData = {
             {
               label: { zh: '(b) 按 CIE 标准近似代入 Ka 并求 pKa', en: '(b) Evaluate Ka using standard CIE approximation' },
               explanation: {
-                zh: '按 CIE 标答近似取 $[\\text{HA}]_{\\text{eq}} \\approx c_0 = 0.0500\\,\\text{mol dm}^{-3}$，直接求得 {{term:acid-dissociation-constant|Ka}} $= 1.32 \\times 10^{-5}\\,\\text{mol dm}^{-3}$、{{term:pka}} $= 4.88$（保留精确分母 $0.0500 - 8.13\\times 10^{-4}$ 则得 $1.34 \\times 10^{-5},\\ \\pKa = 4.87$，只在电离度 $>5\\%$ 的较强弱酸里需要）。',
-                en: 'Applying the standard CIE mark-scheme approximation $[\\text{HA}]_{\\text{eq}} \\approx c_0 = 0.0500\\,\\text{mol dm}^{-3}$ yields $\\Ka = 1.32 \\times 10^{-5}\\,\\text{mol dm}^{-3}$ and $\\pKa = 4.88$ (exact denominator $0.0500 - 8.13\\times 10^{-4}$ gives $1.34 \\times 10^{-5}$, needed only when dissociation exceeds $\\sim 5\\%$).',
+                zh: '按 CIE 标答近似取 $[\\text{HA}]_{\\text{eq}} \\approx c_0 = 0.0500\\,\\text{mol dm}^{-3}$，直接求得 {{term:acid-dissociation-constant|Ka}} $= 1.32 \\times 10^{-5}\\,\\text{mol dm}^{-3}$、{{term:pka}} $= 4.88$（保留精确分母 $0.0500 - 8.13\\times 10^{-4}$ 则得 $1.34 \\times 10^{-5},\\ \\pKa = 4.87$，只在电离度 $>5\\%$ 的较强弱酸里需要）。注：此处 $1.32 \\times 10^{-5}$ 是由题给 $\\pH = 3.09$ 反算所得，而标准数据表及 14.2 节中丙酸常用参考值为 $1.35 \\times 10^{-5}\\,\\moldm$。',
+                en: 'Applying the standard CIE mark-scheme approximation $[\\text{HA}]_{\\text{eq}} \\approx c_0 = 0.0500\\,\\text{mol dm}^{-3}$ yields $\\Ka = 1.32 \\times 10^{-5}\\,\\text{mol dm}^{-3}$ and $\\pKa = 4.88$ (exact denominator $0.0500 - 8.13\\times 10^{-4}$ gives $1.34 \\times 10^{-5}$, needed only when dissociation exceeds $\\sim 5\\%$). Note: $1.32 \\times 10^{-5}$ is back-calculated from the given $\\pH = 3.09$, whereas standard data tables and Section 14.2 use the reference value $1.35 \\times 10^{-5}\\,\\moldm$.',
               },
               mathTex: '\\Ka \\approx \\frac{(8.128 \\times 10^{-4})^2}{0.0500} = 1.32 \\times 10^{-5}\\,\\moldm \\qquad \\pKa = -\\log_{10}(1.32 \\times 10^{-5}) = 4.88',
             },
@@ -378,6 +378,75 @@ export const CH14_DATA: ChapterData = {
             zh: '要是换成二元 {{term:strong-base|strong alkali}} $0.0500\\,\\text{mol dm}^{-3}$ $\\text{Ba(OH)}_2$，记得先把浓度乘 2 得 $[\\text{OH}^-] = 0.100\\,\\text{mol dm}^{-3}$，{{term:ph}} 随之升至 13.00。',
             en: 'For dibasic $\\text{Ba(OH)}_2$, multiply concentration by 2 before using $\\Kw$: $[\\text{OH}^-] = 0.100\\,\\text{mol dm}^{-3} \\Rightarrow \\pH = 13.00$.',
           },
+        },
+        {
+          type: 'worked-example',
+          id: 'we-14-1b',
+          title: {
+            zh: '典例 14.1B — 强酸与弱酸 pH 正算，以及 5% 近似判据',
+            en: 'Worked Example 14.1B — Forward Strong & Weak Acid pH and the 5% Approximation Rule',
+          },
+          prompt: {
+            zh: '计算 298 K 下各溶液的 pH：(a) $0.100\\,\\moldm$ $\\text{HCl}(aq)$（并对比 $0.0500\\,\\moldm$ $\\text{H}_2\\text{SO}_4(aq)$）；(b) $0.0100\\,\\moldm$ $\\text{HClO}(aq)$（$\\Ka = 3.72 \\times 10^{-8}\\,\\moldm$），检验 $5\\%$ 近似是否成立；(c) $0.0150\\,\\moldm$ $\\text{HCOOH}(aq)$（$\\Ka = 1.60 \\times 10^{-4}\\,\\moldm$），对比近似解与二次方程精确解。',
+            en: 'Calculate the pH at 298 K of: (a) $0.100\\,\\moldm$ $\\text{HCl}(aq)$ (contrasted with $0.0500\\,\\moldm$ $\\text{H}_2\\text{SO}_4(aq)$); (b) $0.0100\\,\\moldm$ $\\text{HClO}(aq)$ ($\\Ka = 3.72 \\times 10^{-8}\\,\\moldm$), checking the $5\\%$ validity criterion; (c) $0.0150\\,\\moldm$ $\\text{HCOOH}(aq)$ ($\\Ka = 1.60 \\times 10^{-4}\\,\\moldm$), comparing the simplified and exact quadratic results.',
+          },
+          steps: [
+            {
+              label: { zh: '(a) 一元强酸 HCl 直接取负对数（对比 H₂SO₄）', en: '(a) Monoprotic strong acid HCl (vs dibasic H₂SO₄)' },
+              explanation: {
+                zh: '$\\text{HCl}$ 完全电离，直接取 $[\\text{H}^+] = 0.100\\,\\moldm$。对比同当量 $0.0500\\,\\moldm$ $\\text{H}_2\\text{SO}_4$：按简化 $2c$ 得 $\\pH = 1.00$，而计入第二步平衡 $\\text{HSO}_4^- \\rightleftharpoons \\text{H}^+ + \\text{SO}_4^{2-}$（$K_{\\text{a}2} = 1.2 \\times 10^{-2}\\,\\moldm$）得 $[\\text{H}^+] = 0.0585\\,\\moldm$、精确 $\\pH = 1.23$。',
+                en: '$\\text{HCl}$ dissociates completely, giving $[\\text{H}^+] = 0.100\\,\\moldm$. Contrast $0.0500\\,\\moldm$ $\\text{H}_2\\text{SO}_4$: the $2c$ simplification gives $\\pH = 1.00$, whereas solving the second ionisation equilibrium ($K_{\\text{a}2} = 1.2 \\times 10^{-2}\\,\\moldm$) yields $[\\text{H}^+] = 0.0585\\,\\moldm$ and exact $\\pH = 1.23$.',
+              },
+              mathTex: '[\\text{H}^+] = 0.100\\,\\moldm \\implies \\pH = -\\log_{10}(0.100) = 1.00',
+            },
+            {
+              label: { zh: '(b) 弱酸 HClO 正算 pH 并用 5% 判据验证', en: '(b) Forward weak acid pH for HClO & 5% validity check' },
+              explanation: {
+                zh: '纯 {{term:weak-acid}} 套用 $[\\text{H}^+] = \\sqrt{\\Ka c}$；检验电离度 $\\alpha = [\\text{H}^+]/c = 0.19\\% < 5\\%$（等价于 $c/\\Ka = 2.69 \\times 10^5 > 400$），远低于阈值，说明 $[\\text{HA}]_{\\text{eq}} \\approx c$ 高度准确。',
+                en: 'Apply $[\\text{H}^+] = \\sqrt{\\Ka c}$ for a pure {{term:weak-acid}}; the degree of dissociation $\\alpha = [\\text{H}^+]/c = 0.19\\% < 5\\%$ (equivalently $c/\\Ka = 2.69 \\times 10^5 > 400$), confirming the approximation is valid.',
+              },
+              mathTex: '[\\text{H}^+] = \\sqrt{3.72 \\times 10^{-8} \\times 0.0100} = 1.93 \\times 10^{-5}\\,\\moldm \\implies \\pH = 4.71 \\quad (\\alpha = 0.19\\% < 5\\%)',
+            },
+            {
+              label: { zh: '(c) 当 α > 5%（c/Ka < 400）时改用二次方程精确求解', en: '(c) When α > 5% (c/Ka < 400): exact quadratic for HCOOH' },
+              explanation: {
+                zh: '先试算简化式得 $[\\text{H}^+] = \\sqrt{1.60 \\times 10^{-4} \\times 0.0150} = 1.55 \\times 10^{-3}\\,\\moldm$（$\\pH = 2.81$），此时 $\\alpha = 10.3\\% > 5\\%$（$c/\\Ka = 93.8 < 400$）。保留分母 $c - [\\text{H}^+]$ 展开二次方程即可得到精确解。',
+                en: 'The simplified root gives $[\\text{H}^+] = \\sqrt{1.60 \\times 10^{-4} \\times 0.0150} = 1.55 \\times 10^{-3}\\,\\moldm$ ($\\pH = 2.81$), where $\\alpha = 10.3\\% > 5\\%$ ($c/\\Ka = 93.8 < 400$). Retaining $c - [\\text{H}^+]$ gives the exact quadratic below.',
+              },
+              mathTex: '[\\text{H}^+]^2 + 1.60 \\times 10^{-4}[\\text{H}^+] - 2.40 \\times 10^{-6} = 0 \\implies [\\text{H}^+] = 1.47 \\times 10^{-3}\\,\\moldm,\\;\\pH = 2.83',
+            },
+          ],
+          finalAnswer: {
+            zh: '(a) $\\text{HCl}\\;\\pH = 1.00$；(b) $\\text{HClO}\\;\\pH = 4.71$（$\\alpha = 0.19\\%$，近似成立）；(c) $\\text{HCOOH}$ 精确解 $\\pH = 2.83$（近似解 $2.81$）。',
+            en: '(a) $\\text{HCl}$: $\\pH = 1.00$; (b) $\\text{HClO}$: $\\pH = 4.71$ ($\\alpha = 0.19\\%$, valid); (c) $\\text{HCOOH}$: exact $\\pH = 2.83$ (vs simplified $2.81$).',
+          },
+          trapNote: {
+            zh: '常规 CIE 题目默认按 $[\\text{H}^+] = \\sqrt{\\Ka c}$ 给分；当 $\\alpha > 5\\%$（$c/\\Ka < 400$）时，简化式通常会把 $[\\text{H}^+]$ 略微高估、使 $\\pH$ 偏低约 $0.02$ 单位。',
+            en: 'Standard CIE mark schemes normally award full credit for $[\\text{H}^+] = \\sqrt{\\Ka c}$; whenever $\\alpha > 5\\%$ ($c/\\Ka < 400$), the simplified route slightly overestimates $[\\text{H}^+]$ and understates pH by $\\sim 0.02$.',
+          },
+        },
+        {
+          type: 'callout',
+          variant: 'exam-tip',
+          title: {
+            zh: '9701 拓展：纯 {{term:weak-base}} 的 $K_{\\text{b}}$ 与 {{term:ph}} 速算',
+            en: 'CIE 9701 Extension: Weak Base $K_{\\text{b}}$ & pH Calculation',
+          },
+          body: {
+            zh: 'CIE 9701 考题常直接给共轭酸的 {{term:acid-dissociation-constant|Ka}}($\\text{BH}^+$)（如 14.2 节的 $\\text{NH}_4^+$）；若需要计算纯 {{term:weak-base}} 溶液的 {{term:ph}}，可通过碱解离常数 $K_{\\text{b}}$ 与 {{term:ionic-product-of-water|Kw}} 一步衔接：',
+            en: 'CIE 9701 questions usually supply $\\Ka(\\text{BH}^+)$ for the conjugate acid (as in Section 14.2 for $\\text{NH}_4^+$); to find the pH of a pure {{term:weak-base}} solution, bridge via the base dissociation constant $K_{\\text{b}}$ and {{term:ionic-product-of-water|Kw}}:',
+          },
+          points: [
+            {
+              zh: '**与共轭酸 $K_a$ 换算**：对 {{term:conjugate-acid-base-pair}} $\\text{BH}^+/\\text{B}$，在 298 K 满足 $K_{\\text{b}} = \\Kw / \\Ka(\\text{BH}^+)$（即 $\\text{p}K_{\\text{b}} = 14.00 - \\pKa(\\text{BH}^+)$）。',
+              en: '**Link to conjugate $\\Ka$**: For any {{term:conjugate-acid-base-pair}} $\\text{BH}^+/\\text{B}$ at 298 K, $K_{\\text{b}} = \\Kw / \\Ka(\\text{BH}^+)$ (or $\\text{p}K_{\\text{b}} = 14.00 - \\pKa(\\text{BH}^+)$).',
+            },
+            {
+              zh: '**速算示例（$0.100\\,\\moldm\\,\\text{NH}_3$，$K_{\\text{b}} = 1.78 \\times 10^{-5}\\,\\moldm$）**：$[\\text{OH}^-] = \\sqrt{1.78 \\times 10^{-5} \\times 0.100} = 1.334 \\times 10^{-3}\\,\\moldm$（$\\alpha = 1.33\\% < 5\\%$）$\\implies \\text{pOH} = 2.87,\\;\\pH = 14.00 - 2.87 = 11.13$（若中间取 $1.33 \\times 10^{-3}$ 则得 $\\text{pOH} = 2.88,\\;\\pH = 11.12$）。',
+              en: '**Quick check ($0.100\\,\\moldm\\,\\text{NH}_3$, $K_{\\text{b}} = 1.78 \\times 10^{-5}\\,\\moldm$)**: $[\\text{OH}^-] = \\sqrt{1.78 \\times 10^{-5} \\times 0.100} = 1.334 \\times 10^{-3}\\,\\moldm$ ($\\alpha = 1.33\\% < 5\\%$) $\\implies \\text{pOH} = 2.87,\\;\\pH = 14.00 - 2.87 = 11.13$ (using rounded $1.33 \\times 10^{-3}$ gives $\\text{pOH} = 2.88,\\;\\pH = 11.12$).',
+            },
+          ],
+          equationTex: 'K_{\\text{b}} = \\frac{[\\text{BH}^+][\\text{OH}^-]}{[\\text{B}]} = \\frac{\\Kw}{\\Ka(\\text{BH}^+)} \\qquad [\\text{OH}^-] = \\sqrt{K_{\\text{b}}[\\text{B}]_{\\text{init}}}',
         },
         {
           type: 'checkpoint',
@@ -471,12 +540,12 @@ export const CH14_DATA: ChapterData = {
           columns: [
             {
               title: { zh: '{{term:acidic-buffer|Acidic Buffer}}', en: '{{term:acidic-buffer|Acidic Buffer}}' },
-              subtitle: { zh: '通常 $\\pH < 7$', en: 'Typically $\\pH < 7$' },
+              subtitle: { zh: '按组成定义（多在 $\\pH < 7$，也可 $> 7$）', en: 'Defined by composition (usually $\\pH < 7$, can exceed $7$)' },
               tone: 'accent',
               points: [
                 {
-                  zh: '**组成**：大量 {{term:weak-acid}} $\\text{HA}$ 搭配它的共轭碱盐 $\\text{A}^-$（如 $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$）。',
-                  en: '**Composition**: High concentrations of weak acid $\\text{HA}$ + conjugate base salt $\\text{A}^-$ (e.g. $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$).',
+                  zh: '**按组成定义**：由高浓度 {{term:weak-acid}} $\\text{HA}$ 与共轭碱盐 $\\text{A}^-$ 构成（如 $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$）；羧酸类通常工作在 $\\pH < 7$，但只要 $\\pKa > 7$（如 $\\text{HBrO}/\\text{NaBrO}$ 在 $\\pH\\,8.70$），同样属于 {{term:acidic-buffer}}。',
+                  en: '**Defined by composition**: High concentrations of weak acid $\\text{HA}$ + conjugate base salt $\\text{A}^-$ (e.g. $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$); carboxylic-acid systems usually operate at $\\pH < 7$, though $\\pH > 7$ is possible whenever $\\pKa > 7$ (e.g. $\\text{HBrO}/\\text{NaBrO}$ at $\\pH\\,8.70$).',
                 },
                 {
                   zh: '**两种配法**：① 把 {{term:weak-acid}} 和可溶性钠/钾盐直接混合；② **部分中和法**——过量 {{term:weak-acid}} 加少量 {{term:strong-base|strong alkali}}（$\\text{NaOH}$）或活泼金属（$\\text{Ca}$）。',
@@ -606,16 +675,20 @@ export const CH14_DATA: ChapterData = {
               tone: 'accent',
               points: [
                 {
-                  zh: '**过量 {{term:strong-acid}} 把储库用光**：向小体积 {{term:buffer-solution}} 加过量稀 $\\text{H}_2\\text{SO}_4$ 时，所有 $\\text{RCOO}^-$ 都会被质子化耗尽，剩余 $\\text{H}^+$ 让 {{term:ph}} 骤降至 $\\approx 1$。',
-                  en: '**Reservoir exhaustion**: Excess dilute $\\text{H}_2\\text{SO}_4$ added to a small buffer sample protonates all $\\text{RCOO}^-$, leaving unreacted $\\text{H}^+$ so pH plunges to $\\approx 1$.',
+                  zh: '**过量 {{term:strong-acid}} 把储库用光**：向小体积 {{term:buffer-solution}} 加过量稀 $\\text{H}_2\\text{SO}_4$ 时，所有 $\\text{RCOO}^-$ 都会被质子化耗尽，剩余 $\\text{H}^+$ 让 {{term:ph}} 骤降，具体取决于剩余强酸浓度（例如剩余 $[\\text{H}^+] \\approx 0.1\\,\\moldm$ 时 $\\pH \\approx 1$）。',
+                  en: '**Reservoir exhaustion**: Excess dilute $\\text{H}_2\\text{SO}_4$ added to a small buffer sample protonates all $\\text{RCOO}^-$, leaving unreacted $\\text{H}^+$ so pH plunges sharply depending on the excess strong-acid concentration (e.g. $\\pH \\approx 1$ when remaining $[\\text{H}^+] \\approx 0.1\\,\\moldm$).',
                 },
                 {
                   zh: '**单侧缓冲陷阱（$\\text{CH}_3\\text{CH}_2\\text{COOH} + \\text{NaCl}$）**：加少量 $\\text{NaOH}$ 时能当场中和出 $\\text{CH}_3\\text{CH}_2\\text{COO}^-$ 起到缓冲；但加 $\\text{H}_2\\text{SO}_4$ 时缺少共轭碱储库，完全无法缓冲。',
                   en: '**One-sided trap ($\\text{CH}_3\\text{CH}_2\\text{COOH} + \\text{NaCl}$)**: Adding $\\text{NaOH}$ forms $\\text{CH}_3\\text{CH}_2\\text{COO}^-$ and buffers, whereas adding $\\text{H}_2\\text{SO}_4$ fails because no conjugate base reservoir exists.',
                 },
                 {
-                  zh: '**高 {{term:pka}} 弱酸 / 酚类碱性区缓冲**：$\\pKa > 7$ 的 {{term:weak-acid}}（如 $\\text{HBrO}\\ \\pKa = 8.70$ 或 hexylresorcinol）也能在碱性区缓冲；可直接配钠酚盐，或向过量酚加少量 $\\text{NaOH}$ 部分中和。',
-                  en: '**High-$\\text{p}K_a$ weak-acid / phenolic alkaline buffers**: Weak acids with $\\text{p}K_a > 7$ (e.g. $\\text{HBrO}\\ \\text{p}K_a = 8.70$ or hexylresorcinol) buffer in the alkaline range; prepare either by adding the sodium phenoxide salt OR partially neutralising excess phenol with limited $\\text{NaOH}$.',
+                  zh: '**高 {{term:pka}} 弱酸缓冲（$\\text{HBrO} / \\text{NaBrO}$）**：$\\text{HBrO}$ 的 $\\pKa = 8.70$，其共轭碱为 $\\text{BrO}^-$（配制用 $\\text{NaBrO}$，或向过量 $\\text{HBrO}$ 加少量 $\\text{NaOH}$ 部分中和）；它按组成属于 {{term:acidic-buffer}}（弱酸 + 共轭碱盐），只是缓冲区间落在 $\\pH > 7$，与 {{term:basic-buffer}}（$\\text{NH}_3/\\text{NH}_4^+$）按组成区分。',
+                  en: '**High-$\\pKa$ weak-acid buffer ($\\text{HBrO} / \\text{NaBrO}$)**: $\\text{HBrO}$ ($\\pKa = 8.70$) pairs with conjugate base $\\text{BrO}^-$ (from $\\text{NaBrO}$, or partial neutralisation of excess $\\text{HBrO}$ with limited $\\text{NaOH}$); by composition it is an {{term:acidic-buffer}} (weak acid + conjugate base salt) operating at $\\pH > 7$, distinct from a {{term:basic-buffer}} ($\\text{NH}_3/\\text{NH}_4^+$).',
+                },
+                {
+                  zh: '**酚类缓冲（hexylresorcinol / 酚钠盐）**：{{term:phenol}} 类弱酸（如 hexylresorcinol）同样可在 $\\pH > 7$ 形成 {{term:acidic-buffer}}；可直接加入对应的 {{term:phenoxide-ion|sodium phenoxide}} 盐，或向过量酚加少量 $\\text{NaOH}$ 部分中和制得。',
+                  en: '**Phenolic buffer (hexylresorcinol / sodium phenoxide)**: Phenolic weak acids such as hexylresorcinol also form $\\pH > 7$ {{term:acidic-buffer|acidic-type buffers}}, prepared either directly with the {{term:phenoxide-ion|sodium phenoxide}} salt or by partial neutralisation of excess {{term:phenol}} with limited $\\text{NaOH}$.',
                 },
               ],
             },
@@ -630,13 +703,39 @@ export const CH14_DATA: ChapterData = {
                 },
                 {
                   zh: '**因素 ②**：共轭碱与酸的浓度比 $[\\text{A}^-]/[\\text{HA}]$；适度加水稀释让两浓度同比缩小，比值和 {{term:ph}} 几乎不变，但 {{term:buffer-capacity}} 会下降。',
-                  en: '**Factor (2)**: Concentration ratio $[\\text{A}^-]/[\\text{HA}]$ (moderate dilution scales both equally so pH stays virtually unchanged, though **buffer capacity** drops).',
+                  en: '**Factor (2)**: Concentration ratio $[\\text{A}^-]/[\\text{HA}]$ (moderate dilution scales both equally so pH stays virtually unchanged, though {{term:buffer-capacity}} drops).',
                 },
                 {
                   zh: '**因素 ③**：**温度**——温度改变平衡常数 {{term:acid-dissociation-constant|Ka}}，从而微调缓冲 {{term:ph}}。',
                   en: '**Factor (3)**: **Temperature** (alters $K_a$ and hence shifts buffer pH slightly).',
                 },
               ],
+            },
+          ],
+        },
+        {
+          type: 'callout',
+          variant: 'key-rule',
+          title: {
+            zh: '{{term:buffer-capacity|Buffer Capacity}} 的定义、最佳比例与稀释效应',
+            en: '{{term:buffer-capacity|Buffer Capacity}}: Definition, Optimal Ratio & Dilution',
+          },
+          body: {
+            zh: '{{term:buffer-capacity}} 是指缓冲溶液在 {{term:ph}} 发生显著变化前，能够中和的外加 {{term:strong-acid}} 或 {{term:strong-base}} 的最大量；它由下面三条定量规律决定：',
+            en: '{{term:buffer-capacity|Buffer capacity}} is the maximum amount of added {{term:strong-acid}} or {{term:strong-base}} a buffer can neutralise before its pH changes significantly, governed by three quantitative principles:',
+          },
+          points: [
+            {
+              zh: '**取决于绝对储库浓度 $[\\text{HA}] + [\\text{A}^-]$**：$\\pH$ 只看比值 $[\\text{A}^-]/[\\text{HA}]$，而 {{term:buffer-capacity}} 与两者的绝对浓度成正比——例如 $0.50\\,\\moldm$ 等摩尔缓冲液与 $0.050\\,\\moldm$ 缓冲液 $\\pH$ 相同，但前者抗酸碱容量是后者的 10 倍。',
+              en: '**Scales with absolute reservoir concentration ($[\\text{HA}] + [\\text{A}^-]$)**: While pH depends only on the ratio $[\\text{A}^-]/[\\text{HA}]$, capacity scales directly with absolute concentrations — e.g. a $0.50\\,\\moldm$ equimolar buffer has the same pH as a $0.050\\,\\moldm$ one, but 10 times the capacity.',
+            },
+            {
+              zh: '**$1:1$ 比例（$\\pH = \\pKa$）最均衡**：当 $[\\text{HA}] = [\\text{A}^-]$ 时，对酸和碱双向的缓冲能力达到最均衡的峰值；有效缓冲范围通常在 $\\pKa \\pm 1$（对应 $[\\text{A}^-]/[\\text{HA}]$ 介于 $1:10$ 与 $10:1$ 之间）。',
+              en: '**Most balanced at a $1:1$ ratio ($\\pH = \\pKa$)**: Equal reservoirs ($[\\text{HA}] = [\\text{A}^-]$) give maximum balanced resistance to both acid and alkali; the effective buffering window is roughly $\\pKa \\pm 1$ ($0.1 \\le [\\text{A}^-]/[\\text{HA}] \\le 10$).',
+            },
+            {
+              zh: '**适度稀释不改 $\\pH$，但会降低容量**：加水稀释会使 $[\\text{HA}]$ 与 $[\\text{A}^-]$ 同比例下降，比值 $[\\text{A}^-]/[\\text{HA}]$ 约分抵消故 $\\pH$ 基本不变，但单位体积内的储备摩尔数变小，{{term:buffer-capacity}} 随之下降。',
+              en: '**Dilution keeps pH steady but lowers capacity**: Adding water scales $[\\text{HA}]$ and $[\\text{A}^-]$ by the same factor so $[\\text{A}^-]/[\\text{HA}]$ cancels and pH stays almost constant, while the smaller absolute concentrations reduce {{term:buffer-capacity}}.',
             },
           ],
         },
@@ -719,7 +818,7 @@ export const CH14_DATA: ChapterData = {
           type: 'table',
           caption: {
             zh: '四类典型滴定曲线的垂直突跃与 {{term:indicator}} 选配（25.0 cm³ 0.100 mol dm⁻³ 体系）',
-            en: 'Titration Curve Steep Ranges & Indicator Suitability',
+            en: 'Titration Curve Steep Ranges & Indicator Suitability (25.0 cm³ of 0.100 mol dm⁻³ system)',
           },
           headers: [
             { zh: '滴定组合', en: 'Titration Pair' },
@@ -848,7 +947,7 @@ export const CH14_DATA: ChapterData = {
           correctId: 'b',
           explanation: {
             zh: '{{term:strong-acid}} 滴定 {{term:weak-base}} 到 {{term:equivalence-point}} 时生成 $\\text{NH}_4\\text{Cl}$，由于 $\\text{NH}_4^+$ 水解显酸性，{{term:equivalence-point}} 落在 $\\pH \\approx 5.3$，垂直突跃段位于 $\\pH\\,3.0\\text{–}7.0$。因此只有 methyl orange（$3.1\\text{–}4.4$）这个 {{term:indicator|indicator}} 合适；phenolphthalein（$8.3\\text{–}10.0$）会在前面的 {{term:buffer-region}} 就提前慢慢变色。',
-            en: 'At equivalence, $\\text{NH}_4^+$ hydrolyses slightly to give an acidic solution ($\\pH \\approx 5.3$) with a vertical drop from pH 7.0 to 3.0. Methyl orange (3.1–4.4) falls inside this drop, whereas phenolphthalein changes gradually inside the buffer region.',
+            en: 'At equivalence, $\\text{NH}_4^+$ hydrolyses slightly to give an acidic solution ($\\pH \\approx 5.3$) with a vertical drop from pH 7.0 to 3.0. Methyl orange (3.1–4.4) falls inside this drop, whereas phenolphthalein (8.3–10.0) changes gradually inside the buffer region.',
           },
         },
         {
@@ -891,6 +990,52 @@ export const CH14_DATA: ChapterData = {
           finalAnswer: {
             zh: '(a) 碱性缓冲液 $\\pH = 9.85$；(b) 需加入固体丙酸钠 $8.76\\,\\text{g}$。',
             en: '(a) Basic buffer $\\pH = 9.85$; (b) Required mass of sodium propanoate $= 8.76\\,\\text{g}$.',
+          },
+        },
+        {
+          type: 'worked-example',
+          id: 'we-14-2c',
+          title: {
+            zh: '典例 14.2C — 缓冲液加入少量强酸后的 pH 变化（对比纯水）',
+            en: 'Worked Example 14.2C — Buffer pH Change on Adding Small Strong Acid (vs Pure Water)',
+          },
+          prompt: {
+            zh: '向 $1.00\\,\\text{dm}^3$ 含 $0.50\\,\\moldm$ $\\text{CH}_3\\text{COOH}$ 与 $0.50\\,\\moldm$ $\\text{CH}_3\\text{COONa}$ 的缓冲溶液（$\\Ka = 1.74 \\times 10^{-5}\\,\\moldm$）中加入 $0.010\\,\\text{mol}$ $\\text{HCl}$（忽略体积变化）。计算加酸前后的 pH 变化，并与向 $1.00\\,\\text{dm}^3$ 纯水中加入等量 $\\text{HCl}$ 的结果对比。',
+            en: '$0.010\\,\\text{mol}$ of $\\text{HCl}$ is added (with negligible volume change) to $1.00\\,\\text{dm}^3$ of a buffer containing $0.50\\,\\moldm$ $\\text{CH}_3\\text{COOH}$ and $0.50\\,\\moldm$ $\\text{CH}_3\\text{COONa}$ ($\\Ka = 1.74 \\times 10^{-5}\\,\\moldm$). Calculate the pH before and after addition, and compare with adding the same $\\text{HCl}$ to $1.00\\,\\text{dm}^3$ of pure water.',
+          },
+          steps: [
+            {
+              label: { zh: '计算加酸前的初始缓冲 pH', en: 'Find the initial buffer pH' },
+              explanation: {
+                zh: '初始时 $[\\text{CH}_3\\text{COOH}] = [\\text{CH}_3\\text{COO}^-] = 0.50\\,\\moldm$，处于 $1:1$ 最均衡 {{term:buffer-capacity}} 点，直接得 $\\pH = \\pKa$。',
+                en: 'Initially $[\\text{CH}_3\\text{COOH}] = [\\text{CH}_3\\text{COO}^-] = 0.50\\,\\moldm$ (optimal $1:1$ {{term:buffer-capacity}}), so $\\pH = \\pKa$.',
+              },
+              mathTex: '\\pKa = -\\log_{10}(1.74 \\times 10^{-5}) = 4.76 \\implies \\pH_{\\text{before}} = 4.76',
+            },
+            {
+              label: { zh: '按 1:1 消耗共轭碱、生成弱酸，更新储库物质的量', en: 'Update reservoir moles after H⁺ neutralisation' },
+              explanation: {
+                zh: '外加的 $0.010\\,\\text{mol}$ $\\text{H}^+$ 被共轭碱按 $\\text{CH}_3\\text{COO}^- + \\text{H}^+ \\to \\text{CH}_3\\text{COOH}$ 全部中和：弱酸增加 $0.010\\,\\text{mol}$，共轭碱减少 $0.010\\,\\text{mol}$。',
+                en: 'All $0.010\\,\\text{mol}$ of added $\\text{H}^+$ reacts via $\\text{CH}_3\\text{COO}^- + \\text{H}^+ \\to \\text{CH}_3\\text{COOH}$, increasing $n(\\text{HA})$ and decreasing $n(\\text{A}^-)$ by $0.010\\,\\text{mol}$.',
+              },
+              mathTex: 'n(\\text{CH}_3\\text{COOH}) = 0.50 + 0.010 = 0.51\\,\\text{mol},\\qquad n(\\text{CH}_3\\text{COO}^-) = 0.50 - 0.010 = 0.49\\,\\text{mol}',
+            },
+            {
+              label: { zh: '代入 Henderson–Hasselbalch 方程并对比纯水', en: 'Evaluate new buffer pH and compare with pure water' },
+              explanation: {
+                zh: '储库比值只从 $1.00$ 微调到 $0.49/0.51 = 0.961$，缓冲液 $\\pH$ 仅下降 $0.02$；若把同样的 $0.010\\,\\text{mol}$ $\\text{HCl}$ 加进 $1.00\\,\\text{dm}^3$ 纯水，$[\\text{H}^+] = 0.010\\,\\moldm$，$\\pH$ 会从 $7.00$ 骤跌至 $2.00$（$\\Delta\\pH = -5.00$）。',
+                en: 'The ratio shifts only slightly from $1.00$ to $0.49/0.51$, changing buffer pH by just $-0.02$; in $1.00\\,\\text{dm}^3$ of pure water, $[\\text{H}^+] = 0.010\\,\\moldm$ plunges pH from $7.00$ to $2.00$ ($\\Delta\\pH = -5.00$).',
+              },
+              mathTex: '\\pH_{\\text{after}} = 4.76 + \\log_{10}\\!\\left(\\frac{0.49}{0.51}\\right) = 4.76 - 0.017 = 4.74 \\qquad (\\Delta\\pH = -0.02)',
+            },
+          ],
+          finalAnswer: {
+            zh: '缓冲液 $\\pH$ 仅从 $4.76$ 微降至 $4.74$（$\\Delta\\pH = -0.02$）；纯水则从 $7.00$ 暴跌至 $2.00$（$\\Delta\\pH = -5.00$）。',
+            en: 'Buffer pH drops only from $4.76$ to $4.74$ ($\\Delta\\pH = -0.02$), whereas pure water plunges from $7.00$ to $2.00$ ($\\Delta\\pH = -5.00$).',
+          },
+          trapNote: {
+            zh: '若加入的是少量强碱（如 $0.010\\,\\text{mol}$ $\\text{NaOH}$），符号正好反过来：$n(\\text{HA})$ 减 $0.010$、$n(\\text{A}^-)$ 加 $0.010$，新 $\\pH = 4.76 + \\log_{10}(0.51/0.49) = 4.78$。',
+            en: 'For a small alkali addition ($0.010\\,\\text{mol}$ $\\text{NaOH}$), reverse the signs: $n(\\text{HA}) = 0.49\\,\\text{mol}$ and $n(\\text{A}^-) = 0.51\\,\\text{mol}$, giving $\\pH = 4.76 + \\log_{10}(0.51/0.49) = 4.78$.',
           },
         },
         {
@@ -984,6 +1129,33 @@ export const CH14_DATA: ChapterData = {
               { zh: '$\\text{mol}^5\\,\\text{dm}^{-15}$', en: '$\\text{mol}^5\\,\\text{dm}^{-15}$' },
             ],
           ],
+        },
+        {
+          type: 'callout',
+          variant: 'exam-tip',
+          title: {
+            zh: '$K_{sp}$ 单位推导与 CIE 有效数字规范',
+            en: 'Ksp Unit Rule & CIE Significant-Figure Conventions',
+          },
+          body: {
+            zh: '在 {{term:solubility-product|Ksp}} 与酸碱平衡计算中，单位和有效数字常单独设 1 分，顺着下面三条规则答题最稳妥：',
+            en: 'Units and significant figures often carry dedicated marks in equilibrium calculations — follow these three rules consistently:',
+          },
+          points: [
+            {
+              zh: '**$K_{sp}$ 通用单位公式**：对 $\\text{M}_a\\text{X}_b(s) \\rightleftharpoons a\\,\\text{M}^{m+} + b\\,\\text{X}^{n-}$，共有 $a+b$ 个浓度因子，因此单位恒为 $\\text{mol}^{a+b}\\,\\text{dm}^{-3(a+b)}$（如 $AB \\to \\text{mol}^2\\,\\text{dm}^{-6}$，$A_3B_2 \\to \\text{mol}^5\\,\\text{dm}^{-15}$）。',
+              en: '**General $K_{sp}$ unit formula**: For $\\text{M}_a\\text{X}_b(s) \\rightleftharpoons a\\,\\text{M}^{m+} + b\\,\\text{X}^{n-}$, multiply $a+b$ concentration terms to obtain $\\text{mol}^{a+b}\\,\\text{dm}^{-3(a+b)}$ (e.g. $AB \\to \\text{mol}^2\\,\\text{dm}^{-6}$, $A_3B_2 \\to \\text{mol}^5\\,\\text{dm}^{-15}$).',
+            },
+            {
+              zh: '**质量溶解度先换摩尔溶解度**：若题干给出质量 {{term:solubility}}（$\\text{g dm}^{-3}$），先除以 $M_r$ 换成摩尔 {{term:solubility}} $s\\,(\\moldm)$ 再代入 $K_{sp}$；中间步尽量多留 1–2 位有效数字，最后一步再修约。',
+              en: '**Mass solubility $\\to$ molar solubility first**: Divide mass {{term:solubility}} ($\\text{g dm}^{-3}$) by $M_r$ to obtain molar {{term:solubility}} $s\\,(\\moldm)$ before substituting into $\\Ksp$; retain 1–2 guard digits until the final answer.',
+            },
+            {
+              zh: '**{{term:ph}} 与常数修约口径**：{{term:ph}} 通常保留 **2 位小数**；{{term:acid-dissociation-constant|Ka}} 与 {{term:solubility-product|Ksp}} 一般保留 **2–3 位有效数字**以匹配题给数据精度（如例题 14.3 给定 2 位有效数字 $\\Ksp = 2.0 \\times 10^{-39}$，最终写 $9.3 \\times 10^{-11}$ 或保留 3 位 $9.28 \\times 10^{-11}\\,\\moldm$ 在 CIE 评分标准中均被接受）。',
+              en: '**Rounding conventions**: Report {{term:ph}} to **2 decimal places** and {{term:acid-dissociation-constant|Ka}} / {{term:solubility-product|Ksp}} to **2–3 significant figures** matching the supplied data (e.g. in Worked Example 14.3, 2 s.f. $\\Ksp = 2.0 \\times 10^{-39}$ accepts either $9.3 \\times 10^{-11}$ or 3 s.f. $9.28 \\times 10^{-11}\\,\\moldm$).',
+            },
+          ],
+          equationTex: '\\text{Units of } \\Ksp = (\\moldm)^{a+b} = \\text{mol}^{a+b}\\,\\text{dm}^{-3(a+b)}',
         },
         {
           type: 'compare',
@@ -1167,6 +1339,52 @@ export const CH14_DATA: ChapterData = {
           },
         },
         {
+          type: 'worked-example',
+          id: 'we-14-3c',
+          title: {
+            zh: '典例 14.3C — 三大高频 Ksp 题型：AB、A₃B₂ 与饱和 Ca(OH)₂ 的 pH → Ksp',
+            en: 'Worked Example 14.3C — AB, A₃B₂ & Saturated Ca(OH)₂ (pH → Ksp) Calculations',
+          },
+          prompt: {
+            zh: '完成以下 298 K 下的三道 {{term:solubility-product|Ksp}} 计算：(a) 已知 $\\text{AgCl}$ 的 $\\Ksp = 1.80 \\times 10^{-10}\\,\\text{mol}^2\\,\\text{dm}^{-6}$，求其纯水摩尔溶解度 $s$；(b) 已知 $\\text{Ca}_3(\\text{PO}_4)_2$ 的纯水摩尔溶解度 $s = 1.14 \\times 10^{-4}\\,\\moldm$，求其 $\\Ksp$ 及单位；(c) 测得饱和 $\\text{Ca(OH)}_2(aq)$ 的 $\\pH = 12.35$，反推其 $\\Ksp$ 及单位。',
+            en: 'Solve three 298 K {{term:solubility-product|Ksp}} problems: (a) Find the pure-water molar solubility $s$ of $\\text{AgCl}$ ($\\Ksp = 1.80 \\times 10^{-10}\\,\\text{mol}^2\\,\\text{dm}^{-6}$); (b) Find $\\Ksp$ (with units) of $\\text{Ca}_3(\\text{PO}_4)_2$ given $s = 1.14 \\times 10^{-4}\\,\\moldm$; (c) Find $\\Ksp$ (with units) of saturated $\\text{Ca(OH)}_2(aq)$ at $\\pH = 12.35$.',
+          },
+          steps: [
+            {
+              label: { zh: '(a) AB（1:1）型 AgCl：直接开平方求 s', en: '(a) AB (1:1) salt AgCl: take the square root' },
+              explanation: {
+                zh: '按 $\\text{AgCl}(s) \\rightleftharpoons \\text{Ag}^+(aq) + \\text{Cl}^-(aq)$，$[\\text{Ag}^+] = [\\text{Cl}^-] = s$，代入 $\\Ksp = s^2$ 一步开方即得纯水 {{term:solubility}}。',
+                en: 'From $\\text{AgCl}(s) \\rightleftharpoons \\text{Ag}^+ + \\text{Cl}^-$, $[\\text{Ag}^+] = [\\text{Cl}^-] = s$, so $\\Ksp = s^2$.',
+              },
+              mathTex: 's = \\sqrt{\\Ksp} = \\sqrt{1.80 \\times 10^{-10}} = 1.34 \\times 10^{-5}\\,\\moldm',
+            },
+            {
+              label: { zh: '(b) A₃B₂ 型 Ca₃(PO₄)₂：先乘计量系数再取幂次', en: '(b) A₃B₂ salt Ca₃(PO₄)₂: apply coefficients before powers' },
+              explanation: {
+                zh: '对照 $\\text{Ca}_3(\\text{PO}_4)_2(s) \\rightleftharpoons 3\\text{Ca}^{2+}(aq) + 2\\text{PO}_4^{3-}(aq)$，饱和浓度为 $[\\text{Ca}^{2+}] = 3s$、$[\\text{PO}_4^{3-}] = 2s$，合并系数得 $3^3 \\times 2^2 = 108$，单位为 $\\text{mol}^5\\,\\text{dm}^{-15}$。',
+                en: 'Dissolution gives $[\\text{Ca}^{2+}] = 3s$ and $[\\text{PO}_4^{3-}] = 2s$, combining to $3^3 \\times 2^2 = 108$ with units $\\text{mol}^5\\,\\text{dm}^{-15}$.',
+              },
+              mathTex: '\\Ksp = (3s)^3(2s)^2 = 108s^5 = 108 \\times (1.14 \\times 10^{-4})^5 = 2.08 \\times 10^{-18}\\,\\text{mol}^5\\,\\text{dm}^{-15}',
+            },
+            {
+              label: { zh: '(c) 饱和 Ca(OH)₂：由 pH → [OH⁻] → [Ca²⁺] → Ksp', en: '(c) Saturated Ca(OH)₂: reverse route pH → [OH⁻] → [Ca²⁺] → Ksp' },
+              explanation: {
+                zh: '先由 {{term:ph}} 算出 $[\\text{H}^+] = 10^{-12.35} = 4.467 \\times 10^{-13}\\,\\moldm$，借 {{term:ionic-product-of-water|Kw}} 得 $[\\text{OH}^-] = 0.02239 \\approx 0.0224\\,\\moldm$；按 $1:2$ 计量比，$[\\text{Ca}^{2+}] = \\tfrac{1}{2}[\\text{OH}^-] = 0.01119\\,\\moldm$。保留完整中间精度得 $5.61 \\times 10^{-6}$（若用修约值 $0.0224$ 与 $0.0112$ 代入则得 $5.62 \\times 10^{-6}$）。',
+                en: 'From $\\pH = 12.35$, $[\\text{H}^+] = 4.467 \\times 10^{-13}\\,\\moldm$, so $[\\text{OH}^-] = \\Kw/[\\text{H}^+] = 0.02239 \\approx 0.0224\\,\\moldm$ and $[\\text{Ca}^{2+}] = \\tfrac{1}{2}[\\text{OH}^-] = 0.01119\\,\\moldm$. Unrounded intermediates give $5.61 \\times 10^{-6}$, while rounded $0.0224$ and $0.0112$ give $5.62 \\times 10^{-6}$.',
+              },
+              mathTex: '[\\text{OH}^-] = \\frac{1.00 \\times 10^{-14}}{10^{-12.35}} = 0.02239\\,\\moldm \\implies \\Ksp = (0.01119)(0.02239)^2 = 5.61 \\times 10^{-6}\\,\\text{mol}^3\\,\\text{dm}^{-9}\\;(\\text{rounded: } 5.62 \\times 10^{-6})',
+            },
+          ],
+          finalAnswer: {
+            zh: '(a) $s(\\text{AgCl}) = 1.34 \\times 10^{-5}\\,\\moldm$；(b) $\\Ksp(\\text{Ca}_3(\\text{PO}_4)_2) = 2.08 \\times 10^{-18}\\,\\text{mol}^5\\,\\text{dm}^{-15}$；(c) $\\Ksp(\\text{Ca(OH)}_2) = 5.61 \\times 10^{-6}\\,\\text{mol}^3\\,\\text{dm}^{-9}$（按修约 $[\\text{OH}^-] = 0.0224$ 得 $5.62 \\times 10^{-6}$）。',
+            en: '(a) $s(\\text{AgCl}) = 1.34 \\times 10^{-5}\\,\\moldm$; (b) $\\Ksp(\\text{Ca}_3(\\text{PO}_4)_2) = 2.08 \\times 10^{-18}\\,\\text{mol}^5\\,\\text{dm}^{-15}$; (c) $\\Ksp(\\text{Ca(OH)}_2) = 5.61 \\times 10^{-6}\\,\\text{mol}^3\\,\\text{dm}^{-9}$ ($5.62 \\times 10^{-6}$ using rounded $[\\text{OH}^-] = 0.0224$).',
+          },
+          trapNote: {
+            zh: '在 (c) 中已知的是总 $[\\text{OH}^-] = 2s$，求 $[\\text{Ca}^{2+}]$ 需要**除以 2**，并且 $[\\text{OH}^-]$ 直接平方即可（无需再乘 2）。',
+            en: 'In part (c), the pH gives the total $[\\text{OH}^-] = 2s$ directly: halve it to get $[\\text{Ca}^{2+}]$, and square $[\\text{OH}^-]$ as-is without multiplying by 2 again.',
+          },
+        },
+        {
           type: 'checkpoint',
           id: 'cp-14-3',
           question: {
@@ -1239,30 +1457,42 @@ export const CH14_DATA: ChapterData = {
           keywords: ['ratio of the concentrations', 'solute', 'two immiscible solvents', 'at equilibrium', 'same molecular state'],
           equationTex: '\\text{X(solvent B)} \\rightleftharpoons \\text{X(solvent A)} \\qquad \\Kpc = K_c = \\frac{[\\text{X}]_{\\text{solvent A}}}{[\\text{X}]_{\\text{solvent B}}}',
           examNote: {
-            zh: '{{term:partition-coefficient|Kpc}} 本质上是跨相平衡常数 $K_c$，**无单位**，两相用相同浓度单位就能直接相除。**记顺序的小窍门**：题干说 “between **A** and **B**” 时，**先提到的 A 放分子、后提到的 B 放分母**（如乙酰胺 “in water and octan-1-ol”，水相写分子：$K_{pc} = [\\text{aq}]/[\\text{org}] = 14.4$）。',
-            en: 'Kpc is a phase-transfer $K_c$ (dimensionless, valid with any identical concentration unit). **Solvent-order rule**: "partition coefficient between **A** and **B**" always places **A in the numerator** and **B in the denominator** (e.g. ethanamide in water and octan-1-ol uses $[\\text{aq}]/[\\text{org}] = 14.4$).',
+            zh: '{{term:partition-coefficient|Kpc}} 本质上是跨相平衡常数 $K_c$，**无单位**，两相用相同浓度单位即可直接相除。**相序写法**：严格按题干给出的 $K_{pc}$ 定义式决定分子与分母（例如题干明确指定 $[\\text{aq}]/[\\text{org}]$ 时即照写）；若题干未指定方向，默认采用 $[\\text{organic}]/[\\text{aqueous}]$，并在答题开头明确写出所设表达式。',
+            en: 'Kpc is a phase-transfer $K_c$ (dimensionless, valid with any identical concentration unit). **Phase-ratio rule**: Always follow the exact phase ratio defined in the question; if the question does not specify an order, adopt $[\\text{organic}]/[\\text{aqueous}]$ and write down your assumed expression explicitly.',
           },
         },
         {
           type: 'prose',
           heading: {
-            zh: '分子极性、分子间作用力与 {{term:partition-coefficient|Kpc}} 大小',
-            en: 'Polarity, Intermolecular Forces & the Magnitude of Kpc',
+            zh: '影响 {{term:partition-coefficient|Kpc}} 的因素：溶解度、极性、温度与分子状态',
+            en: 'Factors Governing Kpc: Solubility, Polarity, Temperature & Molecular State',
           },
           paragraphs: [
             {
-              zh: '和其他平衡常数一样，{{term:partition-coefficient|Kpc}} 只看**温度**（与溶质质量或溶剂体积无关）；对于 $\\Kpc = [\\text{X}]_{\\text{org}}/[\\text{X}]_{\\text{aq}}$，数值大小全看溶质跟哪边“更投缘”：',
-              en: 'Like any equilibrium constant, $\\Kpc$ depends solely on **temperature** (independent of solute mass or solvent volume); for $\\Kpc = [\\text{X}]_{\\text{org}}/[\\text{X}]_{\\text{aq}}$, its value reflects solute–solvent interactions:',
+              zh: '在**固定温度**且溶质处于**相同分子状态**（相同 $\\pH$ 与离子强度）的前提下，给定溶剂对中的 {{term:partition-coefficient|Kpc}} 是常数（与溶质总质量或两相体积无关）；对于 $\\Kpc = [\\text{X}]_{\\text{org}}/[\\text{X}]_{\\text{aq}}$，其大小主要由以下因素决定：',
+              en: 'At a **fixed temperature** and **fixed molecular state** (constant pH and ionic strength), $\\Kpc$ is constant for a given solvent pair (independent of solute mass or phase volumes); for $\\Kpc = [\\text{X}]_{\\text{org}}/[\\text{X}]_{\\text{aq}}$, its magnitude is governed by:',
             },
           ],
           bullets: [
             {
-              zh: '**非极性 / 弱极性溶质（$K_{pc} \\gg 1$）**：像 $\\text{I}_2$、二苯甲酮（$\\text{C}_6\\text{H}_5\\text{COC}_6\\text{H}_5$）插不进水分子间的强 {{term:hydrogen-bonding}} 网络，反而和有机溶剂长碳链形成较强的 id–id 作用力，优先富集在有机相。',
+              zh: '**两相相对 {{term:solubility}} 决定 $\\Kpc$ 大小**：溶质在有机相中的 {{term:solubility}} $>$ 水中 {{term:solubility}} 时，$\\Kpc > 1$；水中 {{term:solubility}} $>$ 有机相中 {{term:solubility}} 时，$\\Kpc < 1$。',
+              en: '**Relative {{term:solubility}} sets the sign of $\\Kpc$**: If solubility in the organic solvent exceeds that in water, $\\Kpc > 1$; if aqueous solubility is greater, $\\Kpc < 1$.',
+            },
+            {
+              zh: '**非极性 / 弱极性溶质（$\\Kpc \\gg 1$）**：像 $\\text{I}_2$、二苯甲酮（$\\text{C}_6\\text{H}_5\\text{COC}_6\\text{H}_5$）插不进水分子间的强 {{term:hydrogen-bonding}} 网络，反而与有机溶剂长碳链形成较强的 id–id 作用力，优先富集在有机相。',
               en: '**Non-polar / weakly polar solutes ($\\Kpc \\gg 1$)**: $\\text{I}_2$ and benzophenone ($\\text{C}_6\\text{H}_5\\text{COC}_6\\text{H}_5$) form strong id–id forces with non-polar organic chains and cannot disrupt water’s {{term:hydrogen-bonding}} network, favouring the organic layer.',
             },
             {
-              zh: '**极性且能形成 {{term:hydrogen-bonding}} 的溶质（$K_{pc}$ 较小）**：像 $\\text{NH}_3$（$K_{pc} < 1$）或带 $-\\text{COOH}$ 的苯甲酸能和水拉起强 {{term:hydrogen-bonding}}，水相 {{term:solubility}} 提高、$K_{pc}$ 显著降低。',
-              en: '**Polar H-bonding solutes (smaller $\\Kpc$)**: $\\text{NH}_3$ ($\\Kpc < 1$) and carboxylic acids ($-\\text{COOH}$) form strong {{term:hydrogen-bonding}} with water, raising aqueous {{term:solubility}} and lowering $\\Kpc$.',
+              zh: '**小分子极性且能形成 {{term:hydrogen-bonding}} 的溶质（$\\Kpc < 1$）**：像 $\\text{NH}_3$（$\\Kpc < 1$）、乙醇（$\\text{CH}_3\\text{CH}_2\\text{OH}$）与短链乙酸（$\\text{CH}_3\\text{COOH}$）能与水形成强 {{term:hydrogen-bonding}}，水相 {{term:solubility}} 更高、$\\Kpc$ 较小。',
+              en: '**Small polar H-bonding solutes ($\\Kpc < 1$)**: $\\text{NH}_3$ ($\\Kpc < 1$), ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$) and short-chain ethanoic acid ($\\text{CH}_3\\text{COOH}$) form strong {{term:hydrogen-bonding}} with water, raising aqueous {{term:solubility}} and lowering $\\Kpc$.',
+            },
+            {
+              zh: '**亲水基 vs 疏水骨架的平衡**：极性基团（如 $-\\text{COOH}$）虽能提升水溶性，但大型疏水苯环或长碳链往往占上风并使 $\\Kpc > 1$——例如下方练习中的苯甲酸（$\\text{C}_6\\text{H}_5\\text{COOH}$）在辛-1-醇 / 水体系里 $\\Kpc = 79.4$。',
+              en: '**Hydrophilic vs hydrophobic balance**: Polar groups such as $-\\text{COOH}$ boost aqueous solubility, yet a bulky hydrophobic phenyl ring or long carbon chain can outweigh them and tip $\\Kpc > 1$ — for example, benzoic acid ($\\text{C}_6\\text{H}_5\\text{COOH}$) has $\\Kpc = 79.4$ in octan-1-ol/water in the checkpoint below.',
+            },
+            {
+              zh: '**温度、溶剂对与 $\\pH$（分子状态）的影响**：改变**温度**或更换**溶剂对**会改变两相相对 {{term:solubility}} 与 $\\Kpc$；对苯甲酸或 $\\text{NH}_3$ 等可电离溶质，改变 $\\pH$ 会改变分子态与离子态的比例，使表观分配比 $D$ 发生变化，从而不能再直接沿用同一 $\\Kpc$。',
+              en: '**Temperature, solvent pair & pH (molecular state)**: Changing **temperature** or choosing a different **solvent pair** alters relative {{term:solubility}} and $\\Kpc$; for ionisable solutes such as benzoic acid or $\\text{NH}_3$, changing pH shifts the molecular-to-ionic ratio and alters the apparent distribution ratio $D$, so the same $\\Kpc$ no longer applies directly.',
             },
           ],
         },

@@ -97,17 +97,17 @@ const SPECIES: AminoSpecies[] = [
     short: 'Asp',
     name: { zh: 'Aspartic acid (天冬氨酸)', en: 'Aspartic acid' },
     mr: 133,
-    pI: 3.0,
+    pI: 2.77,
     groups: [
-      { type: 'acid', pka: 2.09 },
-      { type: 'acid', pka: 3.86 },
-      { type: 'base', pka: 9.82 },
+      { type: 'acid', pka: 1.88 },
+      { type: 'acid', pka: 3.65 },
+      { type: 'base', pka: 9.60 },
     ],
     colorVar: 'var(--accent-err)',
     formulaForPh: (ph) => {
-      if (ph < 2.09) return { formula: 'H₃N⁺–CH(CH₂COOH)–COOH', dominantCharge: +1 };
-      if (ph < 3.86) return { formula: 'H₃N⁺–CH(CH₂COOH)–COO⁻', dominantCharge: 0 };
-      if (ph <= 9.82) return { formula: 'H₃N⁺–CH(CH₂COO⁻)–COO⁻', dominantCharge: -1 };
+      if (ph < 1.88) return { formula: 'H₃N⁺–CH(CH₂COOH)–COOH', dominantCharge: +1 };
+      if (ph < 3.65) return { formula: 'H₃N⁺–CH(CH₂COOH)–COO⁻', dominantCharge: 0 };
+      if (ph <= 9.60) return { formula: 'H₃N⁺–CH(CH₂COO⁻)–COO⁻', dominantCharge: -1 };
       return { formula: 'H₂N–CH(CH₂COO⁻)–COO⁻', dominantCharge: -2 };
     },
   },
@@ -306,23 +306,27 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
     return `${q > 0 ? '+' : ''}${q.toFixed(2)}`;
   };
 
+  const formatPi = (pi: number) =>
+    Math.abs(pi * 10 - Math.round(pi * 10)) < 1e-6 ? pi.toFixed(1) : pi.toFixed(2);
+
   const getSpotExplanation = (sp: (typeof computed)[number]): string => {
+    const piLabel = formatPi(sp.pI);
     if (lang === 'zh') {
       if (sp.direction === 'origin') {
-        return `当前缓冲液 pH ${ph.toFixed(1)} 接近 ${sp.short} 的等电点（pI = ${sp.pI.toFixed(1)}），主要以电中性 zwitterion 存在（净电荷 ${formatCharge(sp.exactCharge)}），不受电场净力而停留在中央原点。`;
+        return `当前缓冲液 pH ${ph.toFixed(1)} 接近 ${sp.short} 的等电点（pI = ${piLabel}），主要以电中性 zwitterion 存在（净电荷 ${formatCharge(sp.exactCharge)}），不受电场净力而停留在中央原点。`;
       }
       if (sp.direction === 'cathode') {
-        return `缓冲液 pH ${ph.toFixed(1)} < pI (${sp.pI.toFixed(1)})，质子化占优使 ${sp.short} 带正电（主导 ${sp.dominantCharge > 0 ? '+' : ''}${sp.dominantCharge}，均值 ${formatCharge(sp.exactCharge)}），向左侧负极（− cathode）迁移约 ${sp.distanceCm.toFixed(1)} cm（Mᵣ = ${sp.mr}）。`;
+        return `缓冲液 pH ${ph.toFixed(1)} < pI (${piLabel})，质子化占优使 ${sp.short} 带正电（主导 ${sp.dominantCharge > 0 ? '+' : ''}${sp.dominantCharge}，均值 ${formatCharge(sp.exactCharge)}），向左侧负极（− cathode）迁移约 ${sp.distanceCm.toFixed(1)} cm（Mᵣ = ${sp.mr}）。`;
       }
-      return `缓冲液 pH ${ph.toFixed(1)} > pI (${sp.pI.toFixed(1)})，去质子化占优使 ${sp.short} 带负电（主导 ${sp.dominantCharge}，均值 ${formatCharge(sp.exactCharge)}），向右侧正极（+ anode）迁移约 ${sp.distanceCm.toFixed(1)} cm（Mᵣ = ${sp.mr}）。`;
+      return `缓冲液 pH ${ph.toFixed(1)} > pI (${piLabel})，去质子化占优使 ${sp.short} 带负电（主导 ${sp.dominantCharge}，均值 ${formatCharge(sp.exactCharge)}），向右侧正极（+ anode）迁移约 ${sp.distanceCm.toFixed(1)} cm（Mᵣ = ${sp.mr}）。`;
     }
     if (sp.direction === 'origin') {
-      return `Buffer pH ${ph.toFixed(1)} matches ${sp.short}'s isoelectric point (pI ${sp.pI.toFixed(1)}). It exists predominantly as its neutral zwitterion (net charge ${formatCharge(sp.exactCharge)}) and remains stationary at the origin.`;
+      return `Buffer pH ${ph.toFixed(1)} matches ${sp.short}'s isoelectric point (pI ${piLabel}). It exists predominantly as its neutral zwitterion (net charge ${formatCharge(sp.exactCharge)}) and remains stationary at the origin.`;
     }
     if (sp.direction === 'cathode') {
-      return `Buffer pH ${ph.toFixed(1)} < pI (${sp.pI.toFixed(1)}), so ${sp.short} is positively charged (dominant ${sp.dominantCharge > 0 ? '+' : ''}${sp.dominantCharge}, mean ${formatCharge(sp.exactCharge)}) and migrates ${sp.distanceCm.toFixed(1)} cm toward the (−) cathode (Mr = ${sp.mr}).`;
+      return `Buffer pH ${ph.toFixed(1)} < pI (${piLabel}), so ${sp.short} is positively charged (dominant ${sp.dominantCharge > 0 ? '+' : ''}${sp.dominantCharge}, mean ${formatCharge(sp.exactCharge)}) and migrates ${sp.distanceCm.toFixed(1)} cm toward the (−) cathode (Mr = ${sp.mr}).`;
     }
-    return `Buffer pH ${ph.toFixed(1)} > pI (${sp.pI.toFixed(1)}), so ${sp.short} is negatively charged (dominant ${sp.dominantCharge}, mean ${formatCharge(sp.exactCharge)}) and migrates ${sp.distanceCm.toFixed(1)} cm toward the (+) anode (Mr = ${sp.mr}).`;
+    return `Buffer pH ${ph.toFixed(1)} > pI (${piLabel}), so ${sp.short} is negatively charged (dominant ${sp.dominantCharge}, mean ${formatCharge(sp.exactCharge)}) and migrates ${sp.distanceCm.toFixed(1)} cm toward the (+) anode (Mr = ${sp.mr}).`;
   };
 
   return (
@@ -598,7 +602,7 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
         </div>
       </div>
 
-      {/* Live Dominant Ionic Structure Table for all 5 Species */}
+      {/* Live Dominant Ionic Structure Table for all 8 Species (7 amino acids + dipeptide Ala–Glu) */}
       <div
         style={{
           display: 'grid',
@@ -628,7 +632,7 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: sp.colorVar }}>
-                  {sp.short} · pI {sp.pI.toFixed(1)}
+                  {sp.short} · pI {formatPi(sp.pI)}
                 </span>
                 <span
                   style={{

@@ -44,10 +44,10 @@ const COUPLING_STEPS: CouplingStepSpec[] = [
   {
     title: { zh: '第 2 步 · 苯环 π 电子进攻重氮末端 N', en: 'Step 2 · π-Ring Attack on Terminal Nitrogen' },
     hybridisation: { zh: 'C-4：sp² → sp³', en: 'C-4: sp² → sp³' },
-    equation: 'C₆H₅O⁻ + C₆H₅–N⁺≡N → [⁻O–C₆H₄(H)–N=N–C₆H₅]⁺',
+    equation: 'C₆H₅O⁻ + C₆H₅–N⁺≡N → ⁻O–C₆H₄(H)⁺–N=N–C₆H₅',
     electronFlow: {
-      zh: '弯箭头 1 从苯氧负离子的离域 π 环出发，直接指向 C₆H₅–N⁺≡N 的末端 N 原子；弯箭头 2 同步将 N≡N 的一根 π 键电子对推向中央 N⁺，使其呈中性并形成 –N=N– 偶氮桥。',
-      en: 'Curly arrow 1 leaves the phenoxide π ring to attack the terminal N of C₆H₅–N⁺≡N, while arrow 2 shifts one N≡N π bond onto the central N⁺ to form the –N=N– azo bridge.',
+      zh: '弯箭头 1 从苯氧负离子的离域 π 环出发，直接指向 C₆H₅–N⁺≡N 的末端 N 原子；弯箭头 2 同步将 N≡N 的一根 π 键电子对推向中央 N⁺，使其呈中性并形成 –N=N– 偶氮桥。生成的两性芳正中间体中，苯环带正电荷（+）而氧原子带负电荷（⁻），整体电中性（电荷守恒：(−1) + (+1) = 0）。',
+      en: 'Curly arrow 1 leaves the phenoxide π ring to attack the terminal N of C₆H₅–N⁺≡N, while arrow 2 shifts one N≡N π bond onto the central N⁺ to form the –N=N– azo bridge. In the resulting zwitterionic arenium intermediate, the ring carries + while the phenoxide oxygen carries −, giving zero net charge ((−1) + (+1) = 0).',
     },
     markCue: {
       zh: 'CIE 关键：进攻位点是重氮离子的末端中性 N（而非直接连苯环的中央 N⁺），同时一条 N≡N π 键转至中央 N⁺。',
@@ -57,10 +57,10 @@ const COUPLING_STEPS: CouplingStepSpec[] = [
   {
     title: { zh: '第 3 步 · 马蹄形中间体与 OH⁻ 碱性去质子', en: 'Step 3 · Horseshoe Intermediate & OH⁻ Deprotonation' },
     hybridisation: { zh: '5 sp² + 1 sp³（C-4 高亮）', en: '5 sp² + 1 sp³ (C-4 highlighted)' },
-    equation: '[⁻O–C₆H₄(H)–N=N–C₆H₅]⁺ + OH⁻ → ⁻O–C₆H₄–N=N–C₆H₅ + H₂O',
+    equation: '⁻O–C₆H₄(H)⁺–N=N–C₆H₅ + OH⁻ → ⁻O–C₆H₄–N=N–C₆H₅ + H₂O',
     electronFlow: {
-      zh: '受进攻的 C-4 变为 sp³ 碳（同时连接 H 与 –N=N–C₆H₅），马蹄形正离域弧开口正对 C-4；碱性溶液中的 OH⁻ 孤对电子夺取 C-4 上的 H 生成 H₂O，C–H 键电子回流恢复芳香环。',
-      en: 'C-4 becomes tetrahedral sp³ with the horseshoe arc open directly towards C-4. In alkaline solution, OH⁻ abstracts the proton from C-4 to form H₂O while the C–H bond pair restores the aromatic π ring.',
+      zh: '受进攻的 C-4 变为 sp³ 碳（同时连接 H 与 –N=N–C₆H₅），马蹄形正离域弧开口正对 C-4；中间体因环上 + 与氧上 ⁻ 相互抵消而整体呈电中性。碱性溶液中的 OH⁻ 孤对电子夺取 C-4 上的 H 生成 H₂O，C–H 键电子回流恢复芳香环（电荷守恒：0 + (−1) = (−1) + 0）。',
+      en: 'C-4 becomes tetrahedral sp³ with the horseshoe arc open directly towards C-4; the ring + and phenoxide oxygen − cancel so the zwitterionic intermediate is electrically neutral overall. In alkaline solution, OH⁻ abstracts the proton from C-4 to form H₂O while the C–H bond pair restores the aromatic π ring (charge conserved: 0 + (−1) = (−1) + 0).',
     },
     markCue: {
       zh: 'CIE 关键：马蹄缺口正对 sp³ 的 C-4 碳；碱性条件下由 OH⁻ 接受质子生成 H₂O，方程式保持电荷与介质一致。',

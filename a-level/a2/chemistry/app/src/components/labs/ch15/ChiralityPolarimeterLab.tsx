@@ -21,6 +21,7 @@ interface MoleculeSpec {
   name: BilingualText;
   formula: string;
   maxAlpha: number;
+  alphaCondition: BilingualText;
   groups: [SubstituentGroup, SubstituentGroup, SubstituentGroup, SubstituentGroup];
 }
 
@@ -34,7 +35,11 @@ const MOLECULES: Record<ChiralMoleculeId, MoleculeSpec> = {
     id: 'lactic',
     name: { zh: '2-Hydroxypropanoic acid (乳酸)', en: '2-Hydroxypropanoic acid (Lactic acid)' },
     formula: 'CH₃CH(OH)COOH',
-    maxAlpha: 13.5,
+    maxAlpha: 3.8,
+    alphaCondition: {
+      zh: '纯 (+)-乳酸 [α]D = +3.8°（H₂O, 20 °C）',
+      en: 'Pure (+)-lactic acid [α]D = +3.8° (H₂O, 20 °C)',
+    },
     groups: [
       { key: 'cooh', label: 'COOH', color: 'var(--accent)', posA: [0, -1, 0] },
       { key: 'h', label: 'H', color: 'var(--ink-secondary)', posA: [0.943, 0.333, 0] },
@@ -46,7 +51,11 @@ const MOLECULES: Record<ChiralMoleculeId, MoleculeSpec> = {
     id: 'alanine',
     name: { zh: '2-Aminopropanoic acid (Alanine)', en: '2-Aminopropanoic acid (Alanine)' },
     formula: 'CH₃CH(NH₂)COOH',
-    maxAlpha: 13.5,
+    maxAlpha: 14.5,
+    alphaCondition: {
+      zh: '纯 (+)-丙氨酸 [α]D = +14.5°（6 mol dm⁻³ HCl, 20 °C）',
+      en: 'Pure (+)-alanine [α]D = +14.5° (6 mol dm⁻³ HCl, 20 °C)',
+    },
     groups: [
       { key: 'cooh', label: 'COOH', color: 'var(--accent)', posA: [0, -1, 0] },
       { key: 'h', label: 'H', color: 'var(--ink-secondary)', posA: [0.943, 0.333, 0] },
@@ -187,14 +196,14 @@ export const ChiralityPolarimeterLab: React.FC = () => {
     const needle = containerRef.current?.querySelector('.gsap-polar-needle');
     if (needle) {
       gsap.to(needle, {
-        rotation: observedAlpha * 3.2,
+        rotation: (observedAlpha / mol.maxAlpha) * 44,
         svgOrigin: '110 92',
         duration: reduce ? 0 : 0.28,
         ease: 'power2.out',
         overwrite: 'auto',
       });
     }
-  }, [observedAlpha]);
+  }, [observedAlpha, mol.maxAlpha]);
 
   const renderTetrahedron = (
     atoms: ProjectedAtom[],
@@ -516,6 +525,9 @@ export const ChiralityPolarimeterLab: React.FC = () => {
               α = {observedAlpha > 0 ? `+${observedAlpha.toFixed(1)}°` : `${observedAlpha.toFixed(1)}°`}
             </span>
           </div>
+          <div style={{ fontSize: '11.5px', color: 'var(--ink-muted)', marginTop: -6, lineHeight: 1.4 }}>
+            {pick(mol.alphaCondition)}
+          </div>
 
           {/* Polarimeter Dial SVG */}
           <div className="lab-stage" style={{ padding: 8 }}>
@@ -523,21 +535,21 @@ export const ChiralityPolarimeterLab: React.FC = () => {
               {/* Circular Analyzer Dial */}
               <circle cx="110" cy="92" r="66" fill="var(--bg-solid)" stroke="var(--rule-strong)" strokeWidth="1.5" />
               {/* Degree ticks around top */}
-              {[-13.5, -6.75, 0, 6.75, 13.5].map((deg) => {
-                const rad = ((-90 + deg * 3.2) * Math.PI) / 180;
+              {[-1, -0.5, 0, 0.5, 1].map((frac) => {
+                const rad = ((-90 + frac * 44) * Math.PI) / 180;
                 const x1 = 110 + 57 * Math.cos(rad);
                 const y1 = 92 + 57 * Math.sin(rad);
                 const x2 = 110 + 66 * Math.cos(rad);
                 const y2 = 92 + 66 * Math.sin(rad);
                 return (
                   <line
-                    key={deg}
+                    key={frac}
                     x1={x1}
                     y1={y1}
                     x2={x2}
                     y2={y2}
-                    stroke={deg === 0 ? 'var(--ink)' : 'var(--ink-muted)'}
-                    strokeWidth={deg === 0 ? 2 : 1.2}
+                    stroke={frac === 0 ? 'var(--ink)' : 'var(--ink-muted)'}
+                    strokeWidth={frac === 0 ? 2 : 1.2}
                   />
                 );
               })}
@@ -545,10 +557,10 @@ export const ChiralityPolarimeterLab: React.FC = () => {
                 0°
               </text>
               <text x="166" y="42" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-                +13.5°
+                +{mol.maxAlpha.toFixed(1)}°
               </text>
               <text x="54" y="42" textAnchor="end" fill="var(--accent)" fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="600">
-                −13.5°
+                −{mol.maxAlpha.toFixed(1)}°
               </text>
 
               {/* Reference vertical incident polarisation axis */}

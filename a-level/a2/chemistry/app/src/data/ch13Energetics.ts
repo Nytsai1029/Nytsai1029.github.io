@@ -117,8 +117,8 @@ export const CH13_DATA: ChapterData = {
   },
   englishSubtitle: 'Lattice Energy, Born–Haber Cycles, Hydration, Entropy & Gibbs Free Energy',
   overview: {
-    zh: '这一章带你打通 CIE 9701 Topic 23 的热力学主线：先用 {{term:lattice-energy}} 与 {{term:born-haber-cycle}} 衡量离子晶格强弱，再用 {{term:enthalpy-of-hydration}} 与 {{term:enthalpy-of-solution}} 解释第 2 族盐的 {{term:solubility}} 规律，最后用 {{term:entropy}} ($S$) 与 {{term:gibbs-free-energy|Gibbs free energy}} ($\\Delta G^\\ominus = \\Delta H^\\ominus - T\\Delta S^\\ominus$) 判断不同温度下的 {{term:thermodynamic-feasibility}}。',
-    en: 'Master the thermodynamic core of CIE 9701 Topic 23: quantify ionic lattice strength via {{term:lattice-energy}} and {{term:born-haber-cycle|Born–Haber cycles}}, resolve Group 2 {{term:solubility}} trends through {{term:enthalpy-of-hydration|hydration}} and {{term:enthalpy-of-solution|solution}} cycles, and predict temperature-dependent {{term:thermodynamic-feasibility|feasibility}} with {{term:entropy}} ($S$) and {{term:gibbs-free-energy|Gibbs free energy}} ($\\Delta G^\\ominus = \\Delta H^\\ominus - T\\Delta S^\\ominus$).',
+    zh: '这一章带你打通 CIE 9701 Topic 23 的热力学主线：先用 {{term:lattice-energy}} 与 {{term:born-haber-cycle}} 衡量离子晶格强弱，再用 {{term:enthalpy-of-hydration}} 与 {{term:enthalpy-of-solution}} 解释第 2 族盐的 {{term:solubility}} 规律，最后用 {{term:entropy}} ($S$) 与 {{term:gibbs-free-energy|Gibbs free energy}} ($\\Delta G^\\ominus = \\Delta H^\\ominus - T(\\Delta S^\\ominus/1000)$，$\\Delta S^\\ominus$ 须由 $\\text{J}$ 换算为 $\\text{kJ}$) 判断不同温度下的 {{term:thermodynamic-feasibility}}。',
+    en: 'Master the thermodynamic core of CIE 9701 Topic 23: quantify ionic lattice strength via {{term:lattice-energy}} and {{term:born-haber-cycle|Born–Haber cycles}}, resolve Group 2 {{term:solubility}} trends through {{term:enthalpy-of-hydration|hydration}} and {{term:enthalpy-of-solution|solution}} cycles, and predict temperature-dependent {{term:thermodynamic-feasibility|feasibility}} with {{term:entropy}} ($S$) and {{term:gibbs-free-energy|Gibbs free energy}} ($\\Delta G^\\ominus = \\Delta H^\\ominus - T(\\Delta S^\\ominus/1000)$, converting $\\Delta S^\\ominus$ from $\\text{J}$ to $\\text{kJ}$).',
   },
   syllabusObjectives: [
     {
@@ -134,8 +134,8 @@ export const CH13_DATA: ChapterData = {
       en: '23.3 Define {{term:entropy}} ($S$), predict the sign of {{term:entropy-change}} ($\\Delta S^\\ominus$) across phase changes, temperature shifts and gaseous mole changes, and calculate $\\Delta S^\\ominus$ from {{term:standard-molar-entropy|standard molar entropies}} $S^\\ominus$.',
     },
     {
-      zh: '23.4 运用 $\\Delta G^\\ominus = \\Delta H^\\ominus - T\\Delta S^\\ominus$ 完成标准单位换算、判定 {{term:thermodynamic-feasibility}}，并求解临界温度 $T = \\Delta H^\\ominus / \\Delta S^\\ominus$。',
-      en: '23.4 Apply $\\Delta G^\\ominus = \\Delta H^\\ominus - T\\Delta S^\\ominus$ with rigorous kJ/J unit conversion to determine {{term:thermodynamic-feasibility|feasibility}} and calculate crossover temperatures $T = \\Delta H^\\ominus / \\Delta S^\\ominus$.',
+      zh: '23.4 运用 $\\Delta G^\\ominus = \\Delta H^\\ominus - T(\\Delta S^\\ominus/1000)$ 完成 kJ/J 单位换算、判定 {{term:thermodynamic-feasibility}}，并求解临界温度 $T = \\Delta H^\\ominus / (\\Delta S^\\ominus/1000)$。',
+      en: '23.4 Apply $\\Delta G^\\ominus = \\Delta H^\\ominus - T(\\Delta S^\\ominus/1000)$ with rigorous kJ/J unit conversion to determine {{term:thermodynamic-feasibility|feasibility}} and calculate crossover temperatures $T = \\Delta H^\\ominus / (\\Delta S^\\ominus/1000)$.',
     },
   ],
   glossary: CH13_GLOSSARY,
@@ -189,8 +189,8 @@ export const CH13_DATA: ChapterData = {
         {
           type: 'table',
           caption: {
-            zh: '表 13.0 — CH.13 必背 10 项标准焓变与电离/亲和能定义速查总表',
-            en: 'Table 13.0 — Master Reference of All 10 Standard Enthalpy & Ionisation Definitions',
+            zh: '表 13.0 — CH.13 必背 10 项定义（附溶解焓应用）速查总表',
+            en: 'Table 13.0 — Master Reference of All 10 Core Definitions (+ Solution Application)',
           },
           headers: [
             { zh: '物理量与符号', en: 'Quantity & Symbol' },
@@ -221,7 +221,7 @@ export const CH13_DATA: ChapterData = {
               { zh: '{{term:bond-dissociation-energy}} $E$', en: '{{term:bond-dissociation-energy|Bond energy}} $E$' },
               { zh: '恒 {{term:endothermic}} ($+$)', en: 'Always endo ($+$)' },
               { zh: '$\\text{I}_2\\text{(g)} \\to 2\\text{I(g)}$', en: '$\\text{I}_2\\text{(g)} \\to 2\\text{I(g)}$' },
-              { zh: '断开**气态**分子中 1 mol 指定共价键', en: 'Break 1 mol specified bond in **gaseous** molecules' },
+              { zh: '断开**气态**分子中 1 mol 指定共价键生成气态原子', en: 'Break 1 mol specified bond in **gaseous** molecules to form gaseous atoms' },
             ],
             [
               { zh: '{{term:first-ionisation-energy}} / {{term:second-ionisation-energy}} $\\text{IE}_1, \\text{IE}_2$', en: '{{term:first-ionisation-energy|1st}} & {{term:second-ionisation-energy|2nd IE}}' },
@@ -239,7 +239,7 @@ export const CH13_DATA: ChapterData = {
               { zh: '{{term:lattice-energy}} $\\Delta H_{\\text{latt}}^{\\ominus}$', en: '{{term:lattice-energy|Lattice energy}} $\\Delta H_{\\text{latt}}^{\\ominus}$' },
               { zh: '恒 {{term:exothermic}} ($-$)', en: 'Always exo ($-$)' },
               { zh: '$\\text{Mg}^{2+}\\text{(g)} + 2\\text{Cl}^-\\text{(g)} \\to \\text{MgCl}_2\\text{(s)}$', en: '$\\text{Mg}^{2+}\\text{(g)} + 2\\text{Cl}^-\\text{(g)} \\to \\text{MgCl}_2\\text{(s)}$' },
-              { zh: '气态离子形成 1 mol 固体（{{term:lattice-enthalpy-of-dissociation}} 为正值）', en: '1 mol solid from gaseous ions (dissociation is $+\\text{value}$)' },
+              { zh: '气态离子形成 1 mol 离子化合物（固体）（{{term:lattice-enthalpy-of-dissociation}} 为正值）', en: '1 mol ionic compound (solid) from gaseous ions (dissociation is $+\\text{value}$)' },
             ],
             [
               { zh: '{{term:enthalpy-of-hydration}} $\\Delta H_{\\text{hyd}}^{\\ominus}$ / {{term:enthalpy-of-solution}} $\\Delta H_{\\text{sol}}^{\\ominus}$', en: '{{term:enthalpy-of-hydration|Hydration}} / {{term:enthalpy-of-solution|Solution}}' },
@@ -254,13 +254,13 @@ export const CH13_DATA: ChapterData = {
           id: 'def-13-at',
           term: 'Standard enthalpy change of atomisation',
           symbol: '\\Delta H_{\\text{at}}^{\\ominus}',
-          en: 'The enthalpy change when 1 mole of gaseous atoms is formed from its element in its standard state under standard conditions (298 K, 101 kPa).',
+          en: 'The enthalpy change when 1 mole of gaseous atoms is formed from its element in its standard state under standard conditions (298 K, 101 kPa) (always endothermic).',
           zh: '在 {{term:standard-conditions}} 下，由处于标准态的单质生成 1 mol 气态原子时的焓变（恒为 {{term:endothermic}} 正值）。',
           keywords: ['1 mole of gaseous atoms', 'element in its standard state', 'standard conditions'],
           equationTex: '\\text{Na(s)} \\longrightarrow \\text{Na(g)} \\quad (\\Delta H_{\\text{at}}^{\\ominus} = +107\\,\\kJmol) \\qquad \\tfrac{1}{2}\\text{Cl}_2\\text{(g)} \\longrightarrow \\text{Cl(g)} \\quad (\\Delta H_{\\text{at}}^{\\ominus} = +121\\,\\kJmol)',
           examNote: {
             zh: '把 {{term:enthalpy-of-atomisation}} 和 {{term:bond-dissociation-energy}} 区分开：对气态双原子分子直接取一半，$\\Delta H_{\\text{at}}^{\\ominus}(\\text{Cl}) = \\tfrac{1}{2} E(\\text{Cl–Cl})$；对固体单质 $\\text{I}_2\\text{(s)}$ 则要先升华再断键：$\\Delta H_{\\text{at}}^{\\ominus}(\\text{I}) = \\tfrac{1}{2}[\\Delta H_{\\text{sub}}^{\\ominus}(\\text{I}_2) + E(\\text{I–I})]$。',
-            en: 'Distinguish {{term:enthalpy-of-atomisation|atomisation}} from {{term:bond-dissociation-energy|bond energy}}: for gaseous $\\text{Cl}_2$, $\\Delta H_{\\text{at}}^{\\ominus}(\\text{Cl}) = \\tfrac{1}{2}E(\\text{Cl–Cl})$; for solid $\\text{I}_2\\text{(s)}$, sublimation enthalpy must also be supplied before bond cleavage.',
+            en: 'Distinguish {{term:enthalpy-of-atomisation|atomisation}} from {{term:bond-dissociation-energy|bond energy}}: for gaseous $\\text{Cl}_2$, $\\Delta H_{\\text{at}}^{\\ominus}(\\text{Cl}) = \\tfrac{1}{2}E(\\text{Cl–Cl})$; for solid $\\text{I}_2\\text{(s)}$, sublimation enthalpy must also be supplied before bond cleavage: $\\Delta H_{\\text{at}}^{\\ominus}(\\text{I}) = \\tfrac{1}{2}[\\Delta H_{\\text{sub}}^{\\ominus}(\\text{I}_2) + E(\\text{I–I})]$.',
           },
         },
         {
@@ -268,13 +268,13 @@ export const CH13_DATA: ChapterData = {
           id: 'def-13-latt',
           term: 'Lattice energy',
           symbol: '\\Delta H_{\\text{latt}}^{\\ominus}',
-          en: 'The enthalpy change when 1 mole of an ionic solid is formed from its gaseous ions under standard conditions (298 K, 101 kPa).',
-          zh: '在 {{term:standard-conditions}} 下，由气态离子形成 1 mol 固态离子化合物时的焓变（恒为 {{term:exothermic}} 负值）。',
-          keywords: ['1 mole of an ionic solid', 'gaseous ions', 'standard conditions'],
+          en: 'The enthalpy change when 1 mole of an ionic compound (solid) is formed from its gaseous ions under standard conditions (298 K, 101 kPa) (always exothermic).',
+          zh: '在 {{term:standard-conditions}} 下，由气态离子形成 1 mol 离子化合物（固体）时的焓变（恒为 {{term:exothermic}} 负值）。',
+          keywords: ['1 mole of an ionic compound', 'gaseous ions', 'standard conditions'],
           equationTex: '\\text{Mg}^{2+}\\text{(g)} + 2\\text{Cl}^{-}\\text{(g)} \\longrightarrow \\text{MgCl}_2\\text{(s)} \\qquad \\Delta H_{\\text{latt}}^{\\ominus} = -2520\\,\\kJmol',
           examNote: {
-            zh: '答题要点：写全 "1 mole" 与 "gaseous ions"（不是 "elements"），这两处最容易丢掉 1 分。',
-            en: 'Examiners penalise omitting "1 mole" or writing "elements" instead of "gaseous ions".',
+            zh: '答题要点：写全 "1 mole of an ionic compound" 与 "gaseous ions"（不是 "elements"），这两处最容易丢掉 1 分。',
+            en: 'Examiners penalise omitting "1 mole of an ionic compound" or writing "elements" instead of "gaseous ions".',
           },
         },
         {
@@ -309,8 +309,8 @@ export const CH13_DATA: ChapterData = {
               en: '**$\\text{EA}_1$ attraction-vs-repulsion model**: {{term:first-electron-affinity}} balances nuclear attraction for the **incoming electron** against repulsion from existing electrons — name `incoming electron` in exam answers (distinct from an {{term:first-ionisation-energy|ionisation energy}}’s `outer-shell electron`).',
             },
             {
-              zh: '**沿族向下与跨周期 $\\text{EA}_1$ 趋势**：沿族向下（$\\text{Cl} \\to \\text{Br} \\to \\text{I}$、$\\text{S} \\to \\text{Se}[-195] \\to \\text{Te}[-190]$）半径与屏蔽增大，核对外来电子吸引减弱，故 $\\text{EA}_1$ **更不 {{term:exothermic}}**；跨第 2 周期（$\\text{C}[-122.3] \\to \\text{N}[\\approx 0] \\to \\text{O}[-141] \\to \\text{F}[-328]$）核电荷升高至第 17 族达峰。',
-              en: '**Down-group & across-period $\\text{EA}_1$**: Down a group ($\\text{Cl} \\to \\text{Br} \\to \\text{I}$; $\\text{S} \\to \\text{Se}[-195] \\to \\text{Te}[-190]$), larger radius and shielding weaken nuclear attraction for the incoming electron, making $\\text{EA}_1$ **less {{term:exothermic}}**. Across Period 2 ($\\text{C}[-122.3] \\to \\text{N}[\\approx 0] \\to \\text{O}[-141] \\to \\text{F}[-328]$), nuclear charge peaks at Group 17.',
+              zh: '**沿族向下与跨周期 $\\text{EA}_1$ 趋势**：沿族向下（$\\text{Cl} \\to \\text{Br} \\to \\text{I}$、$\\text{S} \\to \\text{Se}[-195] \\to \\text{Te}[-190]$）半径与屏蔽增大，核对外来电子吸引减弱，故 $\\text{EA}_1$ **更不 {{term:exothermic}}**；跨第 2 周期（$\\text{C}[-122.3] \\to \\text{N}[\\approx 0] \\to \\text{O}[-141] \\to \\text{F}[-328]$），有效核电荷沿周期持续增大，而 $\\text{EA}_1$ 在第 17 族达到最放热峰值（获得 1 个电子恰好形成稳定的稀有气体价层；到第 18 族时外来电子须进入更高能级的新电子层，故 $\\text{EA}_1$ 骤降）。',
+              en: '**Down-group & across-period $\\text{EA}_1$**: Down a group ($\\text{Cl} \\to \\text{Br} \\to \\text{I}$; $\\text{S} \\to \\text{Se}[-195] \\to \\text{Te}[-190]$), larger radius and shielding weaken nuclear attraction for the incoming electron, making $\\text{EA}_1$ **less {{term:exothermic}}**. Across Period 2 ($\\text{C}[-122.3] \\to \\text{N}[\\approx 0] \\to \\text{O}[-141] \\to \\text{F}[-328]$), effective nuclear charge increases continuously across the period, while $\\text{EA}_1$ reaches its most exothermic peak at Group 17 because gaining one electron completes a stable noble-gas valence shell (Group 18 drops sharply because an incoming electron must enter a new higher-energy shell).',
             },
             {
               zh: '**F / O 反常与 $\\text{O}^{2-}$ 总亲和能**：$\\text{F}$ ($-328$) 比 $\\text{Cl}$ ($-349$) 更不放热，$\\text{O}$ ($-141$) 弱于 $\\text{S}$ ($-200\\,\\text{kJ\\,mol}^{-1}$)，源于紧凑 2p 轨道内强烈的电子-电子排斥；生成 $\\text{O}^{2-}(\\text{g})$ 总吸热 $\\text{EA}_1 + \\text{EA}_2 = -141 + 798 = +657\\,\\text{kJ\\,mol}^{-1}$。',
@@ -329,16 +329,16 @@ export const CH13_DATA: ChapterData = {
               en: '**Factor 2 — Higher charge + smaller radius reinforcing**: Higher charge paired with smaller {{term:ionic-radius}} sharply boosts {{term:charge-density}} and {{term:lattice-energy}} (e.g. $\\text{ZnO}\\ -3971$ vs $\\text{ZnCl}_2\\ -2734$; $\\text{MgO}\\ -3842$ vs $\\text{NaCl}\\ -786\\,\\text{kJ\\,mol}^{-1}$).',
             },
             {
-              zh: '**电荷与半径冲突时——电荷占主导**：例如 $\\text{RaS}$ ($-2612$) 的 $\\text{Ra}^{2+}/\\text{S}^{2-}$ 虽比 $\\text{NaCl}$ ($-771\\,\\text{kJ\\,mol}^{-1}$) 的 $\\text{Na}^+/\\text{Cl}^-$ 更大，但 $+2/-2$ 电荷倍增压倒半径增大（作答时顺手引用题干数值）。',
-              en: '**When charge and radius oppose — charge dominates**: $\\text{RaS}$ ($-2612$) is far more exothermic than $\\text{NaCl}$ ($-771\\,\\text{kJ\\,mol}^{-1}$) despite larger $\\text{Ra}^{2+}$ and $\\text{S}^{2-}$ ions because $+2/-2$ charge dominates (cite the given values in your answer).',
+              zh: '**电荷与半径冲突时——电荷占主导**：例如 $\\text{RaS}$ ($-2612$) 的 $\\text{Ra}^{2+}/\\text{S}^{2-}$ 虽比 $\\text{NaCl}$ ($-786\\,\\text{kJ\\,mol}^{-1}$) 的 $\\text{Na}^+/\\text{Cl}^-$ 更大，但 $+2/-2$ 电荷倍增压倒半径增大（作答时顺手引用题干数值）。',
+              en: '**When charge and radius oppose — charge dominates**: $\\text{RaS}$ ($-2612$) is far more exothermic than $\\text{NaCl}$ ($-786\\,\\text{kJ\\,mol}^{-1}$) despite larger $\\text{Ra}^{2+}$ and $\\text{S}^{2-}$ ions because $+2/-2$ charge dominates (cite the given values in your answer).',
             },
             {
               zh: '**用 $\\Delta H_{\\text{f}}^{\\ominus}$ 区分“稳定”与“最易生成”**：$\\Delta H_{\\text{f}}^{\\ominus} < 0$ 表示相对单质热力学稳定。对比 $\\text{CoCl}$ ($+241$)、$\\text{CoCl}_2$ ($-286$)、$\\text{CoCl}_3$ ($-25\\,\\text{kJ\\,mol}^{-1}$)：$\\text{CoCl}_2$ 与 $\\text{CoCl}_3$ 均稳定，但常规条件下最易生成 $\\Delta H_{\\text{f}}^{\\ominus}$ 最负的 $\\text{CoCl}_2$。',
               en: '**Energetic stability vs most likely formula**: Negative $\\Delta H_{\\text{f}}^{\\ominus}$ signals stability relative to elements. Comparing $\\text{CoCl}$ ($+241$), $\\text{CoCl}_2$ ($-286$) and $\\text{CoCl}_3$ ($-25\\,\\text{kJ\\,mol}^{-1}$): **both $\\text{CoCl}_2$ and $\\text{CoCl}_3$ are energetically stable**, while **$\\text{CoCl}_2$ is most likely to form** with the most exothermic $\\Delta H_{\\text{f}}^{\\ominus}$.',
             },
             {
-              zh: '**实验值 vs 纯离子理论值（共价性）**：当 {{term:born-haber-cycle}} 实验测得的 $|\\Delta H_{\\text{latt}}^{\\ominus}|$ 明显高于纯离子理论值，表明高 {{term:charge-density}} 阳离子凭借强 {{term:polarising-power}} 极化阴离子电子云，引入额外共价成分（covalent character）。',
-              en: '**Experimental vs theoretical $\\Delta H_{\\text{latt}}^{\\ominus}$ (covalent character)**: When experimental {{term:born-haber-cycle|Born–Haber}} $|\\Delta H_{\\text{latt}}^{\\ominus}|$ exceeds the purely ionic model, a high-{{term:charge-density}} cation with strong {{term:polarising-power}} distorts the anion’s electron cloud, adding covalent character.',
+              zh: '**实验值 vs 纯离子理论值（共价性）**：当 {{term:born-haber-cycle}} 实验测得的 $|\\Delta H_{\\text{latt}}^{\\ominus}|$ 明显高于纯离子理论值，表明阳离子凭借强 {{term:polarising-power}} 极化阴离子电子云，引入额外共价成分（详见下方表 13.1B）。',
+              en: '**Experimental vs theoretical $\\Delta H_{\\text{latt}}^{\\ominus}$ (covalent character)**: When experimental {{term:born-haber-cycle|Born–Haber}} $|\\Delta H_{\\text{latt}}^{\\ominus}|$ exceeds the purely ionic model, strong cationic {{term:polarising-power}} distorts the anion’s electron cloud, adding covalent character (see Table 13.1B below).',
             },
           ],
         },
@@ -388,6 +388,77 @@ export const CH13_DATA: ChapterData = {
           ],
         },
         {
+          type: 'prose',
+          heading: {
+            zh: '理论晶格能 vs 实验晶格能：离子极化与共价成分',
+            en: 'Theoretical vs Experimental Lattice Energy: Polarisation & Covalent Character',
+          },
+          paragraphs: [
+            {
+              zh: '纯离子点电荷模型假设阴阳离子均为不可变形的完美球体，此时理论 {{term:lattice-energy}} 大小遵循静电标度律 $|\\Delta H_{\\text{latt}}^{\\ominus}| \\propto \\dfrac{|z^+ z^-|}{r^+ + r^-}$。把纯离子理论值与 {{term:born-haber-cycle}} 实验值一比，就能直接看出键型里的共价成分有多强：',
+              en: 'The purely ionic point-charge model treats ions as rigid, spherical charges whose theoretical {{term:lattice-energy}} scales electrostatically as $|\\Delta H_{\\text{latt}}^{\\ominus}| \\propto \\dfrac{|z^+ z^-|}{r^+ + r^-}$. Comparing this theoretical value against the experimental {{term:born-haber-cycle}} value reveals covalent character directly:',
+            },
+          ],
+          bullets: [
+            {
+              zh: '**两者接近（差异仅约 2%）**：如 $\\text{NaCl}$，说明离子近似完美球形，键型几乎为纯 {{term:ionic-bonding}}。',
+              en: '**Close agreement (Δ ≈ 2%)**: Salts like $\\text{NaCl}$ match the point-charge model closely, confirming almost purely {{term:ionic-bonding|ionic}} character.',
+            },
+            {
+              zh: '**实验值明显更放热（偏差 8%–21%）**：高 {{term:charge-density}} 或高核电荷阳离子具备强 {{term:polarising-power}}，会将较大、较易变形的阴离子电子云拉向自身（极化），在原有 {{term:electrostatic-attraction}} 之上叠加强化的**共价成分（covalent character）**，使实验 $|\\Delta H_{\\text{latt}}^{\\ominus}|$ 远高于纯离子预测值。',
+              en: '**Experimental value significantly more exothermic (Δ = 8%–21%)**: A cation with strong {{term:polarising-power}} distorts the electron cloud of a large, easily polarisable anion, adding **covalent character** on top of pure {{term:electrostatic-attraction}} and making experimental $|\\Delta H_{\\text{latt}}^{\\ominus}|$ noticeably more exothermic.',
+            },
+            {
+              zh: '**延伸至第 2 族 {{term:thermal-stability}}**：同样的极化机制也解释了第 2 族碳酸盐与硝酸盐的 {{term:thermal-stability}} 递变——沿族向上（如 $\\text{Mg}^{2+}$）{{term:ionic-radius}} 更小、{{term:charge-density}} 与 {{term:polarising-power}} 更强，更剧烈地极化 $\\text{CO}_3^{2-}$ / $\\text{NO}_3^-$ 的电子云、削弱内部 $\\text{C–O}$ / $\\text{N–O}$ 键，故更易受热分解。',
+              en: '**Connection to Group 2 {{term:thermal-stability}}**: The same polarisation principle governs Group 2 carbonate and nitrate {{term:thermal-stability}} — smaller cations such as $\\text{Mg}^{2+}$ have higher {{term:charge-density}} and stronger {{term:polarising-power}}, distorting $\\text{CO}_3^{2-}$ or $\\text{NO}_3^-$ more strongly so they decompose at lower temperatures.',
+            },
+          ],
+        },
+        {
+          type: 'table',
+          caption: {
+            zh: '表 13.1B — 纯离子理论晶格能与 Born–Haber 实验晶格能定量对照',
+            en: 'Table 13.1B — Theoretical (Purely Ionic) vs Experimental (Born–Haber) Lattice Energies',
+          },
+          headers: [
+            { zh: '化合物', en: 'Compound' },
+            { zh: '理论值 ($\\text{kJ\\,mol}^{-1}$)', en: 'Theoretical ($\\text{kJ\\,mol}^{-1}$)' },
+            { zh: '实验值 ($\\text{kJ\\,mol}^{-1}$)', en: 'Experimental ($\\text{kJ\\,mol}^{-1}$)' },
+            { zh: '相对偏差 $\\Delta$', en: 'Discrepancy $\\Delta$' },
+            { zh: '键型与极化解读', en: 'Bonding & Polarisation Interpretation' },
+          ],
+          rows: [
+            [
+              { zh: '$\\text{NaCl}$', en: '$\\text{NaCl}$' },
+              { zh: '$-770$', en: '$-770$' },
+              { zh: '$-786$', en: '$-786$' },
+              { zh: '$\\approx 2\\%$', en: '$\\approx 2\\%$' },
+              { zh: '几乎为纯 {{term:ionic-bonding}}，离子极化可忽略', en: 'Essentially purely {{term:ionic-bonding|ionic}}; negligible polarisation' },
+            ],
+            [
+              { zh: '$\\text{MgCl}_2$', en: '$\\text{MgCl}_2$' },
+              { zh: '$-2326$', en: '$-2326$' },
+              { zh: '$-2520$', en: '$-2520$' },
+              { zh: '$\\approx 8\\%$', en: '$\\approx 8\\%$' },
+              { zh: '小而高电荷的 $\\text{Mg}^{2+}$ 对 $\\text{Cl}^-$ 产生轻微极化', en: 'Slight polarisation of $\\text{Cl}^-$ by small, high-{{term:charge-density}} $\\text{Mg}^{2+}$' },
+            ],
+            [
+              { zh: '$\\text{AgCl}$', en: '$\\text{AgCl}$' },
+              { zh: '$-770$', en: '$-770$' },
+              { zh: '$-905$', en: '$-905$' },
+              { zh: '$\\approx 18\\%$', en: '$\\approx 18\\%$' },
+              { zh: '$\\text{Ag}^+$ 具强 {{term:polarising-power}}，引入显著共价成分', en: 'Significant covalent character from strongly polarising $\\text{Ag}^+$' },
+            ],
+            [
+              { zh: '$\\text{AgI}$', en: '$\\text{AgI}$' },
+              { zh: '$-736$', en: '$-736$' },
+              { zh: '$-889$', en: '$-889$' },
+              { zh: '$\\approx 21\\%$', en: '$\\approx 21\\%$' },
+              { zh: '$\\text{Ag}^+$ 强烈极化大半径、易变形的 $\\text{I}^-$，共价性最显著', en: 'Strong polarisation of large, easily distorted $\\text{I}^-$ by $\\text{Ag}^+$' },
+            ],
+          ],
+        },
+        {
           type: 'diagram',
           diagramId: 'lattice-charge-density',
           caption: {
@@ -412,8 +483,8 @@ export const CH13_DATA: ChapterData = {
               en: '**Common stoichiometric multipliers**: Use $2\\Delta H_{\\text{at}}^{\\ominus}(\\text{Cl})$ and $2\\text{EA}_1(\\text{Cl})$ for $\\text{MgCl}_2$; use $2\\Delta H_{\\text{at}}^{\\ominus}(\\text{K})$ and $2\\text{IE}_1(\\text{K})$ for $\\text{K}_2\\text{S}$.',
             },
             {
-              zh: '**$\\text{M}_2\\text{X}_3$ 双重乘数（如 $\\text{Al}_2\\text{O}_3$）**：阳离子全部步骤（$\\Delta H_{\\text{at}}, \\text{IE}_1, \\text{IE}_2, \\text{IE}_3$）均 **$\\times 2$**，阴离子全部步骤（$\\Delta H_{\\text{at}}, \\text{EA}_1, \\text{EA}_2$）均 **$\\times 3$**（得 $\\Delta H_{\\text{latt}}^{\\ominus} = -15421\\,\\text{kJ\\,mol}^{-1}$）。',
-              en: '**$\\text{M}_2\\text{X}_3$ double multipliers (e.g. $\\text{Al}_2\\text{O}_3$)**: Multiply all cation terms ($\\Delta H_{\\text{at}}, \\text{IE}_1, \\text{IE}_2, \\text{IE}_3$) by **2** and all anion terms ($\\Delta H_{\\text{at}}, \\text{EA}_1, \\text{EA}_2$) by **3** ($\\Delta H_{\\text{latt}}^{\\ominus} = -15421\\,\\text{kJ\\,mol}^{-1}$).',
+              zh: '**$\\text{M}_2\\text{X}_3$ 双重乘数全展开（$\\text{Al}_2\\text{O}_3$，Homework 1 数据集）**：阳离子项全部 **$\\times 2$**、阴离子项全部 **$\\times 3$**。代入 $\\Delta H_{\\text{f}}^{\\ominus} = -1669$、$\\Delta H_{\\text{at}}^{\\ominus}(\\text{Al}) = +314$、$\\Delta H_{\\text{at}}^{\\ominus}(\\text{O}) = +248$、$\\text{IE}_{1\\text{–}3}(\\text{Al}) = 577, 1820, 2740$、$\\text{EA}_{1,2}(\\text{O}) = -142, +844\\,\\text{kJ\\,mol}^{-1}$：算得 $2\\Delta H_{\\text{at}}^{\\ominus}(\\text{Al}) = +628$，$3\\Delta H_{\\text{at}}^{\\ominus}(\\text{O}) = +744$，$2(\\text{IE}_1+\\text{IE}_2+\\text{IE}_3) = 2(5137) = +10274$，$3(\\text{EA}_1+\\text{EA}_2) = 3(+702) = +2106$；气态离子路径总和 $= 628 + 744 + 10274 + 2106 = +13752$，故 $\\Delta H_{\\text{latt}}^{\\ominus}(\\text{Al}_2\\text{O}_3) = -1669 - 13752 = -15421\\,\\text{kJ\\,mol}^{-1}$（注：该题 $\\text{O}$ 的数据与表 13.1 略有差异，考试一律以题给数值为准）。',
+              en: '**$\\text{M}_2\\text{X}_3$ double multipliers worked out ($\\text{Al}_2\\text{O}_3$, Homework 1 dataset)**: Multiply all cation terms by **2** and all anion terms by **3**. Using $\\Delta H_{\\text{f}}^{\\ominus} = -1669$, $\\Delta H_{\\text{at}}^{\\ominus}(\\text{Al}) = +314$, $\\Delta H_{\\text{at}}^{\\ominus}(\\text{O}) = +248$, $\\text{IE}_{1\\text{–}3}(\\text{Al}) = 577, 1820, 2740$, and $\\text{EA}_{1,2}(\\text{O}) = -142, +844\\,\\text{kJ\\,mol}^{-1}$: $2\\Delta H_{\\text{at}}^{\\ominus}(\\text{Al}) = +628$, $3\\Delta H_{\\text{at}}^{\\ominus}(\\text{O}) = +744$, $2(\\text{IE}_1+\\text{IE}_2+\\text{IE}_3) = 2(5137) = +10274$, and $3(\\text{EA}_1+\\text{EA}_2) = 3(+702) = +2106$; gaseous-ion route sum $= 628 + 744 + 10274 + 2106 = +13752$, yielding $\\Delta H_{\\text{latt}}^{\\ominus}(\\text{Al}_2\\text{O}_3) = -1669 - 13752 = -15421\\,\\text{kJ\\,mol}^{-1}$ (note: this dataset differs slightly from Table 13.1 for $\\text{O}$ — always calculate with the numbers supplied in the question).',
             },
             {
               zh: '**固态单质用 {{term:bond-dissociation-energy}} 拆步**：若未给 $\\Delta H_{\\text{at}}^{\\ominus}(\\text{I})$，按 $\\text{I}_2\\text{(s)} \\xrightarrow{\\Delta H_{\\text{sub}}} \\text{I}_2\\text{(g)} \\xrightarrow{E(\\text{I–I})} 2\\text{I(g)}$ 分两步写入。',
@@ -477,8 +548,8 @@ export const CH13_DATA: ChapterData = {
             en: '$\\Delta H_{\\text{latt}}^{\\ominus}(\\text{MgCl}_2) = -642 - 1878 = -2520\\,\\text{kJ\\,mol}^{-1}$',
           },
           trapNote: {
-            zh: '漏乘 $2 \\times \\text{EA}_1(\\text{Cl})$ 或 $2 \\times \\Delta H_{\\text{at}}^{\\ominus}(\\text{Cl})$ 会让结果偏差几百 $\\text{kJ\\,mol}^{-1}$；$+2/-1$ 卤化物的 {{term:lattice-energy}} 通常落在 $-2000$ 至 $-2900\\,\\text{kJ\\,mol}^{-1}$，算完可快速验算。',
-            en: 'Forgetting the $\\times 2$ multiplier on Cl shifts the answer by hundreds of $\\text{kJ\\,mol}^{-1}$. A quick sanity check: $+2/-1$ halides typically lie around $-2000$ to $-2900\\,\\text{kJ\\,mol}^{-1}$.',
+            zh: '漏乘 $2 \\times \\text{EA}_1(\\text{Cl})$ 或 $2 \\times \\Delta H_{\\text{at}}^{\\ominus}(\\text{Cl})$ 会让结果偏差几百 $\\text{kJ\\,mol}^{-1}$；$+2/-1$ 卤化物的 {{term:lattice-energy}} 通常落在 $-2000$ 至 $-2900\\,\\text{kJ\\,mol}^{-1}$，算完可快速验算。（注：13.2 节典例采用另一份 CIE 真题数据集，给出 $-2493\\,\\text{kJ\\,mol}^{-1}$。）',
+            en: 'Forgetting the $\\times 2$ multiplier on Cl shifts the answer by hundreds of $\\text{kJ\\,mol}^{-1}$. A quick sanity check: $+2/-1$ halides typically lie around $-2000$ to $-2900\\,\\text{kJ\\,mol}^{-1}$. (Note: section 13.2 uses a different CIE past-paper dataset giving $-2493\\,\\text{kJ\\,mol}^{-1}$.)',
           },
         },
         {
@@ -526,6 +597,61 @@ export const CH13_DATA: ChapterData = {
           trapNote: {
             zh: '若题目给出正值的 {{term:lattice-enthalpy-of-dissociation}}（$+2601$），先换号为 $-2601$ 再代入，并在末步除以 $2$。',
             en: 'If a positive {{term:lattice-enthalpy-of-dissociation}} ($+2601$) is supplied, invert its sign to $-2601$ first and divide by $2$ at the end.',
+          },
+        },
+        {
+          type: 'worked-example',
+          id: 'we-13-1c',
+          title: {
+            zh: '典例 13.1C — +2/−2 氧化物 Born–Haber：由 ΔH⊖f 反求 MgO(s) 晶格能',
+            en: 'Worked Example 13.1C — +2/−2 Oxide Born–Haber: Solving ΔH⊖latt(MgO) from ΔH⊖f',
+          },
+          prompt: {
+            zh: '结合上方交互实验的 $\\text{MgO}$ 数据集（单位 $\\text{kJ\\,mol}^{-1}$），完整演练 $+2/-2$ 氧化物的 {{term:born-haber-cycle}}（含 {{term:endothermic}} 的 {{term:second-electron-affinity}} 逆向折返），并由 {{term:enthalpy-of-formation}} $\\Delta H_{\\text{f}}^{\\ominus}$ 反求 $\\text{MgO(s)}$ 的 {{term:lattice-energy}} $\\Delta H_{\\text{latt}}^{\\ominus}$。',
+            en: 'Using the $\\text{MgO}$ dataset from the interactive lab above (in $\\text{kJ\\,mol}^{-1}$), solve the $+2/-2$ oxide {{term:born-haber-cycle}} — including the {{term:endothermic}} {{term:second-electron-affinity}} reversal — to calculate $\\Delta H_{\\text{latt}}^{\\ominus}(\\text{MgO})$ from $\\Delta H_{\\text{f}}^{\\ominus}$.',
+          },
+          givenTex: '\\Delta H_{\\text{f}}^{\\ominus}(\\text{MgO}) = -602,\\; \\Delta H_{\\text{at}}^{\\ominus}(\\text{Mg}) = +148,\\; \\Delta H_{\\text{at}}^{\\ominus}(\\text{O}) = +249,\\; \\text{IE}_1(\\text{Mg}) = +736,\\; \\text{IE}_2(\\text{Mg}) = +1450,\\; \\text{EA}_1(\\text{O}) = -141,\\; \\text{EA}_2(\\text{O}) = +798',
+          steps: [
+            {
+              label: { zh: '写出 1:1 氧化物生成方程与气态离子能级路径', en: 'Write the 1:1 oxide formation equation and gaseous-ion pathway' },
+              explanation: {
+                zh: '生成 $1\\,\\text{mol}$ $\\text{MgO(s)}$ 只需 $\\tfrac{1}{2}\\,\\text{mol}$ $\\text{O}_2\\text{(g)}$（即 $1 \\times \\Delta H_{\\text{at}}^{\\ominus}(\\text{O})$），再经两级电离形成 $\\text{Mg}^{2+}\\text{(g)} + \\text{O(g)} + 2\\text{e}^-$。',
+                en: 'Forming $1\\,\\text{mol}$ of $\\text{MgO(s)}$ requires $\\tfrac{1}{2}\\,\\text{mol}$ of $\\text{O}_2\\text{(g)}$ ($1 \\times \\Delta H_{\\text{at}}^{\\ominus}(\\text{O})$), followed by $\\text{IE}_1 + \\text{IE}_2$ to reach $\\text{Mg}^{2+}\\text{(g)} + \\text{O(g)} + 2\\text{e}^-$.',
+              },
+              mathTex: '\\text{Mg(s)} + \\tfrac{1}{2}\\text{O}_2\\text{(g)} \\xrightarrow{\\Delta H_{\\text{f}}^{\\ominus}} \\text{MgO(s)} \\qquad \\text{Mg}^{2+}\\text{(g)} + \\text{O}^{2-}\\text{(g)} \\xrightarrow{\\Delta H_{\\text{latt}}^{\\ominus}} \\text{MgO(s)}',
+            },
+            {
+              label: { zh: '追踪 EA₁ 放热下降与 EA₂ 吸热折返两步', en: 'Track the exothermic EA₁ drop and endothermic EA₂ upward reversal' },
+              explanation: {
+                zh: '$\\text{O(g)}$ 先得第 1 个电子放热下降（$\\text{EA}_1 = -141$），留出中间态 $\\text{Mg}^{2+}\\text{(g)} + \\text{O}^-\\text{(g)} + \\text{e}^-$；再往带负电的 $\\text{O}^-$ 加入第 2 个电子时须克服静电排斥，故 {{term:second-electron-affinity}} $\\text{EA}_2 = +798$ 强吸热向上折返至最高能级 $\\text{Mg}^{2+}\\text{(g)} + \\text{O}^{2-}\\text{(g)}$。',
+                en: 'Adding the first electron drops by $\\text{EA}_1 = -141$ to the intermediate level $\\text{Mg}^{2+}\\text{(g)} + \\text{O}^-\\text{(g)} + \\text{e}^-$; adding the second electron to negative $\\text{O}^-$ overcomes electrostatic repulsion, so {{term:second-electron-affinity}} ($\\text{EA}_2 = +798$) reverses sharply upward to $\\text{Mg}^{2+}\\text{(g)} + \\text{O}^{2-}\\text{(g)}$.',
+              },
+              mathTex: '\\text{EA}_1(\\text{O}) + \\text{EA}_2(\\text{O}) = -141 + 798 = +657\\,\\kJmol',
+            },
+            {
+              label: { zh: '汇总单质到气态离子的完整间接路径', en: 'Sum the full route from elements to gaseous ions' },
+              explanation: {
+                zh: '把原子化、两级电离与两级电子亲和能全部相加，得到气态离子相对单质的能量高度。',
+                en: 'Sum atomisation, both ionisation energies, and both electron affinities to find the total enthalpy from elements to gaseous ions.',
+              },
+              mathTex: '\\Sigma\\Delta H_{\\text{path}} = 148 + 249 + 736 + 1450 + (-141) + 798 = +3240\\,\\kJmol',
+            },
+            {
+              label: { zh: '由 ΔH⊖f 闭合循环反求晶格能 ΔH⊖latt(MgO)', en: 'Close the cycle from ΔH⊖f to solve ΔH⊖latt(MgO)' },
+              explanation: {
+                zh: '按 {{term:hess-law}} 列出 $\\Delta H_{\\text{f}}^{\\ominus} = \\Sigma\\Delta H_{\\text{path}} + \\Delta H_{\\text{latt}}^{\\ominus}$，移项即得 $\\text{MgO}$ 巨大的放热 {{term:lattice-energy}}。',
+                en: 'Applying {{term:hess-law}}, $\\Delta H_{\\text{f}}^{\\ominus} = \\Sigma\\Delta H_{\\text{path}} + \\Delta H_{\\text{latt}}^{\\ominus}$; rearranging yields the strongly exothermic {{term:lattice-energy}} of $\\text{MgO}$.',
+              },
+              mathTex: '-602 = +3240 + \\Delta H_{\\text{latt}}^{\\ominus}(\\text{MgO}) \\implies \\Delta H_{\\text{latt}}^{\\ominus}(\\text{MgO}) = -602 - 3240 = -3842\\,\\kJmol',
+            },
+          ],
+          finalAnswer: {
+            zh: '$\\Delta H_{\\text{latt}}^{\\ominus}(\\text{MgO}) = -3842\\,\\text{kJ\\,mol}^{-1}$',
+            en: '$\\Delta H_{\\text{latt}}^{\\ominus}(\\text{MgO}) = -3842\\,\\text{kJ\\,mol}^{-1}$',
+          },
+          trapNote: {
+            zh: '书写 $+2/-2$ 氧化物能级图时，在 $\\text{EA}_1$ 后的中间能级记得保留剩余的 `+ e⁻`（$\\text{Mg}^{2+}\\text{(g)} + \\text{O}^-\\text{(g)} + \\text{e}^-$），并且 $\\tfrac{1}{2}\\text{O}_2\\text{(g)} \\to \\text{O(g)}$ 只计 $1 \\times \\Delta H_{\\text{at}}^{\\ominus}(\\text{O})$；算完可核查 $+2/-2$ 氧化物的典型量级（约 $-3500$ 至 $-4000\\,\\text{kJ\\,mol}^{-1}$）。',
+            en: 'Keep the remaining `+ e⁻` explicit on the post-$\\text{EA}_1$ level ($\\text{Mg}^{2+}\\text{(g)} + \\text{O}^-\\text{(g)} + \\text{e}^-$), and use $1 \\times \\Delta H_{\\text{at}}^{\\ominus}(\\text{O})$ for $\\tfrac{1}{2}\\text{O}_2\\text{(g)} \\to \\text{O(g)}$; $+2/-2$ oxides typically lie around $-3500$ to $-4000\\,\\text{kJ\\,mol}^{-1}$.',
           },
         },
         {
@@ -852,7 +978,7 @@ export const CH13_DATA: ChapterData = {
             zh: '近年 CIE 考题常把单质直接经 `Process 1`（正式名称：**enthalpy change of formation of gaseous ions**，$\\Delta H_{\\text{f}}(\\text{gaseous ions})$）转化为气态离子 $\\text{Ca}^{2+}\\text{(g)} + 2\\text{F}^-\\text{(g)}$，再经 `Process 2`（{{term:enthalpy-of-hydration|hydration}}）与 `Process 3 + 4`（生成固体 $\\to$ 溶解）闭合，全程不出现 {{term:lattice-energy}}。① 列出构成 `Process 1` 的 5 项标准焓变；② 反求单摩尔 $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-)$。',
             en: 'A combined 4-process cycle links $\\text{Ca(s)} + \\text{F}_2\\text{(g)}$ to $\\text{Ca}^{2+}\\text{(aq)} + 2\\text{F}^-\\text{(aq)}$ via `Process 1` (**enthalpy change of formation of gaseous ions**, $\\Delta H_{\\text{f}}(\\text{gaseous ions})$) + `Process 2` ({{term:enthalpy-of-hydration|hydration}}) and via solid $\\text{CaF}_2\\text{(s)}$ (`Process 3` + `Process 4`), omitting $\\Delta H_{\\text{latt}}^{\\ominus}$. (1) Identify the 5 enthalpy changes making up `Process 1`. (2) Solve for $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-)$.',
           },
-          givenTex: '\\Delta H_1 = +1415,\\; \\Delta H_3 = \\Delta H_{\\text{f}}^{\\ominus}(\\text{CaF}_2) = -1220,\\; \\Delta H_4 = \\Delta H_{\\text{sol}}^{\\ominus}(\\text{CaF}_2) = +14,\\; \\Delta H_{\\text{hyd}}^{\\ominus}(\\text{Ca}^{2+}) = -1650\\,\\kJmol',
+          givenTex: '\\Delta H_1 = +1395,\\; \\Delta H_3 = \\Delta H_{\\text{f}}^{\\ominus}(\\text{CaF}_2) = -1214,\\; \\Delta H_4 = \\Delta H_{\\text{sol}}^{\\ominus}(\\text{CaF}_2) = +13,\\; \\Delta H_{\\text{hyd}}^{\\ominus}(\\text{Ca}^{2+}) = -1650\\,\\kJmol',
           steps: [
             {
               label: { zh: '拆解 Process 1（单质 → 气态离子）的 5 项焓变', en: 'Decompose Process 1 (elements → gaseous ions) into 5 enthalpy changes' },
@@ -868,7 +994,7 @@ export const CH13_DATA: ChapterData = {
                 zh: '两条路径起点都是标准态单质、终点都是水溶液离子，按 {{term:hess-law}} 有 $\\Delta H_1 + \\Delta H_2 = \\Delta H_3 + \\Delta H_4$。',
                 en: 'Both routes connect standard elements to aqueous ions, so by {{term:hess-law}}, $\\Delta H_1 + \\Delta H_2 = \\Delta H_3 + \\Delta H_4$.',
               },
-              mathTex: '\\Delta H_2 = \\sum\\Delta H_{\\text{hyd}}^{\\ominus} = (-1220 + 14) - 1415 = -2621\\,\\kJmol',
+              mathTex: '\\Delta H_2 = \\sum\\Delta H_{\\text{hyd}}^{\\ominus} = (-1214 + 13) - 1395 = -2596\\,\\kJmol',
             },
             {
               label: { zh: '扣除阳离子水合焓并除以 2 得 ΔH⊖hyd(F⁻)', en: 'Subtract cation hydration enthalpy and divide by 2' },
@@ -876,12 +1002,16 @@ export const CH13_DATA: ChapterData = {
                 zh: '总 {{term:enthalpy-of-hydration}} 包含 1 mol $\\text{Ca}^{2+}$ 与 2 mol $\\text{F}^-$，扣除钙离子后除以 2 即可。',
                 en: 'Total hydration equals $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{Ca}^{2+}) + 2\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-)$.',
               },
-              mathTex: '2\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -2621 - (-1650) = -971 \\implies \\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -486\\,\\kJmol',
+              mathTex: '2\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -2596 - (-1650) = -946 \\implies \\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -473\\,\\kJmol',
             },
           ],
           finalAnswer: {
-            zh: '① $\\Delta H_{\\text{at}}^{\\ominus}(\\text{Ca}), \\Delta H_{\\text{at}}^{\\ominus}(\\text{F}), \\text{IE}_1(\\text{Ca}), \\text{IE}_2(\\text{Ca}), \\text{EA}_1(\\text{F})$；② $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -486\\,\\text{kJ\\,mol}^{-1}$。',
-            en: '(1) $\\Delta H_{\\text{at}}^{\\ominus}(\\text{Ca}), \\Delta H_{\\text{at}}^{\\ominus}(\\text{F}), \\text{IE}_1(\\text{Ca}), \\text{IE}_2(\\text{Ca}), \\text{EA}_1(\\text{F})$; (2) $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -486\\,\\text{kJ\\,mol}^{-1}$.',
+            zh: '① $\\Delta H_{\\text{at}}^{\\ominus}(\\text{Ca}), \\Delta H_{\\text{at}}^{\\ominus}(\\text{F}), \\text{IE}_1(\\text{Ca}), \\text{IE}_2(\\text{Ca}), \\text{EA}_1(\\text{F})$；② $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -473\\,\\text{kJ\\,mol}^{-1}$。',
+            en: '(1) $\\Delta H_{\\text{at}}^{\\ominus}(\\text{Ca}), \\Delta H_{\\text{at}}^{\\ominus}(\\text{F}), \\text{IE}_1(\\text{Ca}), \\text{IE}_2(\\text{Ca}), \\text{EA}_1(\\text{F})$; (2) $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -473\\,\\text{kJ\\,mol}^{-1}$.',
+          },
+          trapNote: {
+            zh: '数据小贴士：本节前文 13.2 参考表采用标准数据手册值 $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -506\\,\\text{kJ\\,mol}^{-1}$，而不同 CIE 真题会给出略有差异但内部自洽的数据集（本题表 2.1 算得 $-473\\,\\text{kJ\\,mol}^{-1}$）——考试时一律严格按题干所给数值代入计算。',
+            en: 'Data note: reference tables earlier in 13.2 quote the standard data-booklet value $\\Delta H_{\\text{hyd}}^{\\ominus}(\\text{F}^-) = -506\\,\\text{kJ\\,mol}^{-1}$, whereas individual CIE exam questions supply slightly different self-consistent datasets ($-473\\,\\text{kJ\\,mol}^{-1}$ here) — always compute with the numbers given in the question.',
           },
         },
         {
@@ -971,8 +1101,8 @@ export const CH13_DATA: ChapterData = {
               en: '**Core intuition of {{term:entropy}}**: Nature favours dispersing particles and energy across the greatest number of possible arrangements.',
             },
             {
-              zh: '**298 K 下恒为正值**：包括 $\\text{O}_2\\text{(g)}$、$\\text{Ca(s)}$ 等单质在内，所有物质的 {{term:standard-molar-entropy}} ($S^{\\ominus}$) 都为正值（仅 $0\\,\\text{K}$ 完美晶体满足 $S = 0$）。',
-              en: '**Strictly positive at 298 K**: Every substance — including elements like $\\text{O}_2\\text{(g)}$ and $\\text{Ca(s)}$ — has positive {{term:standard-molar-entropy}} $S^{\\ominus}$ ($S = 0$ only for a perfect crystal at $0\\,\\text{K}$).',
+              zh: '**298 K 下纯物质与单质均满足 $S^{\\ominus} > 0$**：包括 $\\text{O}_2\\text{(g)}$、$\\text{Ca(s)}$ 等单质在内，所有纯物质在 $298\\,\\text{K}$ 下的 {{term:standard-molar-entropy}} ($S^{\\ominus}$) 都为正值（仅 $0\\,\\text{K}$ 完美晶体满足 $S = 0$；按约定 $S^{\\ominus}[\\text{H}^+\\text{(aq)}] = 0$，部分水合离子可为负值）。',
+              en: '**Positive $S^{\\ominus}$ for pure substances & elements at 298 K**: Every pure substance — including elements like $\\text{O}_2\\text{(g)}$ and $\\text{Ca(s)}$ — has $S^{\\ominus} > 0$ at $298\\,\\text{K}$ ($S = 0$ only for a perfect crystal at $0\\,\\text{K}$; by convention $S^{\\ominus}[\\text{H}^+\\text{(aq)}] = 0$ and some hydrated ions have negative values).',
             },
           ],
         },
@@ -981,8 +1111,8 @@ export const CH13_DATA: ChapterData = {
           id: 'def-13-entropy',
           term: 'Entropy',
           symbol: 'S',
-          en: 'A measure of the number of possible arrangements of the particles and their energy in a given system.',
-          zh: '衡量给定体系中微观粒子及其能量可能排列方式数目的物理量，单位为 $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$。',
+          en: 'A measure of the number of possible arrangements of the particles and their energy in a given system (entropy S has units J K⁻¹; standard molar entropy S⊖ has units J K⁻¹ mol⁻¹).',
+          zh: '衡量给定体系中微观粒子及其能量可能排列方式数目的物理量（体系熵 $S$ 的单位为 $\\text{J\\,K}^{-1}$，而 {{term:standard-molar-entropy}} $S^{\\ominus}$ 的单位为 $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$）。',
           keywords: ['number of possible arrangements', 'particles', 'energy', 'given system'],
           examNote: {
             zh: 'CIE 阅卷要点：定义里一定要同时写出 **particles** 和 **energy**，只写 "degree of disorder" 往往拿不满定义分。',
@@ -1026,8 +1156,8 @@ export const CH13_DATA: ChapterData = {
           ],
           bullets: [
             {
-              zh: '**物态变化与溶解**：$S(\\text{gas}) \\gg S(\\text{liquid}) > S(\\text{solid})$。熔化、汽化与溶解都释放粒子自由度（$\\Delta S^{\\ominus} > 0$）；汽化要彻底断开分子间作用力并剧烈膨胀，所以 **$\\Delta S_{\\text{vap}} \\gg \\Delta S_{\\text{fus}}$**。',
-              en: '**Phase changes & dissolving**: $S(\\text{gas}) \\gg S(\\text{liquid}) > S(\\text{solid})$. Melting, boiling and dissolving increase freedom ($\\Delta S^{\\ominus} > 0$), with **$\\Delta S_{\\text{vap}} \\gg \\Delta S_{\\text{fus}}$** due to complete bond cleavage and vast volume expansion.',
+              zh: '**物态变化与溶解**：$S(\\text{gas}) \\gg S(\\text{liquid}) > S(\\text{solid})$。熔化、汽化与溶解都释放粒子自由度（$\\Delta S^{\\ominus} > 0$）；汽化要完全克服分子间作用力并伴随体积与粒子的剧烈分散，所以 **$\\Delta S_{\\text{vap}} \\gg \\Delta S_{\\text{fus}}$**。',
+              en: '**Phase changes & dissolving**: $S(\\text{gas}) \\gg S(\\text{liquid}) > S(\\text{solid})$. Melting, boiling and dissolving increase freedom ($\\Delta S^{\\ominus} > 0$), with **$\\Delta S_{\\text{vap}} \\gg \\Delta S_{\\text{fus}}$** due to overcoming intermolecular forces and vast volume/particle dispersal.',
             },
             {
               zh: '**温度升高（气体升温 2 分因果链）**：$T\\uparrow \\to$ 粒子平均动能与速率升高 $\\to$ 拥有更多能量排列方式（more ways to arrange energy）$\\to$ 无序度增大 $\\to S\\uparrow$，同一物态内 $S$ 随 $T$ 平滑上升。',
@@ -1084,7 +1214,7 @@ export const CH13_DATA: ChapterData = {
             ],
             [
               { zh: '$\\text{He(g)}$ / $\\text{H}_2\\text{O(g)}$ / $\\text{CO}_2\\text{(g)}$', en: '$\\text{He(g)}$ / $\\text{H}_2\\text{O(g)}$ / $\\text{CO}_2\\text{(g)}$' },
-              { zh: '$126.0$ / $188.7$ / $213.6$', en: '$126.0$ / $188.7$ / $213.6$' },
+              { zh: '$126.0$ / $188.7$ / $213.8$', en: '$126.0$ / $188.7$ / $213.8$' },
               { zh: '气态 {{term:entropy}} 最高，且多原子气体因转动/振动模式高于单原子气体', en: 'Gases hold highest $S^{\\ominus}$; polyatomic gases exceed monatomic $\\text{He}$' },
             ],
           ],
@@ -1108,7 +1238,7 @@ export const CH13_DATA: ChapterData = {
             ],
             [
               { zh: '$\\text{CaCO}_3\\text{(s)} \\to \\text{CaO(s)} + \\text{CO}_2\\text{(g)}$', en: '$\\text{CaCO}_3\\text{(s)} \\to \\text{CaO(s)} + \\text{CO}_2\\text{(g)}$' },
-              { zh: '正值 ($+161\\,\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$)', en: 'Positive ($+161\\,\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$)' },
+              { zh: '正值 ($+160.5\\,\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$)', en: 'Positive ($+160.5\\,\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$)' },
               { zh: '生成 1 mol 气体分子（$\\Delta n_{\\text{gas}} = +1$）', en: 'Increase in number of gaseous moles ($\\Delta n_{\\text{gas}} = +1$)' },
             ],
             [
@@ -1155,8 +1285,8 @@ export const CH13_DATA: ChapterData = {
               en: '**{{term:enthalpy-of-formation}}**: Elements in their standard states (e.g. $\\text{O}_2\\text{(g)}$, $\\text{Ca(s)}$) have $\\Delta H_{\\text{f}}^{\\ominus} = 0$.',
             },
             {
-              zh: '**{{term:standard-molar-entropy}}**：在 $298\\,\\text{K}$ 下所有物质（包含全部单质）都有正值 $S^{\\ominus}$（如 $S^{\\ominus}[\\text{O}_2\\text{(g)}] = 205.2\\,\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$），求和时每一种反应物和产物都要代入。',
-              en: '**{{term:standard-molar-entropy}}**: Every substance at $298\\,\\text{K}$ — elements included — has a strictly positive $S^{\\ominus}$ (e.g. $S^{\\ominus}[\\text{O}_2\\text{(g)}] = 205.2\\,\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$), so include every reactant and product when summing $\\Delta S^{\\ominus}$.',
+              zh: '**{{term:standard-molar-entropy}}**：在 $298\\,\\text{K}$ 下所有纯物质与单质均满足 $S^{\\ominus} > 0$（如 $S^{\\ominus}[\\text{O}_2\\text{(g)}] = 205.0\\,\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$，部分数据手册亦列为 $205.2$；按约定 $S^{\\ominus}[\\text{H}^+\\text{(aq)}] = 0$，部分水合离子可为负值），求和时每一种反应物和产物都要代入。',
+              en: '**{{term:standard-molar-entropy}}**: Every pure substance and element at $298\\,\\text{K}$ has $S^{\\ominus} > 0$ (e.g. $S^{\\ominus}[\\text{O}_2\\text{(g)}] = 205.0\\,\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$, quoted as $205.2$ in some data booklets; by convention $S^{\\ominus}[\\text{H}^+\\text{(aq)}] = 0$ and some hydrated ions have negative values), so include every reactant and product when summing $\\Delta S^{\\ominus}$.',
             },
           ],
         },
@@ -1235,8 +1365,8 @@ export const CH13_DATA: ChapterData = {
       },
       syllabusRefs: ['23.4.1', '23.4.2', '23.4.3', '23.4.4'],
       summary: {
-        zh: '打通 {{term:gibbs-free-energy}} 方程 $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$ 与四大符号象限，攻克 kJ/J 单位换算与临界温度求解，并用相变图建立直觉。',
-        en: 'Master {{term:gibbs-free-energy}} ($\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$) across all four sign quadrants, eliminate kJ/J unit traps, and solve crossover temperatures graphically and algebraically.',
+        zh: '打通 {{term:gibbs-free-energy}} 方程 $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T(\\Delta S^{\\ominus}/1000)$ 与四大符号象限，攻克 kJ/J 单位换算与临界温度求解，并用相变图建立直觉。',
+        en: 'Master {{term:gibbs-free-energy}} ($\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T(\\Delta S^{\\ominus}/1000)$) across all four sign quadrants, eliminate kJ/J unit traps, and solve crossover temperatures graphically and algebraically.',
       },
       estimatedMinutes: 25,
       blocks: [
@@ -1248,14 +1378,14 @@ export const CH13_DATA: ChapterData = {
           },
           paragraphs: [
             {
-              zh: '把总熵变公式两边同乘 $-T$，就能只靠体系自身参数定义 {{term:gibbs-free-energy}}：$\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$。',
-              en: 'Multiplying $\\Delta S_{\\text{total}}^{\\ominus}$ by $-T$ defines {{term:gibbs-free-energy}} using only system quantities: $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$.',
+              zh: '把总熵变公式两边同乘 $-T$，就能只靠体系自身参数定义 {{term:gibbs-free-energy}}：$\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T(\\Delta S^{\\ominus}/1000)$（$\\Delta H^{\\ominus}$ 用 $\\text{kJ\\,mol}^{-1}$、$\\Delta S^{\\ominus}$ 用 $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$ 时须除以 $1000$ 化为 $\\text{kJ\\,K}^{-1}\\text{\\,mol}^{-1}$）。',
+              en: 'Multiplying $\\Delta S_{\\text{total}}^{\\ominus}$ by $-T$ defines {{term:gibbs-free-energy}} using only system quantities: $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T(\\Delta S^{\\ominus}/1000)$ (dividing $\\Delta S^{\\ominus}$ in $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$ by $1000$ to match $\\Delta H^{\\ominus}$ in $\\text{kJ\\,mol}^{-1}$).',
             },
           ],
           bullets: [
             {
-              zh: '**推导与 {{term:thermodynamic-feasibility}} 判据**：由 $-T\\Delta S_{\\text{total}}^{\\ominus} = -T(\\Delta S_{\\text{system}}^{\\ominus} - \\Delta H^{\\ominus}/T) = \\Delta G^{\\ominus}$ 且 $T > 0$，得 $\\Delta S_{\\text{total}}^{\\ominus} \\ge 0 \\iff$ **$\\Delta G^{\\ominus} \\le 0$**（正向可行）；$\\Delta G^{\\ominus} > 0$ 则正向不可行。',
-              en: '**Derivation & {{term:thermodynamic-feasibility}} criterion**: From $-T\\Delta S_{\\text{total}}^{\\ominus} = -T(\\Delta S_{\\text{system}}^{\\ominus} - \\Delta H^{\\ominus}/T) = \\Delta G^{\\ominus}$ with $T > 0$, $\\Delta S_{\\text{total}}^{\\ominus} \\ge 0$ is equivalent to **$\\Delta G^{\\ominus} \\le 0$** (feasible); $\\Delta G^{\\ominus} > 0$ is non-feasible.',
+              zh: '**推导与 {{term:thermodynamic-feasibility}} 判据**：由 $-T\\Delta S_{\\text{total}}^{\\ominus} = -T(\\Delta S_{\\text{system}}^{\\ominus} - \\Delta H^{\\ominus}/T) = \\Delta G^{\\ominus}$ 且 $T > 0$，得 $\\Delta S_{\\text{total}}^{\\ominus} > 0 \\iff$ **$\\Delta G^{\\ominus} < 0$**（标准条件下正向可行）；$\\Delta G^{\\ominus} = 0$ 为平衡态，$\\Delta G^{\\ominus} > 0$ 则正向不可行。',
+              en: '**Derivation & {{term:thermodynamic-feasibility}} criterion**: From $-T\\Delta S_{\\text{total}}^{\\ominus} = -T(\\Delta S_{\\text{system}}^{\\ominus} - \\Delta H^{\\ominus}/T) = \\Delta G^{\\ominus}$ with $T > 0$, $\\Delta S_{\\text{total}}^{\\ominus} > 0$ is equivalent to **$\\Delta G^{\\ominus} < 0$** (feasible under standard conditions); $\\Delta G^{\\ominus} = 0$ is equilibrium and $\\Delta G^{\\ominus} > 0$ is non-feasible.',
             },
             {
               zh: '**热力学 vs 动力学边界**：$\\Delta G^{\\ominus} < 0$ 只反映能量趋势；若活化能 $E_{\\text{a}}$ 极高，可行反应在 $298\\,\\text{K}$ 下仍可能慢到几乎不发生。',
@@ -1290,13 +1420,13 @@ export const CH13_DATA: ChapterData = {
           id: 'def-13-gibbs',
           term: 'Gibbs free energy change',
           symbol: '\\Delta G^{\\ominus}',
-          en: 'The thermodynamic quantity combining standard enthalpy change and entropy change at temperature T (ΔG⊖ = ΔH⊖ − TΔS⊖); a reaction is thermodynamically feasible when ΔG⊖ ≤ 0.',
-          zh: '综合体系标准焓变与 {{term:entropy-change}} 的热力学判据（$\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$）；当 $\\Delta G^{\\ominus} \\le 0$ 时反应具备 {{term:thermodynamic-feasibility}}。',
-          keywords: ['enthalpy change', 'entropy change', 'temperature T', 'thermodynamically feasible', 'ΔG⊖ ≤ 0'],
-          equationTex: '\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}',
+          en: 'The thermodynamic quantity combining standard enthalpy change and entropy change at temperature T (ΔG⊖ = ΔH⊖ − T(ΔS⊖/1000), with ΔH⊖ in kJ mol⁻¹ and ΔS⊖ in J K⁻¹ mol⁻¹); under standard conditions a reaction is thermodynamically feasible when ΔG⊖ < 0 (equilibrium at ΔG⊖ = 0; not feasible when ΔG⊖ > 0).',
+          zh: '综合体系标准焓变与 {{term:entropy-change}} 的热力学判据（$\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T(\\Delta S^{\\ominus}/1000)$，$\\Delta H^{\\ominus}$ 用 $\\text{kJ\\,mol}^{-1}$、$\\Delta S^{\\ominus}$ 用 $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$）；在 {{term:standard-conditions}} 下，当 $\\Delta G^{\\ominus} < 0$ 时反应具备 {{term:thermodynamic-feasibility}}（$\\Delta G^{\\ominus} = 0$ 为平衡态，$\\Delta G^{\\ominus} > 0$ 不可行）。',
+          keywords: ['enthalpy change', 'entropy change', 'temperature T', 'thermodynamically feasible', 'ΔG⊖ < 0'],
+          equationTex: '\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\,\\frac{\\Delta S^{\\ominus}}{1000} \\quad (\\Delta H^{\\ominus}\\text{ in }\\kJmol,\\; \\Delta S^{\\ominus}\\text{ in }\\JKmol)',
           examNote: {
-            zh: '当反应刚好在可行与不可行的临界点时，令 $\\Delta G^{\\ominus} = 0$，就能直接解出临界温度 $T = \\Delta H^{\\ominus} / \\Delta S^{\\ominus}$。',
-            en: 'At the feasibility boundary, set $\\Delta G^{\\ominus} = 0$ to find the crossover temperature $T = \\Delta H^{\\ominus} / \\Delta S^{\\ominus}$.',
+            zh: '当反应刚好处于可行与不可行的临界平衡点时，令 $\\Delta G^{\\ominus} = 0$，先将 $\\Delta S^{\\ominus}$ 除以 $1000$ 再解出临界温度：$T = \\Delta H^{\\ominus} / (\\Delta S^{\\ominus}/1000) = 1000\\,\\Delta H^{\\ominus} / \\Delta S^{\\ominus}$。',
+            en: 'At the feasibility boundary (equilibrium), set $\\Delta G^{\\ominus} = 0$ and convert $\\Delta S^{\\ominus}$ from J to kJ first: $T = \\Delta H^{\\ominus} / (\\Delta S^{\\ominus}/1000) = 1000\\,\\Delta H^{\\ominus} / \\Delta S^{\\ominus}$.',
           },
         },
         {
@@ -1305,20 +1435,20 @@ export const CH13_DATA: ChapterData = {
             {
               label: { zh: 'Gibbs 核心方程', en: 'Gibbs Equation' },
               tex: '\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\,\\frac{\\Delta S^{\\ominus}}{1000}',
-              units: 'kJ mol⁻¹',
-              note: { zh: '$\\Delta S^{\\ominus}$ 以 $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$ 代入须除以 1000', en: 'Divide $\\Delta S^{\\ominus}$ (in $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$) by 1000' },
+              units: 'kJ mol⁻¹ (ΔH⊖ in kJ mol⁻¹, ΔS⊖ in J K⁻¹ mol⁻¹)',
+              note: { zh: '$\\Delta S^{\\ominus}$ 以 $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$ 代入须除以 $1000$（化为 $\\text{kJ\\,K}^{-1}\\text{\\,mol}^{-1}$）', en: 'Divide $\\Delta S^{\\ominus}$ (in $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$) by $1000$ (converting to $\\text{kJ\\,K}^{-1}\\text{\\,mol}^{-1}$)' },
             },
             {
               label: { zh: '临界可行温度', en: 'Crossover Temperature' },
-              tex: 'T_{\\text{crossover}} = \\frac{\\Delta H^{\\ominus}}{\\Delta S^{\\ominus}} \\quad (\\Delta G^{\\ominus} = 0)',
-              units: 'K',
-              note: { zh: '仅当 $\\Delta H^{\\ominus}$ 与 $\\Delta S^{\\ominus}$ 同号时存在物理正温度', en: 'Exists ($T > 0$) only when $\\Delta H^{\\ominus}$ and $\\Delta S^{\\ominus}$ share the same sign' },
+              tex: 'T_{\\text{crossover}} = \\frac{\\Delta H^{\\ominus}}{\\Delta S^{\\ominus}/1000} = \\frac{1000\\,\\Delta H^{\\ominus}}{\\Delta S^{\\ominus}} \\quad (\\Delta G^{\\ominus} = 0)',
+              units: 'K (ΔH⊖ in kJ mol⁻¹, ΔS⊖ in J K⁻¹ mol⁻¹)',
+              note: { zh: '仅当 $\\Delta H^{\\ominus}$ 与 $\\Delta S^{\\ominus}$ 同号时存在物理正温度；速验：$178.3 / (160.5 / 1000) = 1111\\,\\text{K}$（若直接相除会得出不合理的 $1.11\\,\\text{K}$）', en: 'Exists ($T > 0$) only when $\\Delta H^{\\ominus}$ and $\\Delta S^{\\ominus}$ share the same sign; quick check: $178.3 / (160.5 / 1000) = 1111\\,\\text{K}$ (dividing directly gives $1.11\\,\\text{K}$)' },
             },
             {
               label: { zh: 'ΔG⊖–T 直线解析', en: 'Linear ΔG⊖ vs T Graph' },
-              tex: 'y = m x + c \\implies \\text{gradient} = -\\Delta S^{\\ominus},\\quad c = \\Delta H^{\\ominus}',
-              units: 'kJ K⁻¹ mol⁻¹',
-              note: { zh: '斜率取反并乘 1000 即得 $\\Delta S^{\\ominus}$ ($\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$)', en: 'Multiply $(-\\text{gradient})$ by 1000 to get $\\Delta S^{\\ominus}$ in $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$' },
+              tex: 'y = m x + c \\implies \\text{gradient} = -\\frac{\\Delta S^{\\ominus}}{1000},\\quad c = \\Delta H^{\\ominus}',
+              units: 'gradient: kJ K⁻¹ mol⁻¹; intercept: kJ mol⁻¹',
+              note: { zh: '斜率取反并乘 $1000$ 即得 $\\Delta S^{\\ominus}$ ($\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$)', en: 'Multiply $(-\\text{gradient})$ by $1000$ to get $\\Delta S^{\\ominus}$ in $\\text{J\\,K}^{-1}\\text{\\,mol}^{-1}$' },
             },
             {
               label: { zh: '由标准生成自由能求算', en: 'From ΔG⊖f Cycle' },
@@ -1353,14 +1483,14 @@ export const CH13_DATA: ChapterData = {
               { zh: '负（{{term:exothermic}}）', en: 'Negative ({{term:exothermic|exo}})' },
               { zh: '负（熵减）', en: 'Negative' },
               { zh: '$T\\Delta S^{\\ominus}$ 更负（即 $-T\\Delta S^{\\ominus}$ 更正）$\\Rightarrow \\Delta G^{\\ominus}$ 更正 / 更不负（可行性下降）', en: '$T\\Delta S^{\\ominus}$ more negative (i.e. $-T\\Delta S^{\\ominus}$ more positive) $\\Rightarrow \\Delta G^{\\ominus}$ less negative / more positive (less feasible)' },
-              { zh: '**仅低温下可行**（$T < \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$，$|\\Delta H| > |T\\Delta S|$）', en: '**Feasible at low $T$** ($T < \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$, $|\\Delta H| > |T\\Delta S|$)' },
+              { zh: '**仅低温下可行**（$T < \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$，$|\\Delta H| > |T\\Delta S|$）', en: '**Feasible at low $T$** ($T < \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$, $|\\Delta H| > |T\\Delta S|$)' },
               { zh: '$\\text{N}_2\\text{(g)} + 3\\text{H}_2\\text{(g)} \\to 2\\text{NH}_3\\text{(g)}$', en: '$\\text{N}_2\\text{(g)} + 3\\text{H}_2\\text{(g)} \\to 2\\text{NH}_3\\text{(g)}$' },
             ],
             [
               { zh: '正（{{term:endothermic}}）', en: 'Positive ({{term:endothermic|endo}})' },
               { zh: '正（熵增）', en: 'Positive' },
               { zh: '$-T\\Delta S^{\\ominus}$ 更负 $\\Rightarrow \\Delta G^{\\ominus}$ 减小并转负', en: '$-T\\Delta S^{\\ominus}$ more negative $\\Rightarrow \\Delta G^{\\ominus}$ drops below $0$' },
-              { zh: '**仅高温下可行**（$T > \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$）', en: '**Feasible at high $T$** ($T > \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$)' },
+              { zh: '**仅高温下可行**（$T > \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$）', en: '**Feasible at high $T$** ($T > \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$)' },
               { zh: '$\\text{CaCO}_3\\text{(s)} \\to \\text{CaO(s)} + \\text{CO}_2\\text{(g)}$', en: '$\\text{CaCO}_3\\text{(s)} \\to \\text{CaO(s)} + \\text{CO}_2\\text{(g)}$' },
             ],
             [
@@ -1376,8 +1506,8 @@ export const CH13_DATA: ChapterData = {
           type: 'diagram',
           diagramId: 'gibbs-quadrants',
           caption: {
-            zh: '只要看清 $\\Delta H^{\\ominus}$ 与 {{term:entropy-change}}（$\\Delta S^{\\ominus}$）的符号组合，就能立刻锁定四个 {{term:thermodynamic-feasibility}} 象限，临界温度满足 $T_c = \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$。',
-            en: 'The signs of $\\Delta H^{\\ominus}$ and {{term:entropy-change}} ($\\Delta S^{\\ominus}$) immediately classify {{term:thermodynamic-feasibility|feasibility}} across four quadrants, with crossover temperature $T_c = \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$.',
+            zh: '只要看清 $\\Delta H^{\\ominus}$ 与 {{term:entropy-change}}（$\\Delta S^{\\ominus}$）的符号组合，就能立刻锁定四个 {{term:thermodynamic-feasibility}} 象限，临界温度满足 $T_c = \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$。',
+            en: 'The signs of $\\Delta H^{\\ominus}$ and {{term:entropy-change}} ($\\Delta S^{\\ominus}$) immediately classify {{term:thermodynamic-feasibility|feasibility}} across four quadrants, with crossover temperature $T_c = \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$.',
           },
         },
         {
@@ -1448,10 +1578,10 @@ export const CH13_DATA: ChapterData = {
             {
               label: { zh: '令 ΔG⊖ = 0 求解最低可行温度', en: 'Set ΔG⊖ = 0 to find minimum feasible temperature' },
               explanation: {
-                zh: '因为 $\\Delta H^{\\ominus} > 0$ 且 $\\Delta S^{\\ominus} > 0$，温度越高 $-T\\Delta S^{\\ominus}$ 越负；只要 $T > \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$，就会进入 $\\Delta G^{\\ominus} < 0$ 的可行区。',
-                en: 'Because both $\\Delta H^{\\ominus}$ and $\\Delta S^{\\ominus}$ are positive, feasibility begins once $T > \\Delta H^{\\ominus}/\\Delta S^{\\ominus}$.',
+                zh: '因为 $\\Delta H^{\\ominus} > 0$ 且 $\\Delta S^{\\ominus} > 0$，温度越高 $-T\\Delta S^{\\ominus}$ 越负；只要 $T > \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$，就会进入 $\\Delta G^{\\ominus} < 0$ 的可行区。',
+                en: 'Because both $\\Delta H^{\\ominus}$ and $\\Delta S^{\\ominus}$ are positive, feasibility begins once $T > \\Delta H^{\\ominus}/(\\Delta S^{\\ominus}/1000)$.',
               },
-              mathTex: 'T_{\\min} = \\frac{\\Delta H^{\\ominus}}{\\Delta S^{\\ominus}} = \\frac{178.3}{0.1605} = 1110.9\\,\\text{K} \\approx 1111\\,\\text{K}',
+              mathTex: 'T_{\\min} = \\frac{\\Delta H^{\\ominus}}{\\Delta S^{\\ominus}/1000} = \\frac{178.3}{0.1605} = 1110.9\\,\\text{K} \\approx 1111\\,\\text{K}',
             },
           ],
           finalAnswer: {
