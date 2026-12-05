@@ -1,5 +1,9 @@
 import gsap from 'gsap';
 
+// Cap single-frame delta so transient heavy route/GC stalls (>120ms) never fast-forward
+// a 410ms Liquid Glass glide straight to completion in one frame.
+gsap.ticker.lagSmoothing(120, 16);
+
 export interface LiquidGlideTarget {
   x?: number;
   y?: number;

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, FileSpreadsheet } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -30,7 +30,9 @@ const ChapterRail: React.FC<{
   chapter: ChapterData;
   completedSections: Record<string, boolean>;
   doneCount: number;
-}> = React.memo(({ chapter, completedSections, doneCount }) => {
+  isFullyMounted: boolean;
+  onEnsureAllMounted: () => void;
+}> = React.memo(({ chapter, completedSections, doneCount, isFullyMounted, onEnsureAllMounted }) => {
   const { t, pick, lang } = useI18n();
   const [activeId, setActiveId] = useState<string>(chapter.sections[0]?.id ?? 'past-paper');
   const railWrapRef = useRef<HTMLDivElement | null>(null);
@@ -44,6 +46,7 @@ const ChapterRail: React.FC<{
   const lockTimerRef = useRef<number | null>(null);
   const sectionOffsetsRef = useRef<{ id: string; top: number }[]>([]);
   const docHeightRef = useRef<number>(0);
+  const pendingScrollIdRef = useRef<string | null>(null);
 
   const sectionIds = useMemo(
     () => [...chapter.sections.map((s) => s.id), 'past-paper'],
@@ -189,11 +192,10 @@ const ChapterRail: React.FC<{
     };
   }, [computeActiveId, refreshOffsets, lang]);
 
-  const handleSelectSection = useCallback(
+  const scrollToSectionNow = useCallback(
     (id: string) => {
       const el = document.getElementById(id);
       if (!el) return;
-      setActiveId(id);
       const targetOffset = window.innerWidth <= 960 ? 144 : 92;
       const maxScroll = Math.max(
         0,
@@ -228,6 +230,28 @@ const ChapterRail: React.FC<{
       });
     },
     [computeActiveId]
+  );
+
+  // If the user clicked a lower section before progressive streaming finished, flush & land cleanly
+  useLayoutEffect(() => {
+    if (!isFullyMounted || !pendingScrollIdRef.current) return;
+    const targetId = pendingScrollIdRef.current;
+    pendingScrollIdRef.current = null;
+    refreshOffsets();
+    scrollToSectionNow(targetId);
+  }, [isFullyMounted, refreshOffsets, scrollToSectionNow]);
+
+  const handleSelectSection = useCallback(
+    (id: string) => {
+      setActiveId(id);
+      if (!isFullyMounted && id !== chapter.sections[0]?.id) {
+        pendingScrollIdRef.current = id;
+        onEnsureAllMounted();
+        return;
+      }
+      scrollToSectionNow(id);
+    },
+    [isFullyMounted, chapter.sections, onEnsureAllMounted, scrollToSectionNow]
   );
 
   const measureRailOffsetTop = useCallback((btn: HTMLElement): number => {
@@ -385,7 +409,8 @@ const StudySectionItem: React.FC<{
   sectionKey: string;
   isDone: boolean;
   onToggleDone: (sectionKey: string) => void;
-}> = React.memo(({ section, sectionKey, isDone, onToggleDone }) => {
+  maxBlocks?: number;
+}> = React.memo(({ section, sectionKey, isDone, onToggleDone, maxBlocks }) => {
   const { t, pick } = useI18n();
   const checkBtnRef = useRef<HTMLButtonElement | null>(null);
   const checkIconRef = useRef<HTMLSpanElement | null>(null);
@@ -544,7 +569,9 @@ const StudySectionItem: React.FC<{
       </div>
 
       <div className="section-blocks">
-        {section.blocks.map((block, bIdx) => renderBlock(block, bIdx))}
+        {(maxBlocks !== undefined ? section.blocks.slice(0, maxBlocks) : section.blocks).map(
+          (block, bIdx) => renderBlock(block, bIdx)
+        )}
       </div>
     </section>
   );
@@ -554,13 +581,56 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
   const { t, pick } = useI18n();
   const { completedSections, toggleSectionComplete } = useProgressStorage();
   const [objectivesOpen, setObjectivesOpen] = useState(false);
+  // Slice 0: Header + Rail + first 3 blocks of Section 1 (~52-87 formulas, <4ms)
+  // Slice 1: Full Section 1; Slices 2..N: Sections 2..N; Slice N+1: ExamPaperView.
+  const totalSlices = chapter.sections.length + 1;
+  const [mountedSlices, setMountedSlices] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
 
+  const ensureAllMounted = useCallback(() => {
+    setMountedSlices(totalSlices);
+  }, [totalSlices]);
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
     setObjectivesOpen(false);
+    setMountedSlices(0);
   }, [chapter.id]);
+
+  // Stream below-the-fold blocks/sections after the ~460ms TopNav glide completes,
+  // or immediately when the user starts scrolling down.
+  useEffect(() => {
+    if (mountedSlices >= totalSlices) return;
+    let cancelled = false;
+    let rafId = 0;
+
+    const advance = () => {
+      if (cancelled) return;
+      startTransition(() => {
+        setMountedSlices((prev) => Math.min(totalSlices, prev + 1));
+      });
+    };
+
+    const delay = mountedSlices === 0 ? 460 : 32;
+    const timer = window.setTimeout(() => {
+      if (!cancelled) rafId = requestAnimationFrame(advance);
+    }, delay);
+
+    const onEarlyScroll = () => {
+      if (window.scrollY > 80 && !cancelled) {
+        window.clearTimeout(timer);
+        if (!rafId) rafId = requestAnimationFrame(advance);
+      }
+    };
+    window.addEventListener('scroll', onEarlyScroll, { passive: true });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onEarlyScroll);
+    };
+  }, [chapter.id, mountedSlices, totalSlices]);
 
   // Reading progress bar: cached maxScroll + rAF throttle avoids scrollHeight reflow per scroll event
   useEffect(() => {
@@ -684,11 +754,24 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
             chapter={chapter}
             completedSections={completedSections}
             doneCount={doneCount}
+            isFullyMounted={mountedSlices >= totalSlices}
+            onEnsureAllMounted={ensureAllMounted}
           />
 
           <div className="chapter-article">
-            {chapter.sections.map((sec) => {
+            {chapter.sections.map((sec, idx) => {
               const secKey = `${chapter.id}:${sec.id}`;
+              if (idx > 0 && idx >= mountedSlices) {
+                return (
+                  <section
+                    key={sec.id}
+                    id={sec.id}
+                    className="study-section"
+                    style={{ minHeight: 320, opacity: 0 }}
+                    aria-hidden="true"
+                  />
+                );
+              }
               return (
                 <StudySectionItem
                   key={sec.id}
@@ -696,11 +779,21 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
                   sectionKey={secKey}
                   isDone={!!completedSections[secKey]}
                   onToggleDone={toggleSectionComplete}
+                  maxBlocks={idx === 0 && mountedSlices === 0 ? 3 : undefined}
                 />
               );
             })}
 
-            <ExamPaperView chapter={chapter} />
+            {mountedSlices >= totalSlices ? (
+              <ExamPaperView chapter={chapter} />
+            ) : (
+              <section
+                id="past-paper"
+                className="exam-section"
+                style={{ minHeight: 320, opacity: 0 }}
+                aria-hidden="true"
+              />
+            )}
           </div>
         </div>
       </div>

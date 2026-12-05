@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -10,6 +10,7 @@ import {
   getChapterManifest,
   isChapterId,
   loadChapter,
+  preloadChapter,
 } from './data/chapterRegistry';
 import type { ChapterData, ChapterId } from './types/chemistry';
 import { TopNav, type RouteState } from './components/layout/TopNav';
@@ -54,26 +55,43 @@ const ChapterRouteLoader: React.FC<{
   chapterId: ChapterId;
   navigate: (hash: string) => void;
 }> = ({ chapterId, navigate }) => {
-  const [chapter, setChapter] = useState<ChapterData | undefined>(() =>
+  const [loadedChapter, setLoadedChapter] = useState<ChapterData | undefined>(() =>
     getCachedChapter(chapterId)
   );
+  // Read module cache synchronously during render so switching between prefetched
+  // CH.13/14/15 never flashes a skeleton frame or double-commits.
+  const cachedChapter = getCachedChapter(chapterId);
+  const chapter =
+    cachedChapter ?? (loadedChapter?.id === chapterId ? loadedChapter : undefined);
 
   useEffect(() => {
-    const cached = getCachedChapter(chapterId);
-    if (cached) {
-      setChapter(cached);
-      return;
-    }
+    if (cachedChapter) return;
     let active = true;
     loadChapter(chapterId).then((data) => {
-      if (active) setChapter(data);
+      if (active) setLoadedChapter(data);
     });
     return () => {
       active = false;
     };
+  }, [chapterId, cachedChapter]);
+
+  // Idle-prefetch sibling chapter data modules so subsequent CH.13–15 switches never wait on network.
+  useEffect(() => {
+    const others = (['13', '14', '15'] as const).filter((id) => id !== chapterId);
+    const run = () => others.forEach((id) => preloadChapter(id));
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(run, { timeout: 1800 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(run, 1200);
+    return () => window.clearTimeout(timer);
   }, [chapterId]);
 
-  if (!chapter || chapter.id !== chapterId) {
+  if (!chapter) {
     return (
       <div className="page-shell" aria-busy="true" style={{ minHeight: '60vh' }}>
         <div className="chapter-header" style={{ opacity: 0.45 }}>
@@ -83,24 +101,51 @@ const ChapterRouteLoader: React.FC<{
     );
   }
 
-  return <ChapterView chapter={chapter} navigate={navigate} />;
+  return <ChapterView key={chapter.id} chapter={chapter} navigate={navigate} />;
 };
 
 const AppInner: React.FC = () => {
   const { t, pick, lang } = useI18n();
   const { closeTerm, ensureGlossaryLoaded } = useGlossaryActions();
-  const [route, setRoute] = useState<RouteState>(() => parseHash(window.location.hash));
+  // Decouple urgent navbar state from concurrent content transitions so TopNav's
+  // Liquid Glass pill glides on Frame 0 before heavy chapter DOM commits.
+  const [navRoute, setNavRoute] = useState<RouteState>(() => parseHash(window.location.hash));
+  const [contentRoute, setContentRoute] = useState<RouteState>(() =>
+    parseHash(window.location.hash)
+  );
   const mainRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const routeRafRef = useRef<number>(0);
+  const lastCommittedHashRef = useRef<string>(window.location.hash || '#/');
   const isFirstFocus = useRef(true);
   const isFirstAnim = useRef(true);
 
-  const routeKey =
-    route.view === 'chapter' ? `chapter-${route.chapterId}` : route.view;
+  const contentRouteKey =
+    contentRoute.view === 'chapter' ? `chapter-${contentRoute.chapterId}` : contentRoute.view;
+
+  const commitRoute = useCallback((next: RouteState, normalizedHash: string) => {
+    lastCommittedHashRef.current = normalizedHash;
+    setNavRoute(next);
+    if (routeRafRef.current) cancelAnimationFrame(routeRafRef.current);
+    // Yield 1 paint frame so TopNav's FLIP glide renders its first frame immediately,
+    // then mount the next route inside React's interruptible transition lane.
+    routeRafRef.current = requestAnimationFrame(() => {
+      routeRafRef.current = 0;
+      startTransition(() => {
+        setContentRoute(next);
+      });
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (routeRafRef.current) cancelAnimationFrame(routeRafRef.current);
+    };
+  }, []);
 
   // Load glossary chunk on demand for chapters/glossary; prefetch on idle on home
   useEffect(() => {
-    if (route.view === 'chapter' || route.view === 'glossary') {
+    if (navRoute.view === 'chapter' || navRoute.view === 'glossary') {
       ensureGlossaryLoaded();
       return;
     }
@@ -114,15 +159,16 @@ const AppInner: React.FC = () => {
     }
     const timer = window.setTimeout(() => ensureGlossaryLoaded(), 1000);
     return () => window.clearTimeout(timer);
-  }, [route.view, ensureGlossaryLoaded]);
+  }, [navRoute.view, ensureGlossaryLoaded]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isFirstFocus.current) {
       isFirstFocus.current = false;
       return;
     }
+    window.scrollTo({ top: 0, behavior: 'auto' });
     mainRef.current?.focus({ preventScroll: true });
-  }, [routeKey]);
+  }, [contentRouteKey]);
 
   // Opacity-only route crossfade: avoids putting `transform` on an ancestor of
   // `position: sticky` sidebars/toolbars so sticky positioning never detaches.
@@ -141,54 +187,57 @@ const AppInner: React.FC = () => {
           { opacity: 0 },
           {
             opacity: 1,
-            duration: 0.2,
+            duration: 0.22,
             ease: 'power2.out',
             clearProps: 'opacity',
           }
         );
       });
     },
-    { dependencies: [routeKey], revertOnUpdate: true }
+    { dependencies: [contentRouteKey], revertOnUpdate: true }
   );
 
   useEffect(() => {
-    if (route.view === 'chapter') {
-      const ch = getChapterManifest(route.chapterId);
+    if (navRoute.view === 'chapter') {
+      const ch = getChapterManifest(navRoute.chapterId);
       if (ch) {
         document.title = t('title.chapter', { num: ch.numberLabel, title: pick(ch.title) });
       }
-    } else if (route.view === 'labs') {
+    } else if (navRoute.view === 'labs') {
       document.title = t('title.labs');
-    } else if (route.view === 'glossary') {
+    } else if (navRoute.view === 'glossary') {
       document.title = t('title.glossary');
-    } else if (route.view === 'settings') {
+    } else if (navRoute.view === 'settings') {
       document.title = t('title.settings');
     } else {
       document.title = t('title.home');
     }
-  }, [route, lang, t, pick]);
+  }, [navRoute, lang, t, pick]);
 
   const navigate = useCallback(
     (hash: string) => {
       closeTerm();
+      const next = parseHash(hash);
       if (window.location.hash !== hash) {
+        commitRoute(next, hash);
         window.location.hash = hash;
       } else {
-        setRoute(parseHash(hash));
+        commitRoute(next, hash);
       }
-      window.scrollTo({ top: 0, behavior: 'auto' });
     },
-    [closeTerm]
+    [closeTerm, commitRoute]
   );
 
   useEffect(() => {
     const onHash = () => {
+      const currentHash = window.location.hash || '#/';
+      if (currentHash === lastCommittedHashRef.current) return;
       closeTerm();
-      setRoute(parseHash(window.location.hash));
+      commitRoute(parseHash(currentHash), currentHash);
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, [closeTerm]);
+  }, [closeTerm, commitRoute]);
 
   return (
     <>
@@ -196,7 +245,7 @@ const AppInner: React.FC = () => {
       <a className="skip-link" href="#main-content">
         {t('nav.skipMain')}
       </a>
-      <TopNav route={route} navigate={navigate} />
+      <TopNav route={navRoute} navigate={navigate} />
 
       <main
         id="main-content"
@@ -205,23 +254,23 @@ const AppInner: React.FC = () => {
         style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
       >
         <div ref={stageRef} className="route-stage">
-          {route.view === 'home' && <HomeView navigate={navigate} />}
-          {route.view === 'chapter' && (
+          {contentRoute.view === 'home' && <HomeView navigate={navigate} />}
+          {contentRoute.view === 'chapter' && (
             <Suspense fallback={<div className="page-shell" style={{ minHeight: '60vh' }} />}>
-              <ChapterRouteLoader chapterId={route.chapterId} navigate={navigate} />
+              <ChapterRouteLoader chapterId={contentRoute.chapterId} navigate={navigate} />
             </Suspense>
           )}
-          {route.view === 'labs' && (
+          {contentRoute.view === 'labs' && (
             <Suspense fallback={<div className="page-shell" style={{ minHeight: '60vh' }} />}>
-              <LabsHubView initialLabId={route.labId} navigate={navigate} />
+              <LabsHubView initialLabId={contentRoute.labId} navigate={navigate} />
             </Suspense>
           )}
-          {route.view === 'glossary' && (
+          {contentRoute.view === 'glossary' && (
             <Suspense fallback={<div className="page-shell" style={{ minHeight: '60vh' }} />}>
               <GlossaryView navigate={navigate} />
             </Suspense>
           )}
-          {route.view === 'settings' && (
+          {contentRoute.view === 'settings' && (
             <div className="page-shell">
               <header className="chapter-header">
                 <div className="chapter-breadcrumb">
