@@ -47,23 +47,23 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data 
         if (selected === data.correctId && pickedBtn) {
           const tl = gsap.timeline();
           tl.set(pickedBtn, { transition: 'none' })
-            .to(pickedBtn, { scale: 1.03, duration: 0.12, ease: 'power2.out' })
+            .to(pickedBtn, { scale: 1.025, duration: 0.1, ease: 'power2.out' })
             .to(pickedBtn, {
               scale: 1,
-              duration: 0.38,
-              ease: 'elastic.out(1.05, 0.5)',
+              duration: 0.24,
+              ease: 'back.out(1.4)',
               clearProps: 'transform,transition',
             });
           const mark = pickedBtn.querySelector('.checkpoint-opt-mark');
           if (mark) {
             gsap.fromTo(
               mark,
-              { scale: 0.3, rotation: -24 },
+              { scale: 0.4, rotation: -18 },
               {
                 scale: 1,
                 rotation: 0,
-                duration: 0.4,
-                ease: 'back.out(2.4)',
+                duration: 0.28,
+                ease: 'back.out(1.8)',
                 clearProps: 'transform',
               }
             );
@@ -87,11 +87,12 @@ export const MiniCheckpoint: React.FC<MiniCheckpointProps> = React.memo(({ data 
             gsap.fromTo(
               correctBtn,
               { scale: 0.98, transition: 'none' },
-              { scale: 1, duration: 0.34, ease: 'elastic.out(1, 0.55)', clearProps: 'transform,transition' }
+              { scale: 1, duration: 0.24, ease: 'back.out(1.3)', clearProps: 'transform,transition' }
             );
           }
         }
       });
+      return () => mm.revert();
     },
     { scope: cardRef, dependencies: [selected], revertOnUpdate: true }
   );

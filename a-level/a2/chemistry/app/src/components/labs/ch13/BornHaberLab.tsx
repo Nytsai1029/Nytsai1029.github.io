@@ -54,11 +54,11 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
     key: 'NaCl',
     formula: 'NaCl',
     charges: '+1 / −1',
-    latticeValue: -786,
+    latticeValue: -784,
     formationValue: -411,
     summary: {
-      zh: '经典 1:1 离子晶体：仅含一次原子化、一次 IE₁ 与一次放热 EA₁，是建立 Born–Haber 闭合方程的标准参照。',
-      en: 'Benchmark 1:1 ionic lattice with single atomisation steps, IE₁, and one exothermic EA₁ step.',
+      zh: '经典 1:1 离子晶体：仅含一次原子化、一次 IE₁ (+494) 与一次放热 EA₁，按 CIE Data Section 数值闭环得 ΔH⊖latt = −784 kJ mol⁻¹（部分参考手册列为 −786）。',
+      en: 'Benchmark 1:1 ionic lattice with single atomisation steps, IE₁ (+494), and one exothermic EA₁; CIE Data Section values close at ΔH⊖latt = −784 kJ mol⁻¹ (some reference tables quote −786).',
     },
     levels: [
       { id: 'solid', label: 'NaCl(s)', x1: 145, x2: 575, y: 374, labelPos: 'below', cumulativeH: -411 },
@@ -132,7 +132,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         x2: 345,
         y: 66,
         labelPos: 'above',
-        cumulativeH: 724,
+        cumulativeH: 722,
         quizOptions: [
           {
             text: 'Na⁺(g) + Cl(g) + e⁻',
@@ -156,7 +156,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
           },
         ],
       },
-      { id: 'ions', label: 'Na⁺(g) + Cl⁻(g)', x1: 350, x2: 575, y: 158, labelPos: 'above', cumulativeH: 375 },
+      { id: 'ions', label: 'Na⁺(g) + Cl⁻(g)', x1: 350, x2: 575, y: 158, labelPos: 'above', cumulativeH: 373 },
     ],
     steps: [
       {
@@ -189,11 +189,11 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         toLevelId: 'ie1',
         arrowX: 164,
         symbol: 'IE₁(Na)',
-        shortTerm: '+496',
-        value: 496,
+        shortTerm: '+494',
+        value: 494,
         kind: 'endo',
         labelSide: 'right',
-        description: { zh: '钠第一电离能：从 Na(g) 移除 1 mol 电子至最高能级。', en: 'First ionisation energy of Na: removes 1 mol e⁻ to reach the highest enthalpy level.' },
+        description: { zh: '钠第一电离能（CIE Table 2）：从 Na(g) 移除 1 mol 电子至最高能级。', en: 'First ionisation energy of Na (CIE Table 2): removes 1 mol e⁻ to reach the highest enthalpy level.' },
       },
       {
         id: 's4',
@@ -213,11 +213,11 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         toLevelId: 'solid',
         arrowX: 540,
         symbol: 'ΔH⊖latt(NaCl)',
-        shortTerm: '−786',
-        value: -786,
+        shortTerm: '−784',
+        value: -784,
         kind: 'exo',
         labelSide: 'left',
-        description: { zh: '晶格能：气态离子 Na⁺(g) + Cl⁻(g) 结合成 1 mol NaCl(s) 强烈放热。', en: 'Lattice energy: strongly exothermic formation of 1 mol NaCl(s) from gaseous ions.' },
+        description: { zh: '晶格能：气态离子 Na⁺(g) + Cl⁻(g) 结合成 1 mol NaCl(s) 强烈放热（−784 kJ mol⁻¹）。', en: 'Lattice energy: strongly exothermic formation of 1 mol NaCl(s) from gaseous ions (−784 kJ mol⁻¹).' },
       },
       {
         id: 's6',
@@ -229,7 +229,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         value: -411,
         kind: 'formation',
         labelSide: 'right',
-        description: { zh: '标准生成焓闭合检验：+107 + 121 + 496 − 349 + (−786) = −411 kJ mol⁻¹。', en: 'Hess closure via ΔH⊖f: +107 + 121 + 496 − 349 + (−786) = −411 kJ mol⁻¹.' },
+        description: { zh: '标准生成焓闭合检验：+107 + 121 + 494 − 349 + (−784) = −411 kJ mol⁻¹。', en: 'Hess closure via ΔH⊖f: +107 + 121 + 494 − 349 + (−784) = −411 kJ mol⁻¹.' },
       },
     ],
     quizLevelIds: ['atM', 'atX', 'ie1'],
@@ -437,18 +437,18 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
     key: 'MgO',
     formula: 'MgO',
     charges: '+2 / −2',
-    latticeValue: -3842,
+    latticeValue: -3841,
     formationValue: -602,
     summary: {
-      zh: '关键亮点：O⁻(g) + e⁻ → O²⁻(g) 的 EA₂ = +798 kJ mol⁻¹ 强烈吸热向上折返，靠 −3842 kJ mol⁻¹ 巨额晶格能弥补！',
-      en: 'Key feature: endothermic EA₂(O) = +798 kJ mol⁻¹ reverses upward, overcome only by the massive −3842 kJ mol⁻¹ lattice energy.',
+      zh: '关键亮点：O⁻(g) + e⁻ → O²⁻(g) 的 EA₂ = +798 kJ mol⁻¹ 强烈吸热向上折返，靠 −3841 kJ mol⁻¹ 巨额晶格能弥补！',
+      en: 'Key feature: endothermic EA₂(O) = +798 kJ mol⁻¹ reverses upward, overcome only by the massive −3841 kJ mol⁻¹ lattice energy.',
     },
     levels: [
       { id: 'solid', label: 'MgO(s)', x1: 155, x2: 590, y: 386, labelPos: 'below', cumulativeH: -602 },
       { id: 'elem', label: 'Mg(s) + ½O₂(g)', x1: 48, x2: 242, y: 342, labelPos: 'above', cumulativeH: 0 },
       { id: 'atM', label: 'Mg(g) + ½O₂(g)', x1: 48, x2: 242, y: 300, labelPos: 'above', cumulativeH: 148 },
-      { id: 'atX', label: 'Mg(g) + O(g)', x1: 48, x2: 242, y: 256, labelPos: 'above', cumulativeH: 397 },
-      { id: 'ie1', label: 'Mg⁺(g) + O(g) + e⁻', x1: 48, x2: 248, y: 196, labelPos: 'above', cumulativeH: 1133 },
+      { id: 'atX', label: 'Mg(g) + O(g)', x1: 48, x2: 242, y: 256, labelPos: 'above', cumulativeH: 396 },
+      { id: 'ie1', label: 'Mg⁺(g) + O(g) + e⁻', x1: 48, x2: 248, y: 196, labelPos: 'above', cumulativeH: 1132 },
       {
         id: 'ie2',
         label: 'Mg²⁺(g) + O(g) + 2e⁻',
@@ -456,7 +456,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         x2: 332,
         y: 112,
         labelPos: 'above',
-        cumulativeH: 2583,
+        cumulativeH: 2582,
         quizOptions: [
           {
             text: 'Mg²⁺(g) + O(g) + 2e⁻',
@@ -487,7 +487,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         x2: 458,
         y: 158,
         labelPos: 'below',
-        cumulativeH: 2442,
+        cumulativeH: 2441,
         quizOptions: [
           {
             text: 'Mg²⁺(g) + O⁻(g) + e⁻',
@@ -518,7 +518,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         x2: 590,
         y: 44,
         labelPos: 'above',
-        cumulativeH: 3240,
+        cumulativeH: 3239,
         quizOptions: [
           {
             text: 'Mg²⁺(g) + O²⁻(g)',
@@ -562,11 +562,11 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         toLevelId: 'atX',
         arrowX: 74,
         symbol: 'ΔH⊖at(O)',
-        shortTerm: '+249',
-        value: 249,
+        shortTerm: '+248',
+        value: 248,
         kind: 'endo',
         labelSide: 'right',
-        description: { zh: '氧原子化：½O₂(g) → O(g)（相当于 ½E(O=O)）。', en: 'Atomisation of oxygen: ½O₂(g) → O(g).' },
+        description: { zh: '氧原子化：½O₂(g) → O(g)（相当于 ½E(O=O) = ½ × 496 = +248 kJ mol⁻¹，CIE Table 3）。', en: 'Atomisation of oxygen: ½O₂(g) → O(g) (equivalent to ½E(O=O) = ½ × 496 = +248 kJ mol⁻¹, CIE Table 3).' },
       },
       {
         id: 's3',
@@ -622,11 +622,11 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         toLevelId: 'solid',
         arrowX: 560,
         symbol: 'ΔH⊖latt(MgO)',
-        shortTerm: '−3842',
-        value: -3842,
+        shortTerm: '−3841',
+        value: -3841,
         kind: 'exo',
         labelSide: 'left',
-        description: { zh: '巨额晶格能（+2/−2 小离子）：完全抵消 IE 与 EA₂ 能耗，使 MgO 极其稳定。', en: 'Massive +2/−2 lattice energy (−3842 kJ mol⁻¹) outweighs IE and EA₂, stabilising MgO.' },
+        description: { zh: '巨额晶格能（+2/−2 小离子）：−3841 kJ mol⁻¹ 完全抵消 IE 与 EA₂ 能耗，使 MgO 极其稳定。', en: 'Massive +2/−2 lattice energy (−3841 kJ mol⁻¹) outweighs IE and EA₂, stabilising MgO.' },
       },
       {
         id: 's8',
@@ -638,7 +638,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         value: -602,
         kind: 'formation',
         labelSide: 'right',
-        description: { zh: '标准生成焓闭合：+148 + 249 + 736 + 1450 − 141 + 798 − 3842 = −602 kJ mol⁻¹。', en: 'Hess closure: +148 + 249 + 736 + 1450 − 141 + 798 − 3842 = −602 kJ mol⁻¹.' },
+        description: { zh: '标准生成焓闭合：+148 + 248 + 736 + 1450 − 141 + 798 − 3841 = −602 kJ mol⁻¹。', en: 'Hess closure: +148 + 248 + 736 + 1450 − 141 + 798 − 3841 = −602 kJ mol⁻¹.' },
       },
     ],
     quizLevelIds: ['ie2', 'ea1', 'ions'],
@@ -648,7 +648,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
     key: 'Na2O',
     formula: 'Na₂O',
     charges: '+1 / −2',
-    latticeValue: -2528,
+    latticeValue: -2523,
     formationValue: -416,
     summary: {
       zh: '与 2024 真题 K₂S 同构：2 个 +1 阳离子要求 2×ΔH⊖at(Na) 与 2×IE₁(Na)，阴离子 O²⁻ 含吸热 EA₂。',
@@ -688,7 +688,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
           },
         ],
       },
-      { id: 'atX', label: '2Na(g) + O(g)', x1: 52, x2: 256, y: 220, labelPos: 'above', cumulativeH: 463 },
+      { id: 'atX', label: '2Na(g) + O(g)', x1: 52, x2: 256, y: 220, labelPos: 'above', cumulativeH: 462 },
       {
         id: 'ie1',
         label: '2Na⁺(g) + O(g) + 2e⁻',
@@ -696,7 +696,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         x2: 336,
         y: 120,
         labelPos: 'above',
-        cumulativeH: 1455,
+        cumulativeH: 1450,
         quizOptions: [
           {
             text: '2Na⁺(g) + O(g) + 2e⁻',
@@ -711,7 +711,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
           {
             text: 'Na²⁺(g) + O(g) + 2e⁻',
             correct: false,
-            trapReason: { zh: '形成的是两个 +1 价钠离子 `2Na⁺(g)`，而非 Na²⁺。', en: 'Na₂O contains two Na⁺ ions, never Na²⁺.' },
+            trapReason: { zh: '形成的是两个 +1 价钠离子 `2Na⁺(g)`，而非 Na²⁺。', en: 'Na₂O contains two Na⁺ ions rather than Na²⁺.' },
           },
           {
             text: '2Na⁺(g) + O⁻(g) + e⁻',
@@ -727,7 +727,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         x2: 458,
         y: 168,
         labelPos: 'below',
-        cumulativeH: 1314,
+        cumulativeH: 1309,
         quizOptions: [
           {
             text: '2Na⁺(g) + O⁻(g) + e⁻',
@@ -751,7 +751,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
           },
         ],
       },
-      { id: 'ions', label: '2Na⁺(g) + O²⁻(g)', x1: 378, x2: 585, y: 46, labelPos: 'above', cumulativeH: 2112 },
+      { id: 'ions', label: '2Na⁺(g) + O²⁻(g)', x1: 378, x2: 585, y: 46, labelPos: 'above', cumulativeH: 2107 },
     ],
     steps: [
       {
@@ -772,11 +772,11 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         toLevelId: 'atX',
         arrowX: 78,
         symbol: 'ΔH⊖at(O)',
-        shortTerm: '+249',
-        value: 249,
+        shortTerm: '+248',
+        value: 248,
         kind: 'endo',
         labelSide: 'right',
-        description: { zh: '氧原子化：½O₂(g) → O(g)。', en: 'Atomisation of oxygen: ½O₂(g) → O(g).' },
+        description: { zh: '氧原子化：½O₂(g) → O(g)（相当于 ½E(O=O) = +248 kJ mol⁻¹，CIE Table 3）。', en: 'Atomisation of oxygen: ½O₂(g) → O(g) (equivalent to ½E(O=O) = +248 kJ mol⁻¹, CIE Table 3).' },
       },
       {
         id: 's3',
@@ -784,11 +784,11 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         toLevelId: 'ie1',
         arrowX: 158,
         symbol: '2×IE₁(Na)',
-        shortTerm: '2×(+496)',
-        value: 992,
+        shortTerm: '2×(+494)',
+        value: 988,
         kind: 'endo',
         labelSide: 'right',
-        description: { zh: '2 mol 钠第一电离（注意绝不使用 IE₂(Na)！）：2×(+496) = +992。', en: '2×IE₁(Na) = +992 (never use IE₂ of a Group 1 metal!).' },
+        description: { zh: '2 mol 钠第一电离（CIE Table 2；第 1 族仅生成 Na⁺，计 2×IE₁）：2×(+494) = +988 kJ mol⁻¹。', en: 'First ionisation of 2 mol Na (CIE Table 2; Group 1 forms Na⁺ only, so use 2×IE₁): 2×(+494) = +988 kJ mol⁻¹.' },
       },
       {
         id: 's4',
@@ -820,11 +820,11 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         toLevelId: 'solid',
         arrowX: 554,
         symbol: 'ΔH⊖latt(Na₂O)',
-        shortTerm: '−2528',
-        value: -2528,
+        shortTerm: '−2523',
+        value: -2523,
         kind: 'exo',
         labelSide: 'left',
-        description: { zh: '晶格能：2Na⁺(g) + O²⁻(g) → Na₂O(s) 放热 −2528 kJ mol⁻¹。', en: 'Lattice energy: 2Na⁺(g) + O²⁻(g) → Na₂O(s) releases 2528 kJ mol⁻¹.' },
+        description: { zh: '晶格能：2Na⁺(g) + O²⁻(g) → Na₂O(s) 放热 −2523 kJ mol⁻¹。', en: 'Lattice energy: 2Na⁺(g) + O²⁻(g) → Na₂O(s) releases 2523 kJ mol⁻¹.' },
       },
       {
         id: 's7',
@@ -836,7 +836,7 @@ const SALT_PRESETS: Record<SaltKey, SaltPreset> = {
         value: -416,
         kind: 'formation',
         labelSide: 'right',
-        description: { zh: '标准生成焓闭合检验：+214 + 249 + 992 − 141 + 798 − 2528 = −416 kJ mol⁻¹。', en: 'Hess closure: +214 + 249 + 992 − 141 + 798 − 2528 = −416 kJ mol⁻¹.' },
+        description: { zh: '标准生成焓闭合检验：+214 + 248 + 988 − 141 + 798 − 2523 = −416 kJ mol⁻¹。', en: 'Hess closure: +214 + 248 + 988 − 141 + 798 − 2523 = −416 kJ mol⁻¹.' },
       },
     ],
     quizLevelIds: ['atM', 'ie1', 'ea1'],
@@ -1015,6 +1015,7 @@ export const BornHaberLab: React.FC = () => {
               <button
                 key={k}
                 type="button"
+                aria-pressed={active}
                 className={`lab-pill${active ? ' is-active' : ''}`}
                 onClick={() => handleSelectSalt(k)}
               >
@@ -1026,11 +1027,12 @@ export const BornHaberLab: React.FC = () => {
 
         <button
           type="button"
+          aria-pressed={quizMode}
           className={`lab-pill${quizMode ? ' is-active' : ''}`}
           onClick={toggleQuizMode}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
         >
-          <HelpCircle size={13} />
+          <HelpCircle size={13} aria-hidden="true" />
           <span>
             {quizMode
               ? lang === 'zh'
@@ -1049,7 +1051,7 @@ export const BornHaberLab: React.FC = () => {
         <div className="lab-stage" style={{ padding: 12 }}>
           <svg
             viewBox="0 0 640 416"
-            role="img"
+            role="group"
             aria-label={lang === 'zh' ? `${preset.formula} Born–Haber 能量循环图` : `${preset.formula} Born–Haber energy level diagram`}
             style={{ fontFamily: 'var(--font-sans)' }}
           >
@@ -1164,10 +1166,20 @@ export const BornHaberLab: React.FC = () => {
                   {revealed && (
                     <g
                       data-badge-id={step.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`${step.symbol} (${step.value > 0 ? `+${step.value}` : step.value} kJ mol⁻¹)`}
                       style={{ cursor: 'pointer' }}
                       onClick={() => {
                         setIsPlaying(false);
                         setActiveStep(idx);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setIsPlaying(false);
+                          setActiveStep(idx);
+                        }
                       }}
                     >
                       <text
@@ -1218,9 +1230,25 @@ export const BornHaberLab: React.FC = () => {
                 <g
                   key={lv.id}
                   data-level-id={lv.id}
+                  role={isQuizTarget ? 'button' : undefined}
+                  tabIndex={isQuizTarget ? 0 : undefined}
+                  aria-label={
+                    isQuizTarget
+                      ? lang === 'zh'
+                        ? `选择测验能级槽 ${preset.quizLevelIds.indexOf(lv.id) + 1}`
+                        : `Select quiz level slot ${preset.quizLevelIds.indexOf(lv.id) + 1}`
+                      : undefined
+                  }
                   style={{ cursor: isQuizTarget ? 'pointer' : 'default' }}
                   onClick={() => {
                     if (isQuizTarget) {
+                      setSelectedQuizLevelId(lv.id);
+                      setQuizFeedback(null);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (isQuizTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
                       setSelectedQuizLevelId(lv.id);
                       setQuizFeedback(null);
                     }
@@ -1321,7 +1349,7 @@ export const BornHaberLab: React.FC = () => {
                     disabled={activeStep === 0}
                     aria-label={lang === 'zh' ? '上一步' : 'Previous step'}
                   >
-                    <ChevronLeft size={14} />
+                    <ChevronLeft size={14} aria-hidden="true" />
                   </button>
 
                   <button
@@ -1337,7 +1365,7 @@ export const BornHaberLab: React.FC = () => {
                       }
                     }}
                   >
-                    {isPlaying ? <Pause size={13} /> : <Play size={13} />}
+                    {isPlaying ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
                     <span>
                       {isPlaying
                         ? lang === 'zh'
@@ -1359,7 +1387,7 @@ export const BornHaberLab: React.FC = () => {
                     disabled={activeStep >= preset.steps.length - 1}
                     aria-label={lang === 'zh' ? '下一步' : 'Next step'}
                   >
-                    <ChevronRight size={14} />
+                    <ChevronRight size={14} aria-hidden="true" />
                   </button>
                 </div>
 
@@ -1438,14 +1466,14 @@ export const BornHaberLab: React.FC = () => {
                 <button
                   type="button"
                   className="lab-pill"
-                  style={{ padding: '3px 8px', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
                   onClick={() => {
                     setSolvedMap({});
                     setQuizFeedback(null);
                     setSelectedQuizLevelId(preset.quizLevelIds[0]);
                   }}
                 >
-                  <RotateCcw size={11} />
+                  <RotateCcw size={11} aria-hidden="true" />
                   <span>{lang === 'zh' ? '重置' : 'Reset'}</span>
                 </button>
               </div>
@@ -1465,6 +1493,7 @@ export const BornHaberLab: React.FC = () => {
                     <button
                       key={id}
                       type="button"
+                      aria-pressed={sel}
                       className={`lab-pill${sel ? ' is-active' : ''}`}
                       onClick={() => {
                         setSelectedQuizLevelId(id);

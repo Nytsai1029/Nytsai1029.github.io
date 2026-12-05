@@ -6,12 +6,12 @@
   appearance: none;
   background: none;
   border: none;
-  padding: 0 1px;
+  padding: 0 1px 0.5px;
   margin: 0;
   font: inherit;
-  font-weight: 480;
+  font-weight: 500;
   color: inherit;
-  border-bottom: 1px dotted color-mix(in srgb, var(--ink-muted) 46%, transparent);
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--accent) 52%, var(--ink-muted));
   border-radius: 3px 3px 0 0;
   cursor: pointer;
   transition: background-color var(--t-fast) var(--ease-out), border-bottom-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
@@ -26,7 +26,7 @@
 }
 
 .chem-term-static {
-  font-weight: 550;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -37,58 +37,48 @@
   background: transparent;
 }
 
-.term-popover-wrap {
+.term-popover.liquid-glass {
   position: fixed;
   z-index: 100;
   width: min(376px, calc(100vw - 24px));
+  --lg-radius: var(--radius-md);
+  --lg-blur: 30px;
+  --lg-saturate: 200%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-popover);
+  transform: translate3d(0, 0, 0);
   transform-origin: top center;
 }
 
-.term-popover.liquid-glass {
-  --lg-radius: var(--radius-md);
-  --lg-blur: 10px;
-  --lg-saturate: 215%;
+html:not(.dark) .term-popover.liquid-glass,
+html:not(.dark) .term-popover.liquid-glass:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(250, 250, 254, 0.8) 100%
+  );
   box-shadow: var(--shadow-popover);
 }
 
-html:not(.dark) .term-popover.liquid-glass > .liquid-glass-tint {
+html.dark .term-popover.liquid-glass,
+html.dark .term-popover.liquid-glass:hover {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(252, 252, 254, 0.46) 100%
+    rgba(46, 46, 52, 0.86) 0%,
+    rgba(32, 32, 36, 0.78) 100%
   );
+  box-shadow: var(--shadow-popover);
 }
 
-html.dark .term-popover.liquid-glass > .liquid-glass-tint {
-  background: linear-gradient(
-    180deg,
-    rgba(36, 36, 40, 0.46) 0%,
-    rgba(22, 22, 26, 0.36) 100%
-  );
-}
-
-html:not(.dark) .term-popover.liquid-glass > .liquid-glass-shine {
-  --lg-rim-lit: 1;
-  --lg-rim-dark: 0.2;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 18px 24px -14px rgba(255, 255, 255, 0.92),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.65);
-}
-
-html.dark .term-popover.liquid-glass > .liquid-glass-shine {
-  --lg-rim-lit: 0.64;
-  --lg-rim-dark: 0.46;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.54),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.26),
-    inset 0 18px 24px -14px rgba(255, 255, 255, 0.28),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+.term-popover.liquid-glass:focus {
+  outline: none;
 }
 
 .term-popover-inner {
   padding: 18px 20px;
+  max-height: calc(100svh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 11px;
@@ -178,6 +168,11 @@ html.dark .term-popover.liquid-glass > .liquid-glass-shine {
   font-size: 15.3px;
   line-height: 1.78;
   color: var(--ink);
+  text-wrap: pretty;
+}
+
+html[lang="en"] .prose-block p {
+  line-height: 1.66;
 }
 
 /* Scannable Low-Density Bullet Points */
@@ -251,14 +246,12 @@ html.dark .term-popover.liquid-glass > .liquid-glass-shine {
   flex-direction: column;
   gap: 10px;
   transition:
-    transform 340ms var(--ease-apple-magnetic),
-    box-shadow 280ms var(--ease-apple-out),
+    box-shadow 220ms var(--ease-apple-out),
     border-color var(--t-fast) var(--ease-apple-out);
 }
 
 .compare-col:hover {
-  transform: translateY(-2.5px);
-  box-shadow: var(--glass-inset), var(--shadow-md);
+  border-color: var(--rule-strong);
 }
 
 .compare-col.is-cool {
@@ -322,15 +315,12 @@ html.dark .term-popover.liquid-glass > .liquid-glass-shine {
   flex-direction: column;
   gap: 4px;
   transition:
-    transform 320ms var(--ease-apple-magnetic),
-    box-shadow 260ms var(--ease-apple-out),
+    box-shadow 220ms var(--ease-apple-out),
     border-color var(--t-fast) var(--ease-apple-out);
 }
 
 .flow-node:hover {
-  transform: translateY(-2.5px) scale(1.012);
   border-color: var(--rule-strong);
-  box-shadow: var(--glass-inset), var(--glass-shadow);
 }
 
 .flow-node-index {
@@ -378,15 +368,12 @@ html.dark .term-popover.liquid-glass > .liquid-glass-shine {
   flex-direction: column;
   gap: 6px;
   transition:
-    transform 340ms var(--ease-apple-magnetic),
-    box-shadow 280ms var(--ease-apple-out),
+    box-shadow 220ms var(--ease-apple-out),
     border-color var(--t-fast) var(--ease-apple-out);
 }
 
 .formula-tile:hover {
-  transform: translateY(-2.5px);
   border-color: var(--rule-strong);
-  box-shadow: var(--glass-inset), var(--shadow-md);
 }
 
 .formula-tile-label {
@@ -882,8 +869,8 @@ html.dark .term-popover.liquid-glass > .liquid-glass-shine {
   flex: 1;
   min-width: 250px;
   --lg-radius: 999px;
-  --lg-blur: 10px;
-  --lg-saturate: 210%;
+  --lg-blur: 20px;
+  --lg-saturate: 195%;
   border-radius: 999px;
   box-shadow: var(--glass-shadow);
   cursor: default;
@@ -932,7 +919,11 @@ html.dark .term-popover.liquid-glass > .liquid-glass-shine {
 }
 
 .search-glass.liquid-glass:focus-within {
-  box-shadow: 0 0 0 2px var(--accent-primary-border), var(--glass-shadow);
+  box-shadow: 0 0 0 2px var(--accent-primary-bright), var(--glass-shadow);
+}
+
+html.dark .search-glass.liquid-glass:focus-within {
+  box-shadow: 0 0 0 2px var(--accent-primary), var(--glass-shadow);
 }
 
 .search-clear-btn {
@@ -976,12 +967,23 @@ html.dark .term-popover.liquid-glass > .liquid-glass-shine {
   contain-intrinsic-size: auto 190px;
   transition:
     border-color var(--t-fast) var(--ease-apple-out),
-    transform 320ms var(--ease-apple-magnetic);
+    box-shadow 220ms var(--ease-apple-out);
 }
 
 .glossary-card:hover {
   border-color: var(--rule-strong);
-  transform: translateY(-3px) scale(1.008);
+}
+
+.glossary-empty {
+  grid-column: 1 / -1;
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-muted);
+  font-size: 14px;
 }
 
 /* Inline Vector Scientific Concept Diagrams */

@@ -20,7 +20,7 @@ interface AminoSpecies {
   pI: number;
   groups: IonisableGroup[];
   colorVar: string;
-  formulaForPh: (ph: number) => { formula: string; dominantCharge: number };
+  formulaForPh: (ph: number) => { formula: string; note?: BilingualText; dominantCharge: number };
 }
 
 const SPECIES: AminoSpecies[] = [
@@ -87,7 +87,12 @@ const SPECIES: AminoSpecies[] = [
     ],
     colorVar: 'var(--accent-energetics-cool)',
     formulaForPh: (ph) => {
-      if (ph < 2.02) return { formula: 'H₃N⁺–CH(CH₂CONH₂)–COOH (酰胺侧链中性)', dominantCharge: +1 };
+      if (ph < 2.02)
+        return {
+          formula: 'H₃N⁺–CH(CH₂CONH₂)–COOH',
+          note: { zh: '(酰胺侧链中性)', en: '(neutral amide side chain)' },
+          dominantCharge: +1,
+        };
       if (ph <= 8.80) return { formula: 'H₃N⁺–CH(CH₂CONH₂)–COO⁻', dominantCharge: 0 };
       return { formula: 'H₂N–CH(CH₂CONH₂)–COO⁻', dominantCharge: -1 };
     },
@@ -195,7 +200,7 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
   const computed = useMemo(() => {
     return SPECIES.map((sp) => {
       const exactCharge = computeExactCharge(sp.groups, ph);
-      const { formula, dominantCharge } = sp.formulaForPh(ph);
+      const { formula, note, dominantCharge } = sp.formulaForPh(ph);
       // Cations (q > 0) migrate LEFT towards (-) cathode; anions (q < 0) migrate RIGHT towards (+) anode
       const mobility = exactCharge / Math.pow(sp.mr, 2 / 3);
       const rawShift = -mobility * MOBILITY_SCALE;
@@ -209,6 +214,7 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
         exactCharge,
         dominantCharge,
         formula,
+        note,
         mobility,
         shiftPx,
         distanceCm,
@@ -335,7 +341,7 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
       <div className="lab-split lab-split--balanced">
         {/* Gel Electrophoresis Chamber SVG */}
         <div className="lab-stage" style={{ padding: 12 }}>
-          <svg viewBox="0 0 580 396" role="img" aria-label={lang === 'zh' ? '凝胶电泳槽示意图' : 'Gel electrophoresis chamber'}>
+          <svg viewBox="0 0 580 396" role="group" aria-label={lang === 'zh' ? '凝胶电泳槽示意图' : 'Gel electrophoresis chamber'}>
             {/* DC Power Supply Bar */}
             <line x1="46" y1="24" x2="242" y2="24" stroke="var(--rule-strong)" strokeWidth="1.6" />
             <line x1="338" y1="24" x2="534" y2="24" stroke="var(--rule-strong)" strokeWidth="1.6" />
@@ -457,8 +463,17 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
               return (
                 <g
                   key={sp.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${sp.short} (${pick(sp.name)})`}
                   style={{ cursor: 'pointer' }}
                   onClick={() => setSelectedId(sp.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedId(sp.id);
+                    }
+                  }}
                 >
                   {/* Full-lane invisible click target */}
                   <rect x="80" y={laneY - 17} width="420" height="34" fill="transparent" />
@@ -662,6 +677,7 @@ export const AminoAcidElectrophoresisLab: React.FC = () => {
                 }}
               >
                 {sp.formula}
+                {sp.note ? ` ${pick(sp.note)}` : ''}
               </div>
               <div style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>
                 Mr {sp.mr} ·{' '}

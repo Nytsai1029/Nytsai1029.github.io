@@ -53,18 +53,19 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
     gsap.killTweensOf(el);
     gsap.fromTo(
       el,
-      { rotation: -85, scale: 0.55, opacity: 0.25 },
+      { rotation: -45, scale: 0.72, opacity: 0.4 },
       {
         rotation: 0,
         scale: 1,
         opacity: 1,
-        duration: 0.46,
-        ease: 'back.out(2.1)',
+        duration: 0.26,
+        ease: 'back.out(1.45)',
         clearProps: 'transform,opacity',
       }
     );
     return () => {
       gsap.killTweensOf(el);
+      gsap.set(el, { clearProps: 'transform,opacity' });
     };
   }, [resolvedTheme]);
 
@@ -77,17 +78,18 @@ export const TopNav: React.FC<TopNavProps> = React.memo(({ route, navigate }) =>
     gsap.killTweensOf(el);
     gsap.fromTo(
       el,
-      { rotation: -120, scale: 0.68 },
+      { rotation: -50, scale: 0.78 },
       {
         rotation: 0,
         scale: 1,
-        duration: 0.42,
-        ease: 'back.out(2.1)',
+        duration: 0.25,
+        ease: 'back.out(1.45)',
         clearProps: 'transform',
       }
     );
     return () => {
       gsap.killTweensOf(el);
+      gsap.set(el, { clearProps: 'transform,opacity' });
     };
   }, [lang]);
 

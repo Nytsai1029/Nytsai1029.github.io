@@ -276,7 +276,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ defaultExpanded = 
             <button
               type="button"
               className="btn btn-ghost"
-              style={{ padding: '4px 8px', fontSize: '12px' }}
+              style={{ fontSize: '12px' }}
               aria-expanded={detailsOpen}
               onClick={() => setDetailsOpen((o) => !o)}
             >

@@ -142,7 +142,7 @@ html[data-theme="dark"] .lab-header {
 .lab-title {
   font-family: var(--font-display);
   font-size: 20.5px;
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: -0.022em;
   line-height: 1.26;
   color: var(--ink);
@@ -163,7 +163,7 @@ html[data-theme="dark"] .lab-header {
 }
 
 .lab-body-inner {
-  will-change: transform, opacity;
+  /* GPU promotion is managed transiently by LabHost GSAP force3D during switches */
 }
 
 .lab-split {
@@ -264,14 +264,14 @@ html[data-theme="dark"] .lab-control-group {
 
 .lab-control-label {
   color: var(--ink-secondary);
-  font-weight: 550;
+  font-weight: 600;
 }
 
 .lab-control-val {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 12.6px;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -325,7 +325,7 @@ html[data-theme="dark"] .lab-control-group {
   background: color-mix(in srgb, var(--accent) 13%, var(--bg-solid));
   border-color: var(--accent-border);
   color: var(--accent);
-  font-weight: 650;
+  font-weight: 600;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
     0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent),
@@ -384,7 +384,7 @@ html[data-theme="dark"] .lab-readout {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.02em;
 }
@@ -538,33 +538,18 @@ html[data-theme="dark"] .lab-equation-box {
   display: inline-flex;
   align-items: center;
   overflow: visible;
-  background: linear-gradient(
-    180deg,
-    rgba(120, 120, 134, 0.12) 0%,
-    rgba(120, 120, 134, 0.065) 100%
-  );
-  -webkit-backdrop-filter: blur(14px) saturate(195%);
-  backdrop-filter: blur(14px) saturate(195%);
-  border: 0.5px solid rgba(255, 255, 255, 0.72);
+  background: rgba(118, 118, 128, 0.11);
+  border: 0.5px solid rgba(0, 0, 0, 0.045);
   border-radius: 999px;
   padding: 3px;
   gap: 2px;
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.06),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.68),
-    0 1px 5px rgba(0, 0, 0, 0.04);
+  box-shadow: inset 0 0.5px 1.5px rgba(0, 0, 0, 0.05);
 }
 
 html.dark .lab-segmented {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 2px 6px rgba(0, 0, 0, 0.36);
+  background: rgba(118, 118, 128, 0.24);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0.5px 1.5px rgba(0, 0, 0, 0.32);
 }
 
 .lab-segmented-thumb {
@@ -574,18 +559,11 @@ html.dark .lab-segmented {
   border-radius: 999px;
   overflow: hidden;
   contain: layout style;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(255, 255, 255, 0.5) 52%,
-    rgba(255, 255, 255, 0.68) 100%
-  );
-  border: 0.5px solid rgba(255, 255, 255, 0.96);
+  background: transparent;
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 1),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.74),
-    0 3px 10px -2px rgba(0, 0, 0, 0.1),
-    0 0 0 0.5px rgba(0, 0, 0, 0.055);
+    0 2px 8px -2px rgba(0, 0, 0, 0.09),
+    0 0.5px 1.5px rgba(0, 0, 0, 0.055),
+    0 0 0 0.5px rgba(0, 0, 0, 0.04);
   pointer-events: none;
   opacity: 0;
   z-index: 0;
@@ -598,13 +576,19 @@ html.dark .lab-segmented {
 .lab-segmented-thumb::before {
   content: "";
   position: absolute;
-  inset: 1px 3px 50%;
+  inset: 0;
   border-radius: inherit;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.08) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(250, 250, 254, 0.86) 100%
   );
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.04);
+  opacity: 1;
+  transition: opacity 180ms var(--ease-apple-out);
+  will-change: opacity;
   pointer-events: none;
 }
 
@@ -616,52 +600,52 @@ html.dark .lab-segmented {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    76% 145% at calc(50% + var(--glide-dir, 1) * 26%) 28%,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(255, 255, 255, 0.2) 48%,
-    transparent 76%
+    78% 135% at calc(50% + var(--glide-dir, 1) * 28%) 24%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 78%
   );
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 1),
-    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.92),
-    inset 0 0 10px rgba(255, 255, 255, 0.35);
-  transition: opacity 150ms var(--ease-apple-out);
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78);
+  transition: opacity 160ms var(--ease-apple-out);
   will-change: opacity;
 }
 
 html.dark .lab-segmented-thumb {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.23) 0%,
-    rgba(255, 255, 255, 0.07) 50%,
-    rgba(255, 255, 255, 0.14) 100%
-  );
-  border-color: rgba(255, 255, 255, 0.34);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
-    0 4px 14px -2px rgba(0, 0, 0, 0.52);
+    0 3px 12px -2px rgba(0, 0, 0, 0.48),
+    0 0 0 0.5px rgba(255, 255, 255, 0.14);
 }
 
 html.dark .lab-segmented-thumb::before {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.3) 0%,
-    rgba(255, 255, 255, 0.02) 100%
+    rgba(255, 255, 255, 0.21) 0%,
+    rgba(255, 255, 255, 0.13) 100%
   );
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.07);
 }
 
 html.dark .lab-segmented-thumb::after {
   background: radial-gradient(
-    76% 145% at calc(50% + var(--glide-dir, 1) * 26%) 28%,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.1) 48%,
-    transparent 76%
+    78% 135% at calc(50% + var(--glide-dir, 1) * 28%) 24%,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 78%
   );
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.36),
-    inset 0 0 12px rgba(255, 255, 255, 0.16);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+}
+
+.lab-segmented-thumb.is-gliding::before,
+.lab-segmented-thumb.is-pressed::before {
+  opacity: 0.54;
 }
 
 .lab-segmented-thumb.is-gliding::after,

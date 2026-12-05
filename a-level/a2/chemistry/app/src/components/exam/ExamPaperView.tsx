@@ -100,6 +100,11 @@ export const ExamPaperView: React.FC<ExamPaperViewProps> = React.memo(({ chapter
               <Timer size={14} aria-hidden="true" />
               <span>{secondsLeft === 0 ? `${formattedTime} · ${t('exam.timeUp')}` : formattedTime}</span>
             </span>
+            {secondsLeft === 0 && (
+              <span className="sr-only" role="alert">
+                {t('exam.timeUp')}
+              </span>
+            )}
             <button type="button" className="btn" onClick={() => setRunning((r) => !r)} disabled={secondsLeft === 0}>
               {running ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
               <span>{running ? t('exam.timerPause') : t('exam.timerStart')}</span>
@@ -145,6 +150,16 @@ export const ExamPaperView: React.FC<ExamPaperViewProps> = React.memo(({ chapter
                 <Timer size={13} aria-hidden="true" />
                 <span>{formattedTime}</span>
               </span>
+              <button
+                type="button"
+                className="exam-mini-btn"
+                onClick={() => setRunning((r) => !r)}
+                disabled={secondsLeft === 0}
+                aria-label={running ? t('exam.timerPause') : t('exam.timerStart')}
+              >
+                {running ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+                <span>{running ? t('exam.timerPause') : t('exam.timerStart')}</span>
+              </button>
               <span className="exam-score-pill">
                 <span>{t('exam.scoreLabel')}</span>
                 <strong>

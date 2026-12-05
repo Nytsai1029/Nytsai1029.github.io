@@ -381,9 +381,9 @@ const HYDROLYSIS_COMPOUNDS: HydrolysisSpec[] = [
   {
     id: 'c6h5ch2cl',
     formula: 'C₆H₅CH₂Cl',
-    name: { zh: '(Chloromethyl)benzene（苄基氯）', en: '(Chloromethyl)benzene' },
+    name: { zh: '(Chloromethyl)benzene（苄基氯 · 拓展）', en: '(Chloromethyl)benzene (Extension)' },
     rank: '#2',
-    rateLabel: { zh: '迅速（室温/微热）', en: 'Rapid (r.t. / warm)' },
+    rateLabel: { zh: '迅速（拓展对比）', en: 'Rapid (Extension)' },
     pptHeight: 40,
     pptOpacity: 0.84,
     animDuration: 0.72,
@@ -395,8 +395,8 @@ const HYDROLYSIS_COMPOUNDS: HydrolysisSpec[] = [
     },
     mechanismLabel: { zh: 'SN1（苄基碳正离子共轭稳定）', en: 'SN1 (resonance-stabilised carbocation)' },
     electronicReason: {
-      zh: '–CH₂– 间隔使 Cl 孤对电子独立于苯环，C–Cl 为纯单键；离解生成的苄基碳正离子 C₆H₅CH₂⁺ 正电荷可离域分散至苯环 π 体系，显著降低活化能。',
-      en: 'The –CH₂– linker keeps C–Cl a normal single bond; heterolysis forms the benzylic carbocation C₆H₅CH₂⁺, stabilised by delocalisation into the benzene π ring.',
+      zh: '[拓展 · CIE 33.3.4 必考三类为酰氯、氯代烷与氯苯] –CH₂– 间隔使 Cl 孤对电子独立于苯环，C–Cl 为纯单键；离解生成的苄基碳正离子 C₆H₅CH₂⁺ 正电荷可离域分散至苯环 π 体系，显著降低活化能。',
+      en: '[Extension · CIE 33.3.4 core 3 classes: acyl chlorides, chloroalkanes & aryl chlorides] The –CH₂– linker keeps C–Cl a normal single bond; heterolysis forms the benzylic carbocation C₆H₅CH₂⁺, stabilised by delocalisation into the benzene π ring.',
     },
     bondStrength: { zh: '纯 C–Cl 单键，正离子稳定', en: 'Pure C–Cl single bond; stabilised carbocation' },
     colorVar: 'var(--accent-energetics-cool)',
@@ -1404,7 +1404,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
     return (
       <svg
         viewBox="0 0 510 226"
-        role="img"
+        role="group"
         aria-label={lang === 'zh' ? 'AgNO3 乙醇溶液水解速率对比试管台' : 'Ease of hydrolysis AgNO3 test-tube bench'}
       >
         {/* Top Bench Header */}
@@ -1661,7 +1661,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
           }}
         >
           <FlaskConical size={13} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-          {lang === 'zh' ? 'B · 四类氯代物水解速率对比台' : 'B · Ease of Hydrolysis Comparator'}
+          {lang === 'zh' ? 'B · 氯代物水解速率对比台（CIE 三类 + 拓展）' : 'B · Ease of Hydrolysis Comparator (3 Core + Ext)'}
         </button>
       </div>
 
@@ -1921,6 +1921,7 @@ export const AcylAdditionEliminationLab: React.FC = () => {
                     onClick={() => setSelectedHydro(c.id)}
                   >
                     {c.rank} {c.formula}
+                    {c.id === 'c6h5ch2cl' ? (lang === 'zh' ? ' (拓展)' : ' (Ext)') : ''}
                   </button>
                 ))}
               </div>
@@ -1961,10 +1962,10 @@ export const AcylAdditionEliminationLab: React.FC = () => {
             </div>
 
             <div className="lab-caption">
-              <strong>{lang === 'zh' ? 'CIE 速率排序总律：' : 'CIE Hydrolysis Ranking: '}</strong>
+              <strong>{lang === 'zh' ? 'CIE 33.3.4 速率排序总律：' : 'CIE 33.3.4 Hydrolysis Ranking: '}</strong>
               {lang === 'zh'
-                ? 'CH₃COCl（双重 −I 加成-消除）> C₆H₅CH₂Cl（苄基碳正离子离域稳定）> CH₃CH₂Cl（单一 −I 的 SN2）≫ C₆H₅Cl（Cl 孤对电子入环赋予部分双键性，不水解）。'
-                : 'CH₃COCl (dual −I, addition–elimination) > C₆H₅CH₂Cl (delocalised benzylic carbocation) > CH₃CH₂Cl (single −I, SN2) ≫ C₆H₅Cl (Cl lone-pair delocalisation gives partial double-bond character).'}
+                ? '必考三类：CH₃COCl（双重 −I 加成-消除）> CH₃CH₂Cl（单一 −I 的 SN2）≫ C₆H₅Cl（Cl 孤对电子入环赋予部分双键性，不水解）；拓展对比：C₆H₅CH₂Cl（苄基碳正离子离域稳定）介于酰氯与氯乙烷之间。'
+                : 'Core 3 classes: CH₃COCl (dual −I, addition–elimination) > CH₃CH₂Cl (single −I, SN2) ≫ C₆H₅Cl (Cl lone-pair delocalisation gives partial double-bond character). Extension: C₆H₅CH₂Cl (delocalised benzylic carbocation) sits between RCOCl and RCl.'}
             </div>
           </div>
         </div>

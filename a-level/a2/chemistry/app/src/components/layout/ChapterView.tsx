@@ -1,9 +1,10 @@
 import React, { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronDown, FileSpreadsheet } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, Check, ChevronDown, FileSpreadsheet } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { LiquidGlass } from '@sohumsuthar/liquid-glass';
 import type { ChapterData, SectionBlock } from '../../types/chemistry';
+import { CHAPTER_MANIFEST, isChapterId, preloadChapter } from '../../data/chapterRegistry';
 import { useI18n } from '../../context/I18nContext';
 import { useProgressStorage } from '../../context/StorageContext';
 import { RichText } from '../common/RichText';
@@ -353,7 +354,7 @@ const ChapterRail: React.FC<{
   return (
     <aside className="chapter-rail" aria-label={t('chapter.outline')}>
       <LiquidGlass
-        variant="clear"
+        variant="regular"
         className="chapter-rail-glass"
         contentClassName="chapter-rail-inner"
       >
@@ -427,21 +428,27 @@ const StudySectionItem: React.FC<{
       gsap.killTweensOf(btn);
       gsap.fromTo(
         btn,
-        { scale: 0.9, transition: 'none' },
-        { scale: 1, duration: 0.44, ease: 'elastic.out(1.12, 0.48)', clearProps: 'transform,transition' }
+        { scale: 0.93, transition: 'none' },
+        { scale: 1, duration: 0.24, ease: 'back.out(1.4)', clearProps: 'transform,transition' }
       );
     }
     if (icon) {
       gsap.killTweensOf(icon);
       gsap.fromTo(
         icon,
-        { scale: 0.35, rotation: -24 },
-        { scale: 1, rotation: 0, duration: 0.44, ease: 'back.out(2.4)', clearProps: 'transform' }
+        { scale: 0.45, rotation: -18 },
+        { scale: 1, rotation: 0, duration: 0.26, ease: 'back.out(1.8)', clearProps: 'transform' }
       );
     }
     return () => {
-      if (btn) gsap.killTweensOf(btn);
-      if (icon) gsap.killTweensOf(icon);
+      if (btn) {
+        gsap.killTweensOf(btn);
+        gsap.set(btn, { clearProps: 'transform,transition' });
+      }
+      if (icon) {
+        gsap.killTweensOf(icon);
+        gsap.set(icon, { clearProps: 'transform' });
+      }
     };
   }, [isDone]);
 
@@ -676,17 +683,35 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
         gsap.from('.chapter-entrance', {
           y: 14,
           opacity: 0,
-          duration: 0.36,
-          stagger: 0.045,
+          duration: 0.34,
+          stagger: 0.04,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         });
+        // Fade only the sibling article column, keeping ChapterRail free of any
+        // ancestor opacity < 1 Backdrop Root so its Liquid Glass never blinks.
+        gsap.fromTo(
+          '.chapter-article',
+          { opacity: 0 },
+          { opacity: 1, duration: 0.22, ease: 'power2.out', clearProps: 'opacity' }
+        );
       });
+      return () => mm.revert();
     },
     { scope: containerRef, dependencies: [chapter.id], revertOnUpdate: true }
   );
 
   const doneCount = chapter.sections.filter((s) => completedSections[`${chapter.id}:${s.id}`]).length;
+  const availableChapters = useMemo(
+    () => CHAPTER_MANIFEST.filter((c) => c.status === 'available'),
+    []
+  );
+  const currentChIdx = availableChapters.findIndex((c) => c.id === chapter.id);
+  const prevChapter = currentChIdx > 0 ? availableChapters[currentChIdx - 1] : null;
+  const nextChapter =
+    currentChIdx >= 0 && currentChIdx < availableChapters.length - 1
+      ? availableChapters[currentChIdx + 1]
+      : null;
 
   return (
     <div ref={containerRef} data-accent={chapter.accent}>
@@ -725,6 +750,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
               type="button"
               className="objectives-toggle"
               aria-expanded={objectivesOpen}
+              aria-controls="chapter-objectives-panel"
               onClick={() => setObjectivesOpen((o) => !o)}
             >
               <span>{t('chapter.objectives', { n: chapter.syllabusObjectives.length })}</span>
@@ -733,8 +759,9 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
               </span>
             </button>
             <div
+              id="chapter-objectives-panel"
               className={`objectives-collapse${objectivesOpen ? ' is-open' : ''}`}
-              aria-hidden={!objectivesOpen}
+              inert={!objectivesOpen}
             >
               <div className="objectives-collapse-inner">
                 <ul className="objectives-list">
@@ -794,6 +821,52 @@ export const ChapterView: React.FC<ChapterViewProps> = ({ chapter, navigate }) =
                 aria-hidden="true"
               />
             )}
+
+            <nav className="chapter-footer-nav" aria-label={t('chapter.outline')}>
+              <div className="chapter-footer-links">
+                {prevChapter && (
+                  <button
+                    type="button"
+                    className="btn"
+                    onMouseEnter={() => {
+                      if (isChapterId(prevChapter.id)) preloadChapter(prevChapter.id);
+                    }}
+                    onClick={() => navigate(`#/chapter/${prevChapter.id}`)}
+                  >
+                    <ArrowLeft size={14} aria-hidden="true" />
+                    <span>
+                      {t('chapter.prev')} · {prevChapter.numberLabel}
+                    </span>
+                  </button>
+                )}
+                {nextChapter && (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onMouseEnter={() => {
+                      if (isChapterId(nextChapter.id)) preloadChapter(nextChapter.id);
+                    }}
+                    onClick={() => navigate(`#/chapter/${nextChapter.id}`)}
+                  >
+                    <span>
+                      {t('chapter.next')} · {nextChapter.numberLabel}
+                    </span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => {
+                  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+                }}
+              >
+                <ArrowUp size={14} aria-hidden="true" />
+                <span>{t('chapter.backToTop')}</span>
+              </button>
+            </nav>
           </div>
         </div>
       </div>

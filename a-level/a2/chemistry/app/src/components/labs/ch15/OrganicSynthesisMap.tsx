@@ -168,7 +168,7 @@ const EDGES: SynthEdge[] = [
     curve: -28,
     labelOffset: [22, -24],
     reagents: { zh: 'SOCl₂（或 PCl₅ / PCl₃）', en: 'SOCl₂ (or PCl₅ / PCl₃)' },
-    conditions: { zh: '无水加热（PCl₅ 室温即可）', en: 'Anhydrous, warm (r.t. with PCl₅)' },
+    conditions: { zh: 'SOCl₂（室温/微热）、PCl₅（室温）或 PCl₃ + 加热（均需无水条件）', en: 'SOCl₂ (r.t./warm), PCl₅ (r.t.), or PCl₃ + heat (anhydrous)' },
     reactionType: { zh: '酰氯化取代反应', en: 'Chlorination (acyl chloride synthesis)' },
     equation: 'C₆H₅COOH + SOCl₂ → C₆H₅COCl + SO₂ + HCl',
     shortLabel: 'SOCl₂',
@@ -216,7 +216,7 @@ const EDGES: SynthEdge[] = [
     curve: 20,
     labelOffset: [-48, 14],
     reagents: { zh: '浓 HNO₃ + 浓 H₂SO₄', en: 'Conc. HNO₃ + conc. H₂SO₄' },
-    conditions: { zh: '控温 50–55 °C（防二硝化）', en: '50–55 °C (prevents dinitration)' },
+    conditions: { zh: '控温 25–60 °C（典型 50–55 °C，防二硝化）', en: '25–60 °C (typical 50–55 °C; prevents dinitration)' },
     reactionType: { zh: '硝化 / 亲电取代 (ES)', en: 'Nitration / Electrophilic substitution' },
     equation: 'C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O',
     shortLabel: 'conc. HNO₃/H₂SO₄',
@@ -239,7 +239,7 @@ const EDGES: SynthEdge[] = [
     to: 'diazonium',
     curve: 0,
     labelOffset: [0, 42],
-    reagents: { zh: 'NaNO₂(aq) + 稀 HCl(aq)（原位生成 HNO₂）', en: 'NaNO₂(aq) + dil. HCl(aq) (forms HNO₂)' },
+    reagents: { zh: 'NaNO₂(aq) + 稀 HCl(aq)（原位生成 nitrous acid / nitric(III) acid, HNO₂）', en: 'NaNO₂(aq) + dil. HCl(aq) (forms nitrous / nitric(III) acid, HNO₂)' },
     conditions: { zh: '冰浴严格控温 < 10 °C', en: 'Ice bath, strictly below 10 °C' },
     reactionType: { zh: '重氮化反应 (Diazotisation)', en: 'Diazotisation' },
     equation: 'C₆H₅NH₂ + HNO₂ + HCl → C₆H₅N₂⁺Cl⁻ + 2H₂O',
@@ -741,18 +741,20 @@ export const OrganicSynthesisMap: React.FC = () => {
       <div className="lab-preset-row">
         <button
           type="button"
+          aria-pressed={mode === 'explore'}
           className={`lab-pill${mode === 'explore' ? ' is-active' : ''}`}
           onClick={() => setMode('explore')}
         >
-          <Compass size={13} style={{ verticalAlign: 'middle', marginRight: 5 }} />
+          <Compass size={13} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: 5 }} />
           {lang === 'zh' ? '反应网络探索模式' : 'Explore Synthesis Network'}
         </button>
         <button
           type="button"
+          aria-pressed={mode === 'challenge'}
           className={`lab-pill${mode === 'challenge' ? ' is-active' : ''}`}
           onClick={() => setMode('challenge')}
         >
-          <Trophy size={13} style={{ verticalAlign: 'middle', marginRight: 5 }} />
+          <Trophy size={13} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: 5 }} />
           {lang === 'zh' ? 'Paper 4 多步合成挑战 (4 路线)' : 'Paper 4 Synthesis Challenge (4 Routes)'}
         </button>
       </div>
@@ -761,7 +763,7 @@ export const OrganicSynthesisMap: React.FC = () => {
       <div className="lab-stage" style={{ padding: 10 }}>
         <svg
           viewBox="0 0 960 540"
-          role="img"
+          role="group"
           aria-label={lang === 'zh' ? 'A2 有机合成全链路反应网络图' : 'A2 Organic Synthesis Route Map'}
         >
           <defs>
@@ -847,9 +849,23 @@ export const OrganicSynthesisMap: React.FC = () => {
               return (
                 <g
                   key={edge.id}
+                  role={mode === 'explore' ? 'button' : undefined}
+                  tabIndex={mode === 'explore' ? 0 : undefined}
+                  aria-label={
+                    mode === 'explore'
+                      ? `${pick(NODE_MAP[edge.from].name)} → ${pick(NODE_MAP[edge.to].name)} (${edge.shortLabel})`
+                      : undefined
+                  }
                   style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
                   onClick={() => {
                     if (mode === 'explore') {
+                      setSelectedEdgeId(edge.id);
+                      setSelectedNode(null);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (mode === 'explore' && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
                       setSelectedEdgeId(edge.id);
                       setSelectedNode(null);
                     }
@@ -880,9 +896,23 @@ export const OrganicSynthesisMap: React.FC = () => {
               return (
                 <g
                   key={edge.id}
+                  role={mode === 'explore' ? 'button' : undefined}
+                  tabIndex={mode === 'explore' ? 0 : undefined}
+                  aria-label={
+                    mode === 'explore'
+                      ? `${pick(NODE_MAP[edge.from].name)} → ${pick(NODE_MAP[edge.to].name)} (${edge.shortLabel})`
+                      : undefined
+                  }
                   style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
                   onClick={() => {
                     if (mode === 'explore') {
+                      setSelectedEdgeId(edge.id);
+                      setSelectedNode(null);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (mode === 'explore' && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
                       setSelectedEdgeId(edge.id);
                       setSelectedNode(null);
                     }
@@ -921,10 +951,21 @@ export const OrganicSynthesisMap: React.FC = () => {
               return (
                 <g
                   key={node.id}
+                  role={mode === 'explore' ? 'button' : undefined}
+                  tabIndex={mode === 'explore' ? 0 : undefined}
+                  aria-label={mode === 'explore' ? `${pick(node.name)} (${node.formula})` : undefined}
                   transform={`translate(${node.x - BOX_W / 2}, ${node.y - BOX_H / 2})`}
                   style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
                   onClick={() => {
                     if (mode === 'explore') {
+                      setSelectedNode(node.id);
+                      const firstOut = EDGES.find((e) => e.from === node.id) ?? EDGES.find((e) => e.to === node.id);
+                      setSelectedEdgeId(firstOut?.id ?? null);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (mode === 'explore' && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
                       setSelectedNode(node.id);
                       const firstOut = EDGES.find((e) => e.from === node.id) ?? EDGES.find((e) => e.to === node.id);
                       setSelectedEdgeId(firstOut?.id ?? null);
@@ -1001,9 +1042,19 @@ export const OrganicSynthesisMap: React.FC = () => {
               return (
                 <g
                   key={`pill-${edge.id}`}
+                  role={mode === 'explore' ? 'button' : undefined}
+                  tabIndex={mode === 'explore' ? 0 : undefined}
+                  aria-label={mode === 'explore' ? edge.shortLabel : undefined}
                   style={{ cursor: mode === 'explore' ? 'pointer' : 'default' }}
                   onClick={() => {
                     if (mode === 'explore') {
+                      setSelectedEdgeId(edge.id);
+                      setSelectedNode(null);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (mode === 'explore' && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
                       setSelectedEdgeId(edge.id);
                       setSelectedNode(null);
                     }
@@ -1180,6 +1231,7 @@ export const OrganicSynthesisMap: React.FC = () => {
               <button
                 key={ch.id}
                 type="button"
+                aria-pressed={challengeIdx === idx}
                 className={`lab-pill${challengeIdx === idx ? ' is-active' : ''}`}
                 onClick={() => handleSelectChallenge(idx)}
               >
@@ -1198,6 +1250,7 @@ export const OrganicSynthesisMap: React.FC = () => {
                 <button
                   key={st.edgeId}
                   type="button"
+                  aria-pressed={challengeStep === idx}
                   className={`lab-pill${challengeStep === idx ? ' is-active' : ''}`}
                   style={isDone ? { borderColor: 'var(--accent-ok)', color: 'var(--accent-ok)' } : undefined}
                   onClick={() => {
@@ -1218,7 +1271,7 @@ export const OrganicSynthesisMap: React.FC = () => {
               title={lang === 'zh' ? '重置本路线' : 'Reset route'}
               aria-label={lang === 'zh' ? '重置本路线' : 'Reset route'}
             >
-              <RotateCcw size={12} style={{ verticalAlign: 'middle' }} />
+              <RotateCcw size={12} aria-hidden="true" style={{ verticalAlign: 'middle' }} />
             </button>
           </div>
 
@@ -1249,8 +1302,8 @@ export const OrganicSynthesisMap: React.FC = () => {
                     className={`lab-option-btn${stateClass}`}
                     onClick={() => handleChooseOption(opt.id)}
                   >
-                    {showResult && isPicked && isCorrect && <CheckCircle2 size={15} color="var(--accent-ok)" style={{ flexShrink: 0 }} />}
-                    {showResult && isPicked && !isCorrect && <XCircle size={15} color="var(--accent-err)" style={{ flexShrink: 0 }} />}
+                    {showResult && isPicked && isCorrect && <CheckCircle2 size={15} aria-hidden="true" color="var(--accent-ok)" style={{ flexShrink: 0 }} />}
+                    {showResult && isPicked && !isCorrect && <XCircle size={15} aria-hidden="true" color="var(--accent-err)" style={{ flexShrink: 0 }} />}
                     <span>{pick(opt.label)}</span>
                   </button>
                 );

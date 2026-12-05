@@ -202,8 +202,9 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({ initialLabId, navigate
             onClick={() => {
               setSelectedId(lab.id);
               window.history.replaceState(null, '', `#/labs/${lab.id}`);
+              const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
               const el = document.getElementById('active-lab-stage');
-              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
             }}
           >
             <div className="lab-hub-card-top">
@@ -252,7 +253,7 @@ export const LabsHubView: React.FC<LabsHubViewProps> = ({ initialLabId, navigate
             <span>
               {t('labs.openInChapter')} · CH.{selectedMeta.chapter}
             </span>
-            <ArrowUpRight size={14} />
+            <ArrowUpRight size={14} aria-hidden="true" />
           </button>
         </div>
         <LabHost labId={selectedMeta.id} eager />

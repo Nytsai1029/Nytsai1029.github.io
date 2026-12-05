@@ -7,8 +7,8 @@ import type { BilingualText } from '../../../types/chemistry';
 
 gsap.registerPlugin(useGSAP);
 
-type PairId = 'hcl-naoh' | 'ch3cooh-naoh' | 'ch3ch2cooh-naoh' | 'hcl-nh3';
-type IndicatorId = 'methyl-orange' | 'bromothymol-blue' | 'phenolphthalein';
+type PairId = 'hcl-naoh' | 'ch3cooh-naoh' | 'ch3ch2cooh-naoh' | 'hcl-nh3' | 'weak-weak';
+type IndicatorId = 'methyl-orange' | 'bromophenol-blue' | 'thymol-blue' | 'thymolphthalein';
 type StressType = 'none' | 'acid' | 'base';
 
 interface TitrationPair {
@@ -17,7 +17,7 @@ interface TitrationPair {
   analyteZh: string;
   analyteEn: string;
   titrantLabel: string;
-  kind: 'strong-strong' | 'weak-acid-strong-base' | 'strong-acid-weak-base';
+  kind: 'strong-strong' | 'weak-acid-strong-base' | 'strong-acid-weak-base' | 'weak-weak';
   ka?: number;
   kb?: number;
   pka?: number;
@@ -25,6 +25,8 @@ interface TitrationPair {
   baseForm: string;
   addAcidEq: BilingualText;
   addBaseEq: BilingualText;
+  excessAddAcidEq?: BilingualText;
+  excessAddBaseEq?: BilingualText;
 }
 
 interface IndicatorSpec {
@@ -126,41 +128,82 @@ const PAIRS: TitrationPair[] = [
       en: 'NH₄⁺ + OH⁻ → NH₃ + H₂O   (basic buffer absorbs OH⁻; shifts →)',
     },
   },
+  {
+    id: 'weak-weak',
+    label: 'CH₃COOH + NH₃',
+    analyteZh: '25.0 cm³ 0.100 mol dm⁻³ CH₃COOH (Ka = 1.74×10⁻⁵, pKa = 4.76) + NH₃ (pKa(NH₄⁺) = 9.25) — 弱酸 + 弱碱无垂直突跃',
+    analyteEn: '25.0 cm³ 0.100 mol dm⁻³ CH₃COOH (Ka = 1.74×10⁻⁵, pKa = 4.76) + NH₃ (pKa(NH₄⁺) = 9.25) — weak acid + weak base (no steep vertical jump)',
+    titrantLabel: 'NH₃(aq)',
+    kind: 'weak-weak',
+    ka: 1.74e-5,
+    kb: 1.78e-5, // internal solver constant only (CIE 25.1.3 does not test Kb)
+    pka: -Math.log10(1.74e-5),
+    acidForm: 'CH₃COOH',
+    baseForm: 'CH₃COO⁻',
+    addAcidEq: {
+      zh: 'CH₃COO⁻ + H⁺ → CH₃COOH（酸性缓冲段消耗 H⁺，平衡左移）',
+      en: 'CH₃COO⁻ + H⁺ → CH₃COOH   (acidic buffer absorbs H⁺; shifts ←)',
+    },
+    addBaseEq: {
+      zh: 'CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O（酸性缓冲段消耗 OH⁻，平衡右移）',
+      en: 'CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O   (acidic buffer absorbs OH⁻; shifts →)',
+    },
+    excessAddAcidEq: {
+      zh: 'NH₃ + H⁺ → NH₄⁺（过量 NH₃/NH₄⁺ 碱性缓冲段吸收 H⁺）',
+      en: 'NH₃ + H⁺ → NH₄⁺   (excess NH₃/NH₄⁺ alkaline buffer absorbs H⁺)',
+    },
+    excessAddBaseEq: {
+      zh: 'NH₄⁺ + OH⁻ → NH₃ + H₂O（过量 NH₃/NH₄⁺ 碱性缓冲段吸收 OH⁻）',
+      en: 'NH₄⁺ + OH⁻ → NH₃ + H₂O   (excess NH₃/NH₄⁺ alkaline buffer absorbs OH⁻)',
+    },
+  },
 ];
 
+// Official CIE 9701 (2025–2027, p. 67) Practical Assessment Indicators
 const INDICATORS: IndicatorSpec[] = [
   {
     id: 'methyl-orange',
     nameEn: 'Methyl orange',
     nameZh: '甲基橙 Methyl orange',
-    low: 3.1,
-    high: 4.4,
-    bandColor: 'rgba(217, 119, 6, 0.18)',
+    low: 2.9,
+    high: 4.6,
+    bandColor: 'rgba(217, 119, 6, 0.16)',
     borderColor: 'var(--ind-methyl-orange)',
     colourShiftEn: 'red → yellow',
     colourShiftZh: '红 → 黄',
   },
   {
-    id: 'bromothymol-blue',
-    nameEn: 'Bromothymol blue',
-    nameZh: '溴百里酚蓝 Bromothymol blue',
-    low: 6.0,
-    high: 7.6,
-    bandColor: 'rgba(37, 99, 235, 0.15)',
+    id: 'bromophenol-blue',
+    nameEn: 'Bromophenol blue',
+    nameZh: '溴酚蓝 Bromophenol blue',
+    low: 3.0,
+    high: 4.5,
+    bandColor: 'rgba(37, 99, 235, 0.14)',
     borderColor: 'var(--ind-bromothymol)',
     colourShiftEn: 'yellow → blue',
     colourShiftZh: '黄 → 蓝',
   },
   {
-    id: 'phenolphthalein',
-    nameEn: 'Phenolphthalein',
-    nameZh: '酚酞 Phenolphthalein',
-    low: 8.3,
-    high: 10.0,
+    id: 'thymol-blue',
+    nameEn: 'Thymol blue',
+    nameZh: '百里酚蓝 Thymol blue',
+    low: 8.0,
+    high: 9.6,
+    bandColor: 'rgba(13, 148, 136, 0.15)',
+    borderColor: 'var(--accent-equilibrium)',
+    colourShiftEn: 'yellow → blue',
+    colourShiftZh: '黄 → 蓝',
+  },
+  {
+    id: 'thymolphthalein',
+    nameEn: 'Thymolphthalein',
+    nameZh: '百里酚酞 Thymolphthalein',
+    low: 9.3,
+    high: 10.5,
     bandColor: 'rgba(219, 39, 119, 0.15)',
     borderColor: 'var(--ind-phenolphthalein)',
-    colourShiftEn: 'colourless → pink',
-    colourShiftZh: '无色 → 粉红',
+    colourShiftEn: 'colourless → blue',
+    colourShiftZh: '无色 → 蓝',
   },
 ];
 
@@ -197,6 +240,11 @@ function solveExactPh(pair: TitrationPair, vTitrant: number, netBaseOffset = 0):
     if (pair.kind === 'weak-acid-strong-base') {
       const aMinus = cAn * (ka / (h + ka));
       f = h + cTit + netBaseOffset - oh - aMinus;
+    } else if (pair.kind === 'weak-weak') {
+      const ka2 = KW / (pair.kb ?? 1.78e-5);
+      const aMinus = cAn * (ka / (h + ka));
+      const bhPlus = cTit * (h / (h + ka2));
+      f = h + bhPlus + netBaseOffset - oh - aMinus;
     } else {
       const bhPlus = cAn * (h / (h + ka));
       f = h + bhPlus + netBaseOffset - oh - cTit;
@@ -235,7 +283,7 @@ export const TitrationBufferLab: React.FC = () => {
 
   const [pairId, setPairId] = useState<PairId>('ch3cooh-naoh');
   const [volume, setVolume] = useState<number>(12.5);
-  const [activeIndicators, setActiveIndicators] = useState<IndicatorId[]>(['phenolphthalein']);
+  const [activeIndicators, setActiveIndicators] = useState<IndicatorId[]>(['methyl-orange', 'thymolphthalein']);
   const [stress, setStress] = useState<StressType>('none');
 
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -261,10 +309,13 @@ export const TitrationBufferLab: React.FC = () => {
     [curvePoints]
   );
 
-  // Steep vertical jump window [V_eq - 0.5, V_eq + 0.5]
+  // Steep vertical jump window: ±0.7 cm³ matches the CIE vertical drop for strong-titrant pairs
+  // (enclosing official methyl orange 2.9–4.6 & bromophenol blue 3.0–4.5 on HCl+NaOH / HCl+NH₃);
+  // weak-acid + weak-base uses ±0.5 cm³ (6.4–7.6) showing no usable vertical jump.
   const steepRange = useMemo(() => {
-    const p1 = solveExactPh(pair, V_EQ - 0.5);
-    const p2 = solveExactPh(pair, V_EQ + 0.5);
+    const dv = pair.kind === 'weak-weak' ? 0.5 : 0.7;
+    const p1 = solveExactPh(pair, V_EQ - dv);
+    const p2 = solveExactPh(pair, V_EQ + dv);
     return { lo: Math.min(p1, p2), hi: Math.max(p1, p2) };
   }, [pair]);
 
@@ -291,6 +342,8 @@ export const TitrationBufferLab: React.FC = () => {
     volume <= 22.8 &&
     Math.abs(basePh - pair.pka) <= 1.05;
 
+  const inWeakWeakAlkalineBuffer = pair.kind === 'weak-weak' && volume >= 27.5;
+
   // Live species distribution fraction (% acid form vs % conjugate base form)
   const speciesFractions = useMemo(() => {
     const h = Math.pow(10, -stressedPh);
@@ -311,7 +364,10 @@ export const TitrationBufferLab: React.FC = () => {
   };
 
   const isIndicatorSuitable = (ind: IndicatorSpec) =>
-    ind.low >= steepRange.lo && ind.high <= steepRange.hi;
+    pair.kind !== 'weak-weak' && ind.low >= steepRange.lo && ind.high <= steepRange.hi;
+
+  const bothAcidicActive =
+    activeIndicators.includes('methyl-orange') && activeIndicators.includes('bromophenol-blue');
 
   // GSAP marker smooth glide + species bar tween (interruptible, zero slider snap-back)
   const titrInitRef = useRef(false);
@@ -379,6 +435,7 @@ export const TitrationBufferLab: React.FC = () => {
           <button
             key={p.id}
             type="button"
+            aria-pressed={pairId === p.id}
             className={`lab-pill${pairId === p.id ? ' is-active' : ''}`}
             onClick={() => {
               setPairId(p.id);
@@ -493,6 +550,9 @@ export const TitrationBufferLab: React.FC = () => {
               {INDICATORS.filter((ind) => activeIndicators.includes(ind.id)).map((ind) => {
                 const yTop = yOfPh(ind.high);
                 const yBot = yOfPh(ind.low);
+                let labelY = yTop + (yBot - yTop) / 2 + 3.5;
+                if (bothAcidicActive && ind.id === 'methyl-orange') labelY = yTop + 10;
+                if (bothAcidicActive && ind.id === 'bromophenol-blue') labelY = yBot - 2;
                 return (
                   <g key={ind.id}>
                     <rect
@@ -507,7 +567,7 @@ export const TitrationBufferLab: React.FC = () => {
                     />
                     <text
                       x={W - PAD.right - 5}
-                      y={yTop + (yBot - yTop) / 2 + 3.5}
+                      y={labelY}
                       textAnchor="end"
                       fill={ind.borderColor}
                       stroke="var(--bg-solid)"
@@ -726,7 +786,9 @@ export const TitrationBufferLab: React.FC = () => {
                   ? zh
                     ? '极端 pH 区（非共轭缓冲）：大量过量强酸/强碱使 0.20 mmol 扰动的 ΔpH 较小；切换至当量点 25.0 cm³ 即出现无缓冲的剧烈突跃。'
                     : 'Extreme-pH region (not a conjugate buffer): excess strong acid/alkali keeps ΔpH small here; switch to equivalence (25.0 cm³) to see the sharp unbuffered jump.'
-                  : pick(stress === 'acid' ? pair.addAcidEq : pair.addBaseEq)}
+                  : pair.kind === 'weak-weak' && volume > V_EQ && pair.excessAddAcidEq && pair.excessAddBaseEq
+                    ? pick(stress === 'acid' ? pair.excessAddAcidEq : pair.excessAddBaseEq)
+                    : pick(stress === 'acid' ? pair.addAcidEq : pair.addBaseEq)}
               </div>
             </div>
           )}
@@ -763,6 +825,7 @@ export const TitrationBufferLab: React.FC = () => {
                 <button
                   key={pt.v}
                   type="button"
+                  aria-pressed={Math.abs(volume - pt.v) < 0.05}
                   className={`lab-pill${Math.abs(volume - pt.v) < 0.05 ? ' is-active' : ''}`}
                   onClick={() => {
                     setVolume(pt.v);
@@ -791,26 +854,38 @@ export const TitrationBufferLab: React.FC = () => {
                     ? '当量点 Eq'
                     : 'Equivalence'
                   : inBufferZone
-                    ? zh
-                      ? '有效缓冲段'
-                      : 'Buffer Zone'
-                    : pair.kind !== 'strong-strong' && volume > V_EQ
+                    ? pair.kind === 'weak-weak'
                       ? zh
-                        ? '缓冲容量耗尽'
-                        : 'Buffer Exhausted'
-                      : volume < V_EQ
+                        ? '酸性缓冲段'
+                        : 'Acidic Buffer'
+                      : zh
+                        ? '有效缓冲段'
+                        : 'Buffer Zone'
+                    : inWeakWeakAlkalineBuffer
+                      ? zh
+                        ? '碱性缓冲段'
+                        : 'Alkaline Buffer'
+                      : pair.kind !== 'strong-strong' && pair.kind !== 'weak-weak' && volume > V_EQ
                         ? zh
-                          ? '过量待测液'
-                          : 'Excess Analyte'
-                        : zh
-                          ? '过量滴定剂'
-                          : 'Excess Titrant'}
+                          ? '缓冲容量耗尽'
+                          : 'Buffer Exhausted'
+                        : volume < V_EQ
+                          ? zh
+                            ? '过量待测液'
+                            : 'Excess Analyte'
+                          : zh
+                            ? '过量滴定剂'
+                            : 'Excess Titrant'}
               </span>
             </div>
             <div className="lab-readout">
               <span className="lab-readout-label">{zh ? '垂直突跃段' : 'Steep Jump'}</span>
               <span className="lab-readout-val" style={{ fontSize: 13 }}>
-                {steepRange.lo.toFixed(1)}–{steepRange.hi.toFixed(1)}
+                {pair.kind === 'weak-weak'
+                  ? zh
+                    ? `无 (${steepRange.lo.toFixed(1)}–${steepRange.hi.toFixed(1)})`
+                    : `None (${steepRange.lo.toFixed(1)}–${steepRange.hi.toFixed(1)})`
+                  : `${steepRange.lo.toFixed(1)}–${steepRange.hi.toFixed(1)}`}
               </span>
             </div>
           </div>
@@ -825,20 +900,22 @@ export const TitrationBufferLab: React.FC = () => {
             <div className="lab-preset-row">
               <button
                 type="button"
+                aria-pressed={stress === 'acid'}
                 className={`lab-pill${stress === 'acid' ? ' is-active' : ''}`}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
                 onClick={() => setStress('acid')}
               >
-                <Plus size={12} />
+                <Plus size={12} aria-hidden="true" />
                 <span>{zh ? '+ 少量 H⁺' : '+ small H⁺'}</span>
               </button>
               <button
                 type="button"
+                aria-pressed={stress === 'base'}
                 className={`lab-pill${stress === 'base' ? ' is-active' : ''}`}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
                 onClick={() => setStress('base')}
               >
-                <Minus size={12} />
+                <Minus size={12} aria-hidden="true" />
                 <span>{zh ? '+ 少量 OH⁻' : '+ small OH⁻'}</span>
               </button>
               {stress !== 'none' && (
@@ -848,7 +925,7 @@ export const TitrationBufferLab: React.FC = () => {
                   style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
                   onClick={() => setStress('none')}
                 >
-                  <RotateCcw size={12} />
+                  <RotateCcw size={12} aria-hidden="true" />
                   <span>{zh ? '复位' : 'Reset'}</span>
                 </button>
               )}
@@ -863,7 +940,9 @@ export const TitrationBufferLab: React.FC = () => {
           {/* Indicator Overlay & CIE Suitability Verdicts */}
           <div className="lab-control-group">
             <div className="lab-control-row">
-              <span className="lab-control-label">{zh ? '指示剂叠加与适用判定' : 'Indicator Overlays & Verdict'}</span>
+              <span className="lab-control-label">
+                {zh ? 'CIE 9701 (p. 67) 官方指示剂与适用判定' : 'Official CIE 9701 (p. 67) Indicators & Verdict'}
+              </span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {INDICATORS.map((ind) => {
@@ -873,6 +952,7 @@ export const TitrationBufferLab: React.FC = () => {
                   <button
                     key={ind.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => toggleIndicator(ind.id)}
                     style={{
                       display: 'flex',
@@ -907,13 +987,20 @@ export const TitrationBufferLab: React.FC = () => {
                         whiteSpace: 'nowrap',
                       }}
                     >
-                      {suitable ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
+                      {suitable ? <CheckCircle2 size={13} aria-hidden="true" /> : <XCircle size={13} aria-hidden="true" />}
                       {suitable ? (zh ? '适用' : 'Suitable') : zh ? '不适用' : 'Unsuitable'}
                     </span>
                   </button>
                 );
               })}
             </div>
+            {pair.kind === 'weak-weak' && (
+              <div style={{ fontSize: 11.8, color: 'var(--ink-muted)', lineHeight: 1.45 }}>
+                {zh
+                  ? 'CIE 7.2.9/7.2.10：弱酸 + 弱碱无明显垂直突跃，4 种官方指示剂均不适用，应改用 pH meter 测定当量点。'
+                  : 'CIE 7.2.9/7.2.10: No sharp vertical pH change — no indicator is suitable; use a pH meter.'}
+              </div>
+            )}
           </div>
         </div>
       </div>

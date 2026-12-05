@@ -25,14 +25,36 @@ interface ComparisonBar {
 
 const TOTAL_DOTS = 36;
 const STAGE_OPTIONS = [1, 2, 3, 4] as const;
+const LOG_KPC_MIN = -1.3; // 10^-1.30 ≈ 0.050
+const LOG_KPC_MAX = 1.95; // 10^1.95  ≈ 89.1
 
+// All presets use unified Kpc = [org] / [aq] convention to match retainRatio = vAq / (vAq + kpc * vPortion)
 const KPC_PRESETS = [
+  {
+    id: 'ethanamide',
+    labelZh: '乙酰胺 辛-1-醇/水 (0.069; aq/org = 14.4)',
+    labelEn: 'Ethanamide org/aq (0.069; aq/org = 14.4)',
+    kpc: 0.069,
+  },
   { id: 'nh3', labelZh: 'NH₃ (0.128)', labelEn: 'NH₃ (0.128)', kpc: 0.128 },
   { id: 'acid', labelZh: '有机酸 (5.0)', labelEn: 'Organic acid (5.0)', kpc: 5.0 },
   { id: 'ether', labelZh: '乙醚/辛-1-醇 (6.76)', labelEn: 'Ethoxyethane (6.76)', kpc: 6.76 },
-  { id: 'ethanamide', labelZh: '乙酰胺 水/辛-1-醇 (14.4)', labelEn: 'Ethanamide aq/org (14.4)', kpc: 14.4 },
   { id: 'i2', labelZh: 'I₂ 非极性 (18.0)', labelEn: 'I₂ non-polar (18.0)', kpc: 18.0 },
+  { id: 'benzoic', labelZh: '苯甲酸 辛-1-醇/水 (79.4)', labelEn: 'Benzoic acid (79.4)', kpc: 79.4 },
 ];
+
+function formatKpc(val: number): string {
+  if (val < 0.2) return val.toFixed(3);
+  if (val < 10) return val.toFixed(2);
+  return val.toFixed(1);
+}
+
+function roundKpcFromLog(logVal: number): number {
+  const raw = Math.pow(10, logVal);
+  if (raw < 0.2) return Number(raw.toFixed(3));
+  if (raw < 2) return Number(raw.toFixed(2));
+  return Number(raw.toFixed(1));
+}
 
 /** Safe inner half-width of the separating funnel bulb at SVG y coordinate */
 function funnelHalfWidth(y: number): number {
@@ -237,6 +259,7 @@ export const PartitionExtractionLab: React.FC = () => {
   }, [shakeCount]);
 
   const singleGainPct = activeResult.efficiencyPct - comparisons[0].efficiencyPct;
+  const kpcLogVal = Math.max(LOG_KPC_MIN, Math.min(LOG_KPC_MAX, Math.log10(Math.max(kpc, 0.05))));
 
   return (
     <div ref={containerRef} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -251,16 +274,20 @@ export const PartitionExtractionLab: React.FC = () => {
         }}
       >
         <div className="lab-preset-row" role="group" aria-label={zh ? 'Kpc 体系预设' : 'Kpc presets'}>
-          {KPC_PRESETS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className={`lab-pill${Math.abs(kpc - p.kpc) < 0.05 ? ' is-active' : ''}`}
-              onClick={() => setKpc(p.kpc)}
-            >
-              {zh ? p.labelZh : p.labelEn}
-            </button>
-          ))}
+          {KPC_PRESETS.map((p) => {
+            const isActive = Math.abs(kpc - p.kpc) / Math.max(p.kpc, 0.01) < 0.02;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={isActive}
+                className={`lab-pill${isActive ? ' is-active' : ''}`}
+                onClick={() => setKpc(p.kpc)}
+              >
+                {zh ? p.labelZh : p.labelEn}
+              </button>
+            );
+          })}
         </div>
 
         <button
@@ -388,7 +415,7 @@ export const PartitionExtractionLab: React.FC = () => {
             </svg>
 
             {/* Side-by-Side Yield Comparison Bar Chart (1×V vs 2×V/2 vs 3×V/3 vs 4×V/4) */}
-            <svg viewBox="0 0 290 210" role="img" aria-label={zh ? '1 至 4 级萃取效率对比柱状图' : 'Extraction yield comparison across 1 to 4 stages'}>
+            <svg viewBox="0 0 290 210" role="group" aria-label={zh ? '1 至 4 级萃取效率对比柱状图' : 'Extraction yield comparison across 1 to 4 stages'}>
               <text
                 x={145}
                 y={16}
@@ -570,20 +597,35 @@ export const PartitionExtractionLab: React.FC = () => {
           <div className="lab-control-group">
             <div className="lab-control-row">
               <span className="lab-control-label">
-                {zh ? '分配系数 Kpc = [org]/[aq]' : 'Partition Coefficient Kpc'}
+                {zh ? '分配系数 Kpc = [org]/[aq]' : 'Partition Coefficient Kpc = [org]/[aq]'}
               </span>
-              <span className="lab-control-val">{kpc.toFixed(2)}</span>
+              <span className="lab-control-val">{formatKpc(kpc)}</span>
             </div>
             <input
               type="range"
               className="chem-slider"
-              min={0.5}
-              max={20}
-              step={0.5}
-              value={kpc}
-              aria-label={zh ? '分配系数 Kpc' : 'Partition coefficient Kpc'}
-              onChange={(e) => setKpc(parseFloat(e.target.value))}
+              min={LOG_KPC_MIN}
+              max={LOG_KPC_MAX}
+              step={0.01}
+              value={kpcLogVal}
+              aria-label={zh ? '分配系数 Kpc（对数刻度）' : 'Partition coefficient Kpc (logarithmic scale)'}
+              aria-valuetext={`Kpc = ${formatKpc(kpc)}`}
+              onChange={(e) => setKpc(roundKpcFromLog(parseFloat(e.target.value)))}
             />
+            <div
+              className="mono"
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                fontSize: 10.5,
+                color: 'var(--ink-muted)',
+                marginTop: -2,
+              }}
+            >
+              <span>0.05 (aq)</span>
+              <span>{zh ? '对数刻度 log₁₀' : 'log₁₀ scale'}</span>
+              <span>~89 (org)</span>
+            </div>
 
             <div className="lab-control-row" style={{ marginTop: 6 }}>
               <span className="lab-control-label">{zh ? '初始溶质质量 m₀' : 'Initial Solute Mass m₀'}</span>

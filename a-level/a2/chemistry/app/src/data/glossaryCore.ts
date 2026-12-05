@@ -9,8 +9,8 @@ export const CORE_GLOSSARY: GlossaryTerm[] = [
     chapter: 'core',
     category: 'general',
     definition: {
-      zh: '298 K (25 °C)、101 kPa (1 atm)，溶液浓度为 1.00 mol dm⁻³，所有物质处于其最稳定的物理状态。',
-      en: '298 K (25 °C), 101 kPa (1 atm), 1.00 mol dm⁻³ for aqueous solutions, with all substances in their most stable physical states.',
+      zh: '298 K (25 °C)、101 kPa (≈ 1 atm)，溶液浓度为 1.00 mol dm⁻³，所有物质处于其最稳定的物理状态。',
+      en: '298 K (25 °C), 101 kPa (≈ 1 atm), 1.00 mol dm⁻³ for aqueous solutions, with all substances in their most stable physical states.',
     },
     examCue: {
       zh: '定义标准焓变与熵变时，务必写明 under standard conditions 或具体给出 298 K、101 kPa。',

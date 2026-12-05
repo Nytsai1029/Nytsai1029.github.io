@@ -115,7 +115,7 @@ export const CHAPTER_MANIFEST: ChapterManifestEntry[] = [
   {
     id: '13',
     numberLabel: 'CH.13',
-    cieTopic: 'CIE Topic 23',
+    cieTopic: 'CIE Topic 23 & 27.1.2',
     accent: 'energetics',
     title: { zh: '化学能量学', en: 'Chemical Energetics' },
     englishSubtitle: 'Lattice Energy, Born–Haber Cycles, Hydration, Entropy & Gibbs Free Energy',
@@ -147,7 +147,7 @@ export const CHAPTER_MANIFEST: ChapterManifestEntry[] = [
   {
     id: '15',
     numberLabel: 'CH.15',
-    cieTopic: 'CIE Topics 29–34, 36',
+    cieTopic: 'CIE Topics 29–34, 36 (part)',
     accent: 'organic',
     title: { zh: '有机化学进阶', en: 'Organic Chemistry' },
     englishSubtitle: 'Arenes, Phenol, Carboxylic Acids, Acyl Chlorides, Amines, Amino Acids & Chirality',

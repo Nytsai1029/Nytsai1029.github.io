@@ -1613,7 +1613,7 @@ const PhenolActivationSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
         {zh ? '苯 BENZENE' : 'BENZENE'}
       </text>
       <text x="642" y="63" textAnchor="end" fontFamily={SANS} fontSize="9.3" fontWeight="600" fill="var(--accent-warn)">
-        {zh ? '需 FeBr₃ 催化剂 · 单取代' : 'Needs FeBr₃ · Mono-sub'}
+        {zh ? '需 AlBr₃/FeBr₃ · 单取代' : 'Needs AlBr₃/FeBr₃ · Mono-sub'}
       </text>
       <line x1="376" y1="69" x2="644" y2="69" stroke="var(--rule)" strokeWidth="1" />
 
@@ -1624,8 +1624,8 @@ const PhenolActivationSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
         + Br₂
       </text>
       <line x1="458" y1="102" x2="516" y2="102" stroke="var(--ink-secondary)" strokeWidth="1.5" markerEnd={`url(#${mInk})`} />
-      <text x="487" y="95" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill="var(--accent-warn)">
-        FeBr₃
+      <text x="487" y="95" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill="var(--accent-warn)">
+        AlBr₃/FeBr₃
       </text>
       <text x="487" y="116" textAnchor="middle" fontFamily={SANS} fontSize="8.5" fill="var(--ink-muted)">
         {zh ? '无水条件' : 'anhydrous'}
@@ -1666,8 +1666,8 @@ const PhenolActivationSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) => {
       <text x="496" y="193" textAnchor="middle" fontFamily={SANS} fontSize="8.8" fontWeight="700" fill="var(--accent-ok)">
         {zh ? '常温 r.t.' : 'r.t.'}
       </text>
-      <text x="496" y="213" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fill="var(--ink-muted)">
-        {zh ? '无载体' : 'no FeBr₃'}
+      <text x="496" y="214" textAnchor="middle" fontFamily={SANS} fontSize="8" fill="var(--ink-muted)">
+        {zh ? '无 AlBr₃/FeBr₃' : 'no AlBr₃/FeBr₃'}
       </text>
 
       {/* 2,4,6-Tribromophenol product */}
@@ -2412,13 +2412,16 @@ const DirectingResonancePairingSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) =>
         2,4,6-{zh ? '配对 (邻/对位)' : 'Pairing (o/p)'}
       </text>
       {renderHex(104, 146, 36, 'edg')}
-      <text x="104" y="218" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill="var(--ink)">
-        −NH₂, −OH, −OR, −R, −Cl
+      <text x="104" y="214" textAnchor="middle" fontFamily={MONO} fontSize="8.1" fontWeight="700" fill="var(--accent-ok)">
+        {zh ? '必考: −NH₂, −OH, −R' : 'Core: −NH₂, −OH, −R'}
       </text>
-      <text x="104" y="235" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fill="var(--ink-secondary)">
+      <text x="104" y="227" textAnchor="middle" fontFamily={MONO} fontSize="7.5" fill="var(--ink-muted)">
+        {zh ? '拓展: −OR, −OCOR, −Cl' : 'Ext: −OR, −OCOR, −Cl'}
+      </text>
+      <text x="104" y="242" textAnchor="middle" fontFamily={SANS} fontSize="8.1" fill="var(--ink-secondary)">
         {zh ? 'C-2, 4, 6 富电子 (δ⁻)' : 'High e⁻ density on C-2, 4, 6'}
       </text>
-      <text x="104" y="251" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fontWeight="600" fill="var(--accent-ok)">
+      <text x="104" y="256" textAnchor="middle" fontFamily={SANS} fontSize="8.1" fontWeight="600" fill="var(--accent-ok)">
         {zh ? '→ 2,4- 或 2,4,6-三取代' : '→ 2,4- or 2,4,6-trisubst.'}
       </text>
 
@@ -2429,13 +2432,16 @@ const DirectingResonancePairingSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) =>
         1,3,5-{zh ? '配对 (间位 3,5)' : 'Pairing (meta 3,5)'}
       </text>
       {renderHex(276, 146, 36, 'ewg')}
-      <text x="276" y="218" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill="var(--ink)">
-        −NO₂, −COOH, −COR, −COOR
+      <text x="276" y="214" textAnchor="middle" fontFamily={MONO} fontSize="8.1" fontWeight="700" fill="var(--accent)">
+        {zh ? '必考: −NO₂, −COOH, −COR' : 'Core: −NO₂, −COOH, −COR'}
       </text>
-      <text x="276" y="235" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fill="var(--ink-secondary)">
+      <text x="276" y="227" textAnchor="middle" fontFamily={MONO} fontSize="7.5" fill="var(--ink-muted)">
+        {zh ? '拓展: −COOR, −CN, −NH₃⁺' : 'Ext: −COOR, −CN, −NH₃⁺'}
+      </text>
+      <text x="276" y="242" textAnchor="middle" fontFamily={SANS} fontSize="8.1" fill="var(--ink-secondary)">
         {zh ? 'C-2, 4, 6 缺电子 (δ⁺)' : 'C-2, 4, 6 depleted (δ⁺)'}
       </text>
-      <text x="276" y="251" textAnchor="middle" fontFamily={SANS} fontSize="8.2" fontWeight="600" fill="var(--accent)">
+      <text x="276" y="256" textAnchor="middle" fontFamily={SANS} fontSize="8.1" fontWeight="600" fill="var(--accent)">
         {zh ? '→ 走 C-3, 5 得 1,3,5-产物' : '→ C-3, 5 → 1,3,5-products'}
       </text>
 
@@ -2514,10 +2520,10 @@ const DirectingResonancePairingSvg: React.FC<DiagramSvgProps> = ({ zh, uid }) =>
 
       {/* Tie-breaker priority strip */}
       <rect x="392" y="242" width="264" height="24" rx="6" fill="color-mix(in srgb, var(--accent) 11%, var(--bg-solid))" />
-      <text x="524" y="257.5" textAnchor="middle" fontFamily={SANS} fontSize="8.1" fontWeight="700" fill="var(--accent)">
+      <text x="524" y="257.5" textAnchor="middle" fontFamily={SANS} fontSize="7.9" fontWeight="700" fill="var(--accent)">
         {zh
-          ? '竞争时强活化基主导：−NH₂/−OH > −OR/−OCOR > −R > −X > EWG'
-          : 'Competing tie-breaker: −NH₂/−OH > −OR/−OCOR > −R > −X > EWG'}
+          ? '优先级(*拓展)：−NH₂/−OH > −OR/−OCOR* > −R > −X* > EWG'
+          : 'Priority (*Ext): −NH₂/−OH > −OR/−OCOR* > −R > −X* > EWG'}
       </text>
     </svg>
   );

@@ -70,7 +70,7 @@ const COUPLING_STEPS: CouplingStepSpec[] = [
   {
     title: { zh: '第 4 步 · 延伸共轭偶氮发色团（橙黄色染料）', en: 'Step 4 · Extended Conjugated Azo Chromophore' },
     hybridisation: { zh: '双苯环 + –N=N– 全平面 sp² 共轭', en: 'Planar sp² conjugation across both rings + –N=N–' },
-    equation: 'C₆H₅N₂⁺ + C₆H₅O⁻ → HO–C₆H₄–N=N–C₆H₅   (in OH⁻: ⁻O–C₆H₄–N=N–C₆H₅ + H₂O)',
+    equation: 'C₆H₅N₂⁺ + C₆H₅O⁻ → HO–C₆H₄–N=N–C₆H₅   (in OH⁻: C₆H₅N₂⁺ + C₆H₅O⁻ + OH⁻ → ⁻O–C₆H₄–N=N–C₆H₅ + H₂O)',
     electronFlow: {
       zh: '两座苯环通过平面 –N=N– 偶氮桥连成贯穿全分子的延伸离域 π 体系（4-hydroxyphenylazobenzene），缩小电子跃迁能隙使其吸收蓝紫光，呈现鲜艳橙黄色。',
       en: 'Both benzene rings link through the planar –N=N– bridge into one extended delocalised π system (4-hydroxyphenylazobenzene), absorbing visible blue-violet light to appear vivid orange-yellow.',
@@ -93,7 +93,7 @@ interface AcidBaseSpec {
   formula: string;
   name: BilingualText;
   metricLabel: string;
-  metricValue: string;
+  metricValue: string | BilingualText;
   strengthPct: number;
   effectTag: BilingualText;
   effectTone: 'ok' | 'warn' | 'err' | 'accent';
@@ -311,7 +311,7 @@ const BASE_SPECIES: AcidBaseSpec[] = [
     formula: 'CH₃CONH₂',
     name: { zh: 'Ethanamide（乙酰胺）', en: 'Ethanamide' },
     metricLabel: 'pKa (BH⁺)',
-    metricValue: '≈ −0.5 (中性)',
+    metricValue: { zh: '≈ −0.5 (中性)', en: '≈ −0.5 (neutral)' },
     strengthPct: 10,
     effectTag: { zh: 'N 孤对电子强离域入 C=O + O 的 −I', en: 'N lone pair delocalises into C=O + O (−I)' },
     effectTone: 'err',
@@ -1271,13 +1271,16 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
             <text x="212" y="92" textAnchor="middle" fill="var(--accent-ok)" fontFamily="var(--font-mono)" fontSize="15" fontWeight="700">NH₂</text>
             <circle cx="207" cy="61" r="2.7" fill="var(--accent-ok)" />
             <circle cx="217" cy="61" r="2.7" fill="var(--accent-ok)" />
-            <text x="270" y="74" fill="var(--accent-ok)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="700">
-              {lang === 'zh' ? '乙基 +I 富集 N 孤对电子（最强碱）' : 'Ethyl +I enriches N lone pair (strongest base)'}
+            <text x="246" y="62" fill="var(--accent-ok)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
+              {lang === 'zh' ? '单乙基 +I 富集 N 孤对电子' : 'Single ethyl +I enriches N lone pair'}
             </text>
-            <text x="270" y="96" fill="var(--ink-secondary)" fontFamily="var(--font-sans)" fontSize="11.2">
-              {lang === 'zh' ? '• 孤对电子更易与 H⁺ 形成配位键' : '• Lone pair most available to donate to H⁺'}
+            <text x="246" y="78" fill="var(--accent-ok)" fontFamily="var(--font-sans)" fontSize="10.6" fontWeight="600">
+              {lang === 'zh' ? '（1° 胺，强于 NH₃、弱于 Et₂NH）' : '(1° amine, stronger than NH₃, weaker than Et₂NH)'}
             </text>
-            <text x="270" y="116" fill="var(--ink-secondary)" fontFamily="var(--font-sans)" fontSize="11.2">
+            <text x="246" y="100" fill="var(--ink-secondary)" fontFamily="var(--font-sans)" fontSize="11">
+              {lang === 'zh' ? '• 孤对电子比 NH₃ 更易与 H⁺ 形成配位键' : '• Lone pair more available than NH₃ for H⁺'}
+            </text>
+            <text x="246" y="119" fill="var(--ink-secondary)" fontFamily="var(--font-sans)" fontSize="11">
               {lang === 'zh' ? '• 同时分散稳定 CH₃CH₂NH₃⁺ 正电荷' : '• Also stabilises CH₃CH₂NH₃⁺ cation'}
             </text>
           </g>
@@ -1289,7 +1292,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
             <circle cx="164" cy="82" r="2.6" fill="var(--accent)" />
             <circle cx="164" cy="92" r="2.6" fill="var(--accent)" />
             <text x="218" y="76" fill="var(--ink)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="600">
-              {lang === 'zh' ? '局域孤对电子基准碱（pKb = 4.75）' : 'Localised lone-pair baseline (pKb = 4.75)'}
+              {lang === 'zh' ? '局域孤对电子基准碱（pKa(NH₄⁺) = 9.25）' : 'Localised lone-pair baseline (pKa(NH₄⁺) = 9.25)'}
             </text>
             <text x="218" y="98" fill="var(--ink-secondary)" fontFamily="var(--font-sans)" fontSize="11.2">
               {lang === 'zh' ? '• 无烷基 +I 加强，也无 π 离域削弱' : '• Neither enhanced by +I nor depleted by π overlap'}
@@ -1496,11 +1499,11 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
                   {lang === 'zh' ? '标准试剂：' : 'Reagents: '}
                 </strong>
                 {lang === 'zh'
-                  ? 'C₆H₅NH₂ + NaNO₂(aq) + 稀 HCl(aq)（原位生成不稳定的 HNO₂）。'
-                  : 'C₆H₅NH₂ + NaNO₂(aq) + dil. HCl(aq) (generates unstable HNO₂ in situ).'}
+                  ? 'C₆H₅NH₂ + NaNO₂(aq) + 稀 HCl(aq)（原位生成不稳定的 nitrous acid / nitric(III) acid, HNO₂）。'
+                  : 'C₆H₅NH₂ + NaNO₂(aq) + dil. HCl(aq) (generates unstable nitrous acid / nitric(III) acid, HNO₂, in situ).'}
               </div>
               <div style={{ fontSize: '12px', color: 'var(--accent)', marginTop: 6, lineHeight: 1.5 }}>
-                <strong>{lang === 'zh' ? 'Sandmeyer 卤代延伸：' : 'Sandmeyer Substitution: '}</strong>
+                <strong>{lang === 'zh' ? 'Sandmeyer 卤代延伸 [拓展 · CIE 9701 不作必考要求]：' : 'Sandmeyer Substitution [Extension · Beyond CIE 9701]: '}</strong>
                 {lang === 'zh'
                   ? 'C₆H₅N₂⁺Cl⁻ + CuCl (微热) → C₆H₅Cl + N₂↑；+ KI → C₆H₅I + N₂↑。'
                   : 'C₆H₅N₂⁺Cl⁻ + CuCl (warm) → C₆H₅Cl + N₂↑; + KI → C₆H₅I + N₂↑.'}
@@ -1749,7 +1752,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
                         textAlign: 'right',
                       }}
                     >
-                      {sp.metricLabel} {sp.metricValue}
+                      {sp.metricLabel} {typeof sp.metricValue === 'string' ? sp.metricValue : pick(sp.metricValue)}
                     </span>
                   </button>
                 );
@@ -1786,7 +1789,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
                     setSelectedSpeciesId(BASE_SPECIES[0].id);
                   }}
                 >
-                  {lang === 'zh' ? '碱性排序 (4 种)' : 'Basicity (4 species)'}
+                  {lang === 'zh' ? '碱性排序 (5 种)' : 'Basicity (5 species)'}
                 </button>
               </div>
             </div>
@@ -1805,7 +1808,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
                   {selectedSpecies.metricLabel} (298 K)
                 </span>
                 <span className="lab-readout-val" style={{ fontSize: '13.5px' }}>
-                  {selectedSpecies.metricValue}
+                  {typeof selectedSpecies.metricValue === 'string' ? selectedSpecies.metricValue : pick(selectedSpecies.metricValue)}
                 </span>
               </div>
             </div>
@@ -1879,7 +1882,7 @@ export const DiazoniumAzoMechanismLab: React.FC = () => {
               <strong>{lang === 'zh' ? 'CIE 排序口诀：' : 'CIE Ranking Summary: '}</strong>
               {abMode === 'acidity'
                 ? 'CH₂ClCOOH > C₆H₅COOH > CH₃COOH > C₆H₅OH > H₂O > CH₃CH₂OH'
-                : 'CH₃CH₂NH₂ > NH₃ > C₆H₅NH₂ > CH₃CONH₂'}
+                : '(C₂H₅)₂NH > CH₃CH₂NH₂ > NH₃ > C₆H₅NH₂ > CH₃CONH₂'}
             </div>
           </div>
         </div>

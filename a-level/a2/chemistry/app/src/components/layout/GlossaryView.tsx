@@ -29,8 +29,8 @@ const GlossaryCard: React.FC<{
       gsap.killTweensOf(btn);
       gsap.fromTo(
         btn,
-        { scale: 0.84, transition: 'none' },
-        { scale: 1, duration: 0.4, ease: 'elastic.out(1.15, 0.5)', clearProps: 'transform,transition' }
+        { scale: 0.9, transition: 'none' },
+        { scale: 1, duration: 0.24, ease: 'back.out(1.4)', clearProps: 'transform,transition' }
       );
     }
   };
@@ -257,8 +257,20 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ navigate }) => {
       </div>
 
       {filtered.length === 0 ? (
-        <div style={{ padding: '40px 0', color: 'var(--ink-muted)', textAlign: 'center' }}>
-          {t('glossary.empty')}
+        <div className="glossary-empty">
+          <p>{t('glossary.empty')}</p>
+          {(query.length > 0 || filter !== 'all') && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setQuery('');
+                setFilter('all');
+              }}
+            >
+              {t('glossary.resetFilters')}
+            </button>
+          )}
         </div>
       ) : (
         <div className="glossary-grid">

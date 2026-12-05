@@ -50,27 +50,58 @@ function renderCachedKatex(tex: string, display: boolean): string {
   return html;
 }
 
+function readableTex(tex: string): string {
+  return tex
+    .replace(/\\std\b/g, ' standard ')
+    .replace(/\\dH\b/g, 'Delta H')
+    .replace(/\\dG\b/g, 'Delta G')
+    .replace(/\\dS\b/g, 'Delta S')
+    .replace(/\\Ksp\b/g, 'Ksp')
+    .replace(/\\Kpc\b/g, 'Kpc')
+    .replace(/\\Ka\b/g, 'Ka')
+    .replace(/\\Kw\b/g, 'Kw')
+    .replace(/\\pKa\b/g, 'pKa')
+    .replace(/\\pH\b/g, 'pH')
+    .replace(/\\moldm\b/g, 'mol dm^-3')
+    .replace(/\\kJmol\b/g, 'kJ mol^-1')
+    .replace(/\\JKmol\b/g, 'J K^-1 mol^-1')
+    .replace(/\\(?:text|mathrm|mathbf)\{([^}]*)\}/g, '$1')
+    .replace(/\\rightleftharpoons/g, '⇌')
+    .replace(/\\rightarrow|\\to\b/g, '→')
+    .replace(/\\times/g, '×')
+    .replace(/\\Delta/g, 'Delta')
+    .replace(/\\ominus/g, 'standard')
+    .replace(/\\,/g, ' ')
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export const MathFormula: React.FC<MathFormulaProps> = React.memo(
   ({ tex, display = false, className }) => {
     const html = renderCachedKatex(tex, display);
+    const label = readableTex(tex);
 
     if (display) {
       return (
         <div
           className={className ? `math-display ${className}` : 'math-display'}
           role="math"
-          aria-label={tex}
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
+          aria-label={label}
+        >
+          <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
+        </div>
       );
     }
 
     return (
       <span
         className={className ? `math-inline ${className}` : 'math-inline'}
-        aria-label={tex}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+        role="math"
+        aria-label={label}
+      >
+        <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
+      </span>
     );
   }
 );

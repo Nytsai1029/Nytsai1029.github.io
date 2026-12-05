@@ -10,33 +10,25 @@
   --bg-subtle: rgba(118, 118, 128, 0.08);
   --bg-recessed: rgba(118, 118, 128, 0.13);
 
-  /* iOS 26 Specular Glass Card Surfaces (high-FPS, pure neutral) */
-  --surface-card: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.82) 100%
-  );
-  --surface-card-strong: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(250, 250, 252, 0.9) 100%
-  );
-  --surface-subtle: rgba(242, 242, 247, 0.78);
+  /* Apple System Grouped Content Surfaces (clean matte/satin contrast under Liquid Glass chrome) */
+  --surface-card: #ffffff;
+  --surface-card-strong: #ffffff;
+  --surface-subtle: rgba(242, 242, 247, 0.85);
 
-  /* Optical Liquid Glass Layer Tokens (pure achromatic crystal) */
+  /* Optical Liquid Glass Layer Tokens (Apple iOS 26 achromatic crystal) */
   --glass-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(248, 248, 250, 0.84) 100%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.54) 52%,
+    rgba(255, 255, 255, 0.64) 100%
   );
-  --glass-bg-strong: rgba(255, 255, 255, 0.94);
-  --glass-island-bg: rgba(255, 255, 255, 0.56);
-  --glass-bar-bg: rgba(242, 242, 247, 0.82);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-island-bg: rgba(255, 255, 255, 0.64);
+  --glass-bar-bg: rgba(255, 255, 255, 0.68);
   --glass-pill-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(255, 255, 255, 0.36) 52%,
-    rgba(255, 255, 255, 0.56) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(248, 248, 252, 0.88) 100%
   );
   --glass-stage-bg: linear-gradient(
     180deg,
@@ -44,32 +36,32 @@
     #f5f5f8 100%
   );
   --glass-rim: linear-gradient(
-    180deg,
+    135deg,
     rgba(255, 255, 255, 0.98) 0%,
-    rgba(255, 255, 255, 0.45) 35%,
-    rgba(0, 0, 0, 0.05) 68%,
-    rgba(255, 255, 255, 0.86) 100%
+    rgba(255, 255, 255, 0.46) 30%,
+    rgba(255, 255, 255, 0.14) 52%,
+    rgba(255, 255, 255, 0.52) 78%,
+    rgba(255, 255, 255, 0.92) 100%
   );
   --glass-border: rgba(255, 255, 255, 0.92);
-  --glass-stroke: rgba(0, 0, 0, 0.075);
+  --glass-stroke: rgba(0, 0, 0, 0.065);
   --glass-inset:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 12px 18px -16px rgba(255, 255, 255, 0.9);
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.025);
   --glass-shadow:
-    0 0 0 0.5px rgba(0, 0, 0, 0.055),
-    0 8px 24px -8px rgba(0, 0, 0, 0.075),
-    0 2px 6px -2px rgba(0, 0, 0, 0.04);
+    0 0 0 0.5px rgba(0, 0, 0, 0.05),
+    0 4px 16px -4px rgba(0, 0, 0, 0.055),
+    0 1px 3px rgba(0, 0, 0, 0.03);
   --glass-shadow-float:
-    0 0 0 0.5px rgba(0, 0, 0, 0.085),
-    0 14px 36px -8px rgba(0, 0, 0, 0.14),
-    0 3px 10px -2px rgba(0, 0, 0, 0.06);
+    0 0 0 0.5px rgba(0, 0, 0, 0.065),
+    0 10px 30px -8px rgba(0, 0, 0, 0.105),
+    0 2px 8px -2px rgba(0, 0, 0, 0.045);
   --glass-grid: rgba(0, 0, 0, 0.036);
 
   /* Apple System Neutral Ink Scale — WCAG AA+ */
   --ink: #1d1d1f;
   --ink-secondary: #48484a;
-  --ink-muted: #6e6e73;
+  --ink-muted: #5c5c61;
   --ink-faint: #aeaeb2;
 
   --rule: rgba(60, 60, 67, 0.11);
@@ -89,11 +81,11 @@
   --accent-energetics: #0066d6;
   --accent-energetics-soft: rgba(0, 122, 255, 0.09);
   --accent-energetics-border: rgba(0, 122, 255, 0.34);
-  --accent-energetics-cool: #007e7a;
+  --accent-energetics-cool: #006f6b;
 
-  --accent-equilibrium: #007e7a;
-  --accent-equilibrium-soft: rgba(0, 126, 122, 0.09);
-  --accent-equilibrium-border: rgba(0, 126, 122, 0.34);
+  --accent-equilibrium: #006f6b;
+  --accent-equilibrium-soft: rgba(0, 111, 107, 0.09);
+  --accent-equilibrium-border: rgba(0, 111, 107, 0.34);
 
   --accent-organic: #5248cc;
   --accent-organic-soft: rgba(88, 86, 214, 0.09);
@@ -106,7 +98,7 @@
   --accent-exam: #3a3a3c;
   --accent-exam-soft: rgba(60, 60, 67, 0.07);
 
-  --accent-ok: #1e8744;
+  --accent-ok: #177038;
   --accent-ok-bright: #34c759;
   --accent-ok-soft: rgba(52, 199, 89, 0.11);
   --accent-warn: #b25000;
@@ -115,8 +107,8 @@
   --accent-err-soft: rgba(255, 59, 48, 0.09);
 
   /* AA-verified titration indicator palette */
-  --ind-methyl-orange: #c45500;
-  --ind-bromothymol: #0066d6;
+  --ind-methyl-orange: #a34400;
+  --ind-bromothymol: #0058bd;
   --ind-phenolphthalein: #c2185b;
 
   /* Authentic Cambridge Paper 4 Exam Sheet Surface */
@@ -126,12 +118,12 @@
   --paper-margin: rgba(60, 60, 67, 0.34);
 
   /* Elevation */
-  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.05), 0 0.5px 1px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 12px 30px -8px rgba(0, 0, 0, 0.1), 0 2px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.045), 0 0.5px 1px rgba(0, 0, 0, 0.035);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.095), 0 2px 6px -1px rgba(0, 0, 0, 0.045);
   --shadow-popover:
-    0 0 0 0.5px rgba(0, 0, 0, 0.09),
-    0 24px 56px -8px rgba(0, 0, 0, 0.18),
-    0 4px 12px -2px rgba(0, 0, 0, 0.07);
+    0 0 0 0.5px rgba(0, 0, 0, 0.075),
+    0 18px 48px -8px rgba(0, 0, 0, 0.14),
+    0 4px 14px -2px rgba(0, 0, 0, 0.06);
 
   /* Native Apple System Typography (Serif reserved for Exam Sheet) */
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -145,20 +137,28 @@
   --ease-out: var(--ease-apple-out);
   --ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
   --ease-apple-liquid: cubic-bezier(0.28, 0, 0, 1.32);
-  --ease-apple-magnetic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-apple-magnetic: cubic-bezier(0.22, 1.18, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --t-fast: 160ms;
-  --t-base: 280ms;
-  --t-slow: 440ms;
+  --t-base: 240ms;
+  --t-slow: 400ms;
 
   /* iOS 26 Continuous Squircle Metrics */
   --nav-h: 72px;
   --max-w: 1120px;
-  --prose-w: 700px;
+  --prose-w: 660px;
   --radius-xs: 10px;
   --radius-sm: 15px;
   --radius-md: 22px;
   --radius-lg: 28px;
+}
+
+html[lang="en"] {
+  --prose-w: 64ch;
+}
+
+html[lang="zh-CN"] {
+  --prose-w: 660px;
 }
 
 html[data-theme="dark"] {
@@ -167,68 +167,60 @@ html[data-theme="dark"] {
      Zero neon blobs or tinted navy casts.
      ========================================================= */
   --bg: #000000;
-  --bg-elevated: rgba(28, 28, 30, 0.84);
-  --bg-solid: #141416;
+  --bg-elevated: rgba(28, 28, 30, 0.88);
+  --bg-solid: #1c1c1e;
   --bg-subtle: rgba(118, 118, 128, 0.18);
-  --bg-recessed: rgba(118, 118, 128, 0.26);
+  --bg-recessed: rgba(118, 118, 128, 0.28);
 
-  --surface-card: linear-gradient(
-    180deg,
-    rgba(32, 32, 35, 0.88) 0%,
-    rgba(22, 22, 24, 0.82) 100%
-  );
-  --surface-card-strong: linear-gradient(
-    180deg,
-    rgba(34, 34, 38, 0.94) 0%,
-    rgba(24, 24, 26, 0.9) 100%
-  );
-  --surface-subtle: rgba(28, 28, 30, 0.78);
+  --surface-card: #1c1c1e;
+  --surface-card-strong: #1c1c1e;
+  --surface-subtle: rgba(28, 28, 30, 0.84);
 
   --glass-bg: linear-gradient(
     180deg,
-    rgba(38, 38, 42, 0.88) 0%,
-    rgba(24, 24, 27, 0.84) 100%
+    rgba(56, 56, 62, 0.62) 0%,
+    rgba(38, 38, 42, 0.52) 52%,
+    rgba(46, 46, 52, 0.58) 100%
   );
-  --glass-bg-strong: rgba(28, 28, 30, 0.94);
-  --glass-island-bg: rgba(34, 34, 38, 0.56);
-  --glass-bar-bg: rgba(14, 14, 16, 0.82);
+  --glass-bg-strong: rgba(36, 36, 40, 0.88);
+  --glass-island-bg: rgba(44, 44, 48, 0.62);
+  --glass-bar-bg: rgba(34, 34, 38, 0.72);
   --glass-pill-bg: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0.055) 52%,
     rgba(255, 255, 255, 0.12) 100%
   );
   --glass-stage-bg: linear-gradient(
     180deg,
-    #141416 0%,
-    #101012 100%
+    #161618 0%,
+    #111113 100%
   );
   --glass-rim: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.1) 34%,
-    rgba(255, 255, 255, 0.04) 68%,
-    rgba(255, 255, 255, 0.22) 100%
+    135deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0.04) 52%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.3) 100%
   );
-  --glass-border: rgba(255, 255, 255, 0.18);
-  --glass-stroke: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-stroke: rgba(255, 255, 255, 0.095);
   --glass-inset:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 14px 20px -16px rgba(255, 255, 255, 0.12);
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.03);
   --glass-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.09),
-    0 12px 30px -8px rgba(0, 0, 0, 0.52),
-    0 2px 8px -2px rgba(0, 0, 0, 0.34);
+    0 0 0 0.5px rgba(255, 255, 255, 0.075),
+    0 10px 28px -8px rgba(0, 0, 0, 0.48),
+    0 2px 8px -2px rgba(0, 0, 0, 0.32);
   --glass-shadow-float:
-    0 0 0 0.5px rgba(255, 255, 255, 0.16),
-    0 18px 46px -8px rgba(0, 0, 0, 0.72),
-    0 4px 12px -2px rgba(0, 0, 0, 0.42);
+    0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    0 16px 40px -8px rgba(0, 0, 0, 0.64),
+    0 3px 10px -2px rgba(0, 0, 0, 0.42);
   --glass-grid: rgba(255, 255, 255, 0.042);
 
   --ink: #f5f5f7;
   --ink-secondary: #aeaeb2;
-  --ink-muted: #8e8e93;
+  --ink-muted: #9d9da3;
   --ink-faint: #545458;
 
   --rule: rgba(255, 255, 255, 0.1);
@@ -269,7 +261,7 @@ html[data-theme="dark"] {
   --accent-ok-soft: rgba(48, 209, 88, 0.14);
   --accent-warn: #ff9f0a;
   --accent-warn-soft: rgba(255, 159, 10, 0.14);
-  --accent-err: #ff453a;
+  --accent-err: #ff6961;
   --accent-err-soft: rgba(255, 69, 58, 0.15);
 
   --ind-methyl-orange: #ff9f0a;

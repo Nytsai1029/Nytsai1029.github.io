@@ -178,11 +178,26 @@ export const GibbsEntropyLab: React.FC = () => {
     setTempK(p.defaultT);
   };
 
-  // Tab 1 thermodynamics
+  // Tab 1 thermodynamics (strict 3-way CIE criterion: ΔG⊖ < 0 feasible, = 0 equilibrium, > 0 not feasible)
   const dSkJ = dS / 1000;
   const tdS = tempK * dSkJ;
   const dG = dH - tdS;
-  const isFeasible = dG <= 0;
+  const dGMilli = 1000 * dH - tempK * dS;
+  const feasibilityState: 'feasible' | 'equilibrium' | 'non-feasible' =
+    dGMilli < 0 ? 'feasible' : dGMilli === 0 ? 'equilibrium' : 'non-feasible';
+  const stateColor =
+    feasibilityState === 'feasible'
+      ? 'var(--accent-ok)'
+      : feasibilityState === 'equilibrium'
+        ? 'var(--accent-warn)'
+        : 'var(--accent)';
+  const stateSoftBg =
+    feasibilityState === 'feasible'
+      ? 'var(--accent-ok-soft)'
+      : feasibilityState === 'equilibrium'
+        ? 'var(--accent-warn-soft)'
+        : 'var(--accent-soft)';
+  const formattedDG = dGMilli === 0 ? '0.0' : dG > 0 ? `+${dG.toFixed(1)}` : dG.toFixed(1);
 
   // Crossover temperature Tc where ΔG = 0 (only physically positive if dH & dS have same sign and dS != 0)
   const crossoverK = useMemo(() => {
@@ -192,6 +207,7 @@ export const GibbsEntropyLab: React.FC = () => {
   }, [dH, dS]);
 
   const quadrant = useMemo(() => {
+    if (dH === 0 && dS === 0) return null;
     if (dH <= 0 && dS >= 0) return 'always';
     if (dH < 0 && dS < 0) return 'lowT';
     if (dH > 0 && dS > 0) return 'highT';
@@ -440,7 +456,7 @@ export const GibbsEntropyLab: React.FC = () => {
                   </clipPath>
                 </defs>
 
-                {/* Shaded feasible half-plane ΔG <= 0 */}
+                {/* Shaded feasible half-plane ΔG < 0 */}
                 <rect
                   x={gPlotL}
                   y={gZeroY}
@@ -457,7 +473,7 @@ export const GibbsEntropyLab: React.FC = () => {
                   fontFamily="var(--font-mono)"
                   fill="var(--accent-ok)"
                 >
-                  {lang === 'zh' ? '热力学可行区 · FEASIBLE (ΔG⊖ ≤ 0)' : 'FEASIBLE REGION (ΔG⊖ ≤ 0)'}
+                  {lang === 'zh' ? '热力学可行区 · FEASIBLE (ΔG⊖ < 0)' : 'FEASIBLE REGION (ΔG⊖ < 0)'}
                 </text>
                 <text
                   x={gPlotR - 10}
@@ -531,7 +547,7 @@ export const GibbsEntropyLab: React.FC = () => {
                     y1={lineStartY}
                     x2={xForT(1500)}
                     y2={lineEndY}
-                    stroke={isFeasible ? 'var(--accent-ok)' : 'var(--accent)'}
+                    stroke={stateColor}
                     strokeWidth={2.6}
                   />
                 </g>
@@ -571,7 +587,7 @@ export const GibbsEntropyLab: React.FC = () => {
                   y1={gPlotT}
                   x2={xForT(tempK)}
                   y2={gPlotB}
-                  stroke={isFeasible ? 'var(--accent-ok)' : 'var(--accent)'}
+                  stroke={stateColor}
                   strokeWidth={1.3}
                   strokeDasharray="3 3"
                 />
@@ -616,7 +632,7 @@ export const GibbsEntropyLab: React.FC = () => {
                   cx={xForT(tempK)}
                   cy={yForG(clampedCursorG)}
                   r={6.2}
-                  fill={isFeasible ? 'var(--accent-ok)' : 'var(--accent)'}
+                  fill={stateColor}
                   stroke="var(--bg-solid)"
                   strokeWidth={2.2}
                 />
@@ -627,13 +643,13 @@ export const GibbsEntropyLab: React.FC = () => {
                   fontSize={11}
                   fontWeight={700}
                   fontFamily="var(--font-mono)"
-                  fill={isFeasible ? 'var(--accent-ok)' : 'var(--accent)'}
+                  fill={stateColor}
                   stroke="var(--bg-solid)"
                   strokeWidth={4}
                   paintOrder="stroke"
                   strokeLinejoin="round"
                 >
-                  {dG > 0 ? `+${dG.toFixed(1)}` : dG.toFixed(1)} kJ mol⁻¹
+                  {formattedDG} kJ mol⁻¹
                 </text>
               </svg>
 
@@ -656,8 +672,8 @@ export const GibbsEntropyLab: React.FC = () => {
               >
                 <span>
                   ΔG⊖ = ({dH > 0 ? `+${dH}` : dH}) − {tempK} × ({dS > 0 ? `+${dS}` : dS} / 1000) ={' '}
-                  <strong style={{ color: isFeasible ? 'var(--accent-ok)' : 'var(--accent)' }}>
-                    {dG > 0 ? `+${dG.toFixed(1)}` : dG.toFixed(1)} kJ mol⁻¹
+                  <strong style={{ color: stateColor }}>
+                    {formattedDG} kJ mol⁻¹
                   </strong>
                 </span>
                 <span style={{ color: 'var(--ink-muted)', fontSize: 11 }}>
@@ -729,22 +745,26 @@ export const GibbsEntropyLab: React.FC = () => {
                 <div
                   className="lab-readout"
                   style={{
-                    borderColor: isFeasible ? 'var(--accent-ok)' : 'var(--accent)',
-                    background: isFeasible ? 'var(--accent-ok-soft)' : 'var(--accent-soft)',
+                    borderColor: stateColor,
+                    background: stateSoftBg,
                   }}
                 >
                   <span className="lab-readout-label">{lang === 'zh' ? '可行性判定' : 'Feasibility'}</span>
                   <span
                     className="lab-readout-val"
-                    style={{ fontSize: 13.5, color: isFeasible ? 'var(--accent-ok)' : 'var(--accent)' }}
+                    style={{ fontSize: 13.5, color: stateColor }}
                   >
-                    {isFeasible
+                    {feasibilityState === 'feasible'
                       ? lang === 'zh'
-                        ? '可行 (ΔG⊖ ≤ 0)'
-                        : 'Feasible (ΔG⊖ ≤ 0)'
-                      : lang === 'zh'
-                        ? '不可行 (ΔG⊖ > 0)'
-                        : 'Non-feasible (ΔG⊖ > 0)'}
+                        ? '可行 (ΔG⊖ < 0)'
+                        : 'Feasible (ΔG⊖ < 0)'
+                      : feasibilityState === 'equilibrium'
+                        ? lang === 'zh'
+                          ? '平衡临界 (ΔG⊖ = 0)'
+                          : 'At equilibrium (ΔG⊖ = 0)'
+                        : lang === 'zh'
+                          ? '不可行 (ΔG⊖ > 0)'
+                          : 'Not feasible (ΔG⊖ > 0)'}
                   </span>
                 </div>
                 <div className="lab-readout">

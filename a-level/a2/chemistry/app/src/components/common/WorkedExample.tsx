@@ -53,31 +53,17 @@ export const WorkedExample: React.FC<WorkedExampleProps> = React.memo(({ data })
       if (answerRef.current) {
         const ans = answerRef.current;
         animated.push(ans);
-        const tl = gsap.timeline();
-        tl.fromTo(
+        gsap.fromTo(
           ans,
-          { opacity: 0, y: 10, scale: 0.97 },
+          { opacity: 0, y: 10, scale: 0.98 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.34,
-            ease: 'back.out(1.35)',
+            duration: 0.28,
+            ease: 'back.out(1.25)',
             clearProps: 'transform,opacity',
-          },
-          0
-        ).fromTo(
-          ans,
-          { boxShadow: '0 0 0 0px var(--accent-ok-soft)' },
-          {
-            boxShadow: '0 0 0 6px var(--accent-ok-soft)',
-            duration: 0.24,
-            repeat: 1,
-            yoyo: true,
-            ease: 'sine.inOut',
-            clearProps: 'boxShadow',
-          },
-          0.1
+          }
         );
       }
       if (trapRef.current) {
@@ -88,8 +74,8 @@ export const WorkedExample: React.FC<WorkedExampleProps> = React.memo(({ data })
           {
             opacity: 1,
             y: 0,
-            duration: 0.28,
-            delay: 0.08,
+            duration: 0.24,
+            delay: 0.06,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           }
@@ -98,7 +84,10 @@ export const WorkedExample: React.FC<WorkedExampleProps> = React.memo(({ data })
     }
 
     return () => {
-      if (animated.length > 0) gsap.killTweensOf(animated);
+      if (animated.length > 0) {
+        gsap.killTweensOf(animated);
+        gsap.set(animated, { clearProps: 'transform,opacity' });
+      }
     };
   }, [revealedCount, allRevealed]);
 
@@ -116,7 +105,7 @@ export const WorkedExample: React.FC<WorkedExampleProps> = React.memo(({ data })
           className="exam-mini-btn"
           onClick={() => setRevealedCount(allRevealed ? 1 : data.steps.length)}
         >
-          <Layers size={13} />
+          <Layers size={13} aria-hidden="true" />
           <span>{allRevealed ? t('worked.stepByStep') : t('worked.showAll')}</span>
         </button>
       </div>
@@ -154,7 +143,7 @@ export const WorkedExample: React.FC<WorkedExampleProps> = React.memo(({ data })
               <span>
                 {t('worked.nextStep')} ({revealedCount}/{data.steps.length})
               </span>
-              <ChevronRight size={14} />
+              <ChevronRight size={14} aria-hidden="true" />
             </button>
           </div>
         ) : (

@@ -95,71 +95,35 @@
   position: sticky;
   top: calc(var(--nav-h) + 4px);
   z-index: 35;
-  animation: panelReveal 200ms var(--ease-out);
+}
+
+@media (max-width: 960px) {
+  .exam-sticky-wrap {
+    top: calc(var(--nav-h) + 56px);
+  }
+}
+
+@keyframes glassBarReveal {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .exam-sticky-bar.liquid-glass {
   --lg-radius: 999px;
-  --lg-blur: 10px;
-  --lg-saturate: 210%;
+  --lg-blur: 20px;
+  --lg-saturate: 195%;
   border-radius: 999px;
   box-shadow: var(--glass-shadow-float);
-  scale: 1;
-  transition: scale 360ms var(--ease-apple-magnetic);
-}
-
-.exam-sticky-bar.liquid-glass:hover {
-  scale: 1.012;
-}
-
-.exam-sticky-bar.liquid-glass:active {
-  scale: 1.022;
-  transition: scale 110ms var(--ease-apple-out);
-}
-
-.exam-sticky-bar.liquid-glass > .liquid-glass-shine::before {
-  background: conic-gradient(
-    from calc(var(--lg-light-angle, 315deg) + 90deg),
-    rgba(255, 255, 255, 0.06) 0deg,
-    rgba(255, 255, 255, 0.34) 90deg,
-    rgba(255, 255, 255, 0.06) 180deg,
-    rgba(255, 255, 255, 0.64) 270deg,
-    rgba(255, 255, 255, 0.06) 360deg
-  );
-  opacity: 0.92;
-}
-
-html:not(.dark) .exam-sticky-bar.liquid-glass > .liquid-glass-shine::before {
-  background: conic-gradient(
-    from calc(var(--lg-light-angle, 315deg) + 90deg),
-    rgba(255, 255, 255, 0.25) 0deg,
-    rgba(255, 255, 255, 0.68) 90deg,
-    rgba(255, 255, 255, 0.25) 180deg,
-    rgba(255, 255, 255, 0.98) 270deg,
-    rgba(255, 255, 255, 0.25) 360deg
-  );
-}
-
-html:not(.dark) .exam-sticky-bar.liquid-glass > .liquid-glass-tint {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.36) 0%,
-    rgba(255, 255, 255, 0.12) 52%,
-    rgba(255, 255, 255, 0.24) 100%
-  );
-}
-
-html.dark .exam-sticky-bar.liquid-glass > .liquid-glass-tint {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.03) 54%,
-    rgba(255, 255, 255, 0.075) 100%
-  );
-}
-
-.exam-sticky-bar.liquid-glass:active::after {
-  opacity: 1;
+  scale: none;
+  transform: translate3d(0, 0, 0);
+  transition: box-shadow 240ms var(--ease-apple-out);
+  animation: glassBarReveal 180ms var(--ease-apple-out);
 }
 
 @supports (corner-shape: round) {
@@ -428,12 +392,15 @@ html.dark .exam-sticky-bar.liquid-glass > .liquid-glass-tint {
   border: 1px solid var(--glass-stroke);
   box-shadow: var(--glass-inset), var(--shadow-sm);
   border-radius: 999px;
+  min-height: 28px;
+  min-width: 28px;
   padding: 5px 12px;
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-secondary);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   white-space: nowrap;
   transition:
@@ -441,17 +408,17 @@ html.dark .exam-sticky-bar.liquid-glass > .liquid-glass-tint {
     background var(--t-fast) var(--ease-apple-out),
     border-color var(--t-fast) var(--ease-apple-out),
     box-shadow var(--t-fast) var(--ease-apple-out),
-    transform 320ms var(--ease-apple-magnetic);
+    transform 220ms var(--ease-apple-magnetic);
 }
 
 .exam-mini-btn:hover {
   border-color: var(--accent-border);
   color: var(--ink);
-  transform: translateY(-1px) scale(1.02);
+  transform: translateY(-1px);
 }
 
 .exam-mini-btn:active {
-  transform: scale(0.93);
+  transform: scale(0.95);
   transition-duration: 100ms;
 }
 

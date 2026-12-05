@@ -100,12 +100,27 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
     tabReadyRef.current = true;
   }, [mode, lang]);
 
+  const tabBtnRefs = useRef<Partial<Record<VisualMode, HTMLButtonElement | null>>>({});
+
   useEffect(() => {
     const el = parallaxRef.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    quickXRef.current = gsap.quickTo(el, 'x', { duration: 0.65, ease: 'power3.out' });
-    quickYRef.current = gsap.quickTo(el, 'y', { duration: 0.65, ease: 'power3.out' });
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncParallax = () => {
+      if (mq.matches) {
+        quickXRef.current = null;
+        quickYRef.current = null;
+        gsap.set(el, { x: 0, y: 0 });
+      } else {
+        quickXRef.current = gsap.quickTo(el, 'x', { duration: 0.65, ease: 'power3.out' });
+        quickYRef.current = gsap.quickTo(el, 'y', { duration: 0.65, ease: 'power3.out' });
+      }
+    };
+    syncParallax();
+    mq.addEventListener('change', syncParallax);
+    return () => {
+      mq.removeEventListener('change', syncParallax);
+    };
   }, []);
 
   // Pause infinite orbital/beacon tweens when scrolled out of the viewport
@@ -204,6 +219,7 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
           );
         }
       });
+      return () => mm.revert();
     },
     { scope: frameRef, dependencies: [mode], revertOnUpdate: true }
   );
@@ -234,15 +250,32 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
     { id: 'titration', label: t('hero.visualMode3') },
   ];
 
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIdx: number) => {
+    let nextIdx = -1;
+    if (e.key === 'ArrowRight') nextIdx = (currentIdx + 1) % modes.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (currentIdx - 1 + modes.length) % modes.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = modes.length - 1;
+    if (nextIdx >= 0) {
+      e.preventDefault();
+      const nextMode = modes[nextIdx].id;
+      setMode(nextMode);
+      tabBtnRefs.current[nextMode]?.focus();
+    }
+  };
+
   return (
-    <div className="hero-visual-panel anim-hero">
+    <div className="hero-visual-panel">
       <LiquidGlass
         macro
-        variant="clear"
+        variant="regular"
         className="hero-visual-frame"
       >
         <div
           ref={frameRef}
+          id="hero-visual-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`hero-tab-${mode}`}
           onPointerEnter={handlePointerEnter}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
@@ -251,7 +284,7 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
           className="hero-visual-svg"
           viewBox="0 0 360 270"
           role="img"
-          aria-label="Interactive A2 Chemistry schematic preview"
+          aria-label={t('hero.visualAria')}
         >
           <defs>
             <pattern id="heroMicroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -501,22 +534,29 @@ export const HeroOrbitalVisual: React.FC = React.memo(() => {
         </div>
       </LiquidGlass>
 
-      <div className="hero-visual-bar">
+      <div className="hero-visual-bar anim-hero">
         <div
           ref={tabsRef}
           className="hero-visual-tabs has-indicator"
           role="tablist"
-          aria-label="Chemistry schematic preview"
+          aria-label={t('hero.visualTabsAria')}
         >
           <span ref={tabIndicatorRef} className="segmented-indicator" aria-hidden="true" />
-          {modes.map((m) => (
+          {modes.map((m, idx) => (
             <button
               key={m.id}
+              ref={(el) => {
+                tabBtnRefs.current[m.id] = el;
+              }}
+              id={`hero-tab-${m.id}`}
               type="button"
               role="tab"
               aria-selected={mode === m.id}
+              aria-controls="hero-visual-tabpanel"
+              tabIndex={mode === m.id ? 0 : -1}
               className={`hero-visual-tab${mode === m.id ? ' is-active' : ''}`}
               onClick={() => setMode(m.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
             >
               {m.label}
             </button>

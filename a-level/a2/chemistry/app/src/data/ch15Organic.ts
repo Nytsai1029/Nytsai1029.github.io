@@ -162,7 +162,7 @@ const Q3_FIG81_SVG = `<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/s
 export const CH15_DATA: ChapterData = {
   id: '15',
   numberLabel: 'CH.15',
-  cieTopic: 'CIE Topics 29–34 & 36',
+  cieTopic: 'CIE Topics 29–34, 36 (part)',
   accent: 'organic',
   title: {
     zh: '有机化学进阶',
@@ -210,13 +210,43 @@ export const CH15_DATA: ChapterData = {
         zh: '芳香烃：苯环结构、亲电取代机理与定位效应',
         en: 'Arenes: Structure of Benzene, Electrophilic Substitution & Directing Effects',
       },
-      syllabusRefs: ['29.3', '30.1'],
+      syllabusRefs: ['29.1', '29.2', '29.3', '30.1', '31.1'],
       summary: {
         zh: '从 {{term:sp2-hybridisation}}、{{term:delocalised-pi-system}} 与 {{term:aromatic-stabilisation}} 出发，串联 {{term:benzene}} 与 methylbenzene 的 {{term:halogenation}}、{{term:nitration}}、{{term:friedel-crafts-alkylation|Friedel–Crafts}} 反应、{{term:side-chain-oxidation}}、{{term:hydrogenation}} 与 {{term:directing-effect}}。',
         en: 'Connect benzene’s sp² delocalised π ring and aromatic stabilisation to halogenation, nitration, Friedel–Crafts reactions, side-chain oxidation, hydrogenation and directing effects.',
       },
       estimatedMinutes: 30,
       blocks: [
+        {
+          type: 'callout',
+          variant: 'key-rule',
+          title: {
+            zh: 'CIE Topic 29.1 & p. 47 命名与结构式边界速览',
+            en: 'CIE Topic 29.1 & p. 47 Nomenclature & Formula Scope',
+          },
+          body: {
+            zh: 'A Level 有机作答（Topics 29–34）严格遵循 CIE 9701 Topic 29.1 与 p. 47 附录边界，掌握以下四条即可精准对齐考纲：',
+            en: 'A Level organic answers (Topics 29–34) follow four exact CIE 9701 Topic 29.1 and p. 47 syllabus boundaries:',
+          },
+          points: [
+            {
+              zh: '**碳数上限（29.1.3）**：脂肪族及单环化合物命名限至多 **6 个碳**；酯（esters）与 {{term:amide|amides}} 的酰基链与醇/胺端分别可达 **6 + 6 个碳**。',
+              en: '**Carbon limits (29.1.3)**: aliphatic and single-ring cyclic names cover up to **6 carbons**; esters and {{term:amide|amides}} cover up to **6 + 6 carbons**.',
+            },
+            {
+              zh: '**直链限定（29.1.3）**：酯（esters）与腈（nitriles）的系统命名考查仅限**直链（straight chains only）**。',
+              en: '**Straight-chain scope (29.1.3)**: naming of esters and nitriles is limited to **straight chains only**.',
+            },
+            {
+              zh: '**苯环式样规则（p. 47 脚注）**：凡分子含 {{term:benzene}} 苯环，**不要求绘制全展开式（displayed formula is not expected）**，推荐使用含内切圆的正六边形或结构简式；仅对题干点名的连接键（如酯键、{{term:peptide-bond}}）作全展开显示。',
+              en: '**Benzene ring drawing (p. 47 footnote)**: a **displayed formula is not expected** when a {{term:benzene}} ring is part of the molecule—use a hexagon with an inscribed circle or structural formula, displaying only specifically requested linkages (e.g. ester or {{term:peptide-bond}}).',
+            },
+            {
+              zh: '**胺类命名边界（p. 47 脚注）**：CIE 仅要求命名伯胺与芳香胺（如 ethylamine、{{term:phenylamine}}），**不要求命名仲胺（$2^\\circ$）与叔胺（$3^\\circ$）**（但需识别其结构与反应）。',
+              en: '**Amine naming boundary (p. 47 footnote)**: CIE requires naming primary and aryl amines (e.g. ethylamine, {{term:phenylamine}}), whereas **naming of secondary and tertiary amines is not required** (recognising their structures and reactions remains assessed).',
+            },
+          ],
+        },
         {
           type: 'prose',
           heading: {
@@ -419,8 +449,8 @@ export const CH15_DATA: ChapterData = {
                 en: '$\\text{Cl}_2$ or $\\text{Br}_2$, anhydrous {{term:halogen-carrier}} ($\\text{AlCl}_3 / \\text{FeCl}_3 / \\text{AlBr}_3$), r.t., dark',
               },
               {
-                zh: 'Chlorobenzene / bromobenzene + $\\text{HX}$；methylbenzene 得 2- 与 4-卤代异构体混合物',
-                en: 'Halogenoarene + $\\text{HX}$; methylbenzene yields 2- and 4-substituted isomers',
+                zh: 'Chlorobenzene / bromobenzene + $\\text{HX}$；methylbenzene 与 $\\text{Cl}_2/\\text{AlCl}_3$ 生成 **2-chloromethylbenzene** 与 **4-chloromethylbenzene** 异构体混合物（CIE 31.1.1）',
+                en: 'Chlorobenzene / bromobenzene + $\\text{HX}$; methylbenzene with $\\text{Cl}_2/\\text{AlCl}_3$ yields **2-chloromethylbenzene** and **4-chloromethylbenzene** (CIE 31.1.1)',
               },
             ],
             [
@@ -557,26 +587,26 @@ export const CH15_DATA: ChapterData = {
         {
           type: 'compare',
           heading: {
-            zh: 'Friedel–Crafts 反应的两大合成局限与破解思路',
-            en: 'Two Key Friedel–Crafts Limitations & Synthetic Workarounds',
+            zh: 'Friedel–Crafts 反应的合成局限与破解思路（含 Extension 拓展）',
+            en: 'Friedel–Crafts Synthetic Limitations & Workarounds (Includes Extension)',
           },
           columns: [
             {
-              title: { zh: '{{term:carbocation-rearrangement|Carbocation Rearrangement}} 与直链绕行', en: 'Carbocation Rearrangement & Straight-Chain Bypass' },
-              subtitle: { zh: '$1^\\circ \\rightarrow 2^\\circ/3^\\circ$ · Acylation $\\to$ Reduction', en: '$1^\\circ \\rightarrow 2^\\circ/3^\\circ$ · Acylation $\\to$ Reduction' },
+              title: { zh: '{{term:carbocation-rearrangement|Carbocation Rearrangement}} 与直链绕行 [拓展]', en: 'Carbocation Rearrangement & Straight-Chain Bypass [Extension]' },
+              subtitle: { zh: 'Extension / 拓展（CIE 9701 不作必考要求）· $1^\\circ \\rightarrow 2^\\circ/3^\\circ$ · Acylation $\\to$ Reduction', en: 'Extension (Beyond CIE 9701) · $1^\\circ \\rightarrow 2^\\circ/3^\\circ$ · Acylation $\\to$ Reduction' },
               tone: 'accent',
               points: [
                 {
-                  zh: '**{{term:carbocation-rearrangement|Carbocation rearrangement}} 与 {{term:steric-hindrance}}**：1-chloropropane 重排主得 **isopropylbenzene**（$1^\\circ \\to 2^\\circ$）；1-chloro-2-methylpropane 得 **tert-butylbenzene**（$1^\\circ \\to 3^\\circ$），大体积基团因 {{term:steric-hindrance}} 令后续取代高选择性进入 **4-位**。',
-                  en: '**{{term:carbocation-rearrangement|Rearrangement}} & {{term:steric-hindrance}}**: 1-chloropropane rearranges ($1^\\circ \\to 2^\\circ$) to **isopropylbenzene**; 1-chloro-2-methylpropane ($1^\\circ \\to 3^\\circ$) gives **tert-butylbenzene**, whose bulk favours **4- (para)** substitution.',
+                  zh: '**[拓展 · CIE 9701 不作必考要求] {{term:carbocation-rearrangement|Carbocation rearrangement}} 与 {{term:steric-hindrance}}**：1-chloropropane 重排主得 **isopropylbenzene**（$1^\\circ \\to 2^\\circ$）；1-chloro-2-methylpropane 得 **tert-butylbenzene**（$1^\\circ \\to 3^\\circ$），大体积基团因 {{term:steric-hindrance}} 令后续取代高选择性进入 **4-位**。',
+                  en: '**[Extension · Beyond CIE 9701] {{term:carbocation-rearrangement|Rearrangement}} & {{term:steric-hindrance}}**: 1-chloropropane rearranges ($1^\\circ \\to 2^\\circ$) to **isopropylbenzene**; 1-chloro-2-methylpropane ($1^\\circ \\to 3^\\circ$) gives **tert-butylbenzene**, whose bulk favours **4- (para)** substitution.',
                 },
                 {
                   zh: '**{{term:dihaloalkane}} {{term:friedel-crafts-alkylation}} 的两类副产物（2024 真题）**：phenylethanone + 1,4-dibromobutane / $\\text{FeBr}_3$ 经 3-{{term:directing-effect}} 先引入 $\\text{Br(CH}_2)_4-$ 后，另一端可继续发生 ① **分子间桥联**（连接两个苯环）或 ② **分子内关环**（侧链回攻自身苯环邻位缩并六元脂环）。',
                   en: '**{{term:dihaloalkane}} {{term:friedel-crafts-alkylation}} byproducts (2024 CIE)**: phenylethanone + 1,4-dibromobutane / $\\text{FeBr}_3$ first attaches $\\text{Br(CH}_2)_4-$ at C-3, then undergoes (1) **intermolecular bridging** between two rings or (2) **intramolecular cyclisation** onto an adjacent ring carbon.',
                 },
                 {
-                  zh: '**直链与 3-ethylphenol 绕行路线**：因 nitrobenzene 不做 Friedel–Crafts，合成直链烷基苯或 **3-ethylphenol** 时先做 {{term:friedel-crafts-acylation}} 装上 3-定位的 $-\\text{COCH}_3$，完成取代后再用 **$\\text{H}_2 / \\text{Pd–C}$（高温高压）** 或 {{term:clemmensen-reduction}}（$\\text{Zn(Hg)} + \\text{conc. HCl}$）彻底还原为 $-\\text{CH}_2\\text{CH}_3$。',
-                  en: '**Straight-chain & 3-ethylphenol bypass**: since nitrobenzene fails Friedel–Crafts, install a 3-directing $-\\text{COCH}_3$ via {{term:friedel-crafts-acylation}}, substitute at C-3, then reduce fully with **$\\text{H}_2 / \\text{Pd–C}$ (high $T, P$)** or {{term:clemmensen-reduction}} ($\\text{Zn(Hg)} + \\text{conc. HCl}$).',
+                  zh: '**[拓展 · CIE 9701 不作必考要求] 直链与 3-ethylphenol 绕行路线**：因 nitrobenzene 不做 Friedel–Crafts，合成直链烷基苯或 **3-ethylphenol** 时先做 {{term:friedel-crafts-acylation}} 装上 3-定位的 $-\\text{COCH}_3$，完成取代后再用 **$\\text{H}_2 / \\text{Pd–C}$（高温高压）** 或 {{term:clemmensen-reduction}}（$\\text{Zn(Hg)} + \\text{conc. HCl}$）彻底还原为 $-\\text{CH}_2\\text{CH}_3$。',
+                  en: '**[Extension · Beyond CIE 9701] Straight-chain & 3-ethylphenol bypass**: since nitrobenzene fails Friedel–Crafts, install a 3-directing $-\\text{COCH}_3$ via {{term:friedel-crafts-acylation}}, substitute at C-3, then reduce fully with **$\\text{H}_2 / \\text{Pd–C}$ (high $T, P$)** or {{term:clemmensen-reduction}} ($\\text{Zn(Hg)} + \\text{conc. HCl}$).',
                 },
                 {
                   zh: '**还原深度对比**：$\\text{LiAlH}_4$ 或 $\\text{NaBH}_4$ 只会把芳香酮还原到仲醇 $\\text{PhCH(OH)R}$，不会进一步还原为烷基侧链。',
@@ -608,18 +638,18 @@ export const CH15_DATA: ChapterData = {
         {
           type: 'table',
           caption: {
-            zh: '表 15.2 · 取代苯的电子效应、{{term:directing-effect}} 与环活性（CIE 30.1）',
-            en: 'Table 15.2 · Substituent Electronic Effects, Directing Positions & Ring Reactivity (CIE 30.1)',
+            zh: '表 15.2 · 取代苯的电子效应、{{term:directing-effect}} 与环活性（CIE 30.1.4 必考 6 种定位基 vs 拓展基团）',
+            en: 'Table 15.2 · Substituent Electronic Effects, Directing Positions & Ring Reactivity (CIE 30.1.4 Core 6 vs Extension)',
           },
           headers: [
-            { zh: '取代基类别', en: 'Substituent Group' },
+            { zh: '取代基类别（必考 vs 拓展）', en: 'Substituent Group (Core vs Extension)' },
             { zh: '电子效应（$\\pm I / \\pm M$）', en: 'Electronic Effect ($\\pm I / \\pm M$)' },
             { zh: '定位配对', en: 'Directing Pairing' },
             { zh: '相对 {{term:benzene}} 的反应活性', en: 'Reactivity vs Benzene' },
           ],
           rows: [
             [
-              { zh: '$-\\text{O}^-$，$-\\text{NH}_2$，$-\\text{OH}$', en: '$-\\text{O}^-$, $-\\text{NH}_2$, $-\\text{OH}$' },
+              { zh: '**CIE 30.1.4 必考**：$-\\text{NH}_2$，$-\\text{OH}$；*拓展*：$-\\text{O}^-$', en: '**CIE 30.1.4 Core**: $-\\text{NH}_2$, $-\\text{OH}$; *Extension*: $-\\text{O}^-$' },
               {
                 zh: 'O/N 孤对电子极强 $+M$ {{term:resonance-effect|resonance}} 入环（$-\\text{O}^-$ 活化最强，压倒 $-I$），显著富集 2,4,6 位',
                 en: 'Strong $+M$ {{term:resonance-effect|lone-pair resonance}} into $\\pi$ ring ($-\\text{O}^-$ strongest, outweighs $-I$)',
@@ -628,7 +658,7 @@ export const CH15_DATA: ChapterData = {
               { zh: '强活化（无需 {{term:halogen-carrier}}；$-\\text{O}^-$ 助推 {{term:azo-coupling}} 与 {{term:kolbe-schmitt-reaction}}）', en: 'Strongly activating (no carrier; $-\\text{O}^-$ enables {{term:azo-coupling}} & {{term:kolbe-schmitt-reaction}})' },
             ],
             [
-              { zh: '$-\\text{OR}$，$-\\text{NHCOR}$，$-\\text{OCOR}$', en: '$-\\text{OR}$, $-\\text{NHCOR}$, $-\\text{OCOR}$' },
+              { zh: '*拓展（CIE 30.1.4 不作必考要求）*：$-\\text{OR}$，$-\\text{NHCOR}$，$-\\text{OCOR}$', en: '*Extension (beyond CIE 30.1.4)*: $-\\text{OR}$, $-\\text{NHCOR}$, $-\\text{OCOR}$' },
               {
                 zh: '直接连环的 O/N 孤对电子提供中等 $+M$ {{term:resonance-effect|resonance}}（$-\\text{OCOR}$ 酯氧连环）',
                 en: 'Moderate $+M$ {{term:resonance-effect|resonance}} from O/N attached directly to the ring (O-linked ester $-\\text{OCOR}$)',
@@ -637,7 +667,7 @@ export const CH15_DATA: ChapterData = {
               { zh: '中等活化', en: 'Moderately activating' },
             ],
             [
-              { zh: '$-\\text{R}$（如 $-\\text{CH}_3$）', en: '$-\\text{R}$ (e.g. $-\\text{CH}_3$)' },
+              { zh: '**CIE 30.1.4 必考**：$-\\text{R}$（如 $-\\text{CH}_3$）', en: '**CIE 30.1.4 Core**: $-\\text{R}$ (e.g. $-\\text{CH}_3$)' },
               {
                 zh: '烷基正 {{term:inductive-effect}}（$+I$）与 {{term:hyperconjugation}} 向 2,4,6 位供电子',
                 en: 'Alkyl $+I$ {{term:inductive-effect}} and {{term:hyperconjugation}} enrich 2,4,6-positions',
@@ -646,7 +676,7 @@ export const CH15_DATA: ChapterData = {
               { zh: '弱–中等活化（{{term:nitration}} $<30\\,^\\circ\\text{C}$）', en: 'Weakly–moderately activating ({{term:nitration}} $<30\\,^\\circ\\text{C}$)' },
             ],
             [
-              { zh: '$-\\text{Cl}$，$-\\text{Br}$', en: '$-\\text{Cl}$, $-\\text{Br}$' },
+              { zh: '*拓展（CIE 30.1.4 不作必考要求）*：$-\\text{Cl}$，$-\\text{Br}$', en: '*Extension (beyond CIE 30.1.4)*: $-\\text{Cl}$, $-\\text{Br}$' },
               {
                 zh: '卤素 **$3p\\text{–}2p$ 轨道尺寸失配**削弱 $+M$，故强 $-I$ 使环总体钝化；但孤对 {{term:resonance-effect|resonance}} 仍稳定 2,4-{{term:arenium-ion}}',
                 en: 'Poor **$3p\\text{–}2p$ orbital overlap** weakens $+M$ so $-I$ deactivates overall, while lone-pair resonance stabilises 2,4-{{term:arenium-ion|arenium ions}}',
@@ -655,7 +685,7 @@ export const CH15_DATA: ChapterData = {
               { zh: '弱钝化', en: 'Weakly deactivating' },
             ],
             [
-              { zh: '$-\\text{NO}_2$，$-\\text{CN}$，$-\\text{NH}_3^+$，$-\\text{COOH}$，$-\\text{COR}$，$-\\text{COOR}$', en: '$-\\text{NO}_2$, $-\\text{CN}$, $-\\text{NH}_3^+$, $-\\text{COOH}$, $-\\text{COR}$, $-\\text{COOR}$' },
+              { zh: '**CIE 30.1.4 必考**：$-\\text{NO}_2$，$-\\text{COOH}$，$-\\text{COR}$；*拓展*：$-\\text{CN}$，$-\\text{NH}_3^+$，$-\\text{COOR}$', en: '**CIE 30.1.4 Core**: $-\\text{NO}_2$, $-\\text{COOH}$, $-\\text{COR}$; *Extension*: $-\\text{CN}$, $-\\text{NH}_3^+$, $-\\text{COOR}$' },
               {
                 zh: '强吸电子（$-I$ {{term:inductive-effect}} 与 $-M$ {{term:resonance-effect|resonance}}），从 2,4,6 位抽走电子云留下 $\\delta^+$（$-\\text{COOR}$ 羰基碳连环）',
                 en: 'Electron-withdrawing ($-I$ and $-M$ {{term:resonance-effect|resonance}}) builds $\\delta^+$ at 2,4,6 (C=O-linked ester $-\\text{COOR}$)',
@@ -904,8 +934,8 @@ export const CH15_DATA: ChapterData = {
           type: 'checkpoint',
           id: 'cp-15-1-pairing',
           question: {
-            zh: '对 **1-chloro-4-nitrobenzene** 进一步 {{term:nitration}}（conc. $\\text{HNO}_3$ / conc. $\\text{H}_2\\text{SO}_4$，加热），按多取代 {{term:directing-effect}} 规则，主要有机产物是？',
-            en: 'Further nitration of **1-chloro-4-nitrobenzene** with conc. $\\text{HNO}_3$ / conc. $\\text{H}_2\\text{SO}_4$ (heated) follows multi-substituent 2,4,6- and 1,3,5-pairing. What is the major organic product?',
+            zh: '[含拓展定位基 $-\\text{Cl}$] 对 **1-chloro-4-nitrobenzene** 进一步 {{term:nitration}}（conc. $\\text{HNO}_3$ / conc. $\\text{H}_2\\text{SO}_4$，加热），按多取代 {{term:directing-effect}} 规则，主要有机产物是？',
+            en: '[Includes extension director $-\\text{Cl}$] Further nitration of **1-chloro-4-nitrobenzene** with conc. $\\text{HNO}_3$ / conc. $\\text{H}_2\\text{SO}_4$ (heated) follows multi-substituent 2,4,6- and 1,3,5-pairing. What is the major organic product?',
           },
           options: [
             {
@@ -939,8 +969,8 @@ export const CH15_DATA: ChapterData = {
           ],
           correctId: 'a',
           explanation: {
-            zh: 'C-1 的 $-\\text{Cl}$ 走 2,4,6-配对，指向 **C-2 与 C-6**（C-4 已被占）；C-4 的 $-\\text{NO}_2$ 走 1,3,5-配对，它的间位同样落在 **C-2 与 C-6**！两基团的 {{term:directing-effect}} 完美叠加，锁定 **1-chloro-2,4-dinitrobenzene**。',
-            en: '$-\\text{Cl}$ at C-1 follows 2,4,6-pairing (directing to **C-2 / C-6** with C-4 occupied), while $-\\text{NO}_2$ at C-4 follows 1,3,5-pairing (its meta carbons are also **C-2 / C-6**). Both groups reinforce at C-2/C-6 to form **1-chloro-2,4-dinitrobenzene**.',
+            zh: 'C-1 的 $-\\text{Cl}$（拓展 2,4-定位基）走 2,4,6-配对，指向 **C-2 与 C-6**（C-4 已被占）；C-4 的 $-\\text{NO}_2$（CIE 30.1.4 必考 3-定位基）走 1,3,5-配对，它的间位同样落在 **C-2 与 C-6**！两基团的 {{term:directing-effect}} 完美叠加，锁定 **1-chloro-2,4-dinitrobenzene**。（注：CIE 30.1.4 必考 6 种定位基为 $-\\text{NH}_2, -\\text{OH}, -\\text{R}, -\\text{NO}_2, -\\text{COOH}, -\\text{COR}$，$-\\text{Cl}$ 属拓展应用。）',
+            en: '$-\\text{Cl}$ at C-1 (extension 2,4-director) follows 2,4,6-pairing (directing to **C-2 / C-6** with C-4 occupied), while $-\\text{NO}_2$ at C-4 (core CIE 30.1.4 3-director) follows 1,3,5-pairing (its meta carbons are also **C-2 / C-6**). Both groups reinforce at C-2/C-6 to form **1-chloro-2,4-dinitrobenzene** (note: CIE 30.1.4 core 6 directors are $-\\text{NH}_2, -\\text{OH}, -\\text{R}, -\\text{NO}_2, -\\text{COOH}, -\\text{COR}$).',
           },
         },
       ],
@@ -956,7 +986,7 @@ export const CH15_DATA: ChapterData = {
         zh: '苯酚、羧酸相对酸性与酰氯反应机理',
         en: 'Phenol, Carboxylic Acids & Acyl Chlorides',
       },
-      syllabusRefs: ['31.1', '32.1', '32.2', '33.1', '33.2', '33.3'],
+      syllabusRefs: ['29.1', '29.2', '31.1', '32.1', '32.2', '33.1', '33.2', '33.3'],
       summary: {
         zh: '梳理 {{term:phenol}} 的环活化与弱酸性、跨官能团酸性排序（含 {{term:chloroethanoic-acid}} 与 benzoic acid）、methanoic / ethanedioic acid 的特殊氧化，以及 {{term:acyl-chloride}} 的 {{term:nucleophilic-addition-elimination}} 与含氯有机物 {{term:hydrolysis}} 对比。',
         en: 'Master phenol ring activation, relative acidity trends (including chloroethanoic and benzoic acids), oxidation of methanoic and ethanedioic acids, acyl chloride addition–elimination, and organochlorine hydrolysis rates.',
@@ -1132,6 +1162,32 @@ export const CH15_DATA: ChapterData = {
           ],
         },
         {
+          type: 'callout',
+          variant: 'exam-tip',
+          title: {
+            zh: 'CIE 32.2.7 迁移应用：1-Naphthol 与 2-Naphthol（萘酚）',
+            en: 'CIE 32.2.7 Transfer Application: 1-Naphthol & 2-Naphthol',
+          },
+          body: {
+            zh: 'CIE 32.2.7 要求将 {{term:phenol}} 的性质迁移到其他酚类化合物，最典型考例是 **1-naphthol** 与 **2-naphthol**（双稠苯环直接连有酚羟基 $-\\text{OH}$）：',
+            en: 'CIE 32.2.7 requires applying the reactions of {{term:phenol}} to other phenolic compounds—chiefly **1-naphthol** and **2-naphthol** (two fused benzene rings bearing a phenolic $-\\text{OH}$):',
+          },
+          points: [
+            {
+              zh: '**酸碱反应（与 {{term:phenol}} 一致）**：与金属 $\\text{Na(s)}$ 放出 $\\text{H}_2$，溶于 $\\text{NaOH(aq)}$ 生成萘氧负离子（naphthoxide ion）；但酸性仍弱于碳酸，**不与 $\\text{Na}_2\\text{CO}_3(\\text{aq})$ 反应**。',
+              en: '**Acid–base behaviour (mirrors phenol)**: reacts with $\\text{Na(s)}$ evolving $\\text{H}_2$ and dissolves in $\\text{NaOH(aq)}$ to give the naphthoxide ion, yet still does not react with $\\text{Na}_2\\text{CO}_3(\\text{aq})$.',
+            },
+            {
+              zh: '**亲电取代优先落在含 $-\\text{OH}$ 的苯环（2/4 位）**：氧孤对电子优先活化直接连有 $-\\text{OH}$ 的那个环——室温无需催化剂即可使 $\\text{Br}_2(\\text{aq})$ 褪色并生成白色沉淀，亦可在室温与稀 $\\text{HNO}_3(\\text{aq})$ 发生温和 {{term:nitration}}。',
+              en: '**Ring-selective electrophilic substitution (2/4 positions of the $-\\text{OH}$ ring)**: oxygen lone-pair delocalisation preferentially activates the $-\\text{OH}$-bearing ring—decolourising $\\text{Br}_2(\\text{aq})$ at r.t. with a white precipitate and undergoing mild {{term:nitration}} with dilute $\\text{HNO}_3(\\text{aq})$ at r.t.',
+            },
+            {
+              zh: '**制酯与 {{term:azo-coupling}}**：与 {{term:acyl-chloride}}（如 $\\text{CH}_3\\text{COCl}$）迅速反应生成芳酯；在冷 $\\text{NaOH(aq)}$（$<10\\,^\\circ\\text{C}$）中与 {{term:diazonium-salt}} 发生 {{term:azo-coupling}}（1-naphthol 优先偶联于含 $-\\text{OH}$ 环的 4-位），制得鲜艳的 {{term:azo-dye}}。',
+              en: '**Ester formation & {{term:azo-coupling}}**: reacts rapidly with {{term:acyl-chloride|acyl chlorides}} (e.g. $\\text{CH}_3\\text{COCl}$) to form an aryl ester, and couples in cold $\\text{NaOH(aq)}$ ($<10\\,^\\circ\\text{C}$) with {{term:diazonium-salt|diazonium ions}} (at C-4 of the $-\\text{OH}$ ring in 1-naphthol) to yield an {{term:azo-dye}}.',
+            },
+          ],
+        },
+        {
           type: 'definition',
           id: 'def-relative-acidity',
           term: 'Relative Acidities: Chloroethanoic / Ethanedioic > Methanoic > Benzoic > Ethanoic > Phenol > Water > Ethanol',
@@ -1236,8 +1292,8 @@ export const CH15_DATA: ChapterData = {
               en: '**Methanoic acid ($\\text{HCOOH}$)**: contains an aldehyde-like $\\text{H}-\\text{C}=\\text{O}$ unit and is oxidised to $\\text{CO}_2 + \\text{H}_2\\text{O}$ by warm Fehling’s, Tollens’, acidified $\\text{K}_2\\text{Cr}_2\\text{O}_7$ or $\\text{KMnO}_4$.',
             },
             {
-              zh: '**Ethanedioic acid（$\\text{HOOCCOOH}$）**：不与 Fehling’s 或 Tollens’ 反应，在 CIE 33.1.3 考纲中也不以酸化 $\\text{K}_2\\text{Cr}_2\\text{O}_7$ 作为氧化检验试剂；CIE 33.1.3 指定的两种氧化试剂为 **① 温热酸化 $\\text{KMnO}_4(\\text{aq})$**（紫红褪为无色）与 **② $\\text{O}_2$（完全燃烧）**，产物均为 $\\text{CO}_2 + \\text{H}_2\\text{O}$。',
-              en: '**Ethanedioic acid ($\\text{HOOCCOOH}$)**: unreactive toward Fehling’s and Tollens’, and acidified $\\text{K}_2\\text{Cr}_2\\text{O}_7$ is not used as the CIE test reagent; within CIE 33.1.3, the two reagents oxidising it to $\\text{CO}_2 + \\text{H}_2\\text{O}$ are **(1) warm acidified $\\text{KMnO}_4(\\text{aq})$** (purple decolourises) and **(2) oxygen ($\\text{O}_2$, complete combustion)**.',
+              zh: '**Ethanedioic acid（$\\text{HOOCCOOH}$）**：不与 Fehling’s 或 Tollens’ 反应，在 CIE 33.1.3(b) 考纲中也不以酸化 $\\text{K}_2\\text{Cr}_2\\text{O}_7$ 作为氧化试剂；**CIE 33.1.3(b) 规定的专属氧化试剂为温热酸化 $\\text{KMnO}_4(\\text{aq})$**（紫红褪为无色 $\\to \\text{CO}_2 + \\text{H}_2\\text{O}$）。注：部分 Paper 4 评分细则（如 `O/N/24 Q6(b)`）在追问第二种氧化剂时亦接受 **$\\text{O}_2$（完全燃烧）**。',
+              en: '**Ethanedioic acid ($\\text{HOOCCOOH}$)**: unreactive toward Fehling’s and Tollens’, and acidified $\\text{K}_2\\text{Cr}_2\\text{O}_7$ is not used; **CIE 33.1.3(b) specifies warm acidified $\\text{KMnO}_4(\\text{aq})$** (purple decolourises $\\to \\text{CO}_2 + \\text{H}_2\\text{O}$). Note: some Paper 4 mark schemes (e.g. `O/N/24 Q6(b)`) additionally accept **$\\text{O}_2$ (complete combustion)** when asking for a second oxidising agent.',
             },
           ],
           equationTex: '\\text{HCOOH} + [\\text{O}] \\rightarrow \\text{CO}_2 + \\text{H}_2\\text{O} \\qquad 5\\text{HOOCCOOH} + 2\\text{MnO}_4^- + 6\\text{H}^+ \\rightarrow 10\\text{CO}_2 + 2\\text{Mn}^{2+} + 8\\text{H}_2\\text{O}',
@@ -1271,7 +1327,7 @@ export const CH15_DATA: ChapterData = {
             ],
             [
               { zh: '酸化 $\\text{KMnO}_4$ / $\\text{K}_2\\text{Cr}_2\\text{O}_7$（温热）', en: 'Acidified $\\text{KMnO}_4$ / $\\text{K}_2\\text{Cr}_2\\text{O}_7$' },
-              { zh: '$1^\\circ/2^\\circ$ 醇、醛、$\\text{HCOOH}$ 均反应；**ethanedioic acid**（仅温热 $\\text{KMnO}_4$ 或 $\\text{O}_2$ 燃烧）、**烯烃**（冷稀成二醇 / 热浓断键）与**烷基苯**（热 $\\text{KMnO}_4$ {{term:side-chain-oxidation}} $\\to \\text{ArCOOH}$）', en: '$1^\\circ/2^\\circ$ alcohols, aldehydes, $\\text{HCOOH}$ react with both; **ethanedioic acid** (warm $\\text{KMnO}_4$ or $\\text{O}_2$), **alkenes** & **alkylarenes** oxidise with $\\text{KMnO}_4$' },
+              { zh: '$1^\\circ/2^\\circ$ 醇、醛、$\\text{HCOOH}$ 均反应；**ethanedioic acid**（CIE 33.1.3(b) 指定温热酸化 $\\text{KMnO}_4$；部分真题如 `O/N/24 Q6(b)` 另接受 $\\text{O}_2$ 完全燃烧）、**烯烃**（冷稀成二醇 / 热浓断键）与**烷基苯**（热 $\\text{KMnO}_4$ {{term:side-chain-oxidation}} $\\to \\text{ArCOOH}$）', en: '$1^\\circ/2^\\circ$ alcohols, aldehydes, $\\text{HCOOH}$ react with both; **ethanedioic acid** (CIE 33.1.3(b): warm acidified $\\text{KMnO}_4$; `O/N/24 Q6(b)` also accepts $\\text{O}_2$ combustion), **alkenes** & **alkylarenes** oxidise with $\\text{KMnO}_4$' },
               { zh: '$3^\\circ$ 醇、酮与 tert-butylbenzene 不被常规氧化', en: '$3^\\circ$ alcohols, ketones & tert-butylbenzene resist oxidation' },
             ],
             [
@@ -1367,10 +1423,10 @@ export const CH15_DATA: ChapterData = {
         {
           type: 'definition',
           id: 'def-chlorine-hydrolysis',
-          term: 'Relative Ease of Hydrolysis: Acyl Chlorides > (Chloromethyl)benzene > Chloroalkanes > Chlorobenzene',
-          symbol: '\\text{RCOCl} > \\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl} > \\text{RCl} > \\text{C}_6\\text{H}_5\\text{Cl}',
-          en: 'Acyl chlorides hydrolyse vigorously with cold water because the carbonyl carbon is bonded to two electronegative atoms (O and Cl), making it strongly delta-positive and highly susceptible to nucleophilic attack via addition-elimination. (Chloromethyl)benzene (C6H5CH2Cl) hydrolyses rapidly with aqueous AgNO3 (giving an immediate white AgCl precipitate) because the side-chain C-Cl bond breaks to form a stabilised benzylic carbocation (C6H5CH2+) whose positive charge delocalises into the ring. Simple chloroalkanes require refluxing with NaOH(aq) because the carbon carries a smaller delta-positive charge. Chlorobenzene does not undergo hydrolysis with NaOH(aq) because a lone pair on the Cl atom overlaps and delocalises into the benzene pi-system, giving the C-Cl bond partial double-bond character that makes it much stronger and harder to break.',
-          zh: '{{term:acyl-chloride|Acyl chloride}} 遇冷水即剧烈 {{term:hydrolysis}}，因羰基碳连有强电负性 $\\text{O}$ 与 $\\text{Cl}$，带极强 $\\delta^+$，迅速经 {{term:nucleophilic-addition-elimination}} 反应；**(chloromethyl)benzene**（$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl}$）迅速 {{term:hydrolysis}}（与 $\\text{AgNO}_3(\\text{aq})$ 室温立现白色 $\\text{AgCl}$ 沉淀），因侧链 $\\text{C}-\\text{Cl}$ 断裂生成正电荷离域入环的稳定 {{term:benzylic-position|benzylic}} {{term:carbocation}}（$\\text{C}_6\\text{H}_5\\text{CH}_2^+$）；普通 chloroalkane 碳 $\\delta^+$ 较弱，需与 $\\text{NaOH(aq)}$ 回流；chlorobenzene 不与 $\\text{NaOH(aq)}$ 水解，因 $\\text{Cl}$ 孤对电子离域入苯环 {{term:delocalised-pi-system}}，赋予 $\\text{C}-\\text{Cl}$ 键**部分双键性质（partial double-bond character）**而极难断裂。',
+          term: 'Relative Ease of Hydrolysis: Acyl Chlorides > Chloroalkanes > Chlorobenzene (+ Extension: (Chloromethyl)benzene)',
+          symbol: '\\text{RCOCl} > \\text{RCl} > \\text{C}_6\\text{H}_5\\text{Cl}',
+          en: 'Acyl chlorides hydrolyse vigorously with cold water because the carbonyl carbon is bonded to two electronegative atoms (O and Cl), making it strongly delta-positive and highly susceptible to nucleophilic attack via addition-elimination. Simple chloroalkanes require refluxing with NaOH(aq) because the carbon carries a smaller delta-positive charge. Chlorobenzene does not undergo hydrolysis with NaOH(aq) because a lone pair on the Cl atom overlaps and delocalises into the benzene pi-system, giving the C-Cl bond partial double-bond character that makes it much stronger and harder to break. [Extension beyond CIE 33.3.4 core three classes: (Chloromethyl)benzene (C6H5CH2Cl) sits between RCOCl and RCl, hydrolysing rapidly with aqueous AgNO3 because the side-chain C-Cl bond breaks to form a stabilised benzylic carbocation (C6H5CH2+) whose positive charge delocalises into the ring.]',
+          zh: '**CIE 33.3.4 核心三类**：{{term:acyl-chloride|Acyl chloride}} 遇冷水即剧烈 {{term:hydrolysis}}，因羰基碳连有强电负性 $\\text{O}$ 与 $\\text{Cl}$，带极强 $\\delta^+$，迅速经 {{term:nucleophilic-addition-elimination}} 反应；普通 chloroalkane 碳 $\\delta^+$ 较弱，需与 $\\text{NaOH(aq)}$ 回流；chlorobenzene 不与 $\\text{NaOH(aq)}$ 水解，因 $\\text{Cl}$ 孤对电子离域入苯环 {{term:delocalised-pi-system}}，赋予 $\\text{C}-\\text{Cl}$ 键**部分双键性质（partial double-bond character）**而极难断裂。**[拓展 · CIE 33.3.4 不作必考要求]**：**(chloromethyl)benzene**（$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl}$）速率介于酰氯与氯代烷之间（遇 $\\text{AgNO}_3(\\text{aq})$ 室温立现白色 $\\text{AgCl}$ 沉淀），因侧链 $\\text{C}-\\text{Cl}$ 断裂生成正电荷离域入环的稳定 {{term:benzylic-position|benzylic}} {{term:carbocation}}（$\\text{C}_6\\text{H}_5\\text{CH}_2^+$）。',
           keywords: [
             'two electronegative atoms',
             'strongly delta-positive',
@@ -1388,8 +1444,8 @@ export const CH15_DATA: ChapterData = {
         {
           type: 'compare',
           heading: {
-            zh: '四类含氯有机物 {{term:hydrolysis|Hydrolysis}} 活性对照',
-            en: 'Hydrolysis Reactivity Across Four Organochlorine Classes',
+            zh: '含氯有机物 {{term:hydrolysis|Hydrolysis}} 活性对照（CIE 33.3.4 核心三类 + 苄基氯拓展）',
+            en: 'Hydrolysis Reactivity: CIE 33.3.4 Core Three Classes (+ Benzylic Extension)',
           },
           columns: [
             {
@@ -1403,8 +1459,8 @@ export const CH15_DATA: ChapterData = {
               ],
             },
             {
-              title: { zh: '(Chloromethyl)benzene', en: '(Chloromethyl)benzene' },
-              subtitle: { zh: '$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl}$ · 迅速水解', en: '$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl}$ · Rapid' },
+              title: { zh: '(Chloromethyl)benzene [拓展]', en: '(Chloromethyl)benzene [Extension]' },
+              subtitle: { zh: '$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl}$ · 拓展对比（CIE 33.3.4 不作必考要求）', en: '$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl}$ · Extension (beyond CIE 33.3.4)' },
               tone: 'ok',
               points: [
                 { zh: '室温遇 $\\text{AgNO}_3(\\text{aq})$ 立即析出白色 $\\text{AgCl}$ 沉淀。', en: 'Immediate white $\\text{AgCl}$ ppt with $\\text{AgNO}_3(\\text{aq})$.' },
@@ -1460,7 +1516,7 @@ export const CH15_DATA: ChapterData = {
                 zh: '$\\text{CH}_3\\text{COCl} + \\text{C}_2\\text{H}_5\\text{OH} \\rightarrow \\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{HCl}$',
                 en: '$\\text{CH}_3\\text{COCl} + \\text{C}_2\\text{H}_5\\text{OH} \\rightarrow \\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{HCl}$',
               },
-              { zh: 'Ester（室温，快速且不可逆的 {{term:esterification}}）', en: 'Ester (room temperature, rapid and irreversible)' },
+              { zh: '**Ethyl ethanoate**（$\\text{CH}_3\\text{COOC}_2\\text{H}_5$，酯；室温，快速且不可逆的 {{term:esterification}}，CIE 32.1.1 / 33.2.1(a)）', en: '**Ethyl ethanoate** ($\\text{CH}_3\\text{COOC}_2\\text{H}_5$, ester; room temperature, rapid and irreversible, CIE 32.1.1 / 33.2.1(a))' },
             ],
             [
               { zh: '中性或碱性 {{term:phenol}}（$\\text{C}_6\\text{H}_5\\text{OH}$ / $\\text{C}_6\\text{H}_5\\text{O}^-$）', en: 'Neutral or alkaline {{term:phenol}}' },
@@ -1664,18 +1720,18 @@ export const CH15_DATA: ChapterData = {
         {
           type: 'table',
           caption: {
-            zh: '速查表 · 胺的系统命名（对照 {{term:amide}} 命名）与胺盐萃取回收',
-            en: 'Reference · Amine Nomenclature (Contrasted with Amides) & Amine Salt Recovery',
+            zh: '速查表 · 胺的系统命名（注：CIE p. 47 不要求命名仲胺/叔胺，下列 $2^\\circ/3^\\circ$ 名称仅作识别参考）与胺盐萃取回收',
+            en: 'Reference · Amine Nomenclature (Note: CIE p. 47 does not require naming 2°/3° amines — shown for recognition/reference) & Amine Salt Recovery',
           },
           headers: [
             { zh: '结构简式与类别', en: 'Formula & Class' },
-            { zh: 'CIE / IUPAC 名称', en: 'CIE / IUPAC Name' },
+            { zh: 'IUPAC 名称（含 CIE 范围）', en: 'IUPAC Name (with CIE Scope)' },
             { zh: '命名要点与 {{term:amide}} 对照', en: 'Rule & Contrast with Amides' },
           ],
           rows: [
             [
               { zh: '$\\text{CH}_3\\text{NH}_2$（$1^\\circ$ 伯胺）', en: '$\\text{CH}_3\\text{NH}_2$ ($1^\\circ$ amine)' },
-              { zh: '**methylamine**（或 methanamine）', en: '**methylamine** (or methanamine)' },
+              { zh: '**methylamine**（或 methanamine · CIE 必考）', en: '**methylamine** (or methanamine · CIE core)' },
               {
                 zh: '简单伯胺可用 `alkyl + amine`；对照无取代 {{term:amide}} 用 `-amide` 后缀（如 **ethanamide** $\\text{CH}_3\\text{CONH}_2$）',
                 en: 'Simple $1^\\circ$ amines use `alkyl + amine`; unsubstituted {{term:amide|amides}} end in `-amide` (e.g. **ethanamide**, $\\text{CH}_3\\text{CONH}_2$)',
@@ -1683,7 +1739,7 @@ export const CH15_DATA: ChapterData = {
             ],
             [
               { zh: '$(\\text{CH}_3)_2\\text{NH}$（$2^\\circ$ 仲胺）', en: '$(\\text{CH}_3)_2\\text{NH}$ ($2^\\circ$ amine)' },
-              { zh: '**dimethylamine**（或 $N$-methylmethanamine）', en: '**dimethylamine** (or $N$-methylmethanamine)' },
+              { zh: '**dimethylamine**（或 $N$-methylmethanamine · *参考，CIE p. 47 不考命名*）', en: '**dimethylamine** (or $N$-methylmethanamine · *reference; naming not required by CIE p. 47*)' },
               {
                 zh: '两个相同烃基可用 `di-` 前缀；仍为 `-amine`（不含羰基）',
                 en: 'Identical alkyl groups take `di-` ahead of `-amine` (no carbonyl group)',
@@ -1691,7 +1747,7 @@ export const CH15_DATA: ChapterData = {
             ],
             [
               { zh: '$(\\text{CH}_3)_3\\text{N}$（$3^\\circ$ 叔胺）', en: '$(\\text{CH}_3)_3\\text{N}$ ($3^\\circ$ amine)' },
-              { zh: '**trimethylamine**（或 $N,N$-dimethylmethanamine）', en: '**trimethylamine** (or $N,N$-dimethylmethanamine)' },
+              { zh: '**trimethylamine**（或 $N,N$-dimethylmethanamine · *参考，CIE p. 47 不考命名*）', en: '**trimethylamine** (or $N,N$-dimethylmethanamine · *reference; naming not required by CIE p. 47*)' },
               {
                 zh: '三个相同烃基用 `tri-` 前缀；N 上无 $\\text{N–H}$ 键，不能与 {{term:acyl-chloride}} 生成 {{term:amide}}',
                 en: 'Three identical groups take `tri-`; lacks an $\\text{N–H}$ bond so cannot form an {{term:amide}} with {{term:acyl-chloride|acyl chlorides}}',
@@ -1699,7 +1755,7 @@ export const CH15_DATA: ChapterData = {
             ],
             [
               { zh: '$\\text{CH}_3\\text{NHCH}_2\\text{CH}_3$（$2^\\circ$ 混烃胺）', en: '$\\text{CH}_3\\text{NHCH}_2\\text{CH}_3$ (unsymmetrical $2^\\circ$)' },
-              { zh: '**$N$-methylethanamine**', en: '**$N$-methylethanamine**' },
+              { zh: '**$N$-methylethanamine**（*参考，CIE p. 47 不考命名*）', en: '**$N$-methylethanamine** (*reference; naming not required by CIE p. 47*)' },
               {
                 zh: '选**最长碳链**作母体 `-ethanamine`，其余连在 N 上的基团标 `$N$-`；对照 {{term:amide}} 固定以含 $\\text{C}=\\text{O}$ 的酰基链为母体（如 **$N$-methylethanamide** $\\text{CH}_3\\text{CONHCH}_3$）',
                 en: 'Longest carbon chain forms the `-ethanamine` stem and other groups on N take `$N$-`; contrast {{term:amide|amides}}, where the $\\text{C}=\\text{O}$ acyl chain always sets the `-amide` stem (e.g. **$N$-methylethanamide**, $\\text{CH}_3\\text{CONHCH}_3$)',
@@ -1707,7 +1763,7 @@ export const CH15_DATA: ChapterData = {
             ],
             [
               { zh: '$(\\text{CH}_3)_2\\text{NC}_2\\text{H}_5$（$3^\\circ$ 混烃胺）', en: '$(\\text{CH}_3)_2\\text{NC}_2\\text{H}_5$ (unsymmetrical $3^\\circ$)' },
-              { zh: '**$N,N$-dimethylethanamine**', en: '**$N,N$-dimethylethanamine**' },
+              { zh: '**$N,N$-dimethylethanamine**（*参考，CIE p. 47 不考命名*）', en: '**$N,N$-dimethylethanamine** (*reference; naming not required by CIE p. 47*)' },
               {
                 zh: '两个较短取代基标为 `$N,N$-dimethyl-`，后缀仍为 `-amine`；对照含羰基的 **$N,N$-dimethylethanamide** $\\text{CH}_3\\text{CON}(\\text{CH}_3)_2$',
                 en: 'Shorter substituents on N take `$N,N$-dimethyl-` with `-amine`; contrast carbonyl-containing **$N,N$-dimethylethanamide** ($\\text{CH}_3\\text{CON}(\\text{CH}_3)_2$)',
@@ -1892,16 +1948,16 @@ export const CH15_DATA: ChapterData = {
               en: '**Bromination (aryl vs alkyl amine test)**: decolourises $\\text{Br}_2(\\text{aq})$ at r.t. giving a white 2,4,6-tribromophenylamine precipitate (aliphatic amines show no reaction).',
             },
             {
-              zh: '**冰浴两阶段 {{term:diazotisation}}（记住 `nitric(III) acid`）**：控温 **$<10\\,^\\circ\\text{C}$**，先现场制 **nitric(III) acid**（$\\text{NaNO}_2 + \\text{HCl} \\to \\text{HNO}_2 + \\text{NaCl}$），再把 {{term:phenylamine}}（或取代苯胺）转化为 {{term:diazonium-salt}}（$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$）。',
-              en: '**Two-stage {{term:diazotisation}} (`nitric(III) acid`, $<10\\,^\\circ\\text{C}$)**: generate **nitric(III) acid** in situ ($\\text{NaNO}_2 + \\text{HCl} \\to \\text{HNO}_2 + \\text{NaCl}$), then convert {{term:phenylamine}} into the {{term:diazonium-salt}} $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$.',
+              zh: '**冰浴两阶段 {{term:diazotisation}}（并记 `nitrous acid / nitric(III) acid`）**：控温 **$<10\\,^\\circ\\text{C}$**，先用 **sodium nitrite / sodium nitrate(III)**（$\\text{NaNO}_2$）与稀 $\\text{HCl}$ 现场制 **nitrous acid / nitric(III) acid（$\\text{HNO}_2$）**（$\\text{NaNO}_2 + \\text{HCl} \\to \\text{HNO}_2 + \\text{NaCl}$），再把 {{term:phenylamine}}（或取代苯胺）转化为 {{term:diazonium-salt}}（$\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$）。',
+              en: '**Two-stage {{term:diazotisation}} (`nitrous acid / nitric(III) acid`, $<10\\,^\\circ\\text{C}$)**: generate **nitrous acid / nitric(III) acid ($\\text{HNO}_2$)** in situ from **sodium nitrite / sodium nitrate(III) ($\\text{NaNO}_2$)** and dil. $\\text{HCl}$ ($\\text{NaNO}_2 + \\text{HCl} \\to \\text{HNO}_2 + \\text{NaCl}$), then convert {{term:phenylamine}} into the {{term:diazonium-salt}} $\\text{C}_6\\text{H}_5\\text{N}_2^+\\text{Cl}^-$.',
             },
             {
-              zh: '**热解制 {{term:phenol}} 与 {{term:sandmeyer-reaction}}**：水溶液加热（$>10\\,^\\circ\\text{C}$）经 {{term:nucleophilic-substitution}} / {{term:hydrolysis}} 放 $\\text{N}_2$ 得 {{term:phenol}}；与 $\\text{CuCl}$ 微热得 chlorobenzene。',
-              en: '**Thermal {{term:hydrolysis}} & {{term:sandmeyer-reaction}}**: warming in water ($>10\\,^\\circ\\text{C}$) gives {{term:phenol}} + $\\text{N}_2$ via {{term:nucleophilic-substitution}} / {{term:hydrolysis}}; warming with $\\text{CuCl}$ yields $\\text{C}_6\\text{H}_5\\text{Cl}$.',
+              zh: '**热解制 {{term:phenol}}（必考）与 {{term:sandmeyer-reaction}} [拓展 · CIE 9701 不作必考要求]**：水溶液加热（$>10\\,^\\circ\\text{C}$）经 {{term:nucleophilic-substitution}} / {{term:hydrolysis}} 放 $\\text{N}_2$ 得 {{term:phenol}}；*拓展延伸*：与 $\\text{CuCl}$ 微热得 chlorobenzene。',
+              en: '**Thermal {{term:hydrolysis}} to {{term:phenol}} (core) & {{term:sandmeyer-reaction}} [Extension · beyond CIE 9701]**: warming in water ($>10\\,^\\circ\\text{C}$) gives {{term:phenol}} + $\\text{N}_2$ via {{term:nucleophilic-substitution}} / {{term:hydrolysis}}; *Extension*: warming with $\\text{CuCl}$ yields $\\text{C}_6\\text{H}_5\\text{Cl}$.',
             },
             {
-              zh: '**$\\text{I}^-$ 取代制 iodobenzene（2024 CIE 弯箭头机理）**：苯无法直接碘化，改走 $\\text{C}_6\\text{H}_5\\text{N}_2^+ + \\text{I}^- \\to \\text{C}_6\\text{H}_5\\text{I} + \\text{N}_2$——$\\text{I}^-$ 孤对进攻连 $-\\text{N}_2^+$ 的环碳，同时 $\\text{C–N}_2^+$ 键断向 N 释放极佳离去基 $\\text{N}_2$。',
-              en: '**$\\text{I}^-$ substitution to iodobenzene (2024 CIE curly arrows)**: since benzene cannot be iodinated directly, $\\text{I}^-$ lone pair attacks the $\\text{C–N}_2^+$ ring carbon while $\\text{C–N}$ breaks onto N, expelling $\\text{N}_2$ ($\\text{C}_6\\text{H}_5\\text{N}_2^+ + \\text{I}^- \\to \\text{C}_6\\text{H}_5\\text{I} + \\text{N}_2$).',
+              zh: '**[拓展 · CIE 9701 不作必考要求，供真题信息迁移] $\\text{I}^-$ 取代制 iodobenzene（2024 CIE 弯箭头机理）**：苯无法直接碘化，改走 $\\text{C}_6\\text{H}_5\\text{N}_2^+ + \\text{I}^- \\to \\text{C}_6\\text{H}_5\\text{I} + \\text{N}_2$——$\\text{I}^-$ 孤对进攻连 $-\\text{N}_2^+$ 的环碳，同时 $\\text{C–N}_2^+$ 键断向 N 释放极佳离去基 $\\text{N}_2$。',
+              en: '**[Extension · beyond CIE 9701 core, unfamiliar-context application] $\\text{I}^-$ substitution to iodobenzene (2024 CIE curly arrows)**: since benzene cannot be iodinated directly, $\\text{I}^-$ lone pair attacks the $\\text{C–N}_2^+$ ring carbon while $\\text{C–N}$ breaks onto N, expelling $\\text{N}_2$ ($\\text{C}_6\\text{H}_5\\text{N}_2^+ + \\text{I}^- \\to \\text{C}_6\\text{H}_5\\text{I} + \\text{N}_2$).',
             },
             {
               zh: '**低温 {{term:azo-coupling}} 制备 {{term:azo-dye}}**：保持 **$<10\\,^\\circ\\text{C}$** 与碱性 {{term:phenol}} 或 **1-naphthol**（$-\\text{OH}$ 优先活化所连**环 1 的 C-2/C-4** 而非相邻环 2）在 4-位发生 {{term:electrophilic-substitution}}，生成含扩展共轭 $-\\text{N}=\\text{N}-$ 发色团的鲜艳 {{term:azo-dye}}。',
@@ -1913,8 +1969,8 @@ export const CH15_DATA: ChapterData = {
             },
           ],
           takeaway: {
-            zh: '记住 {{term:diazonium-salt}} 的三岔路：$<10\\,^\\circ\\text{C}$ 做 {{term:azo-coupling}} 成 {{term:azo-dye}}；$>10\\,^\\circ\\text{C}$ {{term:hydrolysis}} 制 {{term:phenol}}；加 $\\text{CuCl}$ / $\\text{KI}$ 放 $\\text{N}_2$ 得氯苯 / 碘苯。',
-            en: 'Three {{term:diazonium-salt}} outlets: $<10\\,^\\circ\\text{C}$ for {{term:azo-coupling}} to {{term:azo-dye|azo dyes}}; warming in water gives {{term:phenol}}; $\\text{CuCl}$ / $\\text{KI}$ replaces $-\\text{N}_2^+$ with $-\\text{Cl}$ / $-\\text{I}$.',
+            zh: '记住 {{term:diazonium-salt}} 的核心走向：$<10\\,^\\circ\\text{C}$ 做 {{term:azo-coupling}} 成 {{term:azo-dye}}；$>10\\,^\\circ\\text{C}$ {{term:hydrolysis}} 制 {{term:phenol}}（拓展：加 $\\text{CuCl}$ / $\\text{KI}$ 放 $\\text{N}_2$ 得氯苯 / 碘苯）。',
+            en: 'Core {{term:diazonium-salt}} routes: $<10\\,^\\circ\\text{C}$ for {{term:azo-coupling}} to {{term:azo-dye|azo dyes}}; warming in water gives {{term:phenol}} (Extension: $\\text{CuCl}$ / $\\text{KI}$ replaces $-\\text{N}_2^+$ with $-\\text{Cl}$ / $-\\text{I}$).',
           },
         },
         {
@@ -1980,7 +2036,7 @@ export const CH15_DATA: ChapterData = {
           type: 'formula-band',
           items: [
             {
-              label: { zh: 'Two-Stage Diazotisation (nitric(III) acid, < 10 °C)', en: 'Two-Stage Diazotisation (nitric(III) acid, < 10 °C)' },
+              label: { zh: 'Two-Stage Diazotisation (nitrous acid / nitric(III) acid, HNO₂, < 10 °C)', en: 'Two-Stage Diazotisation (nitrous acid / nitric(III) acid, HNO₂, < 10 °C)' },
               tex: '\\text{NaNO}_2 + \\text{HCl} \\rightarrow \\text{HNO}_2 + \\text{NaCl} \\qquad \\text{C}_6\\text{H}_5\\text{NH}_2 + \\text{HNO}_2 + \\text{H}^+ \\xrightarrow{<10\\,^\\circ\\text{C}} \\text{C}_6\\text{H}_5\\text{N}_2^+ + 2\\text{H}_2\\text{O}',
             },
             {
@@ -2244,8 +2300,8 @@ export const CH15_DATA: ChapterData = {
               label: { zh: 'Electrophoresis Setup & Migration Rule', en: 'Electrophoresis Setup & Migration Rule' },
               tex: '\\text{pH} < \\text{p}I \\Rightarrow q > 0\\;(\\to -\\text{ cathode}) \\qquad \\text{pH} > \\text{p}I \\Rightarrow q < 0\\;(\\to +\\text{ anode})',
               note: {
-                zh: '{{term:electrophoresis|Electrophoresis}} 装置四要素：浸有缓冲液的凝胶/滤纸 + 直流电源 + 正负电极 + 点样原点；迁移速率 $\\propto |q|/M_r$。**先看题图电极正负**：2025 真题常把 **`+` 放在左、`-` 放在右**，按题图标注判左右方向！',
-                en: '4 setup elements: buffer-soaked gel/paper, DC supply, +/− electrodes, origin spot; speed $\\propto |q|/M_r$. **Always check electrode polarity on the exam diagram** (2025 papers place `+` on the left and `−` on the right).',
+                zh: '{{term:electrophoresis|Electrophoresis}} 装置四要素（注：CIE 34.4.3 明文不考装置组装作图，仅理解原理）：浸有缓冲液的凝胶/滤纸 + 直流电源 + 正负电极 + 点样原点；迁移速率 $\\propto |q|/M_r$。**先看题图电极正负**：部分真题会把 **`+` 放在左、`-` 放在右**，按题图标注判左右方向！',
+                en: '4 setup elements (note: CIE 34.4.3 does not test assembling the apparatus; conceptual understanding only): buffer-soaked gel/paper, DC supply, +/− electrodes, origin spot; speed $\\propto |q|/M_r$. **Always check electrode polarity on the exam diagram** (some papers place `+` on the left and `−` on the right).',
               },
             },
           ],
@@ -2258,14 +2314,18 @@ export const CH15_DATA: ChapterData = {
           },
           paragraphs: [
             {
-              zh: '两个 {{term:amino-acid}} 经 {{term:condensation-reaction}} 脱去一分子 $\\text{H}_2\\text{O}$，相连形成的平面 {{term:amide}} 键就是 {{term:peptide-bond}}（$-\\text{CONH}-$）：',
-              en: 'Two {{term:amino-acid|amino acids}} link via a {{term:condensation-reaction}} (losing $\\text{H}_2\\text{O}$) to form a planar {{term:amide}} linkage called a {{term:peptide-bond}} ($-\\text{CONH}-$):',
+              zh: '两个或三个 {{term:amino-acid}} 经 {{term:condensation-reaction}} 脱去 $\\text{H}_2\\text{O}$，相连形成的平面 {{term:amide}} 键就是 {{term:peptide-bond}}（$-\\text{CONH}-$），分别形成二肽（dipeptide）与三肽（tripeptide，CIE 34.4.2）：',
+              en: 'Two or three {{term:amino-acid|amino acids}} link via {{term:condensation-reaction|condensation reactions}} (losing $\\text{H}_2\\text{O}$) to form planar {{term:amide}} linkages called {{term:peptide-bond|peptide bonds}} ($-\\text{CONH}-$), giving dipeptides and tripeptides (CIE 34.4.2):',
             },
           ],
           bullets: [
             {
-              zh: '**{{term:condensation-reaction|Condensation}} 递进与序列异构**：{{term:amino-acid|Amino acids}} 经 {{term:condensation-reaction}}（addition–elimination）依次长成 `dipeptide → polypeptide → protein`；两种不同残基可拼出两种不同异构体（Ala–Phe vs Phe–Ala）。',
-              en: '**{{term:condensation-reaction|Condensation}} & sequence isomers**: {{term:amino-acid|amino acids}} join via {{term:condensation-reaction}} (`addition–elimination`) into `dipeptide → polypeptide → protein`, giving two distinct isomers for two different residues (Ala–Phe vs Phe–Ala).',
+              zh: '**{{term:condensation-reaction|Condensation}} 递进与二肽序列异构**：{{term:amino-acid|Amino acids}} 经 {{term:condensation-reaction}}（addition–elimination）依次长成 `dipeptide → tripeptide → polypeptide → protein`；两种不同残基可拼出两种不同二肽异构体（Ala–Phe vs Phe–Ala）。',
+              en: '**{{term:condensation-reaction|Condensation}} & dipeptide sequence isomers**: {{term:amino-acid|amino acids}} join via {{term:condensation-reaction}} (`addition–elimination`) into `dipeptide → tripeptide → polypeptide → protein`, giving two distinct dipeptide isomers for two different residues (Ala–Phe vs Phe–Ala).',
+            },
+            {
+              zh: '**三肽（Tripeptides，CIE 34.4.2 必考）**：3 分子 {{term:amino-acid}} 缩合脱去 **$2\\,\\text{H}_2\\text{O}$** 并形成 **2 个** $-\\text{CONH}-$ {{term:peptide-bond}}——例如 glycine、alanine、serine 按 N 端 $\\to$ C 端缩合得 **Gly–Ala–Ser**（$\\text{H}_2\\text{NCH}_2\\text{CONHCH(CH}_3)\\text{CONHCH(CH}_2\\text{OH)COOH}$）。**三肽序列异构数**：3 种不同氨基酸可构成 **$3! = 6$ 种**不同三肽；若由 2 个相同与 1 个不同氨基酸组成（如 2 Gly + 1 Ala），则构成 **3 种**三肽（Gly–Gly–Ala、Gly–Ala–Gly、Ala–Gly–Gly）。',
+              en: '**Tripeptides (CIE 34.4.2)**: condensation of 3 {{term:amino-acid|amino acids}} eliminates **$2\\,\\text{H}_2\\text{O}$** and forms **2** $-\\text{CONH}-$ {{term:peptide-bond|peptide bonds}}—for example, **Gly–Ala–Ser** ($\\text{H}_2\\text{NCH}_2\\text{CONHCH(CH}_3)\\text{CONHCH(CH}_2\\text{OH)COOH}$). **Sequence isomers**: 3 different amino acids form **$3! = 6$** distinct tripeptides; 2 of one amino acid plus 1 of another (e.g. 2 Gly + 1 Ala) form **3** tripeptides (Gly–Gly–Ala, Gly–Ala–Gly, Ala–Gly–Gly).',
             },
             {
               zh: '**指定序列按 N 端 $\\to$ C 端连接（如 Ser–Lys）**：固定**左 N 端为 Ser、右 C 端为 Lys**——由 Ser 的 $-\\text{COOH}$ 与 Lys 的 **$\\alpha\\text{-NH}_2$** 缩合得到 **Ser–Lys（$\\text{C}_9\\text{H}_{19}\\text{N}_3\\text{O}_4$）**，保留 Lys 侧链 $-(\\text{CH}_2)_4\\text{NH}_2$ 游离（可用两单体分子式相加减 $\\text{H}_2\\text{O}$ 快速验算）。',
@@ -2551,19 +2611,19 @@ export const CH15_DATA: ChapterData = {
           type: 'formula-band',
           items: [
             {
-              label: { zh: 'Specific Rotation 比旋光度 [α] 与实测旋光角 α', en: 'Specific Rotation [α] vs Observed Rotation α' },
+              label: { zh: '拓展（CIE 9701 不作必考要求）· Specific Rotation 比旋光度 [α] 与实测旋光角 α', en: 'Extension (Beyond CIE 9701) · Specific Rotation [α] vs Observed Rotation α' },
               tex: '[\\alpha] = \\frac{\\alpha}{c \\times l}',
               note: {
-                zh: '$\\alpha$ 为实测旋光角（$^\\circ$），$c$ 为质量浓度（$\\text{g cm}^{-3}$），$l$ 为样品管光程（$\\text{dm}$）；$[\\alpha]$ 取决于**溶剂、温度、入射光波长（常用钠 D 线 $\\text{Na D-line}$）与浓度**。例如纯 (+)-lactic acid 在标准条件下 $[\\alpha]_\\text{D} = +3.8^\\circ$，与下方偏振计实验及检测题数值直接对应。',
-                en: '$\\alpha$ is the observed optical rotation ($^\\circ$), $c$ is concentration ($\\text{g cm}^{-3}$), and $l$ is path length ($\\text{dm}$). $[\\alpha]$ depends on **solvent, temperature, wavelength (typically the $\\text{Na D-line}$), and concentration**—for example, pure (+)-lactic acid has $[\\alpha]_\\text{D} = +3.8^\\circ$, matching the polarimeter lab and checkpoint below.',
+                zh: '**[拓展 · CIE 9701 不作定量计算要求]** $\\alpha$ 为实测旋光角（$^\\circ$），$c$ 为质量浓度（$\\text{g cm}^{-3}$），$l$ 为样品管光程（$\\text{dm}$）；$[\\alpha]$ 取决于**溶剂、温度、入射光波长（常用钠 D 线 $\\text{Na D-line}$）与浓度**。例如纯 (+)-lactic acid 在标准条件下 $[\\alpha]_\\text{D} = +3.8^\\circ$，与下方偏振计实验及检测题数值直接对应。',
+                en: '**[Extension · quantitative calculation not required by CIE 9701]** $\\alpha$ is the observed optical rotation ($^\\circ$), $c$ is concentration ($\\text{g cm}^{-3}$), and $l$ is path length ($\\text{dm}$). $[\\alpha]$ depends on **solvent, temperature, wavelength (typically the $\\text{Na D-line}$), and concentration**—for example, pure (+)-lactic acid has $[\\alpha]_\\text{D} = +3.8^\\circ$, matching the polarimeter lab and checkpoint below.',
               },
             },
             {
-              label: { zh: 'Enantiomeric Excess (ee) 与混合溶液净旋光角', en: 'Enantiomeric Excess (ee) & Net Rotation' },
+              label: { zh: '拓展（CIE 9701 不作必考要求）· Enantiomeric Excess (ee%) 与混合溶液净旋光角', en: 'Extension (Beyond CIE 9701) · Enantiomeric Excess (ee%) & Net Rotation' },
               tex: '\\text{ee} = |\\%(+) - \\%(-)| \\qquad \\alpha_{\\text{obs}} = \\frac{\\text{ee}}{100\\%} \\times \\alpha_{\\text{pure}}',
               note: {
-                zh: '等量正负对映体组成 {{term:racemic-mixture}} 相互抵消，只有过量部分的 {{term:enantiomers}} 贡献净 {{term:optical-activity}}（如 $75\\%\\,(+)/25\\%\\,(-) \\Rightarrow \\text{ee}=50\\%$）。',
-                en: 'Equal amounts of (+) and (−) cancel as a {{term:racemic-mixture}}, leaving only the excess {{term:enantiomers|enantiomer}} to contribute net {{term:optical-activity}} (e.g. $75\\%\\,(+)/25\\%\\,(-) \\Rightarrow \\text{ee}=50\\%$).',
+                zh: '**[拓展 · CIE 9701 不作定量计算要求]** 等量正负对映体组成 {{term:racemic-mixture}} 相互抵消，只有过量部分的 {{term:enantiomers}} 贡献净 {{term:optical-activity}}（如 $75\\%\\,(+)/25\\%\\,(-) \\Rightarrow \\text{ee}=50\\%$）。',
+                en: '**[Extension · quantitative calculation not required by CIE 9701]** Equal amounts of (+) and (−) cancel as a {{term:racemic-mixture}}, leaving only the excess {{term:enantiomers|enantiomer}} to contribute net {{term:optical-activity}} (e.g. $75\\%\\,(+)/25\\%\\,(-) \\Rightarrow \\text{ee}=50\\%$).',
               },
             },
           ],
@@ -2626,27 +2686,27 @@ export const CH15_DATA: ChapterData = {
         {
           type: 'prose',
           heading: {
-            zh: '拓展延伸 · Diastereomers、Meso 内消旋体与光学拆分 vs 不对称合成',
-            en: 'Extension · Diastereomers, Meso Compounds & Optical Resolution vs Asymmetric Synthesis',
+            zh: '拓展延伸（CIE 29.4 / 13.4.4 不考）· Diastereoisomers、Meso 内消旋体与光学拆分 vs 不对称合成',
+            en: 'Extension (Not Required by CIE 29.4 / 13.4.4) · Diastereoisomers, Meso Compounds & Optical Resolution vs Asymmetric Synthesis',
           },
           paragraphs: [
             {
-              zh: '在核心 9701 考纲之外，理解以下三点可以解释“为何立体异构体数目只是**最多** $2^n$”以及工业界如何实际获得单一 {{term:enantiomers|enantiomer}}：',
-              en: 'Beyond core 9701 definitions, three concise concepts explain why $n$ chiral centres yield **at most** $2^n$ stereoisomers and how industry obtains single {{term:enantiomers}}:',
+              zh: '**考纲边界说明：CIE 9701 `29.4` / `13.4.4` 明确不要求掌握 `meso` 化合物或 `diastereoisomers` 术语。**作为延伸阅读，理解以下三点可解释“为何 $n$ 个手性中心只是**最多** $2^n$ 种立体异构体”以及工业界如何实际获得单一 {{term:enantiomers|enantiomer}}：',
+              en: '**Syllabus boundary: CIE 9701 `29.4` / `13.4.4` does not require `meso` compounds or `diastereoisomers` terminology.** As optional extension reading, three concise concepts explain why $n$ chiral centres yield **at most** $2^n$ stereoisomers and how industry obtains single {{term:enantiomers}}:',
             },
           ],
           bullets: [
             {
-              zh: '**Diastereomers 与 Meso 内消旋体（为何最多 $2^n$）**：互不为镜像的立体异构体称为 **diastereomers**（熔点、溶解度等物理性质不同）。以酒石酸（tartaric acid，$\\text{HOOC}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{COOH}$，$n=2$）为例，分子只存在 **3 种**立体异构体——一对互为镜像的 {{term:enantiomers}}，外加 1 种因分子内存在对称面（internal plane of symmetry）而整体不具 {{term:optical-activity}} 的 **meso compound**。',
-              en: '**Diastereomers & meso compounds (why at most $2^n$)**: Stereoisomers that are not mirror images are **diastereomers** (with distinct melting points and solubilities). Tartaric acid ($\\text{HOOC}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{COOH}$, $n=2$) has only **3** stereoisomers: one pair of {{term:enantiomers}} plus one optically inactive **meso compound** containing an internal plane of symmetry.',
+              zh: '**Diastereoisomers 与 Meso 内消旋体（为何最多 $2^n$）**：互不为镜像的立体异构体称为 **diastereoisomers**（熔点、溶解度等物理性质不同）。以酒石酸（tartaric acid，$\\text{HOOC}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{COOH}$，$n=2$）为例，分子只存在 **3 种**立体异构体——一对互为镜像的 {{term:enantiomers}}，外加 1 种因分子内存在对称面（internal plane of symmetry）而整体不具 {{term:optical-activity}} 的 **meso compound**。',
+              en: '**Diastereoisomers & meso compounds (why at most $2^n$)**: Stereoisomers that are not mirror images are **diastereoisomers** (with distinct melting points and solubilities). Tartaric acid ($\\text{HOOC}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{COOH}$, $n=2$) has only **3** stereoisomers: one pair of {{term:enantiomers}} plus one optically inactive **meso compound** containing an internal plane of symmetry.',
             },
             {
               zh: '**Meso 内消旋体 vs {{term:racemic-mixture|Racemate}}**：**meso compound** 是**单一纯净物分子**，由分子内两个手性中心相反旋光作用内部抵消（internal compensation）而无旋光性，无法拆分；**{{term:racemic-mixture}}** 则是等摩尔 **50:50 混合物**，可通过手性方法分离出两种具 {{term:optical-activity}} 的对映体。',
               en: '**Meso compound vs {{term:racemic-mixture|racemate}}**: A **meso compound** is a **single internally compensated molecule** (cannot be resolved into active isomers), whereas a **{{term:racemic-mixture}}** is an equimolar **50:50 mixture** of two optically active {{term:enantiomers}}.',
             },
             {
-              zh: '**光学拆分（Optical resolution）vs 不对称合成（Asymmetric synthesis）**：**光学拆分**从已有 {{term:racemic-mixture}} 出发分离对映体——例如与单一手性酸/碱成非对映体盐后分步结晶（diastereomeric salt fractional crystallisation）、手性色谱（chiral chromatography）或酶法动力学拆分（enzymatic kinetic resolution），但需弃去 $50\\%$ 无效异构体；**不对称合成**则直接利用 **{{term:chiral-catalyst}} 或生物酶**高选择性生成单一对映体，从源头避免产率折半。',
-              en: '**Optical resolution vs asymmetric synthesis**: **Optical resolution** separates an existing {{term:racemic-mixture}}—e.g. fractional crystallisation of diastereomeric salts with a chiral acid/base, chiral chromatography, or enzymatic kinetic resolution—at the cost of discarding $50\\%$ of the yield; **asymmetric synthesis** uses a **{{term:chiral-catalyst}} or enzyme** to form a single enantiomer selectively from the outset.',
+              zh: '**光学拆分（Optical resolution）vs 不对称合成（Asymmetric synthesis）**：**光学拆分**从已有 {{term:racemic-mixture}} 出发分离对映体——例如与单一手性酸/碱成非对映体盐后分步结晶（diastereoisomeric salt fractional crystallisation）、手性色谱（chiral chromatography）或酶法动力学拆分（enzymatic kinetic resolution），但需弃去 $50\\%$ 无效异构体；**不对称合成**则直接利用 **{{term:chiral-catalyst}} 或生物酶**高选择性生成单一对映体，从源头避免产率折半。',
+              en: '**Optical resolution vs asymmetric synthesis**: **Optical resolution** separates an existing {{term:racemic-mixture}}—e.g. fractional crystallisation of diastereoisomeric salts with a chiral acid/base, chiral chromatography, or enzymatic kinetic resolution—at the cost of discarding $50\\%$ of the yield; **asymmetric synthesis** uses a **{{term:chiral-catalyst}} or enzyme** to form a single enantiomer selectively from the outset.',
             },
           ],
           takeaway: {
@@ -2738,8 +2798,8 @@ export const CH15_DATA: ChapterData = {
           type: 'checkpoint',
           id: 'cp-15-5-chirality',
           question: {
-            zh: '纯 (+)-2-hydroxypropanoic acid（lactic acid）溶液使 {{term:plane-polarised-light}} 顺时针旋转 $+3.8^\\circ$。现将 $75\\%$ 的 (+)-异构体与 $25\\%$ 的 (−)-异构体配成相同总浓度的溶液，测得的旋光角为？',
-            en: 'A pure solution of (+)-lactic acid rotates plane-polarised light by $+3.8^\\circ$ clockwise. What rotation is observed for a solution of the same total concentration containing $75\\%$ (+)-isomer and $25\\%$ (−)-isomer?',
+            zh: '[拓展计算 · CIE 9701 不要求定量 $\\text{ee}\\%$ 计算] 纯 (+)-2-hydroxypropanoic acid（lactic acid）溶液使 {{term:plane-polarised-light}} 顺时针旋转 $+3.8^\\circ$。现将 $75\\%$ 的 (+)-异构体与 $25\\%$ 的 (−)-异构体配成相同总浓度的溶液，测得的旋光角为？',
+            en: '[Extension calculation · quantitative $\\text{ee}\\%$ is beyond CIE 9701] A pure solution of (+)-lactic acid rotates plane-polarised light by $+3.8^\\circ$ clockwise. What rotation is observed for a solution of the same total concentration containing $75\\%$ (+)-isomer and $25\\%$ (−)-isomer?',
           },
           options: [
             {
@@ -3120,6 +3180,10 @@ export const CH15_DATA: ChapterData = {
                 zh: '其余重复单元完整且两端带延伸键：$-\\text{O}-\\text{C}(=\\text{O})-\\text{C}_6\\text{H}_4-\\text{C}(=\\text{O})-\\text{O}-\\text{CH}_2-\\text{CH}_2-$（即 Terylene / PET）。',
               },
             ],
+            examinerNote: {
+              zh: '跨章预习提示（CIE Topic 35.1 Condensation Polymerisation）：本题预演由二羧酸与二醇缩聚生成聚酯 Terylene / PET 的重复单元画法，完整高分子章节规划于 CH.19。',
+              en: 'Cross-topic preview (CIE Topic 35.1 Condensation Polymerisation): this subpart previews Terylene / PET polyester formation from a dicarboxylic acid and a diol (full polymerisation coverage is planned in CH.19).',
+            },
           },
           {
             id: 'd-iv',
@@ -3136,6 +3200,10 @@ export const CH15_DATA: ChapterData = {
                 zh: '聚合类型：condensation polymerisation；键名称：ester linkage（全对得 1 分）。',
               },
             ],
+            examinerNote: {
+              zh: '跨章预习提示（CIE Topic 35.1 Condensation Polymerisation）：缩聚反应类型与酯键（ester linkage）命名属 Topic 35.1（Terylene / PET）预习内容。',
+              en: 'Cross-topic preview (CIE Topic 35.1 Condensation Polymerisation): identifying condensation polymerisation and the ester linkage previews Topic 35.1 (Terylene / PET).',
+            },
           },
         ],
       },
@@ -3397,9 +3465,9 @@ export const CH15_DATA: ChapterData = {
             id: 'd-ii',
             label: '(d)(ii)',
             promptEn:
-              'Draw / specify a fully labelled diagram for the apparatus that would be used to carry out this electrophoresis. Include the position of the mixture of alanine and glutamic acid at the start of the experiment.',
+              '[Legacy 2021 syllabus item — CIE 2025–2027 34.4.3 explicitly states assembling the apparatus will not be tested; kept for conceptual understanding] Draw / specify a fully labelled diagram for the apparatus that would be used to carry out this electrophoresis. Include the position of the mixture of alanine and glutamic acid at the start of the experiment.',
             promptZh:
-              '画出或详细列出该电泳实验装置的完整标注要素，并指明实验开始时混合样品的点样位置。',
+              '[2021 旧考纲真题 · CIE 2025–2027 考纲 34.4.3 已明文不考电泳装置组装作图，保留仅作电泳原理理解] 画出或详细列出该电泳实验装置的完整标注要素，并指明实验开始时混合样品的点样位置。',
             marks: 2,
             lines: 4,
             markScheme: [
@@ -3414,6 +3482,10 @@ export const CH15_DATA: ChapterData = {
                 zh: '样品点样在凝胶/滤纸中央位置，或略偏向阴极（$-$）一侧（因两者均为阴离子，将向阳极移动）。',
               },
             ],
+            examinerNote: {
+              zh: '2021 旧考纲真题 · CIE 2025–2027 考纲 34.4.3 已明文规定“不考查电泳装置的组装（the assembling of the apparatus will not be tested）”，本小问保留仅作缓冲液、电极极性与点样原点的原理理解；现行 Paper 4 聚焦给定 pH 下离子形态、电极去向与相对迁移距离（见 (d)(iii)–(iv)）。',
+              en: 'Legacy 2021 syllabus item — CIE 2025–2027 34.4.3 explicitly states that assembling the electrophoresis apparatus will not be tested; retained solely for conceptual understanding of buffer, electrode polarity and origin placement, while current Paper 4 assessment focuses on ionic forms, electrode direction and relative migration (see (d)(iii)–(iv)).',
+            },
           },
           {
             id: 'd-iii',

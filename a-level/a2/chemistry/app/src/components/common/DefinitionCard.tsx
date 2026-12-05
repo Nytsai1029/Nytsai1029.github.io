@@ -28,28 +28,28 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
     const isSingleLine = el.getClientRects().length <= 1;
     if (isSingleLine) {
       el.style.display = 'inline-block';
-      const tl = gsap.timeline();
-      tl.fromTo(
+      gsap.fromTo(
         el,
-        { scale: 0.94, opacity: 0.6, transition: 'none' },
-        { scale: 1.03, opacity: 1, duration: 0.14, ease: 'power2.out' }
-      ).to(el, {
-        scale: 1,
-        duration: 0.24,
-        ease: 'elastic.out(1, 0.58)',
-        clearProps: 'transform,opacity,display,transition',
-      });
+        { scale: 0.94, opacity: 0.65, transition: 'none' },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.22,
+          ease: 'back.out(1.35)',
+          clearProps: 'transform,opacity,display,transition',
+        }
+      );
     } else {
       gsap.fromTo(
         el,
-        { opacity: 0.55 },
-        { opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'opacity' }
+        { opacity: 0.6 },
+        { opacity: 1, duration: 0.2, ease: 'power2.out', clearProps: 'opacity' }
       );
     }
 
     return () => {
       gsap.killTweensOf(el);
-      el.style.display = '';
+      gsap.set(el, { clearProps: 'transform,opacity,display,transition' });
     };
   }, [lastUnmaskedIdx]);
 
@@ -69,8 +69,8 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
       gsap.killTweensOf(toggleBtnRef.current);
       gsap.fromTo(
         toggleBtnRef.current,
-        { scale: 0.9, transition: 'none' },
-        { scale: 1, duration: 0.38, ease: 'elastic.out(1.08, 0.52)', clearProps: 'transform,transition' }
+        { scale: 0.94, transition: 'none' },
+        { scale: 1, duration: 0.24, ease: 'back.out(1.35)', clearProps: 'transform,transition' }
       );
     }
     if (enRef.current) {
@@ -152,7 +152,7 @@ export const DefinitionCard: React.FC<DefinitionCardProps> = React.memo(({ data 
             aria-pressed={masked}
             onClick={handleToggleMask}
           >
-            {masked ? <Eye size={13} /> : <EyeOff size={13} />}
+            {masked ? <Eye size={13} aria-hidden="true" /> : <EyeOff size={13} aria-hidden="true" />}
             <span>{masked ? t('def.unmaskBtn') : t('def.maskBtn')}</span>
           </button>
         )}

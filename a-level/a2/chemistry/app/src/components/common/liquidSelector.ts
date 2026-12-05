@@ -94,7 +94,11 @@ export function animateLiquidSelector(
     startVisualH = Math.max(1, prev.height * liveSY);
   }
 
-  activeTimelineMap.delete(el);
+  const prevTl = activeTimelineMap.get(el);
+  if (prevTl) {
+    activeTimelineMap.delete(el);
+    prevTl.kill();
+  }
   gsap.killTweensOf(el);
   lastGeomMap.set(el, { x: nextX, y: nextY, width: nextW, height: nextH });
 
@@ -163,8 +167,8 @@ export function animateLiquidSelector(
 
   gsap.set(el, startProps);
 
-  const moveDur = 0.4 + 0.09 * distFactor;
-  const overshoot = opts.axis === 'x' ? 1.28 + 0.34 * distFactor : 1.16 + 0.24 * distFactor;
+  const moveDur = 0.32 + 0.08 * distFactor;
+  const overshoot = opts.axis === 'x' ? 1.18 + 0.24 * distFactor : 1.12 + 0.18 * distFactor;
 
   const tl = gsap.timeline({
     onComplete: () => {
@@ -188,28 +192,28 @@ export function animateLiquidSelector(
   if (target.y !== undefined) moveVars.y = nextY;
   tl.to(el, moveVars, 0);
 
-  // 2. Fluid optical loupe swell & surface-tension settle (GPU-only scale)
+  // 2. Fluid optical loupe swell & crisp surface-tension settle (GPU-only scale)
   if (opts.axis === 'x') {
-    const peakSX = 1.09 + 0.13 * distFactor;
-    const peakSY = opts.contained ? 1.13 + 0.07 * distFactor : 1.18 + 0.09 * distFactor;
-    tl.to(el, { scaleX: peakSX, scaleY: peakSY, duration: 0.13, ease: 'power2.out', force3D: true }, 0)
-      .to(el, { scaleX: 0.955, scaleY: 1.035, duration: 0.11, ease: 'power2.inOut', force3D: true }, 0.14)
-      .to(el, { scaleX: 1, scaleY: 1, duration: 0.36, ease: 'elastic.out(1.08, 0.54)', force3D: true }, 0.24)
+    const peakSX = 1.07 + 0.11 * distFactor;
+    const peakSY = opts.contained ? 1.1 + 0.06 * distFactor : 1.14 + 0.07 * distFactor;
+    tl.to(el, { scaleX: peakSX, scaleY: peakSY, duration: 0.11, ease: 'power2.out', force3D: true }, 0)
+      .to(el, { scaleX: 0.97, scaleY: 1.02, duration: 0.09, ease: 'power2.inOut', force3D: true }, 0.11)
+      .to(el, { scaleX: 1, scaleY: 1, duration: 0.22, ease: 'back.out(1.22)', force3D: true }, 0.19)
       .call(
         () => {
-          el.classList.remove('is-gliding');
+          if (activeTimelineMap.get(el) === tl) el.classList.remove('is-gliding');
         },
         undefined,
         moveDur * 0.86
       );
   } else {
-    const peakSY = 1.07 + 0.09 * distFactor;
-    tl.to(el, { scaleX: 1.035, scaleY: peakSY, duration: 0.13, ease: 'power2.out', force3D: true }, 0)
-      .to(el, { scaleX: 0.98, scaleY: 0.97, duration: 0.1, ease: 'power2.inOut', force3D: true }, 0.14)
-      .to(el, { scaleX: 1, scaleY: 1, duration: 0.32, ease: 'elastic.out(1.06, 0.56)', force3D: true }, 0.23)
+    const peakSY = 1.06 + 0.08 * distFactor;
+    tl.to(el, { scaleX: 1.025, scaleY: peakSY, duration: 0.11, ease: 'power2.out', force3D: true }, 0)
+      .to(el, { scaleX: 0.985, scaleY: 0.98, duration: 0.09, ease: 'power2.inOut', force3D: true }, 0.11)
+      .to(el, { scaleX: 1, scaleY: 1, duration: 0.2, ease: 'back.out(1.18)', force3D: true }, 0.19)
       .call(
         () => {
-          el.classList.remove('is-gliding');
+          if (activeTimelineMap.get(el) === tl) el.classList.remove('is-gliding');
         },
         undefined,
         moveDur * 0.86

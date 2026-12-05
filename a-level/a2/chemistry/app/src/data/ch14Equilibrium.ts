@@ -51,16 +51,16 @@ export const CH14_DATA: ChapterData = {
   },
   syllabusObjectives: [
     {
-      zh: '25.1.1 理解并使用 {{term:bronsted-lowry-acid}}、{{term:bronsted-lowry-base}} 与 {{term:conjugate-acid-base-pair}} 概念，在质子转移平衡（含 {{term:amphiprotic}}）中准确找出两对 {{term:conjugate-acid-base-pair}}。',
-      en: '25.1.1 Understand and use conjugate acid, conjugate base and conjugate acid–base pair, identifying both pairs in proton-transfer equilibria.',
+      zh: '25.1.1–25.1.2 理解并使用 {{term:bronsted-lowry-acid}}、{{term:bronsted-lowry-base}} 与 {{term:conjugate-acid-base-pair}} 概念，在质子转移平衡（含 {{term:amphiprotic}}）中准确找出两对 {{term:conjugate-acid-base-pair}}。',
+      en: '25.1.1–25.1.2 Understand and use conjugate acid, conjugate base and conjugate acid–base pair, identifying both pairs in proton-transfer equilibria.',
     },
     {
-      zh: '25.1.2–25.1.3 掌握 {{term:ph}}、{{term:acid-dissociation-constant|Ka}}、{{term:pka}} 与 {{term:ionic-product-of-water|Kw}} 的数学定义，计算 {{term:strong-acid}}、{{term:strong-base|strong alkali}} 与 {{term:weak-acid}} 溶液的 $[\\text{H}^+]$ 和 {{term:ph}}。',
-      en: '25.1.2–25.1.3 Define mathematically pH, Ka, pKa and Kw, and calculate [H⁺(aq)] and pH for strong acids, strong alkalis and weak acids.',
+      zh: '25.1.3–25.1.4 掌握 {{term:ph}}、{{term:acid-dissociation-constant|Ka}}、{{term:pka}} 与 {{term:ionic-product-of-water|Kw}} 的数学定义，计算 {{term:strong-acid}}、{{term:strong-base|strong alkali}} 与 {{term:weak-acid}} 溶液的 $[\\text{H}^+]$ 和 {{term:ph}}。',
+      en: '25.1.3–25.1.4 Define mathematically pH, Ka, pKa and Kw, and calculate [H⁺(aq)] and pH for strong acids, strong alkalis and weak acids.',
     },
     {
-      zh: '25.1.4–25.1.6 定义 {{term:buffer-solution}}，说明 {{term:acidic-buffer}}、{{term:basic-buffer}} 与血液 $\\text{HCO}_3^-/\\text{H}_2\\text{CO}_3$ 的配制、抗酸碱方程式和 pH 计算；解读滴定曲线（{{term:buffer-region}}、{{term:half-equivalence-point}}、{{term:equivalence-point}}）并选配 {{term:indicator}}。',
-      en: '25.1.4–25.1.6 Define and calculate buffer pH, explain acidic/basic and blood HCO₃⁻/H₂CO₃ buffering with equations, interpret titration curves, and select suitable indicators.',
+      zh: '25.1.5–25.1.6 & AS 7.2.9–7.2.10 定义 {{term:buffer-solution}}，说明 {{term:acidic-buffer}}、{{term:basic-buffer}} 与血液 $\\text{HCO}_3^-/\\text{H}_2\\text{CO}_3$ 的配制、抗酸碱方程式和 pH 计算；解读滴定曲线（{{term:buffer-region}}、{{term:half-equivalence-point}}、{{term:equivalence-point}}）并选配 {{term:indicator}}。',
+      en: '25.1.5–25.1.6 & AS 7.2.9–7.2.10 Define and calculate buffer pH, explain acidic/basic and blood HCO₃⁻/H₂CO₃ buffering with equations, interpret titration curves, and select suitable indicators.',
     },
     {
       zh: '25.1.7–25.1.10 理解 {{term:solubility-product}}（$K_{sp}$），写出不同计量比难溶盐的 $K_{sp}$ 表达式与单位；在 {{term:solubility}} 与 $K_{sp}$ 间互算；利用 {{term:ionic-product}}（$Q$）与 {{term:common-ion-effect}} 判定沉淀并计算同离子 {{term:solubility}}。',
@@ -408,10 +408,10 @@ export const CH14_DATA: ChapterData = {
               mathTex: '[\\text{H}^+] = \\sqrt{3.72 \\times 10^{-8} \\times 0.0100} = 1.93 \\times 10^{-5}\\,\\moldm \\implies \\pH = 4.71 \\quad (\\alpha = 0.19\\% < 5\\%)',
             },
             {
-              label: { zh: '(c) 当 α > 5%（c/Ka < 400）时改用二次方程精确求解', en: '(c) When α > 5% (c/Ka < 400): exact quadratic for HCOOH' },
+              label: { zh: '(c) [拓展校核] 当 α > 5%（c/Ka < 400）时的二次方程精确解', en: '(c) [Extension] When α > 5% (c/Ka < 400): exact quadratic check for HCOOH' },
               explanation: {
-                zh: '先试算简化式得 $[\\text{H}^+] = \\sqrt{1.60 \\times 10^{-4} \\times 0.0150} = 1.55 \\times 10^{-3}\\,\\moldm$（$\\pH = 2.81$），此时 $\\alpha = 10.3\\% > 5\\%$（$c/\\Ka = 93.8 < 400$）。保留分母 $c - [\\text{H}^+]$ 展开二次方程即可得到精确解。',
-                en: 'The simplified root gives $[\\text{H}^+] = \\sqrt{1.60 \\times 10^{-4} \\times 0.0150} = 1.55 \\times 10^{-3}\\,\\moldm$ ($\\pH = 2.81$), where $\\alpha = 10.3\\% > 5\\%$ ($c/\\Ka = 93.8 < 400$). Retaining $c - [\\text{H}^+]$ gives the exact quadratic below.',
+                zh: '先试算简化式得 $[\\text{H}^+] = \\sqrt{1.60 \\times 10^{-4} \\times 0.0150} = 1.55 \\times 10^{-3}\\,\\moldm$（$\\pH = 2.81$），此时 $\\alpha = 10.3\\% > 5\\%$（$c/\\Ka = 93.8 < 400$）。保留分母 $c - [\\text{H}^+]$ 展开二次方程可得到下方精确校核解；**注：CIE 9701（p. 75 Mathematical requirements）明确不要求解一元二次方程**，此步仅作精度验证与拓展。',
+                en: 'The simplified root gives $[\\text{H}^+] = \\sqrt{1.60 \\times 10^{-4} \\times 0.0150} = 1.55 \\times 10^{-3}\\,\\moldm$ ($\\pH = 2.81$), where $\\alpha = 10.3\\% > 5\\%$ ($c/\\Ka = 93.8 < 400$). Retaining $c - [\\text{H}^+]$ gives the exact quadratic below — **note that CIE 9701 (p. 75 Mathematical requirements) does not require solving quadratic equations**, so this step is shown purely as verification/extension.',
               },
               mathTex: '[\\text{H}^+]^2 + 1.60 \\times 10^{-4}[\\text{H}^+] - 2.40 \\times 10^{-6} = 0 \\implies [\\text{H}^+] = 1.47 \\times 10^{-3}\\,\\moldm,\\;\\pH = 2.83',
             },
@@ -421,20 +421,20 @@ export const CH14_DATA: ChapterData = {
             en: '(a) $\\text{HCl}$: $\\pH = 1.00$; (b) $\\text{HClO}$: $\\pH = 4.71$ ($\\alpha = 0.19\\%$, valid); (c) $\\text{HCOOH}$: exact $\\pH = 2.83$ (vs simplified $2.81$).',
           },
           trapNote: {
-            zh: '常规 CIE 题目默认按 $[\\text{H}^+] = \\sqrt{\\Ka c}$ 给分；当 $\\alpha > 5\\%$（$c/\\Ka < 400$）时，简化式通常会把 $[\\text{H}^+]$ 略微高估、使 $\\pH$ 偏低约 $0.02$ 单位。',
-            en: 'Standard CIE mark schemes normally award full credit for $[\\text{H}^+] = \\sqrt{\\Ka c}$; whenever $\\alpha > 5\\%$ ($c/\\Ka < 400$), the simplified route slightly overestimates $[\\text{H}^+]$ and understates pH by $\\sim 0.02$.',
+            zh: '**CIE 9701 考纲边界（p. 75 Mathematical requirements）**：CIE 9701 明文**不要求求解一元二次方程**——Paper 4 题目所给的 $\\Ka$ 与浓度均满足 $[\\text{HA}]_{\\text{eq}} \\approx [\\text{HA}]_{\\text{init}}$ 近似，直接用 $[\\text{H}^+] = \\sqrt{\\Ka c}$ 即可获满分；此处二次方程仅作验证与拓展（演示 $\\alpha > 5\\%$ 时简化式对 $\\pH$ 约 $0.02$ 单位的偏差）。',
+            en: '**CIE 9701 syllabus boundary (p. 75 Mathematical requirements)**: CIE 9701 does **not** require solving quadratic equations — Paper 4 always provides $\\Ka$ and concentrations where $[\\text{HA}]_{\\text{eq}} \\approx [\\text{HA}]_{\\text{init}}$ holds, awarding full credit for $[\\text{H}^+] = \\sqrt{\\Ka c}$. The exact quadratic is included purely as verification/extension (showing the $\\sim 0.02$ pH offset when $\\alpha > 5\\%$).',
           },
         },
         {
           type: 'callout',
           variant: 'exam-tip',
           title: {
-            zh: '9701 拓展：纯 {{term:weak-base}} 的 $K_{\\text{b}}$ 与 {{term:ph}} 速算',
-            en: 'CIE 9701 Extension: Weak Base $K_{\\text{b}}$ & pH Calculation',
+            zh: '9701 拓展（考纲明文不考）：纯 {{term:weak-base}} 的 $K_{\\text{b}}$ 与 {{term:ph}} 速算',
+            en: 'Extension (Not Assessed in CIE 9701): Weak Base $K_{\\text{b}}$ & pH Calculation',
           },
           body: {
-            zh: 'CIE 9701 考题常直接给共轭酸的 {{term:acid-dissociation-constant|Ka}}($\\text{BH}^+$)（如 14.2 节的 $\\text{NH}_4^+$）；若需要计算纯 {{term:weak-base}} 溶液的 {{term:ph}}，可通过碱解离常数 $K_{\\text{b}}$ 与 {{term:ionic-product-of-water|Kw}} 一步衔接：',
-            en: 'CIE 9701 questions usually supply $\\Ka(\\text{BH}^+)$ for the conjugate acid (as in Section 14.2 for $\\text{NH}_4^+$); to find the pH of a pure {{term:weak-base}} solution, bridge via the base dissociation constant $K_{\\text{b}}$ and {{term:ionic-product-of-water|Kw}}:',
+            zh: '**CIE 9701 考纲声明（25.1.3）**：考纲明文规定**“$K_{\\text{b}}$ 与公式 $K_w = K_a \\times K_{\\text{b}}$ 不作考查（will not be tested）”**——Paper 4 始终直接给出共轭酸的 {{term:acid-dissociation-constant|Ka}}($\\text{BH}^+$)（如 14.2 节的 $\\text{NH}_4^+$）。以下内容仅供理解有机胺碱性与 $\\pKa(\\text{BH}^+)$ 体系衔接的拓展参考：',
+            en: '**CIE 9701 syllabus declaration (25.1.3)**: The syllabus explicitly stipulates that **"$K_{\\text{b}}$ and the equation $K_w = K_a \\times K_{\\text{b}}$ will not be tested"** — Paper 4 always supplies $\\Ka(\\text{BH}^+)$ for the conjugate acid directly (as in Section 14.2 for $\\text{NH}_4^+$). This summary is provided purely as conceptual extension for organic basicity and $\\pKa(\\text{BH}^+)$ continuity:',
           },
           points: [
             {
@@ -504,7 +504,7 @@ export const CH14_DATA: ChapterData = {
         zh: '缓冲溶液与酸碱滴定曲线',
         en: 'Buffer Solutions & Titration Curves',
       },
-      syllabusRefs: ['25.1.5', '25.1.6'],
+      syllabusRefs: ['25.1.5', '25.1.6', 'AS 7.2.9', 'AS 7.2.10'],
       summary: {
         zh: '搞懂 {{term:acidic-buffer}} 与 {{term:basic-buffer}} 的配制和抗酸碱方程式，看懂血液 $\\text{HCO}_3^-$ 缓冲机理，再用 {{term:henderson-hasselbalch}} 算稳 {{term:ph}}，并学会读滴定曲线、选准 {{term:indicator}}。',
         en: 'Master acidic and basic buffer preparation, pH-control equations, blood bicarbonate buffering, Henderson–Hasselbalch calculations, and titration curves with indicator selection.',
@@ -805,8 +805,8 @@ export const CH14_DATA: ChapterData = {
               en: '**{{term:equivalence-point|Equivalence point}} & vertical jump**: Stoichiometric neutralisation produces a steep vertical pH jump positioned by salt hydrolysis.',
             },
             {
-              zh: '**怎么选 {{term:indicator}}（{{term:end-point}}）**：挑一个完整变色区间正好“塞进”垂直突跃段里的 {{term:indicator|indicator}}，让临门一滴（$\\approx 0.05\\,\\text{cm}^3$）就能干脆变色。',
-              en: '**Indicator selection ({{term:end-point|end-point}})**: Choose an {{term:indicator|indicator}} whose full colour-change range sits completely inside the vertical section so a single drop ($\\approx 0.05\\,\\text{cm}^3$) gives a sharp colour shift.',
+              zh: '**怎么选 {{term:indicator}}（{{term:end-point}}）**：挑一个完整变色区间正好“塞进”垂直突跃段里的 {{term:indicator|indicator}}，让临门一滴（$\\approx 0.05\\,\\text{cm}^3$）就能干脆变色。CIE 9701（2025–2027，p. 67）官方 4 种标准指示剂为：**methyl orange**（$2.9\\text{–}4.6$，红 → 黄）、**bromophenol blue**（$3.0\\text{–}4.5$，黄 → 蓝）、**thymol blue**（$8.0\\text{–}9.6$，黄 → 蓝）与 **thymolphthalein**（$9.3\\text{–}10.5$，无色 → 蓝）。',
+              en: '**Indicator selection ({{term:end-point|end-point}})**: Choose an {{term:indicator|indicator}} whose full colour-change range sits completely inside the vertical section so a single drop ($\\approx 0.05\\,\\text{cm}^3$) gives a sharp colour shift. The four official CIE 9701 (2025–2027, p. 67) indicators are **methyl orange** ($2.9\\text{–}4.6$, red → yellow), **bromophenol blue** ($3.0\\text{–}4.5$, yellow → blue), **thymol blue** ($8.0\\text{–}9.6$, yellow → blue) and **thymolphthalein** ($9.3\\text{–}10.5$, colourless → blue).',
             },
             {
               zh: '**{{term:buffer-region|Buffer region}} 与 {{term:half-equivalence-point}}**：{{term:weak-acid}} + {{term:strong-base}} 在 $0 < V < V_{\\text{eq}}$ 走出平缓平台；中点 $V = \\tfrac{1}{2}V_{\\text{eq}}$ 处 $[\\text{HA}] = [\\text{A}^-]$，由 {{term:henderson-hasselbalch}} 直接得 **$\\pH = \\pKa$**。',
@@ -817,33 +817,33 @@ export const CH14_DATA: ChapterData = {
         {
           type: 'table',
           caption: {
-            zh: '四类典型滴定曲线的垂直突跃与 {{term:indicator}} 选配（25.0 cm³ 0.100 mol dm⁻³ 体系）',
-            en: 'Titration Curve Steep Ranges & Indicator Suitability (25.0 cm³ of 0.100 mol dm⁻³ system)',
+            zh: '四类典型滴定曲线的垂直突跃与 CIE 9701 (p. 67) {{term:indicator}} 选配（25.0 cm³ 0.100 mol dm⁻³ 体系）',
+            en: 'Titration Curve Steep Ranges & Official CIE 9701 (p. 67) Indicator Suitability (25.0 cm³ of 0.100 mol dm⁻³ system)',
           },
           headers: [
             { zh: '滴定组合', en: 'Titration Pair' },
             { zh: '{{term:equivalence-point}} pH', en: 'Equivalence pH' },
             { zh: '垂直突跃区间', en: 'Vertical Jump' },
-            { zh: '适用 {{term:indicator|Indicator}}', en: 'Suitable Indicator(s)' },
+            { zh: '适用 {{term:indicator|Indicator}}（CIE p. 67）', en: 'Suitable Indicator(s) (CIE p. 67)' },
           ],
           rows: [
             [
               { zh: '{{term:strong-acid}} + {{term:strong-base}}（$\\text{HCl} + \\text{NaOH}$）', en: 'Strong acid + strong base' },
               { zh: '$7.00$', en: '$7.00$' },
-              { zh: '$3.0\\text{–}11.0$', en: '$3.0\\text{–}11.0$' },
-              { zh: 'Methyl orange ($3.1\\text{–}4.4$)、Bromothymol blue ($6.0\\text{–}7.6$)、Phenolphthalein ($8.3\\text{–}10.0$) 均可', en: 'Methyl orange, bromothymol blue, or phenolphthalein' },
+              { zh: '$2.8\\text{–}11.2$', en: '$2.8\\text{–}11.2$' },
+              { zh: '4 种官方指示剂均可：**Methyl orange** ($2.9\\text{–}4.6$)、**Bromophenol blue** ($3.0\\text{–}4.5$)、**Thymol blue** ($8.0\\text{–}9.6$)、**Thymolphthalein** ($9.3\\text{–}10.5$)（注：2022 前旧题/教材亦常列 bromothymol blue $6.0\\text{–}7.6$ 与 phenolphthalein $8.3\\text{–}10.0$）', en: 'All 4 official indicators: **methyl orange** ($2.9\\text{–}4.6$), **bromophenol blue** ($3.0\\text{–}4.5$), **thymol blue** ($8.0\\text{–}9.6$), **thymolphthalein** ($9.3\\text{–}10.5$) (pre-2022 papers/texts also cited bromothymol blue $6.0\\text{–}7.6$ & phenolphthalein $8.3\\text{–}10.0$)' },
             ],
             [
               { zh: '{{term:weak-acid}} + {{term:strong-base}}（$\\text{CH}_3\\text{COOH} + \\text{NaOH}$）', en: 'Weak acid + strong base' },
               { zh: '$\\approx 8.7$（$> 7$，盐水解呈碱）', en: '$\\approx 8.7$ ($> 7$)' },
               { zh: '$7.0\\text{–}10.5$', en: '$7.0\\text{–}10.5$' },
-              { zh: '**Phenolphthalein** ($8.3\\text{–}10.0$)', en: '**Phenolphthalein** ($8.3\\text{–}10.0$)' },
+              { zh: '**Thymolphthalein** ($9.3\\text{–}10.5$) 或 **Thymol blue** ($8.0\\text{–}9.6$)（注：2022 前旧考纲真题常用 phenolphthalein $8.3\\text{–}10.0$，CIE 2025–2027 实践改用上述官方指示剂）', en: '**Thymolphthalein** ($9.3\\text{–}10.5$) or **thymol blue** ($8.0\\text{–}9.6$) (pre-2022 papers often cited phenolphthalein $8.3\\text{–}10.0$; CIE 2025–2027 practicals use the official indicators above)' },
             ],
             [
               { zh: '{{term:strong-acid}} + {{term:weak-base}}（$\\text{HCl} + \\text{NH}_3$）', en: 'Strong acid + weak base' },
               { zh: '$\\approx 5.3$（$< 7$，盐水解呈酸）', en: '$\\approx 5.3$ ($< 7$)' },
-              { zh: '$3.0\\text{–}7.0$', en: '$3.0\\text{–}7.0$' },
-              { zh: '**Methyl orange** ($3.1\\text{–}4.4$)', en: '**Methyl orange** ($3.1\\text{–}4.4$)' },
+              { zh: '$2.8\\text{–}7.5$', en: '$2.8\\text{–}7.5$' },
+              { zh: '**Methyl orange** ($2.9\\text{–}4.6$) 或 **Bromophenol blue** ($3.0\\text{–}4.5$)', en: '**Methyl orange** ($2.9\\text{–}4.6$) or **bromophenol blue** ($3.0\\text{–}4.5$)' },
             ],
             [
               { zh: '{{term:weak-acid}} + {{term:weak-base}}（$\\text{CH}_3\\text{COOH} + \\text{NH}_3$）', en: 'Weak acid + weak base' },
@@ -918,15 +918,15 @@ export const CH14_DATA: ChapterData = {
             {
               id: 'a',
               label: {
-                zh: 'Phenolphthalein ($8.3\\text{–}10.0$)，因为滴定起点溶液呈碱性。',
-                en: 'Phenolphthalein (8.3–10.0), because the initial analyte is alkaline.',
+                zh: 'Thymolphthalein ($9.3\\text{–}10.5$)，因为滴定起点溶液呈碱性。',
+                en: 'Thymolphthalein (9.3–10.5), because the initial analyte is alkaline.',
               },
             },
             {
               id: 'b',
               label: {
-                zh: 'Methyl orange ($3.1\\text{–}4.4$)，因为其变色区间完全位于 $3.0\\text{–}7.0$ 的酸性垂直突跃段内。',
-                en: 'Methyl orange (3.1–4.4), because its colour-change range lies completely within the steep vertical drop (pH 3.0–7.0).',
+                zh: 'Methyl orange ($2.9\\text{–}4.6$)，因为其变色区间完全位于 $2.8\\text{–}7.5$ 的酸性垂直突跃段内。',
+                en: 'Methyl orange (2.9–4.6), because its colour-change range lies completely within the steep acidic vertical drop (pH 2.8–7.5).',
               },
             },
             {
@@ -946,8 +946,8 @@ export const CH14_DATA: ChapterData = {
           ],
           correctId: 'b',
           explanation: {
-            zh: '{{term:strong-acid}} 滴定 {{term:weak-base}} 到 {{term:equivalence-point}} 时生成 $\\text{NH}_4\\text{Cl}$，由于 $\\text{NH}_4^+$ 水解显酸性，{{term:equivalence-point}} 落在 $\\pH \\approx 5.3$，垂直突跃段位于 $\\pH\\,3.0\\text{–}7.0$。因此只有 methyl orange（$3.1\\text{–}4.4$）这个 {{term:indicator|indicator}} 合适；phenolphthalein（$8.3\\text{–}10.0$）会在前面的 {{term:buffer-region}} 就提前慢慢变色。',
-            en: 'At equivalence, $\\text{NH}_4^+$ hydrolyses slightly to give an acidic solution ($\\pH \\approx 5.3$) with a vertical drop from pH 7.0 to 3.0. Methyl orange (3.1–4.4) falls inside this drop, whereas phenolphthalein (8.3–10.0) changes gradually inside the buffer region.',
+            zh: '{{term:strong-acid}} 滴定 {{term:weak-base}} 到 {{term:equivalence-point}} 时生成 $\\text{NH}_4\\text{Cl}$，由于 $\\text{NH}_4^+$ 水解显酸性，{{term:equivalence-point}} 落在 $\\pH \\approx 5.3$，垂直突跃段位于 $\\pH\\,2.8\\text{–}7.5$。因此应选用 CIE 9701 (p. 67) 官方酸性区 {{term:indicator|indicator}} **methyl orange（$2.9\\text{–}4.6$）**（或 **bromophenol blue，$3.0\\text{–}4.5$**）；而 **thymolphthalein（$9.3\\text{–}10.5$）**（以及 2022 前旧考纲常见的 phenolphthalein $8.3\\text{–}10.0$）会在前面的 {{term:buffer-region}} 就提前慢慢变色。',
+            en: 'At equivalence, $\\text{NH}_4^+$ hydrolyses slightly to give an acidic solution ($\\pH \\approx 5.3$) with a vertical drop across $\\pH\\,2.8\\text{–}7.5$. Official CIE 9701 (p. 67) acidic-range indicators **methyl orange ($2.9\\text{–}4.6$)** (or **bromophenol blue, $3.0\\text{–}4.5$**) fall cleanly inside this drop, whereas **thymolphthalein ($9.3\\text{–}10.5$)** (as well as pre-2022 phenolphthalein, $8.3\\text{–}10.0$) changes gradually inside the buffer region.',
           },
         },
         {

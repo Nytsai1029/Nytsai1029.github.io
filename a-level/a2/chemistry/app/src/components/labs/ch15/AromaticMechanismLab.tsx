@@ -40,8 +40,8 @@ const MECHANISMS: MechanismSpec[] = [
     electrophileLabel: 'NO₂⁺',
     substituentLabel: 'NO₂',
     reagentText: {
-      zh: '浓 HNO₃ + 浓 H₂SO₄（50–55 °C）',
-      en: 'conc. HNO₃ + conc. H₂SO₄ (50–55 °C)',
+      zh: '浓 HNO₃ + 浓 H₂SO₄（25–60 °C，典型 50–55 °C）',
+      en: 'conc. HNO₃ + conc. H₂SO₄ (25–60 °C; typical 50–55 °C)',
     },
     catalystText: 'HSO₄⁻ → H₂SO₄',
     byproduct: 'H⁺ (+ HSO₄⁻ → H₂SO₄)',
@@ -59,8 +59,8 @@ const MECHANISMS: MechanismSpec[] = [
           en: 'HNO₃ + 2H₂SO₄ → NO₂⁺ + 2HSO₄⁻ + H₃O⁺',
         },
         markCue: {
-          zh: 'CIE 亦接受一步式：HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O；温度须控在 50–55 °C 防止二硝化。',
-          en: 'CIE also accepts HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O. Keep temperature at 50–55 °C to prevent dinitration.',
+          zh: 'CIE 亦接受一步式：HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O；CIE 30.1.1(b) 温区为 25–60 °C（典型 50–55 °C）以防二硝化。',
+          en: 'CIE also accepts HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O. Keep temperature within CIE 30.1.1(b) 25–60 °C (typical 50–55 °C) to prevent dinitration.',
         },
       },
       {
@@ -359,6 +359,7 @@ interface SubstituentSpec {
   id: SubstituentId;
   formula: string;
   name: BilingualText;
+  syllabusScope: 'core' | 'extension';
   directing: '2,4' | '3';
   reactivity: 'strong-act' | 'mod-act' | 'weak-deact' | 'strong-deact';
   reactivityLabel: BilingualText;
@@ -374,6 +375,7 @@ const SUBSTITUENTS: SubstituentSpec[] = [
     id: 'OH',
     formula: '–OH',
     name: { zh: 'Phenol (羟基)', en: 'Phenol (–OH)' },
+    syllabusScope: 'core',
     directing: '2,4',
     reactivity: 'strong-act',
     reactivityLabel: { zh: '强活化 (Strongly Activating)', en: 'Strongly Activating' },
@@ -393,6 +395,7 @@ const SUBSTITUENTS: SubstituentSpec[] = [
     id: 'NH2',
     formula: '–NH₂',
     name: { zh: 'Phenylamine (氨基)', en: 'Phenylamine (–NH₂)' },
+    syllabusScope: 'core',
     directing: '2,4',
     reactivity: 'strong-act',
     reactivityLabel: { zh: '强活化 (Strongly Activating)', en: 'Strongly Activating' },
@@ -411,7 +414,8 @@ const SUBSTITUENTS: SubstituentSpec[] = [
   {
     id: 'OCH3',
     formula: '–OCH₃',
-    name: { zh: 'Methoxybenzene (烷氧基 –OR)', en: 'Methoxybenzene (–OR)' },
+    name: { zh: 'Methoxybenzene (烷氧基 –OR · 拓展)', en: 'Methoxybenzene (–OR · Extension)' },
+    syllabusScope: 'extension',
     directing: '2,4',
     reactivity: 'strong-act',
     reactivityLabel: { zh: '强活化 (Strongly Activating)', en: 'Strongly Activating' },
@@ -423,14 +427,15 @@ const SUBSTITUENTS: SubstituentSpec[] = [
       en: 'Br₂ → 2- & 4-bromomethoxybenzene; in phenyl benzoate, the O-linked ring reacts selectively',
     },
     examSummary: {
-      zh: '凡氧原子直接连苯环的基团（–OH, –OR, –OCOR）均通过 +M 活化苯环并走 2,4,6-配对定位。',
-      en: 'Any substituent bonded to the ring through oxygen (–OH, –OR, –OCOR) activates the ring via +M and directs via 2,4,6-pairing.',
+      zh: '[拓展 · CIE 30.1.4 不作必考要求] 凡氧原子直接连苯环的基团（–OH, –OR, –OCOR）均通过 +M 活化苯环并走 2,4,6-配对定位。',
+      en: '[Extension · beyond CIE 30.1.4] Any substituent bonded to the ring through oxygen (–OH, –OR, –OCOR) activates the ring via +M and directs via 2,4,6-pairing.',
     },
   },
   {
     id: 'CH3',
     formula: '–CH₃',
     name: { zh: 'Methylbenzene (甲基)', en: 'Methylbenzene (–CH₃)' },
+    syllabusScope: 'core',
     directing: '2,4',
     reactivity: 'mod-act',
     reactivityLabel: { zh: '中等活化 (Moderately Activating)', en: 'Moderately Activating' },
@@ -449,7 +454,8 @@ const SUBSTITUENTS: SubstituentSpec[] = [
   {
     id: 'Cl',
     formula: '–Cl',
-    name: { zh: 'Chlorobenzene (氯基)', en: 'Chlorobenzene (–Cl)' },
+    name: { zh: 'Chlorobenzene (氯基 · 拓展)', en: 'Chlorobenzene (–Cl · Extension)' },
+    syllabusScope: 'extension',
     directing: '2,4',
     reactivity: 'weak-deact',
     reactivityLabel: { zh: '弱钝化但 2,4-定位 (Deactivating, 2,4-Directing)', en: 'Weakly Deactivating (Yet 2,4-Directing)' },
@@ -461,14 +467,15 @@ const SUBSTITUENTS: SubstituentSpec[] = [
       en: 'CH₃Cl / AlCl₃ → 1-chloro-2-methylbenzene and 1-chloro-4-methylbenzene',
     },
     examSummary: {
-      zh: '唯一“钝化却 2,4-定位”的常见取代基（Cl 3p 与 C 2p 轨道尺寸失配使 +M 弱于 –I）；同时 Cl 孤对离域赋予 C–Cl 部分双键性，使其不与 NaOH 水解。',
-      en: 'Classic exception: 3p–2p orbital mismatch makes +M weaker than –I (overall deactivating), yet Cl lone pair stabilises 2,4-intermediates and strengthens C–Cl against hydrolysis.',
+      zh: '[拓展 · CIE 30.1.4 不作必考要求] 唯一“钝化却 2,4-定位”的常见取代基（Cl 3p 与 C 2p 轨道尺寸失配使 +M 弱于 –I）；同时 Cl 孤对离域赋予 C–Cl 部分双键性，使其不与 NaOH 水解。',
+      en: '[Extension · beyond CIE 30.1.4] Classic exception: 3p–2p orbital mismatch makes +M weaker than –I (overall deactivating), yet Cl lone pair stabilises 2,4-intermediates and strengthens C–Cl against hydrolysis.',
     },
   },
   {
     id: 'COOCH3',
     formula: '–COOCH₃',
-    name: { zh: 'Methyl Benzoate (酯羰基 –COOR)', en: 'Methyl Benzoate (–COOR)' },
+    name: { zh: 'Methyl Benzoate (酯羰基 –COOR · 拓展)', en: 'Methyl Benzoate (–COOR · Extension)' },
+    syllabusScope: 'extension',
     directing: '3',
     reactivity: 'strong-deact',
     reactivityLabel: { zh: '钝化 (Deactivating)', en: 'Deactivating' },
@@ -480,14 +487,15 @@ const SUBSTITUENTS: SubstituentSpec[] = [
       en: 'Conc. HNO₃ / conc. H₂SO₄ → methyl 3-nitrobenzoate (1,3,5-pairing)',
     },
     examSummary: {
-      zh: '辨析酯基朝向：–COOR 以羰基碳连环呈钝化 3-定位，而 –OCOR 以氧连环呈活化 2,4-定位。',
-      en: 'Inspect ester orientation: –COOR (C=O on ring) is deactivating 3-directing, whereas –OCOR (O on ring) is activating 2,4-directing.',
+      zh: '[拓展 · CIE 30.1.4 不作必考要求] 辨析酯基朝向：–COOR 以羰基碳连环呈钝化 3-定位，而 –OCOR 以氧连环呈活化 2,4-定位。',
+      en: '[Extension · beyond CIE 30.1.4] Inspect ester orientation: –COOR (C=O on ring) is deactivating 3-directing, whereas –OCOR (O on ring) is activating 2,4-directing.',
     },
   },
   {
     id: 'NO2',
     formula: '–NO₂',
     name: { zh: 'Nitrobenzene (硝基)', en: 'Nitrobenzene (–NO₂)' },
+    syllabusScope: 'core',
     directing: '3',
     reactivity: 'strong-deact',
     reactivityLabel: { zh: '强钝化 (Strongly Deactivating)', en: 'Strongly Deactivating' },
@@ -507,6 +515,7 @@ const SUBSTITUENTS: SubstituentSpec[] = [
     id: 'COOH',
     formula: '–COOH',
     name: { zh: 'Benzoic Acid (羧基)', en: 'Benzoic Acid (–COOH)' },
+    syllabusScope: 'core',
     directing: '3',
     reactivity: 'strong-deact',
     reactivityLabel: { zh: '钝化 (Deactivating)', en: 'Deactivating' },
@@ -526,6 +535,7 @@ const SUBSTITUENTS: SubstituentSpec[] = [
     id: 'COCH3',
     formula: '–COCH₃',
     name: { zh: 'Phenylethanone (酰基)', en: 'Phenylethanone (–COCH₃)' },
+    syllabusScope: 'core',
     directing: '3',
     reactivity: 'strong-deact',
     reactivityLabel: { zh: '钝化 (Deactivating)', en: 'Deactivating' },
@@ -1732,12 +1742,21 @@ export const AromaticMechanismLab: React.FC = () => {
             <div className="lab-control-group">
               <div className="lab-control-row">
                 <span className="lab-control-label">
-                  {lang === 'zh' ? '选择环上取代基' : 'Select Ring Substituent'}
+                  {lang === 'zh' ? 'CIE 30.1.4 必考 6 种定位基' : 'CIE 30.1.4 Core (6 groups)'}
                 </span>
-                <span className="lab-control-val">{sub.formula}</span>
+                <span className="lab-control-val">
+                  {sub.formula} ·{' '}
+                  {sub.syllabusScope === 'core'
+                    ? lang === 'zh'
+                      ? '必考'
+                      : 'Core'
+                    : lang === 'zh'
+                      ? '拓展'
+                      : 'Ext'}
+                </span>
               </div>
               <div className="lab-preset-row">
-                {SUBSTITUENTS.map((s) => (
+                {SUBSTITUENTS.filter((s) => s.syllabusScope === 'core').map((s) => (
                   <button
                     key={s.id}
                     type="button"
@@ -1745,6 +1764,23 @@ export const AromaticMechanismLab: React.FC = () => {
                     onClick={() => setSubId(s.id)}
                   >
                     {s.formula}
+                  </button>
+                ))}
+              </div>
+              <div className="lab-control-row" style={{ marginTop: 8 }}>
+                <span className="lab-control-label" style={{ fontSize: '11.5px', color: 'var(--ink-muted)' }}>
+                  {lang === 'zh' ? '拓展延伸（CIE 30.1.4 不作必考要求）' : 'Extension (Beyond CIE 30.1.4)'}
+                </span>
+              </div>
+              <div className="lab-preset-row">
+                {SUBSTITUENTS.filter((s) => s.syllabusScope === 'extension').map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={`lab-pill${subId === s.id ? ' is-active' : ''}`}
+                    onClick={() => setSubId(s.id)}
+                  >
+                    {s.formula} ({lang === 'zh' ? '拓展' : 'Ext'})
                   </button>
                 ))}
               </div>

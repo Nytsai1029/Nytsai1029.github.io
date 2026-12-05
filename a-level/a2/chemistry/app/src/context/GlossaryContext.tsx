@@ -36,6 +36,11 @@ function setAnchorOpenState(el: HTMLElement | null, open: boolean): void {
   if (!el || !el.isConnected) return;
   el.classList.toggle('is-open', open);
   el.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) {
+    el.setAttribute('aria-controls', 'chem-term-popover');
+  } else {
+    el.removeAttribute('aria-controls');
+  }
 }
 
 export const GlossaryProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

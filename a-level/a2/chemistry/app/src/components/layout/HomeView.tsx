@@ -1,7 +1,6 @@
 import React, { Suspense, lazy, useMemo, useRef } from 'react';
 import { ArrowRight, ArrowUpRight, FlaskConical } from 'lucide-react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import {
   CHAPTER_LEDGER_LIST,
@@ -15,7 +14,7 @@ import { useStorage } from '../../context/StorageContext';
 import { RichText } from '../common/RichText';
 import { HeroOrbitalVisual } from './HeroOrbitalVisual';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 const SettingsPanel = lazy(() =>
   import('./SettingsPanel').then((m) => ({ default: m.SettingsPanel }))
@@ -39,39 +38,37 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
           .from('.anim-hero', {
             y: 14,
             opacity: 0,
-            duration: 0.36,
-            stagger: 0.045,
+            duration: 0.34,
+            stagger: 0.04,
             clearProps: 'transform,opacity',
           })
-          .from('.anim-rule', { scaleX: 0, duration: 0.34, clearProps: 'transform' }, '-=0.22')
+          .fromTo(
+            '.hero-visual-frame',
+            { opacity: 0.76, y: 10 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.28,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            },
+            0.04
+          )
+          .from('.anim-rule', { scaleX: 0, duration: 0.3, clearProps: 'transform' }, '-=0.2')
           .from(
             '.anim-card',
             {
-              y: 16,
+              y: 14,
               scale: 0.985,
               opacity: 0,
-              duration: 0.38,
-              stagger: 0.055,
+              duration: 0.34,
+              stagger: 0.05,
               clearProps: 'transform,opacity,transition',
             },
-            '-=0.22'
+            '-=0.2'
           );
-
-        gsap.utils.toArray<HTMLElement>('.anim-scroll-group').forEach((el) => {
-          gsap.from(el, {
-            y: 16,
-            opacity: 0,
-            duration: 0.45,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 88%',
-              once: true,
-            },
-          });
-        });
       });
+      return () => mm.revert();
     },
     { scope: containerRef }
   );
@@ -247,7 +244,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
         </div>
       </section>
 
-      <section className="home-section anim-scroll-group" aria-labelledby="planned-chapters-heading">
+      <section className="home-section" aria-labelledby="planned-chapters-heading">
         <div className="section-header-row">
           <div>
             <div className="section-kicker">{t('home.plannedKicker')}</div>
@@ -259,7 +256,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
 
         <div className="planned-list">
           {plannedEntries.map((entry) => (
-            <div key={entry.id} className="planned-row" aria-disabled="true">
+            <div key={entry.id} className="planned-row">
               <span className="planned-row-code">
                 {entry.numberLabel} · {entry.cieTopic}
               </span>
@@ -271,7 +268,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ navigate }) => {
         </div>
       </section>
 
-      <section className="home-section anim-scroll-group" aria-labelledby="home-settings-heading">
+      <section className="home-section" aria-labelledby="home-settings-heading">
         <div className="section-header-row">
           <div>
             <div className="section-kicker">{t('home.settingsKicker')}</div>

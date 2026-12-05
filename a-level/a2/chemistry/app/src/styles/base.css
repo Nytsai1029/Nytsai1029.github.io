@@ -25,7 +25,7 @@ body {
 
 .skip-link {
   position: fixed;
-  top: -100px;
+  top: 12px;
   left: 16px;
   z-index: 200;
   background: var(--ink);
@@ -34,11 +34,12 @@ body {
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
-  transition: top var(--t-fast) var(--ease-out);
+  transform: translate3d(0, -160%, 0);
+  transition: transform var(--t-fast) var(--ease-out);
 }
 
 .skip-link:focus {
-  top: 12px;
+  transform: translate3d(0, 0, 0);
 }
 
 main:focus {
@@ -61,6 +62,7 @@ h4 {
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 p {
@@ -240,6 +242,30 @@ input[type="range"].chem-slider::-moz-range-thumb {
   transition: transform var(--t-fast) var(--ease-spring), box-shadow var(--t-fast) var(--ease-out);
 }
 
+html.dark input[type="range"].chem-slider::-moz-range-thumb {
+  background: linear-gradient(180deg, rgba(248, 248, 252, 0.95) 0%, rgba(210, 210, 218, 0.88) 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+input[type="range"].chem-slider::-moz-range-thumb:hover {
+  transform: scale(1.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 4px var(--accent-soft),
+    0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"].chem-slider::-moz-range-thumb:active {
+  transform: scale(1.18, 1.06);
+}
+
+input[type="range"].chem-slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
 @media (pointer: coarse) {
   input[type="range"].chem-slider {
     height: 24px;
@@ -285,5 +311,10 @@ input[type="range"].chem-slider::-moz-range-thumb {
   .exam-sticky-bar.liquid-glass:hover,
   .exam-sticky-bar.liquid-glass:active {
     scale: none !important;
+  }
+
+  .topbar-shell.is-island .topbar-brand-pill.liquid-glass,
+  .topbar-shell.is-island .topbar-actions-pill.liquid-glass {
+    transform: none !important;
   }
 }

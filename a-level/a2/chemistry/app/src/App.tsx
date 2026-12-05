@@ -1,7 +1,5 @@
 import React, { Suspense, lazy, startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import { StorageProvider } from './context/StorageContext';
 import { I18nProvider, useI18n } from './context/I18nContext';
 import { GlossaryProvider, useGlossaryActions } from './context/GlossaryContext';
@@ -17,8 +15,6 @@ import { TopNav, type RouteState } from './components/layout/TopNav';
 import { HomeView } from './components/layout/HomeView';
 import { TermPopover } from './components/common/TermPopover';
 import { LiquidGlassRuntime } from './components/common/LiquidGlassRuntime';
-
-gsap.registerPlugin(useGSAP);
 
 const ChapterView = lazy(() =>
   import('./components/layout/ChapterView').then((m) => ({ default: m.ChapterView }))
@@ -114,11 +110,9 @@ const AppInner: React.FC = () => {
     parseHash(window.location.hash)
   );
   const mainRef = useRef<HTMLElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
   const routeRafRef = useRef<number>(0);
   const lastCommittedHashRef = useRef<string>(window.location.hash || '#/');
   const isFirstFocus = useRef(true);
-  const isFirstAnim = useRef(true);
 
   const contentRouteKey =
     contentRoute.view === 'chapter' ? `chapter-${contentRoute.chapterId}` : contentRoute.view;
@@ -169,33 +163,6 @@ const AppInner: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     mainRef.current?.focus({ preventScroll: true });
   }, [contentRouteKey]);
-
-  // Opacity-only route crossfade: avoids putting `transform` on an ancestor of
-  // `position: sticky` sidebars/toolbars so sticky positioning never detaches.
-  useGSAP(
-    () => {
-      if (isFirstAnim.current) {
-        isFirstAnim.current = false;
-        return;
-      }
-      const stageEl = stageRef.current;
-      if (!stageEl) return;
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          stageEl,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            duration: 0.22,
-            ease: 'power2.out',
-            clearProps: 'opacity',
-          }
-        );
-      });
-    },
-    { dependencies: [contentRouteKey], revertOnUpdate: true }
-  );
 
   useEffect(() => {
     if (navRoute.view === 'chapter') {
@@ -253,7 +220,7 @@ const AppInner: React.FC = () => {
         tabIndex={-1}
         style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
       >
-        <div ref={stageRef} className="route-stage">
+        <div className="route-stage">
           {contentRoute.view === 'home' && <HomeView navigate={navigate} />}
           {contentRoute.view === 'chapter' && (
             <Suspense fallback={<div className="page-shell" style={{ minHeight: '60vh' }} />}>

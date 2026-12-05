@@ -76,8 +76,8 @@ export const LAB_REGISTRY: LabMeta[] = [
     chapter: '15',
     title: { zh: '酰氯亲核加成-消除与氯代物水解对比台', en: 'Acyl Chloride Addition–Elimination & Hydrolysis Bench' },
     subtitle: {
-      zh: '四类亲核试剂（H₂O / CH₃OH / NH₃ / CH₃NH₂）分步弯箭头机理，并与苄基氯、氯乙烷、氯苯实时对比 AgNO₃ 水解速率。',
-      en: 'Step through curly-arrow addition–elimination with H₂O, CH₃OH, NH₃ and CH₃NH₂, and compare hydrolysis rates across four C–Cl environments.',
+      zh: '六类亲核试剂（H₂O / CH₃OH / C₆H₅OH / NH₃ / CH₃NH₂ / (CH₃)₂NH）分步弯箭头机理，并与氯乙烷、氯苯及苄基氯（拓展）实时对比 AgNO₃ 水解速率。',
+      en: 'Step through curly-arrow addition–elimination with H₂O, CH₃OH, C₆H₅OH, NH₃, CH₃NH₂ and (CH₃)₂NH, and compare hydrolysis rates across C–Cl environments.',
     },
     tags: ['CH.15', 'Acyl Chloride', 'Hydrolysis'],
   },

@@ -287,8 +287,8 @@ export const CH13_GLOSSARY: GlossaryTerm[] = [
     chapter: '13',
     category: 'energetics',
     definition: {
-      zh: '反应在给定温度下无需持续外界做功即可自发正向进行的趋势（$\\Delta G^{\\ominus} < 0$，即 $\\Delta S_{\\text{total}}^{\\ominus} > 0$；$\\Delta G^{\\ominus} = 0$ 时处于平衡）。',
-      en: 'Whether a reaction is energetically capable of proceeding spontaneously at a given temperature ($\\Delta G^{\\ominus} < 0$, i.e. $\\Delta S_{\\text{total}}^{\\ominus} > 0$; $\\Delta G^{\\ominus} = 0$ at equilibrium).',
+      zh: '反应在给定温度下无需持续外界做功即可自发正向进行的趋势（$\\Delta G^{\\ominus} < 0$；$\\Delta G^{\\ominus} = 0$ 时处于平衡；拓展背景：等价于 $\\Delta S_{\\text{total}}^{\\ominus} = \\Delta S_{\\text{sys}}^{\\ominus} + \\Delta S_{\\text{surr}}^{\\ominus} > 0$，但 CIE 23.3.3 明文不要求使用 $\\Delta S_{\\text{total}}$，Paper 4 统一使用 $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$）。',
+      en: 'Whether a reaction is energetically capable of proceeding spontaneously at a given temperature ($\\Delta G^{\\ominus} < 0$; $\\Delta G^{\\ominus} = 0$ at equilibrium; Extension background: equivalent to $\\Delta S_{\\text{total}}^{\\ominus} = \\Delta S_{\\text{sys}}^{\\ominus} + \\Delta S_{\\text{surr}}^{\\ominus} > 0$, though CIE 23.3.3 explicitly states $\\Delta S_{\\text{total}}$ is not required and Paper 4 uses $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T\\Delta S^{\\ominus}$).',
     },
     examCue: {
       zh: '热力学可行不等于反应速率快——若活化能 $E_{\\text{a}}$ 极高，反应在常温下可能呈动力学惰性。',
@@ -1345,8 +1345,8 @@ export const CH15_GLOSSARY: GlossaryTerm[] = [
     chapter: '15',
     category: 'organic',
     definition: {
-      zh: '芳香伯胺（如 phenylamine）在冰浴（$<10\\,^\\circ\\text{C}$）中与现场生成的 nitric(III) acid（$\\text{NaNO}_2 + \\text{HCl}$）反应生成苯重氮盐（$\\text{ArN}_2^+\\text{Cl}^-$）的过程。',
-      en: 'Conversion of a primary arylamine into an arenediazonium salt ($\\text{ArN}_2^+\\text{Cl}^-$) using $\\text{NaNO}_2$ and $\\text{HCl}$ (in situ nitric(III) acid, $\\text{HNO}_2$) strictly below $10\\,^\\circ\\text{C}$.',
+      zh: '芳香伯胺（如 phenylamine）在冰浴（$<10\\,^\\circ\\text{C}$）中与现场生成的 nitrous acid / nitric(III) acid（$\\text{HNO}_2$，由 sodium nitrite / sodium nitrate(III) $\\text{NaNO}_2 + \\text{HCl}$ 制得）反应生成苯重氮盐（$\\text{ArN}_2^+\\text{Cl}^-$）的过程。',
+      en: 'Conversion of a primary arylamine into an arenediazonium salt ($\\text{ArN}_2^+\\text{Cl}^-$) using sodium nitrite / sodium nitrate(III) ($\\text{NaNO}_2$) and $\\text{HCl}$ (in situ nitrous acid / nitric(III) acid, $\\text{HNO}_2$) strictly below $10\\,^\\circ\\text{C}$.',
     },
   },
   {
